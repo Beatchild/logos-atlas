@@ -1,4 +1,5 @@
 import type { AtlasEdge, EdgeRelationType } from "@/domain/types";
+import { EDGE_DOSSIERS } from "./edge-dossiers";
 
 type RawEdge = [string, string, EdgeRelationType, 1 | 2 | 3, string, string];
 
@@ -302,4 +303,5 @@ export const EDGES: AtlasEdge[] = RAW_EDGES.map(([source, target, type, strength
   strength,
   ka,
   en,
+  dossier: EDGE_DOSSIERS[`${source}->${target}`],
 }));

@@ -53,6 +53,31 @@ export interface AtlasNode {
   en: LocalizedNodeCopy;
 }
 
+export interface EdgeQuote {
+  ref: string;
+  original?: string;
+  ka: string;
+  en: string;
+}
+
+export interface EdgeDossier {
+  bridgeTerm: string;
+  ideas: {
+    ka: string[];
+    en: string[];
+  };
+  sourceQuote: EdgeQuote;
+  targetQuote: EdgeQuote;
+  analysis: {
+    ka: string;
+    en: string;
+  };
+  textualWitness: {
+    ka: string;
+    en: string;
+  };
+}
+
 export interface AtlasEdge {
   id: string;
   source: string;
@@ -61,6 +86,7 @@ export interface AtlasEdge {
   strength: 1 | 2 | 3;
   ka: string;
   en: string;
+  dossier?: EdgeDossier;
 }
 
 export interface DebateSide {

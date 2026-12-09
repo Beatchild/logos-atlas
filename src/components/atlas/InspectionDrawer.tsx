@@ -3,6 +3,7 @@
 import React, { useMemo, useState } from "react";
 import { NODE_BY_ID } from "@/data/knowledge";
 import { UI_STRINGS } from "@/data/ui-strings";
+import { resolveEdgeDossier } from "@/domain/edgeDossier";
 import { normalizeOsisRef } from "@/domain/versification";
 import { useAtlas } from "@/state/AtlasContext";
 
@@ -28,8 +29,10 @@ export function InspectionDrawer() {
     selectedLinkId,
     knockedOutId,
     selectNode,
+    selectLink,
     closeDrawer,
     toggleKnockout,
+    runShortestPath,
     openReadingPassage,
   } = useAtlas();
 
@@ -270,31 +273,55 @@ export function InspectionDrawer() {
             </p>
           </div>
 
-          {/* Library Desk: On Their Desk / Shaped & Influenced */}
+          {/* Library Desk: On Their Desk / Shaped & Influenced — with direct Deep Connection Analysis */}
           {(connections.incoming.length > 0 || connections.outgoing.length > 0) && (
-            <div className="mb-4 shrink-0 space-y-3">
+            <div className="mb-4 shrink-0 space-y-3.5">
               {connections.incoming.length > 0 && (
                 <div>
-                  <div className="mb-1.5 font-mono-num text-[10.5px] tracking-[0.06em] text-[var(--text-muted)] uppercase">
+                  <div className="mb-2 font-mono-num text-[10.5px] tracking-[0.06em] text-[var(--text-muted)] uppercase">
                     {t.drawer.deskRead} ({connections.incoming.length})
                   </div>
-                  <div className="flex flex-wrap gap-1.5">
+                  <div className="space-y-1.5">
                     {connections.incoming.map((e) => {
                       const src = NODE_BY_ID[e.source];
                       if (!src) return null;
                       return (
-                        <button
+                        <div
                           key={e.id}
-                          type="button"
-                          onClick={() => selectNode(src.id)}
-                          className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2.5 py-1 text-[11.5px] text-[var(--text-secondary)] transition hover:border-[var(--border-hover)] hover:text-[var(--text-primary)]"
+                          className="rounded-[8px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-2.5 transition hover:border-[var(--border-hover)]"
                         >
-                          <span
-                            className="h-1.5 w-1.5 rounded-full"
-                            style={{ background: eraColors[src.era] }}
-                          />
-                          {src[lang].shortName}
-                        </button>
+                          <div className="flex items-center justify-between gap-2">
+                            <button
+                              type="button"
+                              onClick={() => selectNode(src.id)}
+                              className="inline-flex min-w-0 cursor-pointer items-center gap-1.5 text-left text-[12px] font-semibold text-[var(--text-primary)] hover:text-[var(--accent-bright)]"
+                            >
+                              <span
+                                className="is-dot h-2 w-2 shrink-0"
+                                style={{ background: eraColors[src.era] }}
+                              />
+                              <span className="truncate">{src[lang].shortName}</span>
+                              <span className="font-mono-num text-[10px] font-normal text-[var(--text-muted)]">
+                                {src.year}
+                              </span>
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => selectLink(e.id)}
+                              className={[
+                                "shrink-0 cursor-pointer rounded-[5px] border px-2 py-0.5 font-mono-num text-[10px] font-medium transition",
+                                e.dossier
+                                  ? "border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent-bright)] hover:bg-[var(--accent)] hover:text-[var(--chrome-active-ink)]"
+                                  : "border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[var(--border-hover)] hover:text-[var(--text-primary)]",
+                              ].join(" ")}
+                            >
+                              {lang === "ka" ? "ანალიზი →" : "Analysis →"}
+                            </button>
+                          </div>
+                          <p className="mt-1 line-clamp-2 text-[11.5px] leading-snug text-[var(--text-secondary)]">
+                            {e[lang]}
+                          </p>
+                        </div>
                       );
                     })}
                   </div>
@@ -303,26 +330,50 @@ export function InspectionDrawer() {
 
               {connections.outgoing.length > 0 && (
                 <div>
-                  <div className="mb-1.5 font-mono-num text-[10.5px] tracking-[0.06em] text-[var(--text-muted)] uppercase">
+                  <div className="mb-2 font-mono-num text-[10.5px] tracking-[0.06em] text-[var(--text-muted)] uppercase">
                     {t.drawer.deskInfluenced} ({connections.outgoing.length})
                   </div>
-                  <div className="flex flex-wrap gap-1.5">
+                  <div className="space-y-1.5">
                     {connections.outgoing.map((e) => {
                       const tgt = NODE_BY_ID[e.target];
                       if (!tgt) return null;
                       return (
-                        <button
+                        <div
                           key={e.id}
-                          type="button"
-                          onClick={() => selectNode(tgt.id)}
-                          className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2.5 py-1 text-[11.5px] text-[var(--text-secondary)] transition hover:border-[var(--border-hover)] hover:text-[var(--text-primary)]"
+                          className="rounded-[8px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-2.5 transition hover:border-[var(--border-hover)]"
                         >
-                          <span
-                            className="h-1.5 w-1.5 rounded-full"
-                            style={{ background: eraColors[tgt.era] }}
-                          />
-                          {tgt[lang].shortName}
-                        </button>
+                          <div className="flex items-center justify-between gap-2">
+                            <button
+                              type="button"
+                              onClick={() => selectNode(tgt.id)}
+                              className="inline-flex min-w-0 cursor-pointer items-center gap-1.5 text-left text-[12px] font-semibold text-[var(--text-primary)] hover:text-[var(--accent-bright)]"
+                            >
+                              <span
+                                className="is-dot h-2 w-2 shrink-0"
+                                style={{ background: eraColors[tgt.era] }}
+                              />
+                              <span className="truncate">{tgt[lang].shortName}</span>
+                              <span className="font-mono-num text-[10px] font-normal text-[var(--text-muted)]">
+                                {tgt.year}
+                              </span>
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => selectLink(e.id)}
+                              className={[
+                                "shrink-0 cursor-pointer rounded-[5px] border px-2 py-0.5 font-mono-num text-[10px] font-medium transition",
+                                e.dossier
+                                  ? "border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent-bright)] hover:bg-[var(--accent)] hover:text-[var(--chrome-active-ink)]"
+                                  : "border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[var(--border-hover)] hover:text-[var(--text-primary)]",
+                              ].join(" ")}
+                            >
+                              {lang === "ka" ? "ანალიზი →" : "Analysis →"}
+                            </button>
+                          </div>
+                          <p className="mt-1 line-clamp-2 text-[11.5px] leading-snug text-[var(--text-secondary)]">
+                            {e[lang]}
+                          </p>
+                        </div>
                       );
                     })}
                   </div>
@@ -416,65 +467,163 @@ export function InspectionDrawer() {
         </div>
       )}
 
-      {/* Edge / Chord Connection Inspector */}
-      {!node && link && (
-        <div className="flex h-full min-h-0 flex-col overflow-y-auto px-5 py-4">
-          <div className="mb-3 flex shrink-0 items-center justify-between">
-            <span className="rounded-full border border-[var(--accent-border)] bg-[var(--accent-soft)] px-2.5 py-0.5 font-mono-num text-[10.5px] text-[var(--accent-bright)]">
-              {t.arcFilters[link.type]}
-            </span>
-            <button
-              type="button"
-              onClick={closeDrawer}
-              aria-label={lang === "ka" ? "დახურვა" : "Close"}
-              className="flex h-7 w-7 items-center justify-center rounded-md border border-[var(--border-hairline)] text-[var(--text-secondary)] hover:border-[var(--border-hover)] hover:text-[var(--text-primary)]"
-            >
-              ×
-            </button>
-          </div>
+      {/* Deep Edge / Chord Connection Dossier Inspector */}
+      {!node && link && (() => {
+        const srcNode = NODE_BY_ID[link.source];
+        const tgtNode = NODE_BY_ID[link.target];
+        const dossier = srcNode && tgtNode ? resolveEdgeDossier(link, srcNode, tgtNode) : null;
 
-          <h2 className="font-display mb-3 shrink-0 text-[22px] font-semibold text-[var(--text-primary)]">
-            {t.drawer.connectionTitle}
-          </h2>
+        return (
+          <div className="flex h-full min-h-0 flex-col overflow-y-auto px-5 py-4">
+            <div className="mb-3 flex shrink-0 items-center justify-between gap-2 border-b border-[var(--border-hairline)] pb-3">
+              <div className="flex flex-wrap items-center gap-1.5">
+                <span className="rounded-[5px] border border-[var(--accent-border)] bg-[var(--accent-soft)] px-2 py-0.5 font-mono-num text-[10.5px] font-medium text-[var(--accent-bright)]">
+                  {t.arcFilters[link.type]}
+                </span>
+                {dossier?.isCurated && (
+                  <span className="rounded-[5px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2 py-0.5 font-mono-num text-[10px] text-[var(--text-secondary)]">
+                    {lang === "ka" ? "ღრმა დოსიე" : "Deep Dossier"}
+                  </span>
+                )}
+              </div>
+              <button
+                type="button"
+                onClick={closeDrawer}
+                aria-label={lang === "ka" ? "დახურვა" : "Close"}
+                className="flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-[6px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:border-[var(--border-hover)] hover:text-[var(--text-primary)]"
+              >
+                ×
+              </button>
+            </div>
 
-          <div className="mb-4 flex shrink-0 flex-col gap-2">
-            {[NODE_BY_ID[link.source], NODE_BY_ID[link.target]].map((endNode, idx) =>
-              endNode ? (
-                <button
-                  key={endNode.id}
-                  type="button"
-                  onClick={() => selectNode(endNode.id)}
-                  className="flex items-center justify-between rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3.5 py-2.5 text-left transition hover:border-[var(--border-hover)]"
-                >
-                  <div className="min-w-0">
-                    <div className="font-mono-num text-[10px] text-[var(--text-muted)]">
-                      {idx === 0 ? t.toolbar.from.toUpperCase() : t.toolbar.to.toUpperCase()} ·{" "}
-                      {endNode.year}
-                    </div>
-                    <div className="truncate text-[14px] font-semibold text-[var(--text-primary)]">
-                      {endNode[lang].name}
-                    </div>
+            <h2 className="font-display mb-2 shrink-0 text-[22px] leading-tight font-semibold text-[var(--text-primary)]">
+              {t.drawer.connectionTitle}
+            </h2>
+
+            {/* Bridge Term & Shared Ideas */}
+            {dossier && (
+              <div className="mb-3.5 shrink-0">
+                <div className="rounded-[6px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3 py-2">
+                  <div className="font-mono-num text-[9.5px] tracking-[0.08em] text-[var(--text-muted)] uppercase">
+                    {lang === "ka" ? "დამაკავშირებელი ტერმინი / ხიდი" : "Conceptual Bridge Term"}
                   </div>
-                  <span
-                    className="h-2.5 w-2.5 shrink-0 rounded-full"
-                    style={{ background: eraColors[endNode.era] }}
-                  />
-                </button>
-              ) : null
+                  <div className="font-serif-ed mt-0.5 text-[13.5px] font-medium text-[var(--accent-bright)]">
+                    {dossier.bridgeTerm}
+                  </div>
+                </div>
+
+                <div className="mt-2 flex flex-wrap gap-1.5">
+                  {dossier.ideas[lang].map((idea, idx) => (
+                    <span
+                      key={idx}
+                      className="rounded-[5px] border border-[var(--border-hairline)] bg-[var(--bg-elevated)] px-2 py-0.5 text-[11px] font-medium text-[var(--text-secondary)]"
+                    >
+                      {idea}
+                    </span>
+                  ))}
+                </div>
+              </div>
             )}
-          </div>
 
-          <p className="shrink-0 text-[14px] leading-[1.7] text-[var(--text-primary)]">
-            {link[lang]}
-          </p>
+            {/* Source -> Target Endpoint Cards */}
+            <div className="mb-4 flex shrink-0 flex-col gap-2">
+              {[srcNode, tgtNode].map((endNode, idx) =>
+                endNode ? (
+                  <button
+                    key={endNode.id}
+                    type="button"
+                    onClick={() => selectNode(endNode.id)}
+                    className="flex cursor-pointer items-center justify-between rounded-[8px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3.5 py-2.5 text-left transition hover:border-[var(--border-hover)]"
+                  >
+                    <div className="min-w-0">
+                      <div className="font-mono-num text-[10px] text-[var(--text-muted)]">
+                        {idx === 0 ? t.toolbar.from.toUpperCase() : t.toolbar.to.toUpperCase()} ·{" "}
+                        {endNode.year} · {endNode.geo[lang]}
+                      </div>
+                      <div className="truncate text-[14px] font-semibold text-[var(--text-primary)]">
+                        {endNode[lang].name}
+                      </div>
+                    </div>
+                    <span
+                      className="is-dot h-2.5 w-2.5 shrink-0"
+                      style={{ background: eraColors[endNode.era] }}
+                    />
+                  </button>
+                ) : null
+              )}
+            </div>
 
-          <div className="mt-4 shrink-0 font-mono-num text-[11px] text-[var(--text-muted)]">
-            {lang === "ka" ? "კავშირის სიმძლავრე:" : "Structural Weight:"}{" "}
-            {"●".repeat(link.strength)}
-            {"○".repeat(3 - link.strength)}
+            {/* Side-by-Side Primary Texts & Quotes */}
+            {dossier && (
+              <div className="mb-4 shrink-0 space-y-2.5">
+                <div className="font-mono-num text-[10px] tracking-[0.08em] text-[var(--text-muted)] uppercase">
+                  {lang === "ka" ? "პირველწყაროები და ციტატები" : "Primary Texts & Quotes"}
+                </div>
+
+                {[
+                  { q: dossier.sourceQuote, era: srcNode?.era },
+                  { q: dossier.targetQuote, era: tgtNode?.era },
+                ].map(({ q, era }, idx) => (
+                  <blockquote
+                    key={idx}
+                    className="rounded-[8px] border border-[var(--border-hairline)] border-l-2 bg-[var(--bg-canvas)] p-3"
+                    style={{ borderLeftColor: era ? eraColors[era] : "var(--accent)" }}
+                  >
+                    <div className="font-mono-num text-[10px] font-medium text-[var(--text-muted)]">
+                      {q.ref}
+                    </div>
+                    {q.original && (
+                      <div className="font-serif-ed mt-1 text-[12px] italic text-[var(--accent-bright)]">
+                        {q.original}
+                      </div>
+                    )}
+                    <p className="mt-1.5 text-[12.5px] leading-[1.6] text-[var(--text-primary)]">
+                      {q[lang]}
+                    </p>
+                  </blockquote>
+                ))}
+              </div>
+            )}
+
+            {/* Deep Analytical Commentary */}
+            <div className="mb-4 shrink-0">
+              <div className="mb-1.5 font-mono-num text-[10px] tracking-[0.08em] text-[var(--text-muted)] uppercase">
+                {lang === "ka" ? "ღრმა ანალიზი და ტრანსფორმაცია" : "Analytical Commentary"}
+              </div>
+              <p className="text-[13.5px] leading-[1.7] text-[var(--text-primary)]">
+                {dossier ? dossier.analysis[lang] : link[lang]}
+              </p>
+            </div>
+
+            {/* Textual Witness & Footer Actions */}
+            {dossier && (
+              <div className="mb-4 shrink-0 rounded-[8px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3 py-2.5">
+                <div className="font-mono-num text-[9.5px] tracking-[0.08em] text-[var(--text-muted)] uppercase">
+                  {lang === "ka" ? "ტექსტობრივი მოწმობა" : "Textual Witness"}
+                </div>
+                <p className="mt-1 text-[11.5px] leading-snug text-[var(--text-secondary)]">
+                  {dossier.textualWitness[lang]}
+                </p>
+              </div>
+            )}
+
+            <div className="mt-auto flex shrink-0 items-center justify-between gap-2 border-t border-[var(--border-hairline)] pt-3">
+              <div className="font-mono-num text-[11px] text-[var(--text-muted)]">
+                {lang === "ka" ? "სიმძლავრე:" : "Weight:"}{" "}
+                {"●".repeat(link.strength)}
+                {"○".repeat(3 - link.strength)}
+              </div>
+              <button
+                type="button"
+                onClick={() => runShortestPath(link.source, link.target)}
+                className="cursor-pointer rounded-[6px] border border-[var(--border-strong)] bg-[var(--chrome-active-bg)] px-3 py-1.5 text-[11.5px] font-medium text-[var(--chrome-active-ink)] hover:opacity-90"
+              >
+                {lang === "ka" ? "მონიშნე რუკაზე →" : "Trace on Map →"}
+              </button>
+            </div>
           </div>
-        </div>
-      )}
+        );
+      })()}
     </aside>
   );
 }

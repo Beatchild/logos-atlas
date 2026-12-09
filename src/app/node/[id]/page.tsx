@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { KNOWLEDGE_GRAPH, NODE_BY_ID } from "@/data/knowledge";
+import { resolveEdgeDossier } from "@/domain/edgeDossier";
 import { ERA_COLORS_LIGHT } from "@/domain/types";
 
 interface NodePageProps {
@@ -172,16 +173,19 @@ export default async function NodeDossierPage({ params }: NodePageProps) {
           </div>
         </section>
 
-        {/* Connected Nodes (Internal Linking Graph) */}
+        {/* Connected Nodes (Internal Linking Graph + Deep Connection Analysis) */}
         <section className="mt-8">
           <h2 className="font-display text-[22px] font-semibold text-[var(--text-primary)]">
-            დაკავშირებული კვანძები / Connected Nodes ({connectedEdges.length})
+            დაკავშირებული კვანძები და ანალიზი / Connected Nodes &amp; Analysis ({connectedEdges.length})
           </h2>
-          <div className="mt-4 grid gap-3 sm:grid-cols-2">
+          <div className="mt-4 grid gap-3.5 sm:grid-cols-2">
             {connectedEdges.map((edge) => {
               const peerId = edge.source === node.id ? edge.target : edge.source;
               const peer = NODE_BY_ID[peerId];
-              if (!peer) return null;
+              const src = NODE_BY_ID[edge.source];
+              const tgt = NODE_BY_ID[edge.target];
+              if (!peer || !src || !tgt) return null;
+              const dossier = resolveEdgeDossier(edge, src, tgt);
               return (
                 <Link
                   key={edge.id}
@@ -195,9 +199,17 @@ export default async function NodeDossierPage({ params }: NodePageProps) {
                   <div className="mt-1 text-[14.5px] font-semibold text-[var(--text-primary)]">
                     {peer.ka.name} · {peer.en.name}
                   </div>
-                  <p className="mt-1 text-[12.5px] leading-snug text-[var(--text-secondary)]">
-                    {edge.ka}
+                  <div className="mt-1 font-mono-num text-[11px] text-[var(--accent-bright)]">
+                    {dossier.bridgeTerm}
+                  </div>
+                  <p className="mt-1.5 text-[12.5px] leading-relaxed text-[var(--text-secondary)]">
+                    {dossier.analysis.ka}
                   </p>
+                  {dossier.isCurated && (
+                    <div className="mt-2 border-l-2 border-[var(--accent)] pl-2.5 text-[11.5px] italic text-[var(--text-muted)]">
+                      {dossier.sourceQuote.ka}
+                    </div>
+                  )}
                 </Link>
               );
             })}
