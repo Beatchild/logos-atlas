@@ -416,11 +416,22 @@ export function BibleBooksCircos({ svgRef }: BibleBooksCircosProps) {
             return (
               <g
                 key={book.code}
+                role="button"
+                tabIndex={0}
+                aria-label={`${lang === "ka" ? book.ka : book.en} (${book.totalLinks})`}
                 className="cursor-pointer"
                 opacity={dimmed ? 0.18 : 1}
                 onMouseEnter={() => setHoveredBook(book.code)}
                 onMouseLeave={() => setHoveredBook((p) => (p === book.code ? null : p))}
+                onFocus={() => setHoveredBook(book.code)}
+                onBlur={() => setHoveredBook((p) => (p === book.code ? null : p))}
                 onClick={() => setSelectedBook((prev) => (prev === book.code ? null : book.code))}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    setSelectedBook((prev) => (prev === book.code ? null : book.code));
+                  }
+                }}
               >
                 <circle cx={pos.x} cy={pos.y} r="9" fill="transparent" />
                 {(isSelected || isHovered) && (

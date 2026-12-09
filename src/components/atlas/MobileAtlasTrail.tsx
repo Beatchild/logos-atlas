@@ -25,8 +25,15 @@ export function MobileAtlasTrail() {
     setTimeCutoff,
     selectNode,
     setCmdOpen,
+    setLens,
     isNodeInLifeTheme,
   } = useAtlas();
+
+  const resetFilters = () => {
+    if (eraFilter) toggleEraFilter(eraFilter);
+    setLifeTheme("all");
+    setTimeCutoff(2000);
+  };
 
   const t = UI_STRINGS[lang];
 
@@ -54,7 +61,10 @@ export function MobileAtlasTrail() {
   );
 
   return (
-    <div className="flex h-full w-full flex-col overflow-y-auto px-4 pt-4 pb-20 md:hidden">
+    <div
+      style={{ paddingBottom: "calc(5.5rem + env(safe-area-inset-bottom))" }}
+      className="flex h-full w-full flex-col overflow-y-auto px-4 pt-4 md:hidden"
+    >
       {/* Compact Header & Search */}
       <div className="mb-3 flex items-center justify-between gap-2">
         <div>
@@ -66,13 +76,22 @@ export function MobileAtlasTrail() {
             {t.brand}
           </h1>
         </div>
-        <button
-          type="button"
-          onClick={() => setCmdOpen(true)}
-          className="rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-1.5 text-[12px] text-[var(--text-secondary)]"
-        >
-          {t.searchShort}
-        </button>
+        <div className="flex items-center gap-1.5">
+          <button
+            type="button"
+            onClick={() => setLens("reading")}
+            className="rounded-[6px] border border-[var(--accent-border)] bg-[var(--accent-soft)] px-2.5 py-1.5 font-mono-num text-[11px] font-medium text-[var(--accent-bright)]"
+          >
+            {lang === "ka" ? "338k მუხლი" : "338k Refs"}
+          </button>
+          <button
+            type="button"
+            onClick={() => setCmdOpen(true)}
+            className="rounded-[6px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-1.5 text-[12px] text-[var(--text-secondary)]"
+          >
+            {t.searchShort}
+          </button>
+        </div>
       </div>
 
       {/* 5-Era Filter Pills */}
@@ -132,38 +151,60 @@ export function MobileAtlasTrail() {
         </div>
       </div>
 
-      {/* Vertical Editorial Trail Cards */}
-      <div className="space-y-2.5">
-        {filtered.map((node) => (
+      {/* Vertical Editorial Trail Cards or Empty State */}
+      {filtered.length === 0 ? (
+        <div className="rounded-[8px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6 text-center">
+          <p className="text-[13.5px] font-medium text-[var(--text-primary)]">
+            {lang === "ka"
+              ? "ამ ფილტრებით კვანძები არ მოიძებნა"
+              : "No nodes match the current filters"}
+          </p>
+          <p className="mt-1 text-[12px] text-[var(--text-secondary)]">
+            {lang === "ka"
+              ? "გაასუფთავე ეპოქის, თემის ან დროის სლაიდერის ფილტრი."
+              : "Clear the era, life theme, or chronological cutoff filter."}
+          </p>
           <button
-            key={node.id}
             type="button"
-            onClick={() => selectNode(node.id)}
-            className="flex w-full items-start gap-3 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3.5 text-left transition active:scale-[0.99]"
+            onClick={resetFilters}
+            className="mt-3 rounded-[6px] border border-[var(--border-strong)] bg-[var(--chrome-active-bg)] px-4 py-1.5 text-[12px] font-medium text-[var(--chrome-active-ink)]"
           >
-            <span
-              className="mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full"
-              style={{ background: eraColors[node.era] }}
-            />
-            <div className="min-w-0 flex-1">
-              <div className="flex items-center justify-between gap-2">
-                <span className="font-mono-num text-[10.5px] text-[var(--text-muted)]">
-                  {node.year} · {node.geo[lang]}
-                </span>
-                <span className="font-mono-num text-[10.5px] text-[var(--text-muted)]">
-                  {degreeMap[node.id] ?? 0} {lang === "ka" ? "კავშირი" : "links"}
-                </span>
-              </div>
-              <div className="mt-0.5 text-[14.5px] font-semibold text-[var(--text-primary)]">
-                {node[lang].name}
-              </div>
-              <div className="mt-0.5 line-clamp-2 text-[12px] text-[var(--text-secondary)]">
-                {node[lang].subtitle}
-              </div>
-            </div>
+            {lang === "ka" ? "ფილტრების გასუფთავება" : "Reset Filters"}
           </button>
-        ))}
-      </div>
+        </div>
+      ) : (
+        <div className="space-y-2.5">
+          {filtered.map((node) => (
+            <button
+              key={node.id}
+              type="button"
+              onClick={() => selectNode(node.id)}
+              className="flex w-full items-start gap-3 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3.5 text-left transition active:scale-[0.99]"
+            >
+              <span
+                className="mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full"
+                style={{ background: eraColors[node.era] }}
+              />
+              <div className="min-w-0 flex-1">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-mono-num text-[10.5px] text-[var(--text-muted)]">
+                    {node.year} · {node.geo[lang]}
+                  </span>
+                  <span className="font-mono-num text-[10.5px] text-[var(--text-muted)]">
+                    {degreeMap[node.id] ?? 0} {lang === "ka" ? "კავშირი" : "links"}
+                  </span>
+                </div>
+                <div className="mt-0.5 text-[14.5px] font-semibold text-[var(--text-primary)]">
+                  {node[lang].name}
+                </div>
+                <div className="mt-0.5 line-clamp-2 text-[12px] text-[var(--text-secondary)]">
+                  {node[lang].subtitle}
+                </div>
+              </div>
+            </button>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

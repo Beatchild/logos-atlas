@@ -1,15 +1,23 @@
 "use client";
 
 import React, { useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import { ERA_ORDER, type EdgeRelationType } from "@/domain/types";
 import { KNOWLEDGE_GRAPH, NODE_BY_ID } from "@/data/knowledge";
 import { UI_STRINGS } from "@/data/ui-strings";
 import { useAtlas } from "@/state/AtlasContext";
 import { CircosCanvas } from "./CircosCanvas";
-import { BibleBooksCircos } from "./BibleBooksCircos";
-import { CosmographCanvas } from "./CosmographCanvas";
 import { PosterExportButton } from "./PosterExportButton";
 import { MobileAtlasTrail } from "./MobileAtlasTrail";
+
+const BibleBooksCircos = dynamic(
+  () => import("./BibleBooksCircos").then((m) => m.BibleBooksCircos),
+  { ssr: false }
+);
+const CosmographCanvas = dynamic(
+  () => import("./CosmographCanvas").then((m) => m.CosmographCanvas),
+  { ssr: false }
+);
 
 const TIME_MILESTONES = [
   { year: -1400, ka: "1400 ძვ.წ.", en: "1400 BC" },
@@ -73,6 +81,14 @@ export function AtlasWorkspace() {
   const t = UI_STRINGS[lang];
   const svgRef = useRef<SVGSVGElement | null>(null);
   const [presentationMode, setPresentationMode] = useState<boolean>(false);
+  const [tourCopied, setTourCopied] = useState<boolean>(false);
+
+  const shareTourTrail = () => {
+    if (typeof window === "undefined") return;
+    navigator.clipboard?.writeText(window.location.href).catch(() => undefined);
+    setTourCopied(true);
+    setTimeout(() => setTourCopied(false), 2000);
+  };
 
   const activeTour = tourActive ? KNOWLEDGE_GRAPH.tourStops[tourStep] : null;
   const knockedNode = knockedOutId ? NODE_BY_ID[knockedOutId] : null;
@@ -139,13 +155,28 @@ export function AtlasWorkspace() {
                     {lang === "ka" ? "შემდეგი →" : "Next →"}
                   </button>
                 ) : (
-                  <button
-                    type="button"
-                    onClick={stopTour}
-                    className="border border-[var(--border-strong)] bg-[var(--chrome-active-bg)] px-3 py-1 text-[12px] font-medium text-[var(--chrome-active-ink)]"
-                  >
-                    {lang === "ka" ? "დასრულება" : "Finish"}
-                  </button>
+                  <>
+                    <button
+                      type="button"
+                      onClick={shareTourTrail}
+                      className="rounded-[6px] border border-[var(--accent-border)] bg-[var(--accent-soft)] px-3 py-1 text-[12px] font-medium text-[var(--accent-bright)]"
+                    >
+                      {tourCopied
+                        ? lang === "ka"
+                          ? "დაკოპირდა ✓"
+                          : "Copied ✓"
+                        : lang === "ka"
+                          ? "გააზიარე ბილიკი"
+                          : "Share Trail"}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={stopTour}
+                      className="rounded-[6px] border border-[var(--border-strong)] bg-[var(--chrome-active-bg)] px-3 py-1 text-[12px] font-medium text-[var(--chrome-active-ink)]"
+                    >
+                      {lang === "ka" ? "დასრულება" : "Finish"}
+                    </button>
+                  </>
                 )}
                 <button
                   type="button"

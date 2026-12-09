@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { polarToXY } from "@/domain/circosLayout";
+import { trackEvent } from "@/lib/analytics";
 import { useAtlas } from "@/state/AtlasContext";
 
 const COVER_ARCS = [
@@ -65,9 +66,15 @@ export function WelcomeGuide() {
   const pStart = polarToXY(CX, CY, R, activeArc.a);
   const pEnd = polarToXY(CX, CY, R, activeArc.b);
 
-  const handleEnter = () => {
+  const handleEnter = (method: "primary_cta" | "plate_click" | "esc" = "primary_cta") => {
+    trackEvent("cover_enter", { method });
     clearShortestPath();
     setGuideOpen(false);
+  };
+
+  const handleStartTour = () => {
+    trackEvent("cover_enter", { method: "tour" });
+    startTour();
   };
 
   return (
@@ -124,7 +131,7 @@ export function WelcomeGuide() {
           <div className="mt-10 flex flex-wrap items-center gap-7">
             <button
               type="button"
-              onClick={handleEnter}
+              onClick={() => handleEnter("primary_cta")}
               className="inline-flex h-[48px] cursor-pointer items-center justify-center rounded-[4px] bg-[var(--chrome-active-bg)] px-8 text-[14px] font-medium text-[var(--chrome-active-ink)] hover:opacity-88"
             >
               {lang === "ka" ? "შედი ატლასში" : "Enter the Atlas"}
@@ -132,7 +139,7 @@ export function WelcomeGuide() {
 
             <button
               type="button"
-              onClick={startTour}
+              onClick={handleStartTour}
               className="cursor-pointer border-b border-[var(--border-hover)] pb-0.5 text-[14px] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
             >
               {lang === "ka" ? "ან გაიარე 1-წუთიანი ტური" : "or take the 1-minute tour"}
@@ -142,7 +149,7 @@ export function WelcomeGuide() {
 
         {/* Right: Pure 2-Ink Copperplate Astrolabe Plate (Charcoal + Single Cinnabar Arc) */}
         <div
-          onClick={handleEnter}
+          onClick={() => handleEnter("plate_click")}
           className="group mx-auto flex w-full max-w-[540px] cursor-pointer flex-col items-center"
         >
           <svg
@@ -217,16 +224,16 @@ export function WelcomeGuide() {
         </div>
       </div>
 
-      {/* Minimal Bottom Hairline Colophon (No noisy stat cards) */}
-      <footer className="mx-auto flex w-full max-w-[1400px] items-center justify-between px-7 pb-6 text-[12px] text-[var(--text-muted)] md:px-14">
+      {/* Minimal Bottom Hairline Colophon (Provenance + Quiet ESC) */}
+      <footer className="mx-auto flex w-full max-w-[1400px] flex-wrap items-center justify-between gap-2 px-7 pb-6 text-[12px] text-[var(--text-muted)] md:px-14">
         <span>
           {lang === "ka"
-            ? "338,733 ბიბლიური პარალელი · 82 მოაზროვნე · 77 / 66 კანონი"
-            : "338,733 biblical cross-references · 82 thinkers · 77 / 66 canon"}
+            ? "338,733 ბიბლიური პარალელი · 82 მოაზროვნე · OpenBible CC-BY 4.0 · TITUS · Sinai Palimpsests"
+            : "338,733 biblical cross-references · 82 thinkers · OpenBible CC-BY 4.0 · TITUS · Sinai Palimpsests"}
         </span>
         <button
           type="button"
-          onClick={handleEnter}
+          onClick={() => handleEnter("esc")}
           className="cursor-pointer hover:text-[var(--text-primary)]"
         >
           ESC

@@ -1,29 +1,73 @@
 "use client";
 
 import React from "react";
+import dynamic from "next/dynamic";
 import { AtlasProvider, useAtlas } from "@/state/AtlasContext";
 import { UI_STRINGS } from "@/data/ui-strings";
 import type { LensId } from "@/domain/types";
 import { Header } from "@/components/layout/Header";
 import { WelcomeGuide } from "@/components/layout/WelcomeGuide";
-import { CommandPalette } from "@/components/layout/CommandPalette";
-import { CompassModal } from "@/components/layout/CompassModal";
-import { ChallengeModal } from "@/components/layout/ChallengeModal";
-import { AskAtlasModal } from "@/components/layout/AskAtlasModal";
-import { TrailBuilderModal } from "@/components/layout/TrailBuilderModal";
 import { AtlasWorkspace } from "@/components/atlas/AtlasWorkspace";
 import { InspectionDrawer } from "@/components/atlas/InspectionDrawer";
-import { DebatesAndEssaysView } from "@/components/debates/DebatesAndEssaysView";
-import { ReadingPrismView } from "@/components/reading/ReadingPrismView";
-import { ArtifactsView } from "@/components/artifacts/ArtifactsView";
-import { AcousticsStudio } from "@/components/studio/AcousticsStudio";
-import { ReversePerspective } from "@/components/studio/ReversePerspective";
-import { SymbolsFieldGuide } from "@/components/studio/SymbolsFieldGuide";
+
+function SpaceLoadingFallback() {
+  return (
+    <div className="flex h-full w-full flex-1 items-center justify-center bg-[var(--bg-canvas)] font-mono-num text-[11px] tracking-[0.12em] text-[var(--text-muted)] uppercase">
+      LOGOS ATLAS · …
+    </div>
+  );
+}
+
+const CommandPalette = dynamic(
+  () => import("@/components/layout/CommandPalette").then((m) => m.CommandPalette),
+  { ssr: false }
+);
+const CompassModal = dynamic(
+  () => import("@/components/layout/CompassModal").then((m) => m.CompassModal),
+  { ssr: false }
+);
+const ChallengeModal = dynamic(
+  () => import("@/components/layout/ChallengeModal").then((m) => m.ChallengeModal),
+  { ssr: false }
+);
+const AskAtlasModal = dynamic(
+  () => import("@/components/layout/AskAtlasModal").then((m) => m.AskAtlasModal),
+  { ssr: false }
+);
+const TrailBuilderModal = dynamic(
+  () => import("@/components/layout/TrailBuilderModal").then((m) => m.TrailBuilderModal),
+  { ssr: false }
+);
+
+const DebatesAndEssaysView = dynamic(
+  () => import("@/components/debates/DebatesAndEssaysView").then((m) => m.DebatesAndEssaysView),
+  { ssr: false, loading: () => <SpaceLoadingFallback /> }
+);
+const ReadingPrismView = dynamic(
+  () => import("@/components/reading/ReadingPrismView").then((m) => m.ReadingPrismView),
+  { ssr: false, loading: () => <SpaceLoadingFallback /> }
+);
+const ArtifactsView = dynamic(
+  () => import("@/components/artifacts/ArtifactsView").then((m) => m.ArtifactsView),
+  { ssr: false, loading: () => <SpaceLoadingFallback /> }
+);
+const AcousticsStudio = dynamic(
+  () => import("@/components/studio/AcousticsStudio").then((m) => m.AcousticsStudio),
+  { ssr: false, loading: () => <SpaceLoadingFallback /> }
+);
+const ReversePerspective = dynamic(
+  () => import("@/components/studio/ReversePerspective").then((m) => m.ReversePerspective),
+  { ssr: false }
+);
+const SymbolsFieldGuide = dynamic(
+  () => import("@/components/studio/SymbolsFieldGuide").then((m) => m.SymbolsFieldGuide),
+  { ssr: false }
+);
 
 const MOBILE_LENSES: LensId[] = ["atlas", "debates", "reading", "artifacts", "studio"];
 
 function LogosAtlasShell() {
-  const { lang, lens, setLens } = useAtlas();
+  const { lang, lens, setLens, cmdOpen, compassOpen, challengeOpen, askOpen, trailOpen } = useAtlas();
   const t = UI_STRINGS[lang];
 
   return (
@@ -49,10 +93,11 @@ function LogosAtlasShell() {
         <InspectionDrawer />
       </main>
 
-      {/* Mobile Bottom Navigation Bar (<768px) */}
+      {/* Mobile Bottom Navigation Bar (<768px) with iOS safe-area support */}
       <nav
         aria-label={lang === "ka" ? "მობილური ნავიგაცია" : "Mobile navigation"}
-        className="fixed right-0 bottom-0 left-0 z-20 flex h-14 items-center justify-around gap-1 border-t border-[var(--border-hairline)] bg-[var(--bg-surface)] px-1.5 md:hidden"
+        style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
+        className="fixed right-0 bottom-0 left-0 z-20 flex min-h-14 items-center justify-around gap-1 border-t border-[var(--border-hairline)] bg-[var(--bg-surface)] px-1.5 py-1 md:hidden"
       >
         {MOBILE_LENSES.map((id) => {
           const active = lens === id;
@@ -62,7 +107,7 @@ function LogosAtlasShell() {
               type="button"
               onClick={() => setLens(id)}
               className={[
-                "flex-1 truncate rounded-lg px-1 py-2 text-center text-[10.5px] font-medium transition",
+                "flex-1 truncate rounded-[6px] px-1 py-2 text-center text-[10.5px] font-medium transition",
                 active
                   ? "bg-[var(--chrome-active-bg)] text-[var(--chrome-active-ink)]"
                   : "text-[var(--text-secondary)]",
@@ -74,13 +119,13 @@ function LogosAtlasShell() {
         })}
       </nav>
 
-      {/* Overlays & Modals */}
+      {/* Overlays & Conditionally Loaded Modals */}
       <WelcomeGuide />
-      <CommandPalette />
-      <CompassModal />
-      <ChallengeModal />
-      <AskAtlasModal />
-      <TrailBuilderModal />
+      {cmdOpen && <CommandPalette />}
+      {compassOpen && <CompassModal />}
+      {challengeOpen && <ChallengeModal />}
+      {askOpen && <AskAtlasModal />}
+      {trailOpen && <TrailBuilderModal />}
     </div>
   );
 }

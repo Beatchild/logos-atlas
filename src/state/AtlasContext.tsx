@@ -6,6 +6,7 @@ import { computeKnockoutImpact, computePageRank, computeShortestPath, filterEdge
 import { buildObsidianMarkdown } from "@/domain/markdownExport";
 import { buildAtlasUrlQuery, parseAtlasUrlParams } from "@/domain/urlState";
 import { filterNodesByCanon } from "@/domain/versification";
+import { trackEvent } from "@/lib/analytics";
 import {
   ERA_COLORS_DARK,
   ERA_COLORS_LIGHT,
@@ -113,7 +114,17 @@ export function AtlasProvider({ children }: { children: React.ReactNode }) {
   const [pathTo, setPathTo] = useState<string>("petritsi");
   const [pathBarOpen, setPathBarOpen] = useState<boolean>(false);
 
-  const [guideOpen, setGuideOpen] = useState<boolean>(true);
+  const [guideOpen, setGuideOpenState] = useState<boolean>(true);
+  const setGuideOpen = useCallback((v: boolean) => {
+    setGuideOpenState(v);
+    if (!v && typeof window !== "undefined") {
+      try {
+        window.localStorage.setItem("logos-atlas-cover-seen", "1");
+      } catch {
+        // ignore storage errors
+      }
+    }
+  }, []);
   const [cmdOpen, setCmdOpen] = useState<boolean>(false);
   const [compassOpen, setCompassOpen] = useState<boolean>(false);
   const [challengeOpen, setChallengeOpen] = useState<boolean>(false);
@@ -128,7 +139,7 @@ export function AtlasProvider({ children }: { children: React.ReactNode }) {
 
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
-  // Hydrate URL deep-link state + Fog-of-War explored progress on client mount
+  // Hydrate URL deep-link state + Fog-of-War explored progress + cover persistence on client mount
   useEffect(() => {
     try {
       const saved = window.localStorage.getItem("logos-atlas-explored-v1");
@@ -138,31 +149,43 @@ export function AtlasProvider({ children }: { children: React.ReactNode }) {
           setExploredIds(parsed.filter((x): x is string => typeof x === "string" && Boolean(NODE_BY_ID[x])));
         }
       }
+      if (window.localStorage.getItem("logos-atlas-cover-seen") === "1") {
+        setGuideOpenState(false);
+      }
     } catch {
       // ignore storage errors
     }
 
-    const urlState = parseAtlasUrlParams(window.location.search);
-    if (urlState.lang) setLang(urlState.lang);
-    if (urlState.theme) setTheme(urlState.theme);
-    if (urlState.canon) setCanon(urlState.canon);
-    if (urlState.lens) setLens(urlState.lens);
-    if (urlState.engine) setEngine(urlState.engine);
-    if (urlState.node && NODE_BY_ID[urlState.node]) {
-      setSelectedNodeId(urlState.node);
-      setGuideOpen(false);
-      setDailyVisible(false);
-    }
-    if (urlState.from && urlState.to && NODE_BY_ID[urlState.from] && NODE_BY_ID[urlState.to]) {
-      setPathFrom(urlState.from);
-      setPathTo(urlState.to);
-      const p = computeShortestPath(KNOWLEDGE_GRAPH.nodes, KNOWLEDGE_GRAPH.edges, urlState.from, urlState.to, {
-        canon: urlState.canon ?? 77,
-      });
-      setShortestPath(p);
-      setGuideOpen(false);
-    }
+    const applyUrlFromLocation = () => {
+      const urlState = parseAtlasUrlParams(window.location.search);
+      if (urlState.lang) setLang(urlState.lang);
+      if (urlState.theme) setTheme(urlState.theme);
+      if (urlState.canon) setCanon(urlState.canon);
+      if (urlState.lens) setLens(urlState.lens);
+      if (urlState.engine) setEngine(urlState.engine);
+      if (urlState.node && NODE_BY_ID[urlState.node]) {
+        setSelectedNodeId(urlState.node);
+        setGuideOpenState(false);
+        setDailyVisible(false);
+      } else if (hydratedRef.current) {
+        setSelectedNodeId(null);
+      }
+      if (urlState.from && urlState.to && NODE_BY_ID[urlState.from] && NODE_BY_ID[urlState.to]) {
+        setPathFrom(urlState.from);
+        setPathTo(urlState.to);
+        const p = computeShortestPath(KNOWLEDGE_GRAPH.nodes, KNOWLEDGE_GRAPH.edges, urlState.from, urlState.to, {
+          canon: urlState.canon ?? 77,
+        });
+        setShortestPath(p);
+        setGuideOpenState(false);
+      }
+    };
+
+    applyUrlFromLocation();
     hydratedRef.current = true;
+
+    window.addEventListener("popstate", applyUrlFromLocation);
+    return () => window.removeEventListener("popstate", applyUrlFromLocation);
   }, []);
 
   // Sync key interactive state back to shareable URL query string
@@ -292,12 +315,19 @@ export function AtlasProvider({ children }: { children: React.ReactNode }) {
     });
   }, [knockedOutId, pathFrom, pathTo, selectedNodeId, shortestPath]);
 
-  const selectNode = useCallback((id: string) => {
-    setSelectedNodeId(id);
-    setSelectedLinkId(null);
-    setDailyVisible(false);
-    setExploredIds((prev) => (prev.includes(id) ? prev : [...prev, id]));
-  }, []);
+  const selectNode = useCallback(
+    (id: string) => {
+      setSelectedNodeId(id);
+      setSelectedLinkId(null);
+      setDailyVisible(false);
+      setExploredIds((prev) => (prev.includes(id) ? prev : [...prev, id]));
+      const node = NODE_BY_ID[id];
+      if (node) {
+        trackEvent("atlas_node_inspect", { node_id: id, era: node.era, canon, lang, engine });
+      }
+    },
+    [canon, lang, engine]
+  );
 
   const selectLink = useCallback((id: string) => {
     setSelectedLinkId(id);
@@ -321,6 +351,10 @@ export function AtlasProvider({ children }: { children: React.ReactNode }) {
           });
           setShortestPath(updated);
         }
+        if (next) {
+          const impact = computeKnockoutImpact(KNOWLEDGE_GRAPH.nodes, KNOWLEDGE_GRAPH.edges, next);
+          trackEvent("atlas_knockout_toggle", { node_id: next, impact_percent: impact.impactPercent });
+        }
         return next;
       });
     },
@@ -338,6 +372,11 @@ export function AtlasProvider({ children }: { children: React.ReactNode }) {
         knockedOutId,
       });
       setShortestPath(p);
+      trackEvent("atlas_shortest_path", {
+        from_id: f,
+        to_id: to,
+        hops: p ? Math.max(0, p.length - 1) : 0,
+      });
     },
     [canon, knockedOutId, pathFrom, pathTo]
   );
@@ -435,6 +474,7 @@ export function AtlasProvider({ children }: { children: React.ReactNode }) {
     a.click();
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
+    trackEvent("export_trigger", { format: "obsidian_md" });
   }, [exploredIds, visibleNodes, visibleEdges, shortestPath, lang, canon]);
 
   const value: AtlasContextValue = {

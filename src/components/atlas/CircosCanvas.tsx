@@ -282,11 +282,12 @@ export function CircosCanvas({ svgRef }: CircosCanvasProps) {
     eraColors,
   ]);
 
-  // 60 FPS subtle flowing directional particles on active or landmark chords
+  // 60 FPS subtle flowing directional particles on active or landmark chords (paused when cover is open or tab hidden)
   useEffect(() => {
     const canvas = particleCanvasRef.current;
     const container = containerRef.current;
     if (!canvas || !container) return;
+    if (guideOpen) return;
     if (typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       return;
     }
@@ -307,8 +308,10 @@ export function CircosCanvas({ svgRef }: CircosCanvasProps) {
     }));
 
     let rafId = 0;
+    let active = true;
 
     const renderFrame = () => {
+      if (!active || document.visibilityState === "hidden") return;
       const rect = container.getBoundingClientRect();
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const w = Math.max(1, Math.floor(rect.width));
@@ -352,9 +355,24 @@ export function CircosCanvas({ svgRef }: CircosCanvasProps) {
       rafId = requestAnimationFrame(renderFrame);
     };
 
-    rafId = requestAnimationFrame(renderFrame);
-    return () => cancelAnimationFrame(rafId);
-  }, [chordData, theme]);
+    const onVisibilityChange = () => {
+      if (document.visibilityState === "hidden") {
+        cancelAnimationFrame(rafId);
+      } else if (active) {
+        rafId = requestAnimationFrame(renderFrame);
+      }
+    };
+
+    document.addEventListener("visibilitychange", onVisibilityChange);
+    if (document.visibilityState !== "hidden") {
+      rafId = requestAnimationFrame(renderFrame);
+    }
+    return () => {
+      active = false;
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+      cancelAnimationFrame(rafId);
+    };
+  }, [chordData, theme, guideOpen]);
 
   // Center medallion readout
   const activeNode = focusNodeId ? NODE_BY_ID[focusNodeId] : null;
@@ -613,11 +631,22 @@ export function CircosCanvas({ svgRef }: CircosCanvasProps) {
               <g
                 key={`callout-${c.id}`}
                 data-callout-id={c.id}
+                role="button"
+                tabIndex={0}
+                aria-label={`${c.node[lang].name} (${c.node.year})`}
                 className="cursor-pointer"
                 opacity={opacity}
                 onMouseEnter={() => setHoveredNodeId(c.id)}
                 onMouseLeave={() => setHoveredNodeId((prev) => (prev === c.id ? null : prev))}
+                onFocus={() => setHoveredNodeId(c.id)}
+                onBlur={() => setHoveredNodeId((prev) => (prev === c.id ? null : prev))}
                 onClick={() => selectNode(c.id)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    selectNode(c.id);
+                  }
+                }}
               >
                 <polyline
                   points={`${c.outerPt.x.toFixed(1)},${c.outerPt.y.toFixed(1)} ${c.elbow.x.toFixed(1)},${c.ly.toFixed(1)} ${c.edgeX.toFixed(1)},${c.ly.toFixed(1)}`}

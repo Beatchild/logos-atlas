@@ -1,17 +1,66 @@
 import type { Metadata } from "next";
 import "./globals.css";
 
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
+  metadataBase: new URL(SITE_URL),
   title: "Logos Atlas — 3,500-Year Interactive Atlas of Scripture, Fathers & Philosophy",
   description:
     "Global bilingual (KA + EN) interactive visual atlas connecting the Old Testament, Greek Antiquity, New Testament, Church Fathers, Georgian Gelati Academy, and Modern Philosophy.",
+  alternates: {
+    canonical: "/",
+    languages: {
+      ka: "/?lang=ka",
+      en: "/?lang=en",
+    },
+  },
   openGraph: {
     title: "Logos Atlas — 3,500 Years on One Living Map",
     description:
       "Explore 338,733 real scriptural cross-references, Church Fathers, philosophers, debates, sacred acoustics, and Georgian cultural heritage.",
     type: "website",
   },
+};
+
+const STRUCTURED_DATA = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      name: "Logos Atlas",
+      url: SITE_URL,
+      applicationCategory: "EducationalApplication",
+      operatingSystem: "Web",
+      inLanguage: ["ka", "en"],
+      description:
+        "Bilingual (Georgian & English) interactive 3,500-year visual atlas of Scripture, Greek Antiquity, Church Fathers, Georgian monastic academies, and Modern Philosophy.",
+      offers: {
+        "@type": "Offer",
+        price: "0",
+        priceCurrency: "USD",
+      },
+    },
+    {
+      "@type": "Dataset",
+      name: "Logos Atlas Curated Knowledge Graph & 338,733 Biblical Cross-References",
+      description:
+        "82 curated historical nodes spanning 1400 BC to 2026 AD paired with 338,733 OpenBible.info scriptural cross-references and Orthodox 77-book Septuagint / 66-book Masoretic Psalm versification.",
+      license: "https://creativecommons.org/licenses/by/4.0/",
+      distribution: [
+        {
+          "@type": "DataDownload",
+          encodingFormat: "application/json",
+          contentUrl: `${SITE_URL}/api/archive`,
+        },
+      ],
+    },
+    {
+      "@type": "Organization",
+      name: "Logos Atlas",
+      url: SITE_URL,
+    },
+  ],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -21,8 +70,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&family=Noto+Sans+Georgian:wght@400;500;600;700&family=Noto+Serif+Georgian:wght@400;500;600;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Sans+Georgian:wght@400;500;600;700&family=Noto+Serif+Georgian:wght@400;500;600;700&display=swap"
           rel="stylesheet"
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(STRUCTURED_DATA) }}
         />
       </head>
       <body className="h-full overflow-hidden antialiased">{children}</body>
