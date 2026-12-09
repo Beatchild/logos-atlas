@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+/* LOGOS ATLAS — Production Design Tokens (2026 Editorial Precision Chrome × 5 Illuminated Data-Art Pigments) */
+
+:root {
+  --bg-canvas: #08090C;
+  --bg-surface: #0F1117;
+  --bg-elevated: #171A23;
+  --bg-glass: rgba(15, 17, 23, 0.82);
+  --bg-subtle: rgba(255, 255, 255, 0.03);
+
+  --border-hairline: rgba(255, 255, 255, 0.08);
+  --border-hover: rgba(255, 255, 255, 0.18);
+  --border-strong: rgba(255, 255, 255, 0.28);
+
+  --text-primary: #F5F4F0;
+  --text-secondary: #9CA3B2;
+  --text-muted: #646B7A;
+
+  --chrome-active-bg: #F5F4F0;
+  --chrome-active-ink: #08090C;
+  --chrome-pill-hover: rgba(255, 255, 255, 0.07);
+
+  /* 5 Preserved Jewel Data-Art Pigments */
+  --era-ot: #E8BE67;
+  --era-antiquity: #52CFC2;
+  --era-nt: #EB6F5B;
+  --era-patristic: #6BAEF0;
+  --era-modern: #DF977A;
+
+  --accent: #E8BE67;
+  --accent-bright: #F5D58E;
+  --accent-soft: rgba(232, 190, 103, 0.12);
+  --accent-border: rgba(232, 190, 103, 0.36);
+
+  --danger: #EB6F5B;
+  --danger-soft: rgba(235, 111, 91, 0.13);
+
+  --ring-guide: rgba(255, 255, 255, 0.065);
+
+  --font-sans: var(--font-instrument-sans), var(--font-noto-sans-georgian), -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: var(--font-cormorant), var(--font-noto-serif-georgian), Georgia, serif;
+  --font-serif: var(--font-newsreader), var(--font-noto-serif-georgian), Georgia, serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --topbar-h: 58px;
+  --drawer-w: 410px;
+}
+
+[data-theme="light"] {
+  --bg-canvas: #F7F4EE;
+  --bg-surface: #FFFFFF;
+  --bg-elevated: #EFECE5;
+  --bg-glass: rgba(255, 255, 255, 0.86);
+  --bg-subtle: rgba(15, 17, 23, 0.03);
+
+  --border-hairline: rgba(15, 17, 23, 0.09);
+  --border-hover: rgba(15, 17, 23, 0.22);
+  --border-strong: rgba(15, 17, 23, 0.34);
+
+  --text-primary: #111216;
+  --text-secondary: #525661;
+  --text-muted: #7B808C;
+
+  --chrome-active-bg: #111216;
+  --chrome-active-ink: #FFFFFF;
+  --chrome-pill-hover: rgba(15, 17, 23, 0.05);
+
+  --era-ot: #B8831E;
+  --era-antiquity: #1C7F75;
+  --era-nt: #BE402E;
+  --era-patristic: #2460A0;
+  --era-modern: #A8593E;
+
+  --accent: #B8831E;
+  --accent-bright: #8E620E;
+  --accent-soft: rgba(184, 131, 30, 0.10);
+  --accent-border: rgba(184, 131, 30, 0.34);
+
+  --ring-guide: rgba(15, 17, 23, 0.08);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.55;
+  letter-spacing: 0.005em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 220ms var(--ease), color 220ms var(--ease);
+}
+
+button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible {
+  outline: 1.5px solid var(--text-primary);
+  outline-offset: 2px;
+}
+
+.font-display { font-family: var(--font-display); }
+.font-serif-ed { font-family: var(--font-serif); }
+.font-mono-num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+/* Circos SVG Chord & Node States */
+.circos-chord {
+  fill: none;
+  stroke-linecap: round;
+  cursor: pointer;
+  transition: opacity 180ms var(--ease), stroke-width 180ms var(--ease);
+}
+
+.circos-chord.path-active {
+  stroke-dasharray: 7 4;
+  animation: dashFlow 1.2s linear infinite;
+}
+
+@keyframes dashFlow {
+  to { stroke-dashoffset: -22; }
+}
+
+@keyframes modalIn {
+  from { opacity: 0; transform: translateY(-8px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.animate-modal {
+  animation: modalIn 180ms var(--ease);
+}
+
+.verse-mark {
+  background: var(--accent-soft);
+  color: var(--accent-bright);
+  padding: 1px 5px;
+  border-radius: 4px;
+  border-bottom: 1px solid var(--accent);
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
