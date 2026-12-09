@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { KNOWLEDGE_GRAPH } from "@/data/knowledge";
+import { BIBLE_BOOKS } from "@/domain/bibleBooks";
 import { normalizeOsisRef } from "@/domain/versification";
 import { useAtlas } from "@/state/AtlasContext";
 import { EusebianCanons } from "./EusebianCanons";
@@ -12,12 +13,33 @@ interface CrossRefApiEntry {
 }
 
 interface CrossRefApiResponse {
-  ref: string;
+  query: string;
+  canonicalRef: string;
   lxxRef: string;
   mtRef: string;
   canon: number;
-  crossRefs: CrossRefApiEntry[];
+  count: number;
+  crossReferences: CrossRefApiEntry[];
+  dataset?: {
+    source: string;
+    books: number;
+    verses: number;
+    crossReferences: number;
+  };
 }
+
+const QUICK_VERSES = [
+  "GEN.1.1",
+  "EXO.3.14",
+  "PSA.109.1",
+  "ISA.53.5",
+  "JOB.38.4",
+  "MAT.5.3",
+  "JHN.1.1",
+  "ROM.8.28",
+  "1CO.13.1",
+  "REV.21.1",
+];
 
 function renderMarkedText(
   text: string,
@@ -60,32 +82,72 @@ export function ReadingPrismView() {
   const [prismTab, setPrismTab] = useState<"literal" | "allegorical" | "moral" | "anagogical">(
     "literal"
   );
-  const [crossRefData, setCrossRefData] = useState<CrossRefApiResponse | null>(null);
 
   const passage =
     KNOWLEDGE_GRAPH.passages.find((p) => p.id === activePassageId) ??
     KNOWLEDGE_GRAPH.passages[0];
   const loc = passage[lang];
 
-  const noteKeys = Object.keys(loc.notes);
-  const activeNoteKey = selectedNoteKey && loc.notes[selectedNoteKey] ? selectedNoteKey : noteKeys[0];
+  const [activeRef, setActiveRef] = useState<string>(passage.osisRef);
+  const [bookInput, setBookInput] = useState<string>("JHN");
+  const [chapterInput, setChapterInput] = useState<string>("1");
+  const [verseInput, setVerseInput] = useState<string>("1");
+  const [crossRefData, setCrossRefData] = useState<CrossRefApiResponse | null>(null);
+  const [loadingRefs, setLoadingRefs] = useState<boolean>(false);
+
+  useEffect(() => {
+    setActiveRef(passage.osisRef);
+    const parts = passage.osisRef.split(".");
+    if (parts.length === 3) {
+      setBookInput(parts[0]);
+      setChapterInput(parts[1]);
+      setVerseInput(parts[2]);
+    }
+  }, [passage.osisRef]);
 
   useEffect(() => {
     let cancelled = false;
-    fetch(`/api/crossrefs/${encodeURIComponent(passage.osisRef)}?canon=${canon}`)
+    setLoadingRefs(true);
+    fetch(`/api/crossrefs/${encodeURIComponent(activeRef)}?canon=${canon}`)
       .then((res) => (res.ok ? res.json() : null))
       .then((data: CrossRefApiResponse | null) => {
-        if (!cancelled) setCrossRefData(data);
+        if (!cancelled) {
+          setCrossRefData(data);
+          setLoadingRefs(false);
+        }
       })
       .catch(() => {
-        if (!cancelled) setCrossRefData(null);
+        if (!cancelled) {
+          setCrossRefData(null);
+          setLoadingRefs(false);
+        }
       });
     return () => {
       cancelled = true;
     };
-  }, [passage.osisRef, canon]);
+  }, [activeRef, canon]);
 
-  const mappedRef = normalizeOsisRef(passage.osisRef, canon);
+  const noteKeys = Object.keys(loc.notes);
+  const activeNoteKey = selectedNoteKey && loc.notes[selectedNoteKey] ? selectedNoteKey : noteKeys[0];
+  const mappedRef = normalizeOsisRef(activeRef, canon);
+
+  const handleLookupSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const ch = Math.max(1, Number(chapterInput) || 1);
+    const v = Math.max(1, Number(verseInput) || 1);
+    setActiveRef(`${bookInput}.${ch}.${v}`);
+  };
+
+  const jumpToRef = (ref: string) => {
+    const single = ref.split("-")[0];
+    setActiveRef(single);
+    const parts = single.split(".");
+    if (parts.length === 3) {
+      setBookInput(parts[0]);
+      setChapterInput(parts[1]);
+      setVerseInput(parts[2]);
+    }
+  };
 
   return (
     <div className="h-full w-full flex-1 overflow-y-auto px-5 py-7 pb-24 md:px-10 md:py-9">
@@ -197,7 +259,6 @@ export function ReadingPrismView() {
 
         {/* Chiasm Mirror & 4-Fold Quadriga Prism */}
         <div className="grid gap-5 lg:grid-cols-2">
-          {/* Chiasm Mirror Diagram */}
           <section className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5">
             <div className="mb-1 font-mono-num text-[10.5px] tracking-[0.08em] text-[var(--text-muted)] uppercase">
               {lang === "ka" ? "ლიტერატურული სარკე" : "LITERARY SYMMETRY"}
@@ -226,7 +287,6 @@ export function ReadingPrismView() {
             </div>
           </section>
 
-          {/* 4-Fold Quadriga Prism */}
           <section className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5">
             <div className="mb-1 font-mono-num text-[10.5px] tracking-[0.08em] text-[var(--text-muted)] uppercase">
               {lang === "ka" ? "კითხვის 4-შრიანი პრიზმა (QUADRIGA)" : "4-FOLD READING PRISM (QUADRIGA)"}
@@ -259,17 +319,19 @@ export function ReadingPrismView() {
           </section>
         </div>
 
-        {/* Live OpenBible.info Cross-References via /api/crossrefs/[ref] */}
-        <section className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5">
-          <div className="flex flex-wrap items-center justify-between gap-2">
+        {/* Live Full OpenBible.info 338,733-Cross-Reference Explorer */}
+        <section className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5 md:p-6">
+          <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[var(--border-hairline)] pb-4">
             <div>
-              <div className="font-mono-num text-[10.5px] tracking-[0.08em] text-[var(--text-muted)] uppercase">
-                OPENBIBLE.INFO · API /api/crossrefs/{passage.osisRef}?canon={canon}
+              <div className="font-mono-num text-[10.5px] tracking-[0.08em] text-[var(--accent-bright)] uppercase">
+                {crossRefData?.dataset
+                  ? `${crossRefData.dataset.source} · ${crossRefData.dataset.crossReferences.toLocaleString()} ${lang === "ka" ? "რეალური კავშირი" : "REAL CROSS-REFS"} · ${crossRefData.dataset.verses.toLocaleString()} ${lang === "ka" ? "მუხლი" : "VERSES"}`
+                  : "OPENBIBLE.INFO FULL DATASET"}
               </div>
-              <h2 className="font-display mt-0.5 text-[21px] font-semibold text-[var(--text-primary)]">
+              <h2 className="font-display mt-0.5 text-[24px] font-semibold text-[var(--text-primary)]">
                 {lang === "ka"
-                  ? "ავტომატური ბიბლიური პარალელები (Cross-References)"
-                  : "Live Biblical Cross-References"}
+                  ? "ბიბლიის 338,733 რეალური პარალელის ცოცხალი ძიება"
+                  : "Live 338,733 Biblical Cross-References Explorer"}
               </h2>
             </div>
             <span className="font-mono-num rounded-full border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3 py-1 text-[11px] text-[var(--text-secondary)]">
@@ -277,22 +339,94 @@ export function ReadingPrismView() {
             </span>
           </div>
 
+          {/* 66-Book + Chapter + Verse Picker */}
+          <form
+            onSubmit={handleLookupSubmit}
+            className="mt-4 flex flex-wrap items-center gap-2"
+          >
+            <select
+              aria-label={lang === "ka" ? "ბიბლიის წიგნი" : "Bible book"}
+              value={bookInput}
+              onChange={(e) => setBookInput(e.target.value)}
+              className="h-9 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3 text-[12.5px] text-[var(--text-primary)]"
+            >
+              {BIBLE_BOOKS.map((b) => (
+                <option key={b.code} value={b.code}>
+                  {b[lang]} ({b.code})
+                </option>
+              ))}
+            </select>
+
+            <input
+              type="number"
+              min={1}
+              max={150}
+              value={chapterInput}
+              onChange={(e) => setChapterInput(e.target.value)}
+              aria-label={lang === "ka" ? "თავი" : "Chapter"}
+              className="font-mono-num h-9 w-20 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2.5 text-[12.5px] text-[var(--text-primary)]"
+            />
+            <span className="text-[var(--text-muted)]">:</span>
+            <input
+              type="number"
+              min={1}
+              max={176}
+              value={verseInput}
+              onChange={(e) => setVerseInput(e.target.value)}
+              aria-label={lang === "ka" ? "მუხლი" : "Verse"}
+              className="font-mono-num h-9 w-20 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2.5 text-[12.5px] text-[var(--text-primary)]"
+            />
+            <button
+              type="submit"
+              className="h-9 rounded-lg bg-[var(--chrome-active-bg)] px-4 text-[12px] font-medium text-[var(--chrome-active-ink)] transition hover:opacity-90"
+            >
+              {lang === "ka" ? "მოძებნე პარალელები" : "Find Cross-Refs"}
+            </button>
+          </form>
+
+          {/* Quick Landmark Verse Pills */}
+          <div className="mt-3 flex flex-wrap gap-1.5">
+            {QUICK_VERSES.map((rv) => (
+              <button
+                key={rv}
+                type="button"
+                onClick={() => jumpToRef(rv)}
+                className={[
+                  "rounded-full border px-2.5 py-0.5 font-mono-num text-[11px] transition",
+                  activeRef === rv
+                    ? "border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent-bright)]"
+                    : "border-[var(--border-hairline)] text-[var(--text-muted)] hover:text-[var(--text-primary)]",
+                ].join(" ")}
+              >
+                {rv}
+              </button>
+            ))}
+          </div>
+
+          {/* Clickable Returned Cross-References */}
           <div className="mt-4 flex flex-wrap gap-2">
-            {crossRefData && crossRefData.crossRefs.length > 0 ? (
-              crossRefData.crossRefs.map((cr, idx) => (
-                <div
+            {loadingRefs ? (
+              <span className="text-[12.5px] text-[var(--text-muted)]">
+                {lang === "ka" ? "პარალელები იტვირთება..." : "Loading real cross-references..."}
+              </span>
+            ) : crossRefData && crossRefData.crossReferences.length > 0 ? (
+              crossRefData.crossReferences.map((cr, idx) => (
+                <button
                   key={`${cr.to}-${idx}`}
-                  className="inline-flex items-center gap-2 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3 py-1.5 font-mono-num text-[12px]"
+                  type="button"
+                  onClick={() => jumpToRef(cr.to)}
+                  title={lang === "ka" ? "დააჭირე ამ მუხლის პარალელების სანახავად" : "Click to explore this verse's cross-references"}
+                  className="inline-flex items-center gap-2 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3 py-1.5 font-mono-num text-[12px] transition hover:border-[var(--accent-border)] hover:bg-[var(--bg-elevated)]"
                 >
                   <span className="font-medium text-[var(--text-primary)]">{cr.to}</span>
-                  <span className="text-[10.5px] text-[var(--accent-bright)]">
-                    +{cr.votes}
-                  </span>
-                </div>
+                  <span className="text-[10.5px] text-[var(--accent-bright)]">+{cr.votes}</span>
+                </button>
               ))
             ) : (
               <span className="text-[12.5px] text-[var(--text-muted)]">
-                {lang === "ka" ? "პარალელები იტვირთება..." : "Loading cross-references..."}
+                {lang === "ka"
+                  ? "ამ მუხლზე პარალელი ვერ მოიძებნა — სცადე სხვა თავი ან მუხლი."
+                  : "No cross-references found for this verse — try another chapter or verse."}
               </span>
             )}
           </div>
