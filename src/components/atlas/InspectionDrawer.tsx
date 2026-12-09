@@ -1,10 +1,11 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { NODE_BY_ID } from "@/data/knowledge";
 import { UI_STRINGS } from "@/data/ui-strings";
 import { resolveEdgeDossier } from "@/domain/edgeDossier";
 import { normalizeOsisRef } from "@/domain/versification";
+import { readNotebookEntries, toggleNotebookBookmark } from "@/components/layout/NotebookModal";
 import { useAtlas } from "@/state/AtlasContext";
 
 type DepthTab = "essence" | "connections" | "sources";
@@ -40,6 +41,15 @@ export function InspectionDrawer() {
   const [depth, setDepth] = useState<DepthTab>("essence");
   const [dualLens, setDualLens] = useState<DualLensTab>("tradition");
   const [copiedMode, setCopiedMode] = useState<"link" | "embed" | null>(null);
+  const [bookmarked, setBookmarked] = useState<boolean>(false);
+
+  useEffect(() => {
+    if (!selectedNodeId) {
+      setBookmarked(false);
+      return;
+    }
+    setBookmarked(readNotebookEntries().some((e) => e.nodeId === selectedNodeId));
+  }, [selectedNodeId]);
 
   const handleCopyShare = (kind: "link" | "embed") => {
     if (!node || typeof window === "undefined") return;
@@ -436,6 +446,24 @@ export function InspectionDrawer() {
             </div>
 
             <div className="flex gap-2">
+              <button
+                type="button"
+                onClick={() => setBookmarked(toggleNotebookBookmark(node.id))}
+                className={[
+                  "flex-1 cursor-pointer rounded-lg border px-2.5 py-1.5 font-mono-num text-[11px] transition",
+                  bookmarked
+                    ? "border-[var(--accent-border)] bg-[var(--accent-soft)] font-medium text-[var(--accent-bright)]"
+                    : "border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:border-[var(--border-hover)] hover:text-[var(--text-primary)]",
+                ].join(" ")}
+              >
+                {bookmarked
+                  ? lang === "ka"
+                    ? "რვეულშია ✓"
+                    : "Saved ✓"
+                  : lang === "ka"
+                    ? "რვეულში შენახვა"
+                    : "Save to Notebook"}
+              </button>
               <button
                 type="button"
                 onClick={() => handleCopyShare("link")}

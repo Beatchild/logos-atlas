@@ -45,7 +45,7 @@ const STRUCTURED_DATA = {
       "@type": "Dataset",
       name: "Logos Atlas Curated Knowledge Graph & 338,733 Biblical Cross-References",
       description:
-        "86 curated historical nodes spanning 1400 BC to 2026 AD paired with 338,733 OpenBible.info scriptural cross-references and Orthodox 77-book Septuagint / 66-book Masoretic Psalm versification.",
+        "90 curated historical nodes spanning 1400 BC to 2026 AD paired with 338,733 OpenBible.info scriptural cross-references and Orthodox 77-book Septuagint / 66-book Masoretic Psalm versification.",
       license: "https://creativecommons.org/licenses/by/4.0/",
       distribution: [
         {

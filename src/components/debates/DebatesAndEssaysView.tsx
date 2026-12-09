@@ -7,8 +7,9 @@ import { useAtlas } from "@/state/AtlasContext";
 import { ChurchRiverTree } from "./ChurchRiverTree";
 import { DesertPsychologyBridge } from "./DesertPsychologyBridge";
 import { CosmologyEvolution } from "./CosmologyEvolution";
+import { DeepDossiersIndex } from "./DeepDossiersIndex";
 
-type SubTab = "debates" | "river" | "psychology" | "cosmology" | "concepts" | "essays";
+type SubTab = "debates" | "dossiers" | "river" | "psychology" | "cosmology" | "concepts" | "essays";
 
 export function DebatesAndEssaysView() {
   const { lang, eraColors, setLens, selectNode } = useAtlas();
@@ -29,8 +30,8 @@ export function DebatesAndEssaysView() {
           <div>
             <div className="font-mono-num text-[11px] tracking-[0.12em] text-[var(--accent-bright)] uppercase">
               {lang === "ka"
-                ? "10 დიდი პოლემიკა · 6 ცნების ბიოგრაფია · 3 ვიზუალური ესე"
-                : "10 GREAT DEBATES · 6 CONCEPT BIOGRAPHIES · 3 VISUAL ESSAYS"}
+                ? `${KNOWLEDGE_GRAPH.debates.length} დიდი პოლემიკა · ღრმა კავშირების დოსიეები · ცნებები · ესეები`
+                : `${KNOWLEDGE_GRAPH.debates.length} GREAT DEBATES · DEEP CONNECTION DOSSIERS · CONCEPTS · ESSAYS`}
             </div>
             <h1 className="font-display mt-1 text-[34px] leading-[1.1] font-semibold tracking-[-0.02em] text-[var(--text-primary)] md:text-[40px]">
               {t.lenses.debates}
@@ -40,7 +41,8 @@ export function DebatesAndEssaysView() {
           <div className="inline-flex flex-wrap gap-1 self-start rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-1">
             {(
               [
-                ["debates", lang === "ka" ? "დებატები (10)" : "Debates (10)"],
+                ["debates", lang === "ka" ? `დებატები (${KNOWLEDGE_GRAPH.debates.length})` : `Debates (${KNOWLEDGE_GRAPH.debates.length})`],
+                ["dossiers", lang === "ka" ? "კავშირების დოსიეები" : "Deep Dossiers"],
                 ["river", lang === "ka" ? "2000 წლის მდინარე" : "2,000-Year River"],
                 ["psychology", lang === "ka" ? "უდაბნო ↔ ფსიქოლოგია" : "Desert ↔ Psych"],
                 ["cosmology", lang === "ka" ? "კოსმოლოგია და მეცნიერება" : "Cosmology & Science"],
@@ -65,7 +67,10 @@ export function DebatesAndEssaysView() {
           </div>
         </div>
 
-        {/* 10 Great Historical Debates */}
+        {/* Curated Deep Connection Dossiers Library */}
+        {subTab === "dossiers" && <DeepDossiersIndex />}
+
+        {/* 13 Great Historical & Contemporary Debates */}
         {subTab === "debates" && (
           <div className="space-y-5">
             {KNOWLEDGE_GRAPH.debates.map((d) => {

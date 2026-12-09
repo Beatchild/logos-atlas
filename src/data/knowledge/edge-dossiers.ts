@@ -1153,4 +1153,116 @@ export const EDGE_DOSSIERS: Record<string, EdgeDossier> = {
       en: "F. Dostoevsky, The Brothers Karamazov, Book VI · Emmanuel Levinas, Ethics and Infinity (1982), ch. 8.",
     },
   },
+
+  "dostoevsky->nietzsche": {
+    bridgeTerm: "Нигилизм ↔ Übermensch · თავისუფლება და ნიჰილიზმი",
+    ideas: {
+      ka: ["ღმერთის სიკვდილი და მორალი", "თანაგრძნობა vs ძალაუფლების ნება", "XIX საუკუნის დუელი"],
+      en: ["Death of God & Morality", "Compassion vs Will to Power", "19th-Century Duel"],
+    },
+    sourceQuote: {
+      ref: "თ. დოსტოევსკი, ძმები კარამაზოვები (1880)",
+      original: "Если Бога нет, то всё позволено",
+      ka: "„თუ უკვდავება და უმაღლესი სიკეთე არ არსებობს, მაშინ ყოველივე ნებადართულია — მაგრამ ნამდვილი გამოსავალი ზეკაცის ძალადობა კი არა, თავისუფალი სიყვარულია.“",
+      en: "“Without transcendent good, all becomes permitted — yet the answer is not the domination of the strong, but uncoerced love and mercy.”",
+    },
+    targetQuote: {
+      ref: "ფრიდრიხ ნიცშე, კერპების მწუხრი §45 (1888)",
+      original: "Dostojewski, der einzige Psychologe, von dem ich etwas zu lernen hatte",
+      ka: "„დოსტოევსკი ერთადერთი ფსიქოლოგია, ვისგანაც რამე მქონდა სასწავლი; იგი ჩემი ცხოვრების ერთ-ერთი უდიდესი იღბალია.“",
+      en: "“Dostoevsky is the only psychologist from whom I had anything to learn; discovering him was one of the happiest strokes of fortune in my life.”",
+    },
+    analysis: {
+      ka: "1887 წელს ნიცაში ნიცშე შემთხვევით გადააწყდა დოსტოევსკის „ჩანაწერებს იატაკქვეშეთიდან“ და შეძრა მისი ფსიქოლოგიური სიზუსტე. ორივე მოაზროვნემ ზუსტად დაინახა მოახლოებული XX საუკუნის ნიჰილიზმი, მაგრამ დიამეტრულად საპირისპირო დასკვნა გამოიტანა: ნიცშემ ქრისტიანული თანაგრძნობა სისუსტედ შერაცხა, დოსტოევსკიმ კი („ეშმაკნი“, „ძმები კარამაზოვები“) აჩვენა, რომ „ზეკაცის“ ლოგიკა პირდაპირ რასკოლნიკოვისა და ტოტალიტარიზმის უფსკრულში მიდის.",
+      en: "When Nietzsche stumbled upon Dostoevsky's Notes from Underground in a Nice bookshop in 1887, he was electrified. Both foresaw the coming abyss of 20th-century nihilism, yet drew opposite conclusions: Nietzsche indicted compassion as weakness, while Dostoevsky warned that self-deifying 'superman' logic leads straight into Raskolnikov's axe and totalitarian terror.",
+    },
+    textualWitness: {
+      ka: "F. Dostoevsky, Notes from Underground (1864) · F. Nietzsche, Twilight of the Idols §45 (1888).",
+      en: "F. Dostoevsky, Notes from Underground (1864) · F. Nietzsche, Twilight of the Idols §45 (1888).",
+    },
+  },
+
+  "augustine->arendt": {
+    bridgeTerm: "Initium ut esset, creatus est homo · ახალი დასაწყისი (Natality)",
+    ideas: {
+      ka: ["პოლიტიკური თავისუფლება", "პატიება როგორც ახალი საწყისი", "ბოროტების ბანალურობა"],
+      en: ["Political Freedom", "Forgiveness as New Beginning", "Banality of Evil"],
+    },
+    sourceQuote: {
+      ref: "წმ. ავგუსტინე, ღვთის ქალაქი XII.20 / De Civitate Dei",
+      original: "Initium ut esset, creatus est homo, ante quem nullus fuit",
+      ka: "„იმისათვის, რომ არსებულიყო დასაწყისი, შეიქმნა ადამიანი — რომლის წინაც არავინ ყოფილა.“",
+      en: "“That a beginning be made, man was created, before whom there was nobody.”",
+    },
+    targetQuote: {
+      ref: "ჰანა არენდტი, ადამიანური მდგომარეობა (1958)",
+      original: "With each birth something uniquely new comes into the world",
+      ka: "„ჰაიდეგერი ადამიანს ‘სიკვდილისკენ მყოფად’ აღწერდა; ავგუსტინე კი გვახსენებს, რომ ადამიანები სიკვდილისთვის კი არა, ახალი დასაწყისისთვის (Natality) იბადებიან.“",
+      en: "“Whereas Heidegger defined humans as beings-toward-death, Augustine reminds us that humans are born not to die, but in order to begin something new (Natality).”",
+    },
+    analysis: {
+      ka: "ჰანა არენდტმა 22 წლის ასაკში სადოქტორო დაწერა წმ. ავგუსტინეს სიყვარულის ფილოსოფიაზე და სიცოცხლის ბოლომდე ატარებდა ავგუსტინეს ფრაზას „ღვთის ქალაქიდან“. ტოტალიტარიზმის კატასტროფის შემდეგ სწორედ ავგუსტინეს „ახალი დასაწყისის“ იდეამ და სახარებისეულმა პატიებამ მისცა არენდტს პასუხი: ადამიანი არ არის ისტორიული დეტერმინიზმის მსხვერპლი — ყოველ ადამიანს შეუძლია შეწყვიტოს ბოროტების ჯაჭვი და დაიწყოს ახალი ქმედება.",
+      en: "At age 22, Hannah Arendt wrote her doctoral thesis on St. Augustine's concept of love, and carried Augustine's line from City of God throughout her career. After witnessing totalitarian catastrophe, Augustine's idea of Natality and the Gospel's discovery of forgiveness became her anchor of hope: humans are never trapped by historical inevitability — each person can interrupt cycles of violence and initiate something genuinely new.",
+    },
+    textualWitness: {
+      ka: "Augustine, De Civitate Dei XII.20 · Hannah Arendt, Love and Saint Augustine (1929); The Human Condition (1958).",
+      en: "Augustine, City of God XII.20 · Hannah Arendt, Love and Saint Augustine (1929); The Human Condition (1958).",
+    },
+  },
+
+  "pascal->turing": {
+    bridgeTerm: "Esprit de géométrie ↔ Imitation Game · გამოთვლა vs ცნობიერება",
+    ideas: {
+      ka: ["პირველი გამომთვლელი მანქანა (1642)", "ტვინი თუ გული", "ხელოვნური ინტელექტის საზღვარი"],
+      en: ["First Mechanical Calculator (1642)", "Calculation vs Heart", "Boundary of Artificial Intelligence"],
+    },
+    sourceQuote: {
+      ref: "ბლეზ პასკალი, აზრები §340 / Pensées (1670)",
+      original: "La machine d'arithmétique fait des effets qui approchent plus de la pensée que tout ce que font les animaux; mais elle ne fait rien qui puisse faire dire qu'elle a de la volonté",
+      ka: "„არითმეტიკული მანქანა აკეთებს ისეთ რამეს, რაც აზროვნებას უახლოვდება — მაგრამ იგი ვერასოდეს აკეთებს იმას, რაც გვათქმევინებდა, რომ მას ნება და გული აქვს.“",
+      en: "“The calculating machine produces effects closer to thought than anything animals do; yet it does nothing that would allow us to say it possesses will or heart.”",
+    },
+    targetQuote: {
+      ref: "ალან ტიურინგი, Computing Machinery and Intelligence (Mind, 1950)",
+      original: "I propose to consider the question, 'Can machines think?'",
+      ka: "„ვთავაზობ, კითხვა ‘შეუძლია თუ არა მანქანას აზროვნება?’ შევცვალოთ იმიტაციის თამაშით — შეუძლია თუ არა მანქანას დიალოგში ადამიანივით პასუხის გაცემა?“",
+      en: "“I propose to consider the question, ‘Can machines think?’ — replaced by the Imitation Game.”",
+    },
+    analysis: {
+      ka: "1642 წელს 19 წლის ბლეზ პასკალმა გამოიგონა „პასკალინა“ — კაცობრიობის ერთ-ერთი პირველი მექანიკური გამომთვლელი მანქანა — და მაშინვე დასვა AI-ს ფილოსოფიის უმთავრესი კითხვა: გამოთვლა ჯერ კიდევ არ არის ნება, სინდისი და სიყვარული. 308 წლის შემდეგ ალან ტიურინგმა ჩამოაყალიბა კომპიუტერული ინტელექტის ტესტი, რითაც პასკალის XVII საუკუნის შენიშვნა XXI საუკუნის უმთავრეს ეგზისტენციალურ დებატად აქცია.",
+      en: "In 1642, 19-year-old Blaise Pascal built the Pascaline — one of history's first mechanical calculators — and immediately articulated the core question of AI philosophy: computation is not yet will, conscience, or love. Three centuries later, Alan Turing proposed the Imitation Game, turning Pascal's 17th-century observation into the defining anthropological debate of the 21st century.",
+    },
+    textualWitness: {
+      ka: "Blaise Pascal, Pensées §340 (1670) · Alan Turing, 'Computing Machinery and Intelligence', Mind 59 (1950).",
+      en: "Blaise Pascal, Pensées §340 (1670) · Alan Turing, Mind 59 (1950).",
+    },
+  },
+
+  "job->ricoeur": {
+    bridgeTerm: "Le symbole donne à penser · ბოროტების სიმბოლიკა",
+    ideas: {
+      ka: ["მეორე გულუბრყვილობა", "ტრაგიკული სიბრძნე", "ნარატიული ჰერმენევტიკა"],
+      en: ["Second Naïveté", "Tragic Wisdom", "Narrative Hermeneutics"],
+    },
+    sourceQuote: {
+      ref: "იობი / Job 38:4",
+      original: "אֵיפֹה הָיִיתָ בְּיָסְדִי־אָרֶץ",
+      ka: "„სად იყავი, როცა დედამიწას საფუძველს ვუყრიდი? მითხარი, თუ გაგაჩნია გაგება.“",
+      en: "“Where were you when I laid the earth's foundation? Tell me, if you understand.”",
+    },
+    targetQuote: {
+      ref: "პოლ რიკიორი, ბოროტების სიმბოლიკა (1960)",
+      original: "Le symbole donne à penser... au-delà de la critique, la seconde naïveté",
+      ka: "„სიმბოლო გვაძლევს სააზროვნოს: იობის წიგნი ანგრევს მორალური ანგარიშსწორების მარტივ სქემას და გვასწავლის ‘მეორე გულუბრყვილობას’ — კრიტიკული გონების გავლით მოპოვებულ სიღრმეს.“",
+      en: "“The symbol gives rise to thought: the Book of Job shatters shallow moral bookkeeping and invites a ‘Second Naïveté’ — depth recovered on the far side of critical reason.”",
+    },
+    analysis: {
+      ka: "პოლ რიკიორმა თანამედროვე ფილოსოფიას დაუბრუნა ბიბლიური სიმბოლოებისა და ნარატივის სერიოზულობა. მისთვის იობის წიგნი არის ის კრიტიკული წერტილი, სადაც ბავშვური რელიგიური სქემა („კარგს კარგი ემართება, ცუდს — ცუდი“) ინგრევა, რათა დაიბადოს ზრდასრული, უანგარო სიბრძნე.",
+      en: "Paul Ricoeur restored the philosophical dignity of biblical symbol and narrative for modern readers. In his reading, Job is the crucible where infantile moral bookkeeping breaks down so that a mature, uncalculating wisdom can be born.",
+    },
+    textualWitness: {
+      ka: "Job 38–42 · Paul Ricoeur, The Symbolism of Evil (1960), Part II.",
+      en: "Job 38–42 · Paul Ricoeur, The Symbolism of Evil (1960).",
+    },
+  },
 };

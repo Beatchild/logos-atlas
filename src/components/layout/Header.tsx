@@ -1,9 +1,19 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import { useAtlas } from "@/state/AtlasContext";
 import { UI_STRINGS } from "@/data/ui-strings";
 import type { LensId } from "@/domain/types";
+
+const ComparatorModal = dynamic(
+  () => import("./ComparatorModal").then((m) => m.ComparatorModal),
+  { ssr: false }
+);
+const NotebookModal = dynamic(
+  () => import("./NotebookModal").then((m) => m.NotebookModal),
+  { ssr: false }
+);
 
 const NAV_ITEMS: Array<{ id: LensId; icon: React.ReactNode }> = [
   {
@@ -71,6 +81,8 @@ export function Header() {
   } = useAtlas();
 
   const [menuOpen, setMenuOpen] = useState(false);
+  const [compareOpen, setCompareOpen] = useState(false);
+  const [notebookOpen, setNotebookOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement | null>(null);
   const ui = UI_STRINGS[lang];
 
@@ -207,6 +219,30 @@ export function Header() {
               <button
                 type="button"
                 onClick={() => {
+                  setCompareOpen(true);
+                  setMenuOpen(false);
+                }}
+                className="flex w-full items-center justify-between rounded-[6px] px-2.5 py-2 text-left text-[13px] font-medium text-[var(--accent-bright)] hover:bg-[var(--bg-elevated)]"
+              >
+                <span>{lang === "ka" ? "შედარების მაგიდა · 4 მარშრუტი" : "Compare · 4 Curated Journeys"}</span>
+                <span className="text-[11px]">→</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setNotebookOpen(true);
+                  setMenuOpen(false);
+                }}
+                className="flex w-full items-center justify-between rounded-[6px] px-2.5 py-2 text-left text-[13px] text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]"
+              >
+                <span>{lang === "ka" ? "მკვლევრის რვეული (PDF)" : "Researcher Notebook (PDF)"}</span>
+                <span className="text-[11px] text-[var(--text-muted)]">→</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
                   setTrailOpen(true);
                   setMenuOpen(false);
                 }}
@@ -299,6 +335,8 @@ export function Header() {
           )}
         </div>
       </div>
+      {compareOpen && <ComparatorModal onClose={() => setCompareOpen(false)} />}
+      {notebookOpen && <NotebookModal onClose={() => setNotebookOpen(false)} />}
     </header>
   );
 }

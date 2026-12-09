@@ -307,6 +307,18 @@ const RAW_EDGES: RawEdge[] = [
   ["gen-1", "levinas", "philosophy", 2, "დაბადება 1:27-ის „ღვთის ხატება“ ლევინასის ფილოსოფიაში „სხვისი სახის“ (Visage) უპირობო ეთიკურ ძახილად იქცევა.", "Genesis 1:27's Imago Dei re-emerges in Levinas as the ethical summons of the Face of the Other."],
   ["dostoevsky", "levinas", "philosophy", 3, "ლევინასი გამუდმებით ციტირებს სტარეც ზოსიმას ფრაზას: „ყოველი ჩვენგანი ყველას წინაშეა პასუხისმგებელი, მე კი — ყველაზე მეტად“.", "Levinas incessantly quoted Dostoevsky's Elder Zosima as the core formula of asymmetric ethical responsibility."],
   ["heidegger", "levinas", "tension", 3, "ლევინასმა ჰაიდეგერის ონტოლოგიას (ყოფიერების პრიმატს) დაუპირისპირა ეთიკა როგორც „პირველი ფილოსოფია“.", "Levinas challenged Heidegger's primacy of Being by placing Ethics and the Other as First Philosophy."],
+
+  // Nietzsche, Arendt, Ricoeur & Turing / AI Bridges (90-Node Horizon)
+  ["dostoevsky", "nietzsche", "tension", 3, "ნიცშემ დოსტოევსკის „ერთადერთი ფსიქოლოგი“ უწოდა, მაგრამ მის თანაგრძნობას „ძალაუფლების ნება“ დაუპირისპირა.", "Nietzsche hailed Dostoevsky as his supreme psychologist while opposing compassion with the Will to Power."],
+  ["plato", "nietzsche", "tension", 2, "ნიცშე ქრისტიანობას „ხალხისთვის გამარტივებულ პლატონიზმს“ უწოდებდა და ორივეს გადაფასებას ითხოვდა.", "Nietzsche provocatively labeled Christianity 'Platonism for the people', challenging both traditions."],
+  ["augustine", "arendt", "philosophy", 3, "ჰანა არენდტის სადოქტორო წმ. ავგუსტინეს სიყვარულის ცნებაზე მისი „ახალი დასაწყისის“ (Natality) პოლიტიკური ფილოსოფიის ფესვია.", "Hannah Arendt's dissertation on St. Augustine grounded her entire political philosophy of Natality and new beginnings."],
+  ["arendt", "mamardashvili", "philosophy", 2, "არენდტის „ბოროტების ბანალურობა“ და მამარდაშვილის „აზროვნების ძალისხმევა“ ტოტალიტარული უაზრობის საერთო დიაგნოზია.", "Arendt's banality of evil and Mamardashvili's effort of thought diagnose totalitarian thoughtlessness together."],
+  ["job", "ricoeur", "philosophy", 3, "პოლ რიკიორის „ბოროტების სიმბოლიკა“ იობის წიგნს ტრაგიკული ტანჯვისა და სიმბოლური აზროვნების მწვერვალად კითხულობს.", "Paul Ricoeur's Symbolism of Evil reads Job as the summit of tragic wisdom beyond flat moralizing."],
+  ["augustine", "ricoeur", "philosophy", 2, "რიკიორის „დრო და ნარატივი“ პირდაპირ აგრძელებს ავგუსტინეს აღსარებანის XI წიგნს დროის საიდუმლოზე.", "Ricoeur's Time and Narrative directly builds upon Augustine's Confessions Book XI on the enigma of time."],
+  ["pascal", "turing", "philosophy", 3, "პასკალის „პასკალინა“ (1642) პირველი მექანიკური გამომთვლელი იყო — ტიურინგმა კი დასვა კითხვა, სად მთავრდება გამოთვლა და იწყება ადამიანი.", "Pascal built the first mechanical calculator while insisting the heart transcends calculation — Turing sharpened this into the AI question."],
+  ["turing", "baudrillard", "tension", 2, "ტიურინგის „იმიტაციის თამაში“ და ბოდრიარის „სიმულაკრი“ ერთ წერტილში იკვეთება: როცა ციფრული იმიტაცია ადამიანურ ყოფნას ჰგავს.", "Turing's Imitation Game and Baudrillard's Simulacrum intersect where digital mimicry blurs human presence."],
+  ["gregory-nyssa", "turing", "philosophy", 2, "კაპადოკიური „პიროვნება“ (Hypostasis — განუმეორებელი თავისუფლება) XXI საუკუნის AI-ს ეპოქაში ადამიანური ანთროპოლოგიის მთავარი კრიტერიუმია.", "Cappadocian personhood (unrepeatable freedom) offers a vital anthropological compass in the age of AI."],
+  ["mamardashvili", "turing", "philosophy", 2, "მამარდაშვილის თეზისი, რომ ცნობიერება ალგორითმი კი არა ცოცხალი ძალისხმევაა, პირდაპირ პასუხობს ტიურინგის კითხვას.", "Mamardashvili's insight that consciousness is living effort rather than algorithm speaks directly to Turing's test."],
 ];
 
 export const EDGES: AtlasEdge[] = RAW_EDGES.map(([source, target, type, strength, ka, en], idx) => ({

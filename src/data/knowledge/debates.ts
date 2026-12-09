@@ -351,4 +351,109 @@ export const DEBATES: Debate[] = [
       legacy: "In an age of algorithmic optimization and curated comfort, the Grand Inquisitor feels uncannily prophetic.",
     },
   },
+  {
+    id: "damascus-baudrillard-image",
+    year: "730 AD ↔ 1981 AD",
+    participants: ["john-damascus", "baudrillard", "tarkovsky"],
+    ka: {
+      title: "ხატი თუ სიმულაკრი? — რეალობა ეკრანების ეპოქაში",
+      subtitle: "იოანე დამასკელი (VIII ს.) vs ჟან ბოდრიარი (XX ს.)",
+      sideA: {
+        name: "იოანე დამასკელი (ხატი როგორც ფანჯარა)",
+        thesis: "ჭეშმარიტი ხატი (Eikon) არ ცვლის რეალობას — იგი გამჭვირვალე ფანჯარაა, რომლის მიღმაც ცოცხალი პირველსახე დგას. მატერია და ხელოვნება შეიძლება გახდეს ჭეშმარიტების გამტარი.",
+        root: "ხატთა დაცვა I.16 · განკაცების ესთეტიკა",
+      },
+      sideB: {
+        name: "ჟან ბოდრიარი (სიმულაკრი და ჰიპერრეალობა)",
+        thesis: "მასმედიისა და ალგორითმების სამყაროში გამოსახულება წყვეტს კავშირს ორიგინალთან და თავად ხდება რეალობის შემცვლელი — იბადება სიმულაკრი, ასლი პირველსახის გარეშე.",
+        root: "სიმულაკრები და სიმულაცია (1981)",
+      },
+      legacy: "XXI საუკუნის გენერაციული AI-სა და სოციალური ქსელების ეპოქაში ეს 1300-წლიანი დიალოგი გვეხმარება განვასხვავოთ ცოცხალი ხელოვნება (ხატი) და ცარიელი ილუზია (სიმულაკრი).",
+    },
+    en: {
+      title: "Icon or Simulacrum? — Reality in the Age of Screens",
+      subtitle: "John of Damascus (8th c.) vs. Jean Baudrillard (20th c.)",
+      sideA: {
+        name: "John of Damascus (Icon as Window)",
+        thesis: "A true Icon (Eikon) never replaces reality — it is a transparent window honoring a living Prototype beyond itself. Matter and art can genuinely mediate presence.",
+        root: "On the Divine Images I.16 · Incarnational Aesthetics",
+      },
+      sideB: {
+        name: "Jean Baudrillard (Simulacrum & Hyperreality)",
+        thesis: "Under mass media and digital screens, images sever their link to any original and substitute themselves for reality — producing pure simulacra.",
+        root: "Simulacra and Simulation (1981)",
+      },
+      legacy: "In the era of generative AI and infinite feeds, this 1,300-year dialogue helps distinguish art that reveals reality from illusion that replaces it.",
+    },
+  },
+  {
+    id: "dostoevsky-nietzsche-freedom",
+    year: "1880–1888 AD",
+    participants: ["dostoevsky", "nietzsche", "kierkegaard"],
+    ka: {
+      title: "თანაგრძნობა თუ ძალაუფლების ნება?",
+      subtitle: "დოსტოევსკი vs ნიცშე — პასუხი ნიჰილიზმის უფსკრულზე",
+      sideA: {
+        name: "ფრიდრიხ ნიცშე",
+        thesis: "ტრადიციული მორალი („ღმერთი მოკვდა“) სიცოცხლის დამთრგუნველი სუსტთა იარაღია; ადამიანმა თავად უნდა შექმნას ახალი ღირებულებები ძალაუფლების ნებით.",
+        root: "მორალის გენეალოგია · ზეკაცი",
+      },
+      sideB: {
+        name: "თ. დოსტოევსკი (და კირკეგორი)",
+        thesis: "როდესაც ადამიანი საკუთარ თავს ღმერთად აცხადებს („ყოველივე ნებადართულია“), იგი თავისუფლებას კი არა, თვითგანადგურებასა და ტირანიას შობს; ადამიანს მხოლოდ თანაგრძნობა გადაარჩენს.",
+        root: "ძმები კარამაზოვები · იოანე 12:24",
+      },
+      legacy: "XX საუკუნის ტოტალიტარულმა კატასტროფებმა აჩვენა, რამდენად წინასწარმეტყველური იყო ორივე მოაზროვნის დიაგნოზი ნიჰილიზმზე.",
+    },
+    en: {
+      title: "Compassion or Will to Power?",
+      subtitle: "Dostoevsky vs. Nietzsche — Confronting the Abyss of Nihilism",
+      sideA: {
+        name: "Friedrich Nietzsche",
+        thesis: "Traditional compassion suppresses vitality ('God is dead'); humanity must transcend herd morality and forge new values through the Will to Power.",
+        root: "Genealogy of Morality · Übermensch",
+      },
+      sideB: {
+        name: "Fyodor Dostoevsky (& Kierkegaard)",
+        thesis: "When humans enthrone themselves as absolute ('all is permitted'), freedom collapses into cruelty and despair; only uncoerced mercy preserves human dignity.",
+        root: "The Brothers Karamazov · John 12:24",
+      },
+      legacy: "The tragedies of the 20th century vindicated how deeply both thinkers diagnosed the crisis of modern meaning.",
+    },
+  },
+  {
+    id: "mamardashvili-arendt-conscience",
+    year: "1963–1990 AD",
+    participants: ["mamardashvili", "arendt", "socrates"],
+    ka: {
+      title: "პიროვნული სინდისი vs კოლექტიური ილუზია",
+      subtitle: "მერაბ მამარდაშვილი & ჰანა არენდტი — ტოტალიტარული უაზრობის წინააღმდეგ",
+      sideA: {
+        name: "კოლექტიური კონფორმიზმი („ბოროტების ბანალურობა“)",
+        thesis: "„მე მხოლოდ ბრძანებას ვასრულებდი“ ან „უმრავლესობა ასე ფიქრობს“ — უარი საკუთარ აზროვნებაზე, რომელიც უსახო იდეოლოგიასა და ბრბოს ძალას ქმნის.",
+        root: "ინერციული აზროვნება · იდეოლოგიური ძილი",
+      },
+      sideB: {
+        name: "მამარდაშვილი & არენდტი (სოკრატული ძალისხმევა)",
+        thesis: "აზროვნება და სინდისი არ გადაიბარება: „ჭეშმარიტება სამშობლოზე მაღლა დგას“ (მამარდაშვილი) და ადამიანი ახალი დასაწყისისთვისაა შექმნილი (არენდტი / ავგუსტინე).",
+        root: "სოკრატეს აპოლოგია · ავგუსტინე · ცნობიერების ძალისხმევა",
+      },
+      legacy: "თანამედროვე დემოკრატიისა და ქართული სამოქალაქო აზროვნების ყველაზე მწვავე ეთიკური კომპასი.",
+    },
+    en: {
+      title: "Personal Conscience vs. Collective Illusion",
+      subtitle: "Merab Mamardashvili & Hannah Arendt — Against Thoughtless Conformity",
+      sideA: {
+        name: "Collective Conformity ('Banality of Evil')",
+        thesis: "'I was only following orders' or 'the majority agrees' — surrendering personal judgment to ideology and crowd inertia.",
+        root: "Mental Automatism · Ideological Sleep",
+      },
+      sideB: {
+        name: "Mamardashvili & Arendt (Socratic Wakefulness)",
+        thesis: "Conscience cannot be outsourced: 'Truth stands higher than homeland' (Mamardashvili), and every person is born to initiate a new beginning (Arendt / Augustine).",
+        root: "Socrates's Apology · Augustine · Effort of Thought",
+      },
+      legacy: "A timeless civic and ethical compass for free societies and contemporary Georgian thought.",
+    },
+  },
 ];
