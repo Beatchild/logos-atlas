@@ -9,8 +9,9 @@ import { LiturgicalWheel } from "./LiturgicalWheel";
 import { AlphabetsLab } from "./AlphabetsLab";
 import { PreservedInGeorgian } from "./PreservedInGeorgian";
 import { ArchaeologyAndFresco } from "./ArchaeologyAndFresco";
+import { ForgottenWorldsAndMonastery } from "./ForgottenWorldsAndMonastery";
 
-type ArtifactTab = "all" | "geomap" | "palimpsest" | "cathedral" | "liturgy" | "alphabets" | "preserved" | "archaeology";
+type ArtifactTab = "all" | "geomap" | "palimpsest" | "cathedral" | "liturgy" | "alphabets" | "preserved" | "archaeology" | "worlds";
 
 export function ArtifactsView() {
   const { lang } = useAtlas();
@@ -34,7 +35,7 @@ export function ArtifactsView() {
           <div className="inline-flex flex-wrap gap-1 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-1">
             {(
               [
-                ["all", lang === "ka" ? "ყველა (7)" : "All (7)"],
+                ["all", lang === "ka" ? "ყველა (8)" : "All (8)"],
                 ["geomap", lang === "ka" ? "გეორუკა" : "Geo-Map"],
                 ["palimpsest", lang === "ka" ? "პალიმფსესტი" : "Palimpsest"],
                 ["cathedral", lang === "ka" ? "ტაძრის რენტგენი" : "Cathedral X-Ray"],
@@ -42,6 +43,7 @@ export function ArtifactsView() {
                 ["alphabets", lang === "ka" ? "ანბანები" : "Alphabets"],
                 ["preserved", lang === "ka" ? "მხოლოდ ქართულში" : "Only in Georgian"],
                 ["archaeology", lang === "ka" ? "არქეოლოგია და ფრესკა" : "Archaeology & Fresco"],
+                ["worlds", lang === "ka" ? "სამყაროები & მონასტერი" : "Worlds & Monastery"],
               ] as const
             ).map(([k, label]) => (
               <button
@@ -68,6 +70,7 @@ export function ArtifactsView() {
         {(tab === "all" || tab === "alphabets") && <AlphabetsLab />}
         {(tab === "all" || tab === "preserved") && <PreservedInGeorgian />}
         {(tab === "all" || tab === "archaeology") && <ArchaeologyAndFresco />}
+        {(tab === "all" || tab === "worlds") && <ForgottenWorldsAndMonastery />}
       </div>
     </div>
   );

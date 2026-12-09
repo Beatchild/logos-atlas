@@ -67,6 +67,7 @@ export function Header() {
     setCompassOpen,
     setChallengeOpen,
     setAskOpen,
+    setTrailOpen,
   } = useAtlas();
 
   const [menuOpen, setMenuOpen] = useState(false);
@@ -202,6 +203,18 @@ export function Header() {
               <div className="px-2.5 py-1.5 font-mono-num text-[10px] tracking-[0.08em] text-[var(--text-muted)] uppercase">
                 {lang === "ka" ? "ინტერაქტიული ინსტრუმენტები" : "EXPLORE & TOOLS"}
               </div>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setTrailOpen(true);
+                  setMenuOpen(false);
+                }}
+                className="flex w-full items-center justify-between rounded-[6px] px-2.5 py-2 text-left text-[13px] text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]"
+              >
+                <span>{lang === "ka" ? "შექმენი შენი ბილიკი" : "Build Custom Trail"}</span>
+                <span className="text-[11px] text-[var(--text-muted)]">→</span>
+              </button>
 
               <button
                 type="button"

@@ -6,6 +6,7 @@ import { BIBLE_BOOKS } from "@/domain/bibleBooks";
 import { normalizeOsisRef } from "@/domain/versification";
 import { useAtlas } from "@/state/AtlasContext";
 import { EusebianCanons } from "./EusebianCanons";
+import { StylometryLab } from "./StylometryLab";
 
 interface CrossRefApiEntry {
   to: string;
@@ -527,6 +528,9 @@ export function ReadingPrismView() {
 
         {/* Eusebian 4th-Century Canon Tables & 4-Gospel Synoptic Matrix */}
         <EusebianCanons />
+
+        {/* Comparative Stylometry Lab (#20) */}
+        <StylometryLab />
         </>
         )}
       </div>

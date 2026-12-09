@@ -43,6 +43,7 @@ interface AtlasContextValue {
   compassOpen: boolean;
   challengeOpen: boolean;
   askOpen: boolean;
+  trailOpen: boolean;
   dailyVisible: boolean;
   tourActive: boolean;
   tourStep: number;
@@ -79,6 +80,7 @@ interface AtlasContextValue {
   setCompassOpen: (v: boolean) => void;
   setChallengeOpen: (v: boolean) => void;
   setAskOpen: (v: boolean) => void;
+  setTrailOpen: (v: boolean) => void;
   setDailyVisible: (v: boolean) => void;
   startTour: () => void;
   stopTour: () => void;
@@ -116,6 +118,7 @@ export function AtlasProvider({ children }: { children: React.ReactNode }) {
   const [compassOpen, setCompassOpen] = useState<boolean>(false);
   const [challengeOpen, setChallengeOpen] = useState<boolean>(false);
   const [askOpen, setAskOpen] = useState<boolean>(false);
+  const [trailOpen, setTrailOpen] = useState<boolean>(false);
   const [dailyVisible, setDailyVisible] = useState<boolean>(true);
   const [tourActive, setTourActive] = useState<boolean>(false);
   const [tourStep, setTourStep] = useState<number>(0);
@@ -213,6 +216,7 @@ export function AtlasProvider({ children }: { children: React.ReactNode }) {
         setCompassOpen(false);
         setChallengeOpen(false);
         setAskOpen(false);
+        setTrailOpen(false);
         setSelectedNodeId(null);
         setSelectedLinkId(null);
       }
@@ -456,6 +460,7 @@ export function AtlasProvider({ children }: { children: React.ReactNode }) {
     compassOpen,
     challengeOpen,
     askOpen,
+    trailOpen,
     dailyVisible,
     tourActive,
     tourStep,
@@ -490,6 +495,7 @@ export function AtlasProvider({ children }: { children: React.ReactNode }) {
     setCompassOpen,
     setChallengeOpen,
     setAskOpen,
+    setTrailOpen,
     setDailyVisible,
     startTour,
     stopTour,
