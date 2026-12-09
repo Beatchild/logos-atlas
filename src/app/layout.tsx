@@ -1,56 +1,5 @@
 import type { Metadata } from "next";
-import {
-  Cormorant_Garamond,
-  Instrument_Sans,
-  JetBrains_Mono,
-  Newsreader,
-  Noto_Sans_Georgian,
-  Noto_Serif_Georgian,
-} from "next/font/google";
 import "./globals.css";
-
-const instrumentSans = Instrument_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-instrument-sans",
-  display: "swap",
-});
-
-const cormorant = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  variable: "--font-cormorant",
-  display: "swap",
-});
-
-const newsreader = Newsreader({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  style: ["normal", "italic"],
-  variable: "--font-newsreader",
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-jetbrains-mono",
-  display: "swap",
-});
-
-const notoSansGeorgian = Noto_Sans_Georgian({
-  subsets: ["georgian"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-noto-sans-georgian",
-  display: "swap",
-});
-
-const notoSerifGeorgian = Noto_Serif_Georgian({
-  subsets: ["georgian"],
-  weight: ["400", "500", "600"],
-  variable: "--font-noto-serif-georgian",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   title: "Logos Atlas — 3,500-Year Interactive Atlas of Scripture, Fathers & Philosophy",
@@ -65,17 +14,16 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  const fontVars = [
-    instrumentSans.variable,
-    cormorant.variable,
-    newsreader.variable,
-    jetbrainsMono.variable,
-    notoSansGeorgian.variable,
-    notoSerifGeorgian.variable,
-  ].join(" ");
-
   return (
-    <html lang="ka" data-theme="dark" className={fontVars} suppressHydrationWarning>
+    <html lang="ka" data-theme="dark" suppressHydrationWarning>
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,wght@0,400;0,500;1,400;1,500&family=Noto+Sans+Georgian:wght@400;500;600;700&family=Noto+Serif+Georgian:wght@400;500;600&display=swap"
+          rel="stylesheet"
+        />
+      </head>
       <body className="h-full overflow-hidden antialiased">{children}</body>
     </html>
   );

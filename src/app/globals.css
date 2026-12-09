@@ -38,10 +38,10 @@
 
   --ring-guide: rgba(255, 255, 255, 0.065);
 
-  --font-sans: var(--font-instrument-sans), var(--font-noto-sans-georgian), -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-display: var(--font-cormorant), var(--font-noto-serif-georgian), Georgia, serif;
-  --font-serif: var(--font-newsreader), var(--font-noto-serif-georgian), Georgia, serif;
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-sans: "Instrument Sans", "Noto Sans Georgian", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: "Cormorant Garamond", "Noto Serif Georgian", Georgia, serif;
+  --font-serif: "Newsreader", "Noto Serif Georgian", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --topbar-h: 58px;
