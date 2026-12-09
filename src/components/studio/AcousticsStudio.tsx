@@ -1,7 +1,12 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { createAcousticsEngine, type ChantMode, type VoiceKey } from "@/domain/acousticsEngine";
+import {
+  createAcousticsEngine,
+  type AcousticRoom,
+  type ChantMode,
+  type VoiceKey,
+} from "@/domain/acousticsEngine";
 import { useAtlas } from "@/state/AtlasContext";
 
 export function AcousticsStudio() {
@@ -11,6 +16,7 @@ export function AcousticsStudio() {
 
   const [playing, setPlaying] = useState(false);
   const [mode, setMode] = useState<ChantMode>("georgian");
+  const [room, setRoom] = useState<AcousticRoom>("svetitskhoveli");
   const [mutes, setMutes] = useState<Record<VoiceKey, boolean>>({
     top: false,
     middle: false,
@@ -161,6 +167,37 @@ export function AcousticsStudio() {
                 : "Play Acoustics"}
           </span>
         </button>
+      </div>
+
+      {/* Stone-Space Acoustic Reverb Selector (#46) */}
+      <div className="mt-3 flex flex-wrap items-center gap-1.5">
+        <span className="font-mono-num mr-1 text-[10.5px] text-[var(--text-muted)] uppercase">
+          {lang === "ka" ? "ქვის აკუსტიკა:" : "Stone Space:"}
+        </span>
+        {(
+          [
+            ["svetitskhoveli", lang === "ka" ? "სვეტიცხოვლის გუმბათი" : "Svetitskhoveli Dome"],
+            ["hagia-sophia", lang === "ka" ? "აია-სოფია" : "Hagia Sophia"],
+            ["catacomb", lang === "ka" ? "დავითგარეჯის ქვაბული" : "Cave / Catacomb"],
+          ] as const
+        ).map(([rKey, rLabel]) => (
+          <button
+            key={rKey}
+            type="button"
+            onClick={() => {
+              setRoom(rKey);
+              engineRef.current?.setRoom(rKey);
+            }}
+            className={[
+              "rounded-full border px-2.5 py-1 font-mono-num text-[11px] transition",
+              room === rKey
+                ? "border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent-bright)]"
+                : "border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--text-muted)] hover:text-[var(--text-primary)]",
+            ].join(" ")}
+          >
+            {rLabel}
+          </button>
+        ))}
       </div>
 
       {/* Live 3-Voice Waveform Canvas */}

@@ -17,6 +17,7 @@ import { ReadingPrismView } from "@/components/reading/ReadingPrismView";
 import { ArtifactsView } from "@/components/artifacts/ArtifactsView";
 import { AcousticsStudio } from "@/components/studio/AcousticsStudio";
 import { ReversePerspective } from "@/components/studio/ReversePerspective";
+import { SymbolsFieldGuide } from "@/components/studio/SymbolsFieldGuide";
 
 const MOBILE_LENSES: LensId[] = ["atlas", "debates", "reading", "artifacts", "studio"];
 
@@ -38,6 +39,7 @@ function LogosAtlasShell() {
             <div className="mx-auto max-w-[1040px] space-y-6">
               <AcousticsStudio />
               <ReversePerspective />
+              <SymbolsFieldGuide />
             </div>
           </div>
         )}

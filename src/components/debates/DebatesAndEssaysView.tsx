@@ -6,8 +6,9 @@ import { UI_STRINGS } from "@/data/ui-strings";
 import { useAtlas } from "@/state/AtlasContext";
 import { ChurchRiverTree } from "./ChurchRiverTree";
 import { DesertPsychologyBridge } from "./DesertPsychologyBridge";
+import { CosmologyEvolution } from "./CosmologyEvolution";
 
-type SubTab = "debates" | "river" | "psychology" | "concepts" | "essays";
+type SubTab = "debates" | "river" | "psychology" | "cosmology" | "concepts" | "essays";
 
 export function DebatesAndEssaysView() {
   const { lang, eraColors, setLens, selectNode } = useAtlas();
@@ -42,6 +43,7 @@ export function DebatesAndEssaysView() {
                 ["debates", lang === "ka" ? "დებატები (10)" : "Debates (10)"],
                 ["river", lang === "ka" ? "2000 წლის მდინარე" : "2,000-Year River"],
                 ["psychology", lang === "ka" ? "უდაბნო ↔ ფსიქოლოგია" : "Desert ↔ Psych"],
+                ["cosmology", lang === "ka" ? "კოსმოლოგია და მეცნიერება" : "Cosmology & Science"],
                 ["concepts", lang === "ka" ? "ცნებები (6)" : "Concepts (6)"],
                 ["essays", lang === "ka" ? "ესეები (3)" : "Essays (3)"],
               ] as const
@@ -148,6 +150,9 @@ export function DebatesAndEssaysView() {
 
         {/* Desert Fathers <-> Modern Psychology Mirror */}
         {subTab === "psychology" && <DesertPsychologyBridge />}
+
+        {/* Science & Evolution of Cosmologies */}
+        {subTab === "cosmology" && <CosmologyEvolution />}
 
         {/* 6 Concept Biographies */}
         {subTab === "concepts" && (

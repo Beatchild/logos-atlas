@@ -79,6 +79,7 @@ function renderMarkedText(
 export function ReadingPrismView() {
   const { lang, canon, activePassageId, openReadingPassage } = useAtlas();
   const [selectedNoteKey, setSelectedNoteKey] = useState<string | null>(null);
+  const [silenceMode, setSilenceMode] = useState<boolean>(false);
   const [prismTab, setPrismTab] = useState<"literal" | "allegorical" | "moral" | "anagogical">(
     "literal"
   );
@@ -165,7 +166,25 @@ export function ReadingPrismView() {
             </h1>
           </div>
 
-          <div className="flex flex-wrap gap-1.5">
+          <div className="flex flex-wrap items-center gap-1.5">
+            <button
+              type="button"
+              onClick={() => setSilenceMode((v) => !v)}
+              className={[
+                "rounded-full border px-3 py-1.5 font-mono-num text-[11px] transition",
+                silenceMode
+                  ? "border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent-bright)]"
+                  : "border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]",
+              ].join(" ")}
+            >
+              {silenceMode
+                ? lang === "ka"
+                  ? "გამოდი სიჩუმიდან"
+                  : "Exit Focus Mode"
+                : lang === "ka"
+                  ? "სიჩუმის რეჟიმი"
+                  : "Silence Mode"}
+            </button>
             {KNOWLEDGE_GRAPH.passages.map((p) => (
               <button
                 key={p.id}
@@ -187,6 +206,35 @@ export function ReadingPrismView() {
           </div>
         </div>
 
+        {/* Silence / Focus Mode: Pure High-Typography Reading Space (#80) */}
+        {silenceMode ? (
+          <article className="mx-auto max-w-[680px] space-y-6 rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-8 py-10">
+            <div className="font-mono-num text-center text-[11px] tracking-[0.14em] text-[var(--text-muted)] uppercase">
+              {passage.code} · {lang === "ka" ? "სიჩუმის საკითხავი სივრცე" : "FOCUS READING SPACE"}
+            </div>
+            <div className="font-serif-ed space-y-5 text-[19px] leading-[1.9] text-[var(--text-primary)]">
+              {loc.oldGeorgian.map((line) => (
+                <p key={line.v}>
+                  <sup className="font-mono-num mr-2 text-[11px] text-[var(--text-muted)]">
+                    {line.v}
+                  </sup>
+                  {renderMarkedText(line.text, (k) => setSelectedNoteKey(k))}
+                </p>
+              ))}
+            </div>
+            <div className="border-t border-[var(--border-hairline)] pt-5 font-serif-ed space-y-3 text-[16px] leading-[1.8] text-[var(--text-secondary)]">
+              {loc.modern.map((line) => (
+                <p key={line.v}>
+                  <sup className="font-mono-num mr-2 text-[10.5px] text-[var(--text-muted)]">
+                    {line.v}
+                  </sup>
+                  {renderMarkedText(line.text, (k) => setSelectedNoteKey(k))}
+                </p>
+              ))}
+            </div>
+          </article>
+        ) : (
+        <>
         {/* 3-Column Translation Diff */}
         <div className="grid gap-4 lg:grid-cols-3">
           {(
@@ -434,6 +482,8 @@ export function ReadingPrismView() {
 
         {/* Eusebian 4th-Century Canon Tables & 4-Gospel Synoptic Matrix */}
         <EusebianCanons />
+        </>
+        )}
       </div>
     </div>
   );

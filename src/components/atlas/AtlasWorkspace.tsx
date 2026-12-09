@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef } from "react";
+import React, { useRef, useState } from "react";
 import { ERA_ORDER, type EdgeRelationType } from "@/domain/types";
 import { KNOWLEDGE_GRAPH, NODE_BY_ID } from "@/data/knowledge";
 import { UI_STRINGS } from "@/data/ui-strings";
@@ -71,6 +71,7 @@ export function AtlasWorkspace() {
 
   const t = UI_STRINGS[lang];
   const svgRef = useRef<SVGSVGElement | null>(null);
+  const [presentationMode, setPresentationMode] = useState<boolean>(false);
 
   const activeTour = tourActive ? KNOWLEDGE_GRAPH.tourStops[tourStep] : null;
   const knockedNode = knockedOutId ? NODE_BY_ID[knockedOutId] : null;
@@ -96,8 +97,19 @@ export function AtlasWorkspace() {
 
       {/* Desktop Interactive Stage (>=768px) */}
       <div className="relative hidden h-full w-full flex-1 flex-col overflow-hidden md:flex">
+        {/* Presentation Mode Exit Pill (#85) */}
+        {presentationMode && (
+          <button
+            type="button"
+            onClick={() => setPresentationMode(false)}
+            className="absolute top-4 right-4 z-30 rounded-full border border-[var(--border-hover)] bg-[var(--bg-glass)] px-3.5 py-1.5 font-mono-num text-[11px] text-[var(--text-primary)] backdrop-blur-md transition hover:border-[var(--accent-border)]"
+          >
+            {lang === "ka" ? "გამოდი პრეზენტაციიდან ×" : "Exit Presentation ×"}
+          </button>
+        )}
+
         {/* Top Overlay: Either Non-Overlapping Curator Tour Bar OR Floating Engine Toolbar */}
-        {tourActive && activeTour ? (
+        {!presentationMode && (tourActive && activeTour ? (
           <div className="z-20 mx-auto mt-3 flex w-[min(780px,calc(100%-28px))] shrink-0 items-center justify-between gap-4 rounded-xl border border-[var(--accent-border)] bg-[var(--bg-glass)] px-4 py-2.5 backdrop-blur-md">
             <div className="min-w-0">
               <div className="font-mono-num text-[10px] tracking-[0.1em] text-[var(--accent-bright)] uppercase">
@@ -250,8 +262,18 @@ export function AtlasWorkspace() {
                 {knockedOutId === "plato" ? t.toolbar.restore : t.toolbar.removePlato}
               </button>
 
-              {/* Export SVG Poster */}
+              {/* Export SVG & PNG Poster */}
               <PosterExportButton svgRef={svgRef} />
+
+              {/* University Presentation Mode (#85) */}
+              <button
+                type="button"
+                onClick={() => setPresentationMode(true)}
+                title={lang === "ka" ? "საუნივერსიტეტო პრეზენტაციის რეჟიმი" : "Classroom Presentation Mode"}
+                className="inline-flex h-[30px] shrink-0 items-center whitespace-nowrap rounded-full border border-[var(--border-hairline)] bg-transparent px-2.5 text-[11.5px] font-medium text-[var(--text-secondary)] transition hover:border-[var(--border-hover)] hover:text-[var(--text-primary)]"
+              >
+                {lang === "ka" ? "პრეზენტაცია" : "Present"}
+              </button>
             </div>
 
             {/* Sub-bar: Shortest Path Builder */}
@@ -334,7 +356,7 @@ export function AtlasWorkspace() {
               </div>
             )}
           </div>
-        )}
+        ))}
 
         {/* Core Visualization Stage */}
         <div className="relative min-h-0 flex-1">
@@ -344,7 +366,7 @@ export function AtlasWorkspace() {
         </div>
 
         {/* Bottom-Left Daily Discovery Card */}
-        {dailyVisible && !selectedNodeId && !selectedLinkId && !tourActive && (
+        {!presentationMode && dailyVisible && !selectedNodeId && !selectedLinkId && !tourActive && (
           <div className="absolute bottom-24 left-4 z-20 w-[268px] rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-glass)] p-3.5 backdrop-blur-md">
             <div className="mb-1 flex items-center justify-between">
               <span className="font-mono-num text-[10px] tracking-[0.08em] text-[var(--accent-bright)] uppercase">
@@ -376,7 +398,7 @@ export function AtlasWorkspace() {
         )}
 
         {/* Bottom-Right Fog-of-War Mastery & Obsidian Markdown Export Pill */}
-        {!tourActive && (
+        {!presentationMode && !tourActive && (
           <div className="absolute right-4 bottom-24 z-20 hidden items-center gap-2 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-glass)] px-3 py-1.5 backdrop-blur-md xl:flex">
             <span className="font-mono-num text-[11px] text-[var(--text-secondary)]">
               {lang === "ka" ? "აღმოჩენილი:" : "Discovered:"}{" "}
@@ -397,6 +419,7 @@ export function AtlasWorkspace() {
         )}
 
         {/* Bottom Center: Single-Line 5-Era Legend + Chronological Time-Scrubber */}
+        {!presentationMode && (
         <div className="pointer-events-none absolute right-4 bottom-3 left-4 z-20 flex flex-col items-center gap-2">
           {/* Single-Line 5-Era Legend Pill */}
           <div className="pointer-events-auto flex max-w-full flex-nowrap items-center gap-1 overflow-x-auto rounded-full border border-[var(--border-hairline)] bg-[var(--bg-glass)] px-2.5 py-1 backdrop-blur-md">
@@ -471,6 +494,7 @@ export function AtlasWorkspace() {
             </div>
           </div>
         </div>
+        )}
       </div>
     </div>
   );

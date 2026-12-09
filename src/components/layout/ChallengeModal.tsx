@@ -8,9 +8,10 @@ import {
   QUOTE_CHALLENGES,
   SIX_DEGREES_PUZZLES,
 } from "@/domain/puzzle";
+import { buildAnkiTsv, MICRO_COURSES } from "@/domain/ankiExport";
 import { useAtlas } from "@/state/AtlasContext";
 
-type Mode = "puzzle" | "quotes";
+type Mode = "puzzle" | "quotes" | "courses";
 
 export function ChallengeModal() {
   const {
@@ -32,6 +33,22 @@ export function ChallengeModal() {
 
   const [quoteIdx, setQuoteIdx] = useState<number>(0);
   const [pickedChoice, setPickedChoice] = useState<string | null>(null);
+  const [ankiSaved, setAnkiSaved] = useState<boolean>(false);
+
+  const handleExportAnki = () => {
+    const tsv = buildAnkiTsv(lang);
+    const blob = new Blob([tsv], { type: "text/tab-separated-values;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `logos-atlas-anki-${lang}.tsv`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    setAnkiSaved(true);
+    setTimeout(() => setAnkiSaved(false), 1800);
+  };
 
   const puzzle = SIX_DEGREES_PUZZLES[puzzleIdx] ?? SIX_DEGREES_PUZZLES[0];
   const currentId = trail[trail.length - 1] ?? puzzle.startId;
@@ -105,6 +122,18 @@ export function ChallengeModal() {
               ].join(" ")}
             >
               {lang === "ka" ? "გამოიცანი მოაზროვნე" : "Who Said This?"}
+            </button>
+            <button
+              type="button"
+              onClick={() => setMode("courses")}
+              className={[
+                "rounded-full px-3 py-1 text-[12px] font-medium transition",
+                mode === "courses"
+                  ? "bg-[var(--chrome-active-bg)] text-[var(--chrome-active-ink)]"
+                  : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]",
+              ].join(" ")}
+            >
+              {lang === "ka" ? "7-დღიანი კურსები & Anki" : "7-Day Courses & Anki"}
             </button>
           </div>
           <button
@@ -270,7 +299,7 @@ export function ChallengeModal() {
                 </div>
               )}
             </div>
-          ) : (
+          ) : mode === "quotes" ? (
             /* Who Said This? Quote & Era Quiz */
             <div className="space-y-4">
               <div className="font-mono-num text-[11px] text-[var(--accent-bright)]">
@@ -361,6 +390,68 @@ export function ChallengeModal() {
                   </div>
                 </div>
               )}
+            </div>
+          ) : (
+            /* 7-Day Micro-Courses & Anki Spaced Repetition Export (#84 & #87) */
+            <div className="space-y-5">
+              <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--accent-border)] bg-[var(--accent-soft)] p-4">
+                <div>
+                  <div className="font-mono-num text-[10px] tracking-[0.08em] text-[var(--accent-bright)] uppercase">
+                    SPACED REPETITION · ANKI DECK
+                  </div>
+                  <div className="text-[13.5px] font-semibold text-[var(--text-primary)]">
+                    {lang === "ka"
+                      ? "ბერძნული, ებრაული და ძველი ქართული ტერმინების Anki ბარათები"
+                      : "Greek, Hebrew & Old Georgian Terms — Anki Flashcards"}
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={handleExportAnki}
+                  className="rounded-lg bg-[var(--chrome-active-bg)] px-3.5 py-2 font-mono-num text-[11.5px] font-medium text-[var(--chrome-active-ink)]"
+                >
+                  {ankiSaved
+                    ? lang === "ka"
+                      ? "ჩამოტვირთულია!"
+                      : "Downloaded!"
+                    : lang === "ka"
+                      ? "ჩამოტვირთე Anki (.tsv)"
+                      : "Export Anki (.tsv)"}
+                </button>
+              </div>
+
+              {MICRO_COURSES.map((course) => (
+                <div
+                  key={course.id}
+                  className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-4"
+                >
+                  <h3 className="font-display text-[21px] font-semibold text-[var(--text-primary)]">
+                    {course[lang].title}
+                  </h3>
+                  <p className="text-[12px] text-[var(--text-secondary)]">
+                    {course[lang].subtitle}
+                  </p>
+                  <div className="mt-3 grid gap-1.5 sm:grid-cols-2">
+                    {course.days.map((d) => (
+                      <button
+                        key={d.day}
+                        type="button"
+                        onClick={() => {
+                          setLens("atlas");
+                          selectNode(d.nodeId);
+                          setChallengeOpen(false);
+                        }}
+                        className="flex items-center gap-2.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-2 text-left text-[12px] transition hover:border-[var(--border-hover)]"
+                      >
+                        <span className="font-mono-num shrink-0 font-semibold text-[var(--accent-bright)]">
+                          0{d.day}
+                        </span>
+                        <span className="truncate text-[var(--text-primary)]">{d[lang]}</span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              ))}
             </div>
           )}
         </div>

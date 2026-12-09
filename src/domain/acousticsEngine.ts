@@ -1,5 +1,12 @@
 export type ChantMode = "georgian" | "byzantine" | "gregorian";
 export type VoiceKey = "top" | "middle" | "bass";
+export type AcousticRoom = "svetitskhoveli" | "hagia-sophia" | "catacomb";
+
+const ROOM_PARAMS: Record<AcousticRoom, { delay: number; feedback: number; cutoff: number }> = {
+  svetitskhoveli: { delay: 0.24, feedback: 0.34, cutoff: 1150 },
+  "hagia-sophia": { delay: 0.36, feedback: 0.48, cutoff: 980 },
+  catacomb: { delay: 0.11, feedback: 0.18, cutoff: 1550 },
+};
 
 export interface AcousticsEngineOptions {
   audioContextCtor?: typeof AudioContext;
@@ -31,9 +38,13 @@ export function createAcousticsEngine(opts: AcousticsEngineOptions = {}) {
   let ctx: AudioContext | null = null;
   let playing = false;
   let mode: ChantMode = "georgian";
+  let room: AcousticRoom = "svetitskhoveli";
   let voices: ActiveVoice[] = [];
   let phraseTimer: ReturnType<typeof setInterval> | null = null;
   let stepIdx = 0;
+  let delayNode: DelayNode | null = null;
+  let fbNode: GainNode | null = null;
+  let filterNode: BiquadFilterNode | null = null;
 
   const mutes: Record<VoiceKey, boolean> = {
     top: false,
@@ -104,15 +115,20 @@ export function createAcousticsEngine(opts: AcousticsEngineOptions = {}) {
     const master = ctx.createGain();
     master.gain.setValueAtTime(0.24, ctx.currentTime);
 
-    // Subtle stone-dome acoustic resonance (low-passed feedback delay)
+    // Stone-dome acoustic resonance (configurable per sacred room)
+    const rp = ROOM_PARAMS[room];
     const filter = ctx.createBiquadFilter();
     filter.type = "lowpass";
-    filter.frequency.value = 1150;
+    filter.frequency.value = rp.cutoff;
 
     const delay = ctx.createDelay();
-    delay.delayTime.value = 0.22;
+    delay.delayTime.value = rp.delay;
     const fb = ctx.createGain();
-    fb.gain.value = 0.26;
+    fb.gain.value = rp.feedback;
+
+    filterNode = filter;
+    delayNode = delay;
+    fbNode = fb;
 
     master.connect(filter);
     filter.connect(ctx.destination);
@@ -172,13 +188,23 @@ export function createAcousticsEngine(opts: AcousticsEngineOptions = {}) {
     }
   };
 
+  const setRoom = (nextRoom: AcousticRoom) => {
+    room = nextRoom;
+    const rp = ROOM_PARAMS[room];
+    if (filterNode) filterNode.frequency.value = rp.cutoff;
+    if (delayNode) delayNode.delayTime.value = rp.delay;
+    if (fbNode) fbNode.gain.value = rp.feedback;
+  };
+
   return {
     start,
     stop: stopVoices,
     dispose,
     setVoiceMuted,
+    setRoom,
     isPlaying: () => playing,
     getActiveMode: () => mode,
+    getRoom: () => room,
     getVoiceMutes: () => ({ ...mutes }),
     getStepIndex: () => stepIdx,
   };
