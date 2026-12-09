@@ -86,7 +86,7 @@ export function InspectionDrawer() {
       ].join(" ")}
     >
       {node && (
-        <div className="flex h-full min-h-0 flex-col overflow-y-auto px-5 py-4">
+        <div key={node.id} className="anim-drawer-reveal flex h-full min-h-0 flex-col overflow-y-auto px-5 py-4">
           {/* Header Row */}
           <div className="mb-3 flex shrink-0 items-center justify-between gap-2 border-b border-[var(--border-hairline)] pb-3">
             <div className="flex flex-wrap items-center gap-2">
@@ -474,7 +474,7 @@ export function InspectionDrawer() {
         const dossier = srcNode && tgtNode ? resolveEdgeDossier(link, srcNode, tgtNode) : null;
 
         return (
-          <div className="flex h-full min-h-0 flex-col overflow-y-auto px-5 py-4">
+          <div key={link.id} className="anim-drawer-reveal flex h-full min-h-0 flex-col overflow-y-auto px-5 py-4">
             <div className="mb-3 flex shrink-0 items-center justify-between gap-2 border-b border-[var(--border-hairline)] pb-3">
               <div className="flex flex-wrap items-center gap-1.5">
                 <span className="rounded-[5px] border border-[var(--accent-border)] bg-[var(--accent-soft)] px-2 py-0.5 font-mono-num text-[10.5px] font-medium text-[var(--accent-bright)]">

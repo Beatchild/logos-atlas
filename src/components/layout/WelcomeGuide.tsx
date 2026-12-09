@@ -104,7 +104,7 @@ export function WelcomeGuide() {
         <div className="max-w-[600px]">
           <h1
             id="cover-title"
-            className="font-display text-[44px] leading-[1.08] font-medium text-[var(--text-primary)] sm:text-[58px] lg:text-[68px]"
+            className="anim-cover-1 font-display text-[44px] leading-[1.08] font-medium text-[var(--text-primary)] sm:text-[58px] lg:text-[68px]"
           >
             {lang === "ka" ? (
               <>
@@ -121,14 +121,14 @@ export function WelcomeGuide() {
             )}
           </h1>
 
-          <p className="mt-7 max-w-[46ch] text-[16.5px] leading-[1.7] text-[var(--text-secondary)]">
+          <p className="anim-cover-2 mt-7 max-w-[46ch] text-[16.5px] leading-[1.7] text-[var(--text-secondary)]">
             {lang === "ka"
               ? "ძველი და ახალი აღთქმა, ანტიკური ფილოსოფია, წმინდა მამები და ქართული სკოლა — ერთ უწყვეტ წრიულ რუკაზე."
               : "Scripture, Greek philosophy, the Church Fathers, and the Georgian academies — mapped on one unbroken circle."}
           </p>
 
           {/* ONE Primary Button + ONE Quiet Text Link */}
-          <div className="mt-10 flex flex-wrap items-center gap-7">
+          <div className="anim-cover-3 mt-10 flex flex-wrap items-center gap-7">
             <button
               type="button"
               onClick={() => handleEnter("primary_cta")}
@@ -147,22 +147,20 @@ export function WelcomeGuide() {
           </div>
         </div>
 
-        {/* Right: Pure 2-Ink Copperplate Astrolabe Plate (Charcoal + Single Cinnabar Arc) */}
-        <div
-          onClick={() => handleEnter("plate_click")}
-          className="group mx-auto flex w-full max-w-[540px] cursor-pointer flex-col items-center"
-        >
+        {/* Right: Pure 2-Ink Copperplate Astrolabe Plate (Charcoal + Living Cinnabar Ink-Draw) */}
+        <div className="anim-cover-plate mx-auto flex w-full max-w-[540px] flex-col items-center">
           <svg
             viewBox="0 0 560 560"
-            className="h-auto w-full select-none"
+            onClick={() => handleEnter("plate_click")}
+            className="h-auto w-full cursor-pointer select-none"
             role="img"
             aria-label={lang === "ka" ? "ატლასის წრიული გრავიურა" : "Circular atlas engraving"}
           >
             {/* Outer & Inner Engraved Copperplate Rings */}
-            <circle cx={CX} cy={CY} r={R + 22} fill="none" stroke="var(--text-primary)" strokeOpacity="0.14" strokeWidth="0.75" />
-            <circle cx={CX} cy={CY} r={R + 12} fill="none" stroke="var(--text-primary)" strokeOpacity="0.22" strokeWidth="0.9" />
-            <circle cx={CX} cy={CY} r={R} fill="none" stroke="var(--text-primary)" strokeOpacity="0.34" strokeWidth="1" />
-            <circle cx={CX} cy={CY} r={104} fill="none" stroke="var(--text-primary)" strokeOpacity="0.12" strokeWidth="0.75" strokeDasharray="2 5" />
+            <circle cx={CX} cy={CY} r={R + 22} pathLength={1} fill="none" stroke="var(--text-primary)" strokeOpacity="0.14" strokeWidth="0.75" className="anim-ring-draw" />
+            <circle cx={CX} cy={CY} r={R + 12} pathLength={1} fill="none" stroke="var(--text-primary)" strokeOpacity="0.22" strokeWidth="0.9" className="anim-ring-draw" style={{ animationDelay: "90ms" }} />
+            <circle cx={CX} cy={CY} r={R} pathLength={1} fill="none" stroke="var(--text-primary)" strokeOpacity="0.34" strokeWidth="1" className="anim-ring-draw" style={{ animationDelay: "160ms" }} />
+            <circle cx={CX} cy={CY} r={104} fill="none" stroke="var(--text-primary)" strokeOpacity="0.14" strokeWidth="0.8" strokeDasharray="2 5" className="anim-astrolabe-drift" />
 
             {/* 77-Book Subtle Perimeter Ticks */}
             <g stroke="var(--text-primary)" strokeOpacity="0.28">
@@ -191,16 +189,21 @@ export function WelcomeGuide() {
               ))}
             </g>
 
-            {/* Singular Living Georgian Cinnabar Arc */}
-            <path
-              d={chordPath(activeArc.a, activeArc.b)}
-              fill="none"
-              stroke="var(--accent)"
-              strokeWidth="2.4"
-              className="transition-all duration-500"
-            />
-            <circle cx={pStart.x} cy={pStart.y} r="4.5" fill="var(--accent)" />
-            <circle cx={pEnd.x} cy={pEnd.y} r="4.5" fill="var(--accent)" />
+            {/* Singular Living Georgian Cinnabar Arc (Draws like ink on every switch!) */}
+            <g key={arcIdx}>
+              <path
+                d={chordPath(activeArc.a, activeArc.b)}
+                pathLength={1}
+                fill="none"
+                stroke="var(--accent)"
+                strokeWidth="2.5"
+                className="anim-chord-ink"
+              />
+              <circle cx={pStart.x} cy={pStart.y} r="7" fill="none" stroke="var(--accent)" strokeWidth="1" className="anim-ripple" />
+              <circle cx={pEnd.x} cy={pEnd.y} r="7" fill="none" stroke="var(--accent)" strokeWidth="1" className="anim-ripple" />
+              <circle cx={pStart.x} cy={pStart.y} r="4.5" fill="var(--accent)" />
+              <circle cx={pEnd.x} cy={pEnd.y} r="4.5" fill="var(--accent)" />
+            </g>
 
             {/* Quiet Engraved Center Mark */}
             <text
@@ -208,7 +211,7 @@ export function WelcomeGuide() {
               y={CY + 5}
               textAnchor="middle"
               fill="var(--text-primary)"
-              fillOpacity="0.45"
+              fillOpacity="0.48"
               fontFamily="var(--font-display)"
               fontSize="16"
               letterSpacing="2"
@@ -217,10 +220,33 @@ export function WelcomeGuide() {
             </text>
           </svg>
 
-          {/* Single Quiet Caption Beneath the Engraving */}
-          <p className="mt-1 text-center text-[13px] text-[var(--text-muted)] transition-colors group-hover:text-[var(--text-primary)]">
-            {activeArc[lang]}
-          </p>
+          {/* Interactive 3-Trail Selector Beneath the Engraving */}
+          <div className="mt-2 flex flex-col items-center gap-2">
+            <p
+              key={arcIdx}
+              className="anim-drawer-reveal text-center text-[13px] font-medium text-[var(--text-primary)]"
+            >
+              {activeArc[lang]}
+            </p>
+            <div className="flex items-center gap-2">
+              {COVER_ARCS.map((arc, idx) => (
+                <button
+                  key={idx}
+                  type="button"
+                  onClick={() => setArcIdx(idx)}
+                  aria-label={arc[lang]}
+                  className={[
+                    "cursor-pointer rounded-[4px] border px-2 py-0.5 font-mono-num text-[10.5px] transition",
+                    arcIdx === idx
+                      ? "border-[var(--accent)] bg-[var(--accent-soft)] font-semibold text-[var(--accent-bright)]"
+                      : "border-[var(--border-hairline)] text-[var(--text-muted)] hover:border-[var(--border-hover)] hover:text-[var(--text-primary)]",
+                  ].join(" ")}
+                >
+                  0{idx + 1}
+                </button>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
 

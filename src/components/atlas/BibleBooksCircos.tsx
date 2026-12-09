@@ -351,8 +351,8 @@ export function BibleBooksCircos({ svgRef }: BibleBooksCircosProps) {
         }
       >
         {/* Guide rings */}
-        <circle cx={CX} cy={CY} r={R_NODE} fill="none" stroke="var(--ring-guide)" strokeWidth="1" />
-        <circle cx={CX} cy={CY} r={R_ARC} fill="none" stroke="var(--ring-guide)" strokeWidth="0.75" />
+        <circle cx={CX} cy={CY} r={R_NODE} pathLength={1} fill="none" stroke="var(--ring-guide)" strokeWidth="1" className="anim-ring-draw" />
+        <circle cx={CX} cy={CY} r={R_ARC} pathLength={1} fill="none" stroke="var(--ring-guide)" strokeWidth="0.75" className="anim-ring-draw" style={{ animationDelay: "90ms" }} />
         <circle
           cx={CX}
           cy={CY}
@@ -361,22 +361,26 @@ export function BibleBooksCircos({ svgRef }: BibleBooksCircosProps) {
           stroke="var(--ring-guide)"
           strokeWidth="0.75"
           strokeDasharray="2 5"
+          className="anim-astrolabe-drift"
         />
 
         {/* 5 Canonical Division Outer Arcs */}
         <g>
-          {DIVISION_ORDER.map((div) => {
+          {DIVISION_ORDER.map((div, idx) => {
             const span = divSpans[div];
             if (!span) return null;
             return (
               <path
                 key={div}
                 d={describeArc(CX, CY, R_ARC, span.start, span.end)}
+                pathLength={1}
                 fill="none"
                 stroke={divColors[div]}
                 strokeWidth="4.5"
                 strokeLinecap="round"
                 opacity="0.9"
+                className="anim-arc-unfurl"
+                style={{ animationDelay: `${100 + idx * 85}ms` }}
               />
             );
           })}
@@ -435,14 +439,25 @@ export function BibleBooksCircos({ svgRef }: BibleBooksCircosProps) {
               >
                 <circle cx={pos.x} cy={pos.y} r="9" fill="transparent" />
                 {(isSelected || isHovered) && (
-                  <circle
-                    cx={pos.x}
-                    cy={pos.y}
-                    r={dotR + 4}
-                    fill="none"
-                    stroke={color}
-                    strokeWidth="1.2"
-                  />
+                  <>
+                    <circle
+                      cx={pos.x}
+                      cy={pos.y}
+                      r={dotR + 5}
+                      fill="none"
+                      stroke={color}
+                      strokeWidth="1.1"
+                      className="anim-ripple"
+                    />
+                    <circle
+                      cx={pos.x}
+                      cy={pos.y}
+                      r={dotR + 4}
+                      fill="none"
+                      stroke={color}
+                      strokeWidth="1.2"
+                    />
+                  </>
                 )}
                 <circle
                   cx={pos.x}

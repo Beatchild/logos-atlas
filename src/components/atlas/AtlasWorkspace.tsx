@@ -33,6 +33,37 @@ function formatYear(y: number, lang: "ka" | "en"): string {
   return lang === "ka" ? `${y} ახ.წ.` : `${y} AD`;
 }
 
+function getEpochChapter(year: number, lang: "ka" | "en"): { chapter: string; caption: string } {
+  if (year < -600) {
+    return lang === "ka"
+      ? { chapter: "I · ძველი აღთქმის ფესვები", caption: "დაბადება, გამოსვლა, ფსალმუნები, იობი და წინასწარმეტყველები" }
+      : { chapter: "I · Old Testament Roots", caption: "Genesis, Exodus, Psalms, Job, and the Hebrew Prophets" };
+  }
+  if (year < 0) {
+    return lang === "ka"
+      ? { chapter: "II · ათენი და ალექსანდრია", caption: "ჰერაკლიტე, სოკრატე, პლატონი, არისტოტელე, სეპტუაგინტა, ფილონი" }
+      : { chapter: "II · Athens & Alexandria", caption: "Heraclitus, Socrates, Plato, Aristotle, Septuagint, Philo" };
+  }
+  if (year < 300) {
+    return lang === "ka"
+      ? { chapter: "III · ახალი აღთქმა და მოციქულთა ხანა", caption: "სახარებები, პავლე ათენში, იოანეს ლოგოსი, კლიმენტი და ტერტულიანე" }
+      : { chapter: "III · New Testament & Early Church", caption: "Gospels, Paul at Athens, John's Logos, Clement & Tertullian" };
+  }
+  if (year < 900) {
+    return lang === "ka"
+      ? { chapter: "IV · კრებები და წმინდა მამები", caption: "ნიკეა, წმ. ნინო, კაპადოკიელები, ავგუსტინე, დიონისე, მაქსიმე, ტაო-კლარჯეთი" }
+      : { chapter: "IV · Councils & Church Fathers", caption: "Nicaea, St. Nino, Cappadocians, Augustine, Dionysius, Maximus, Tao-Klarjeti" };
+  }
+  if (year < 1500) {
+    return lang === "ka"
+      ? { chapter: "V · ქართული ოქროს ხანა და სქოლასტიკა", caption: "ათონი, შავი მთა, იყალთო, გელათი (პეტრიწი), რუსთაველი, აქვინელი, დანტე, პალამა" }
+      : { chapter: "V · Georgian Golden Age & Scholasticism", caption: "Athos, Black Mountain, Ikalto, Gelati (Petritsi), Rustaveli, Aquinas, Dante, Palamas" };
+  }
+  return lang === "ka"
+    ? { chapter: "VI · მეცნიერება, ეგზისტენციალიზმი და ხელოვნება", caption: "კეპლერი, პასკალი, ბახი, კირკეგორი, დოსტოევსკი, სიმონა ვეილი, ტარკოვსკი" }
+    : { chapter: "VI · Science, Existentialism & Art", caption: "Kepler, Pascal, Bach, Kierkegaard, Dostoevsky, Simone Weil, Tarkovsky" };
+}
+
 export function AtlasWorkspace() {
   const {
     lang,
@@ -254,6 +285,30 @@ export function AtlasWorkspace() {
                     <>
                       <button
                         type="button"
+                        onClick={() => {
+                          if (!timePlaying && timeCutoff >= 1960) {
+                            setTimeCutoff(-1400);
+                          }
+                          toggleTimePlay();
+                        }}
+                        className={[
+                          "h-[32px] shrink-0 cursor-pointer whitespace-nowrap rounded-[6px] border px-3 text-[12px] font-medium transition",
+                          timePlaying
+                            ? "border-[var(--accent)] bg-[var(--accent)] text-[var(--chrome-active-ink)]"
+                            : "border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent-bright)] hover:bg-[var(--accent)] hover:text-[var(--chrome-active-ink)]",
+                        ].join(" ")}
+                      >
+                        {timePlaying
+                          ? lang === "ka"
+                            ? "❚❚ პაუზა"
+                            : "❚❚ Pause"
+                          : lang === "ka"
+                            ? "▶ ისტორიის გაშლა"
+                            : "▶ Unfold 3,500 Yrs"}
+                      </button>
+
+                      <button
+                        type="button"
                         onClick={() => setPathBarOpen(!pathBarOpen)}
                         className={[
                           "h-[32px] shrink-0 cursor-pointer whitespace-nowrap rounded-[6px] border px-3 text-[12px] font-medium transition",
@@ -373,9 +428,53 @@ export function AtlasWorkspace() {
 
         {/* Pure Unobstructed Cartographic Canvas Stage */}
         <div className="relative min-h-0 flex-1">
+          {/* Pure Unobstructed Cartographic Canvas Stage */}
           {engine === "circos" && <CircosCanvas svgRef={svgRef} />}
           {engine === "bible66" && <BibleBooksCircos svgRef={svgRef} />}
           {engine === "cosmos" && <CosmographCanvas />}
+
+          {/* Cinematic Epoch Unfolding Narrative Strip (visible while unfolding time < 2000) */}
+          {!presentationMode && !guideOpen && engine !== "bible66" && (timePlaying || timeCutoff < 2000) && (() => {
+            const ep = getEpochChapter(timeCutoff, lang);
+            const unfoldedCount = visibleNodes.filter((n) => n.yearNum <= timeCutoff).length;
+            return (
+              <div
+                key={ep.chapter}
+                className="anim-drawer-reveal absolute bottom-4 left-1/2 z-20 flex w-[min(620px,calc(100%-32px))] -translate-x-1/2 items-center justify-between gap-4 rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2.5 shadow-[0_8px_24px_rgba(20,19,17,0.08)]"
+              >
+                <div className="min-w-0">
+                  <div className="flex items-center gap-2 font-mono-num text-[10px] tracking-[0.08em] text-[var(--accent-bright)] uppercase">
+                    <span>{formatYear(timeCutoff, lang)}</span>
+                    <span>·</span>
+                    <span>{ep.chapter}</span>
+                    <span>·</span>
+                    <span>
+                      {unfoldedCount}/{visibleNodes.length}
+                    </span>
+                  </div>
+                  <div className="mt-0.5 truncate text-[12.5px] font-medium text-[var(--text-primary)]">
+                    {ep.caption}
+                  </div>
+                </div>
+                <div className="flex shrink-0 items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={toggleTimePlay}
+                    className="cursor-pointer rounded-[5px] border border-[var(--border-strong)] bg-[var(--chrome-active-bg)] px-2.5 py-1 font-mono-num text-[11px] text-[var(--chrome-active-ink)]"
+                  >
+                    {timePlaying ? "❚❚" : "▶"}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setTimeCutoff(2000)}
+                    className="cursor-pointer rounded-[5px] border border-[var(--border-hairline)] px-2 py-1 font-mono-num text-[10.5px] text-[var(--text-secondary)] hover:border-[var(--border-hover)] hover:text-[var(--text-primary)]"
+                  >
+                    {lang === "ka" ? "2026" : "All"}
+                  </button>
+                </div>
+              </div>
+            );
+          })()}
 
           {/* Subtle Corner Archival Footnote Card (Daily Discovery) */}
           {!presentationMode && !guideOpen && dailyVisible && !selectedNodeId && !selectedLinkId && !tourActive && engine === "circos" && (

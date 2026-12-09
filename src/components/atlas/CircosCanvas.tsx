@@ -332,23 +332,28 @@ export function CircosCanvas({ svgRef }: CircosCanvasProps) {
 
       for (const p of particles) {
         p.t = (p.t + p.speed) % 1;
-        const pt = quadPoint(
-          p.chord.p1.x,
-          p.chord.p1.y,
-          p.chord.ctrlX,
-          p.chord.ctrlY,
-          p.chord.p2.x,
-          p.chord.p2.y,
-          p.t
-        );
-        const sx = offX + pt.x * scale;
-        const sy = offY + pt.y * scale;
-        const alpha = Math.sin(p.t * Math.PI) * (highlighted.length > 0 ? 0.85 : 0.45);
-        ctx.beginPath();
-        ctx.arc(sx, sy, p.chord.onPath ? 2.4 : 1.7, 0, Math.PI * 2);
-        ctx.fillStyle = p.chord.stroke;
-        ctx.globalAlpha = alpha;
-        ctx.fill();
+        const baseAlpha = Math.sin(p.t * Math.PI) * (highlighted.length > 0 ? 0.9 : 0.5);
+        // Delicate ink-comet trail (3 tapered micro-pulses)
+        for (let step = 2; step >= 0; step--) {
+          const tt = Math.max(0, p.t - step * 0.018);
+          const pt = quadPoint(
+            p.chord.p1.x,
+            p.chord.p1.y,
+            p.chord.ctrlX,
+            p.chord.ctrlY,
+            p.chord.p2.x,
+            p.chord.p2.y,
+            tt
+          );
+          const sx = offX + pt.x * scale;
+          const sy = offY + pt.y * scale;
+          const r = (p.chord.onPath ? 2.6 : 1.9) * (1 - step * 0.28);
+          ctx.beginPath();
+          ctx.arc(sx, sy, Math.max(0.7, r), 0, Math.PI * 2);
+          ctx.fillStyle = p.chord.stroke;
+          ctx.globalAlpha = baseAlpha * (1 - step * 0.34);
+          ctx.fill();
+        }
       }
       ctx.globalAlpha = 1;
 
@@ -455,25 +460,33 @@ export function CircosCanvas({ svgRef }: CircosCanvasProps) {
           cx={CX}
           cy={CY}
           r={R_NODE}
+          pathLength={1}
           fill="none"
           stroke="var(--ring-guide)"
           strokeWidth="1"
+          className="anim-ring-draw"
         />
         <circle
           cx={CX}
           cy={CY}
           r={R_ERA}
+          pathLength={1}
           fill="none"
           stroke="var(--ring-guide)"
           strokeWidth="0.9"
+          className="anim-ring-draw"
+          style={{ animationDelay: "90ms" }}
         />
         <circle
           cx={CX}
           cy={CY}
           r={R_TICK_OUT + 4}
+          pathLength={1}
           fill="none"
           stroke="var(--ring-guide)"
           strokeWidth="0.6"
+          className="anim-ring-draw"
+          style={{ animationDelay: "160ms" }}
         />
         <circle
           cx={CX}
@@ -481,8 +494,9 @@ export function CircosCanvas({ svgRef }: CircosCanvasProps) {
           r={118}
           fill="none"
           stroke="var(--ring-guide)"
-          strokeWidth="0.8"
+          strokeWidth="0.85"
           strokeDasharray="2 5"
+          className="anim-astrolabe-drift"
         />
         {/* Subtle cardinal celestial plate hairlines */}
         <g stroke="var(--ring-guide)" strokeWidth="0.65" opacity="0.65">
@@ -507,9 +521,9 @@ export function CircosCanvas({ svgRef }: CircosCanvasProps) {
           ))}
         </g>
 
-        {/* 5 Preserved Era Outer Arcs */}
+        {/* 5 Preserved Era Outer Arcs (Choreographed Unfurl) */}
         <g>
-          {ERA_ORDER.map((era: EraId) => {
+          {ERA_ORDER.map((era: EraId, idx: number) => {
             const span = layout.eraSpans[era];
             if (!span) return null;
             const isDim = Boolean(eraFilter && eraFilter !== era);
@@ -517,12 +531,14 @@ export function CircosCanvas({ svgRef }: CircosCanvasProps) {
               <path
                 key={era}
                 d={describeArc(CX, CY, R_ERA, span.start, span.end)}
+                pathLength={1}
                 fill="none"
                 stroke={eraColors[era]}
                 strokeWidth={eraFilter === era ? 7 : 4.5}
                 strokeLinecap="round"
                 opacity={isDim ? 0.18 : 0.92}
-                className="cursor-pointer transition-opacity duration-200"
+                className="cursor-pointer transition-opacity duration-200 anim-arc-unfurl"
+                style={{ animationDelay: `${120 + idx * 85}ms` }}
                 onClick={() => toggleEraFilter(era)}
               />
             );
@@ -582,15 +598,26 @@ export function CircosCanvas({ svgRef }: CircosCanvasProps) {
                 {/* Generous invisible hit area for reliable clicking */}
                 <circle cx={pos.x} cy={pos.y} r={9} fill="transparent" />
                 {(isSelected || isHovered || isOnPath) && (
-                  <circle
-                    cx={pos.x}
-                    cy={pos.y}
-                    r={radius + 4}
-                    fill="none"
-                    stroke={isOnPath ? eraColors.ot : eraColors[node.era]}
-                    strokeWidth="1.2"
-                    opacity="0.85"
-                  />
+                  <>
+                    <circle
+                      cx={pos.x}
+                      cy={pos.y}
+                      r={radius + 5}
+                      fill="none"
+                      stroke={isOnPath ? eraColors.ot : eraColors[node.era]}
+                      strokeWidth="1.1"
+                      className="anim-ripple"
+                    />
+                    <circle
+                      cx={pos.x}
+                      cy={pos.y}
+                      r={radius + 4}
+                      fill="none"
+                      stroke={isOnPath ? eraColors.ot : eraColors[node.era]}
+                      strokeWidth="1.2"
+                      opacity="0.85"
+                    />
+                  </>
                 )}
                 <circle
                   cx={pos.x}
@@ -601,6 +628,29 @@ export function CircosCanvas({ svgRef }: CircosCanvasProps) {
                   strokeWidth={isKnocked ? 1.5 : 1.1}
                   strokeDasharray={isKnocked ? "2 2" : undefined}
                 />
+                {isOnPath && shortestPath && (
+                  <g pointerEvents="none">
+                    <circle
+                      cx={pos.x}
+                      cy={pos.y - 12}
+                      r="7.5"
+                      fill="var(--chrome-active-bg)"
+                      stroke="var(--bg-canvas)"
+                      strokeWidth="1"
+                    />
+                    <text
+                      x={pos.x}
+                      y={pos.y - 9}
+                      textAnchor="middle"
+                      fill="var(--chrome-active-ink)"
+                      fontSize="8.5"
+                      fontWeight="700"
+                      fontFamily="var(--font-mono)"
+                    >
+                      {shortestPath.indexOf(node.id) + 1}
+                    </text>
+                  </g>
+                )}
               </g>
             );
           })}
