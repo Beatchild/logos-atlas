@@ -380,65 +380,91 @@ const SIMPLE_STORIES: SimpleStory[] = [
   },
 ];
 
-const KIDS_QUIZ = [
+interface OpeningBridge {
+  id: string;
+  fromId: string;
+  toId: string;
+  spanKa: string;
+  spanEn: string;
+  ka: { label: string; from: string; to: string; story: string };
+  en: { label: string; from: string; to: string; story: string };
+}
+
+const OPENING_BRIDGES: OpeningBridge[] = [
   {
-    id: "q1",
+    id: "word-light",
+    fromId: "gen-1",
+    toId: "john-1",
+    spanKa: "1,500 წელი",
+    spanEn: "1,500 years",
     ka: {
-      q: "ვინ დააარსა მსოფლიოში პირველი საჯარო საავადმყოფო IV საუკუნეში?",
-      options: ["წმ. ბასილი დიდი", "პლატონი", "ალან ტიურინგი"],
-      answer: 0,
-      explain: "წმ. ბასილი დიდმა კესარიაში ააშენა „ბასილიადა“ — პირველი საჯარო საავადმყოფო ყველასთვის!",
+      label: "სიტყვა და სინათლე",
+      from: "დაბადება 1 (1400 ძვ.წ.)",
+      to: "იოანე 1 (90 ახ.წ.)",
+      story: "ბიბლიის პირველი სიტყვა „დასაბამად“ 1,500 წლის შემდეგ ზუსტად მეორდება იოანეს სახარებაში — ორი წიგნი ერთ დიდ ისტორიად იკვრება.",
     },
     en: {
-      q: "Who founded the world's first public hospital in the 4th century?",
-      options: ["St. Basil the Great", "Plato", "Alan Turing"],
-      answer: 0,
-      explain: "St. Basil built the 'Basiliad' in Caesarea — antiquity's first public hospital open to all!",
+      label: "Word & Light",
+      from: "Genesis 1 (1400 BC)",
+      to: "John 1 (90 AD)",
+      story: "The Bible's very first phrase 'In the beginning' echoes word-for-word 1,500 years later in John's Gospel, linking two eras into one story.",
     },
   },
   {
-    id: "q2",
+    id: "athens-gelati",
+    fromId: "plato",
+    toId: "petritsi",
+    spanKa: "1,500 წელი",
+    spanEn: "1,500 years",
     ka: {
-      q: "რომელმა ბერმა აღმოაჩინა გენეტიკის კანონები მონასტრის ბაღში 28,000 ბარდის დარგვით?",
-      options: ["იოანე პეტრიწი", "გრეგორ მენდელი", "სოკრატე"],
-      answer: 1,
-      explain: "გრეგორ მენდელმა ბრნოს მონასტრის ბაღში აღმოაჩინა მემკვიდრეობითობის კანონები!",
+      label: "ათენი → გელათი",
+      from: "პლატონი (380 ძვ.წ.)",
+      to: "იოანე პეტრიწი (1120)",
+      story: "ძველი საბერძნეთის აკადემიის იდეები XII საუკუნის საქართველოში, გელათის აკადემიაში გაცოცხლდა — სწორედ ამიტომ ეძახდნენ მას „მეორე ათენს“.",
     },
     en: {
-      q: "Which friar discovered the laws of genetics by growing 28,000 pea plants in his monastery garden?",
-      options: ["Ioane Petritsi", "Gregor Mendel", "Socrates"],
-      answer: 1,
-      explain: "Gregor Mendel uncovered modern genetics through patient experiments in Brno!",
+      label: "Athens → Gelati",
+      from: "Plato (380 BC)",
+      to: "Ioane Petritsi (1120 AD)",
+      story: "Ideas from Plato's ancient Athens came alive again at Georgia's Gelati Academy — earning it the name 'The Second Athens'.",
     },
   },
   {
-    id: "q3",
+    id: "music-space",
+    fromId: "bach",
+    toId: "kepler",
+    spanKa: "პლანეტების ჰარმონია",
+    spanEn: "Cosmic Harmony",
     ka: {
-      q: "რომელი ქართული აკადემია იყო ცნობილი როგორც „მეორე ათენი“ XII საუკუნეში?",
-      options: ["გელათის აკადემია", "ალექსანდრია", "რომი"],
-      answer: 0,
-      explain: "დავით აღმაშენებლის მიერ დაარსებულ გელათის აკადემიაში ასწავლიდა დიდი ფილოსოფოსი იოანე პეტრიწი!",
+      label: "ვარსკვლავები და მუსიკა",
+      from: "კეპლერი (1619)",
+      to: "ბახი (1727)",
+      story: "კეპლერმა პლანეტების მოძრაობაში მუსიკალური ჰარმონია დაინახა, ბახმა კი მათემატიკური ჰარმონია მუსიკად აქცია, რომელიც NASA-მ კოსმოსში გაგზავნა.",
     },
     en: {
-      q: "Which 12th-century Georgian academy was famously called 'The Second Athens'?",
-      options: ["Gelati Academy", "Alexandria", "Rome"],
-      answer: 0,
-      explain: "Founded by King David the Builder, Gelati Academy was home to philosopher Ioane Petritsi!",
+      label: "Stars & Music",
+      from: "Kepler (1619)",
+      to: "Bach (1727)",
+      story: "Kepler heard music in planetary orbits, while Bach turned mathematical harmony into music that NASA later sent into interstellar space.",
     },
   },
   {
-    id: "q4",
+    id: "think-yourself",
+    fromId: "socrates",
+    toId: "mamardashvili",
+    spanKa: "2,400 წელი",
+    spanEn: "2,400 years",
     ka: {
-      q: "რომელი კომპოზიტორის მუსიკა გაიგზავნა NASA-ს კოსმოსურ ხომალდზე ქართულ „ჩაკრულოსთან“ ერთად?",
-      options: ["იოჰან სებასტიან ბახი", "შოთა რუსთაველი", "არისტოტელე"],
-      answer: 0,
-      explain: "1977 წელს „ვოიაჯერის“ ოქროს ფირფიტაზე ბახის მუსიკა და ქართული „ჩაკრულო“ ერთად გაემგზავრნენ კოსმოსში!",
+      label: "იფიქრე შენი თავით",
+      from: "სოკრატე (400 ძვ.წ.)",
+      to: "მამარდაშვილი (1984)",
+      story: "სოკრატე ათენში, მამარდაშვილი კი თბილისში — 2,400 წლის დაშორებით ორივე ერთსა და იმავეს გვასწავლის: არასდროს შეწყვიტო საკუთარი თავით ფიქრი.",
     },
     en: {
-      q: "Whose music flew into interstellar space on NASA's Voyager Golden Record alongside Georgia's 'Chakrulo'?",
-      options: ["Johann Sebastian Bach", "Shota Rustaveli", "Aristotle"],
-      answer: 0,
-      explain: "In 1977, Bach's music and Georgia's polyphonic 'Chakrulo' launched into deep space together!",
+      label: "Think for Yourself",
+      from: "Socrates (400 BC)",
+      to: "Mamardashvili (1984)",
+      story: "2,400 years apart — Socrates in Athens and Mamardashvili in Tbilisi teach the same fearless lesson: always think for yourself.",
     },
   },
 ];
@@ -449,7 +475,7 @@ export function SimpleAtlasView() {
   const [activeStoryId, setActiveStoryId] = useState<string>("gen-1");
   const [readIds, setReadIds] = useState<string[]>(["gen-1"]);
   const [speaking, setSpeaking] = useState<boolean>(false);
-  const [quizAnswers, setQuizAnswers] = useState<Record<string, number>>({});
+  const [bridgeIdx, setBridgeIdx] = useState<number>(0);
 
   const pickStory = (id: string) => {
     setActiveStoryId(id);
@@ -486,7 +512,7 @@ export function SimpleAtlasView() {
   const activeStory =
     SIMPLE_STORIES.find((s) => s.id === activeStoryId) ?? SIMPLE_STORIES[0];
 
-  const correctCount = KIDS_QUIZ.filter((q) => quizAnswers[q.id] === q[lang].answer).length;
+  const activeBridge = OPENING_BRIDGES[bridgeIdx] ?? OPENING_BRIDGES[0];
 
   const openInFullAtlas = (id: string) => {
     setSimpleMode(false);
@@ -512,8 +538,8 @@ export function SimpleAtlasView() {
             </h1>
             <p className="mt-2 max-w-[60ch] text-[15px] leading-relaxed text-[var(--text-secondary)]">
               {lang === "ka"
-                ? "აირჩიე ერთ-ერთი ეპოქა ან გმირი ქვემოთ, წაიკითხე მისი ამბავი 20 წამში და ბოლოს შეამოწმე შენი თავი სახალისო ვიქტორინაში."
-                : "Pick any era or hero below, read their story in 20 seconds, follow their connections, and test yourself in the fun quiz at the bottom."}
+                ? "შეეხე ქვემოთ მოცემულ საწყის ინტერაქტიულ ბარათს, შემდეგ კი აირჩიე ნებისმიერი ეპოქა ან გმირი და წაიკითხე მისი ამბავი 20 წამში."
+                : "Touch the interactive opening card below to see how ideas connect across centuries, then explore any era or story in 20 seconds."}
             </p>
           </div>
 
@@ -526,11 +552,6 @@ export function SimpleAtlasView() {
                 ★ {lang === "ka" ? "მკვლევარი" : "Explorer"}
               </span>
             )}
-            {correctCount === KIDS_QUIZ.length && (
-              <span className="font-mono-num rounded-[6px] border border-[#166960] bg-[#166960]/12 px-2.5 py-2 text-[11.5px] font-medium text-[#166960]">
-                ★ {lang === "ka" ? "ვიქტორინის ჩემპიონი" : "Quiz Champion"}
-              </span>
-            )}
             <button
               type="button"
               onClick={() => setSimpleMode(false)}
@@ -538,6 +559,100 @@ export function SimpleAtlasView() {
             >
               {lang === "ka" ? "სრული 90-კვანძიანი ატლასი →" : "Full 90-Node Atlas →"}
             </button>
+          </div>
+        </section>
+
+        {/* Interactive Opening Card (Touch & See How Two Eras Connect) */}
+        <section className="rounded-[10px] border border-[var(--border-strong)] bg-[var(--bg-surface)] p-5 shadow-[0_10px_28px_rgba(20,19,17,0.06)] md:p-6">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div className="font-mono-num text-[10.5px] tracking-[0.1em] text-[var(--accent-bright)] uppercase">
+                {lang === "ka"
+                  ? "საწყისი ინტერაქტიული ბარათი · შეეხე და დაინახე კავშირი"
+                  : "INTERACTIVE OPENING CARD · TOUCH TO SEE THE BRIDGE"}
+              </div>
+              <h2 className="font-display mt-0.5 text-[22px] font-semibold text-[var(--text-primary)]">
+                {lang === "ka"
+                  ? "როგორ ხვდება ერთმანეთს ორი სხვადასხვა საუკუნე?"
+                  : "How Do Two Different Centuries Meet?"}
+              </h2>
+            </div>
+
+            <div className="flex flex-wrap gap-1.5">
+              {OPENING_BRIDGES.map((b, idx) => (
+                <button
+                  key={b.id}
+                  type="button"
+                  onClick={() => setBridgeIdx(idx)}
+                  className={[
+                    "cursor-pointer rounded-[6px] border px-3 py-1.5 text-[12px] font-medium transition",
+                    bridgeIdx === idx
+                      ? "border-[var(--accent)] bg-[var(--accent)] text-[var(--chrome-active-ink)]"
+                      : "border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:border-[var(--border-hover)] hover:text-[var(--text-primary)]",
+                  ].join(" ")}
+                >
+                  0{idx + 1} · {b[lang].label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div
+            key={activeBridge.id}
+            className="anim-drawer-reveal grid items-center gap-5 rounded-[8px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-4 md:grid-cols-[1.1fr_0.9fr] md:p-5"
+          >
+            {/* Animated Live 2-Node Ink Bridge */}
+            <div>
+              <svg viewBox="0 0 420 112" className="h-[104px] w-full" role="img" aria-label={activeBridge[lang].label}>
+                <line x1="56" y1="74" x2="364" y2="74" stroke="var(--border-hairline)" strokeWidth="1" strokeDasharray="3 4" />
+                <path
+                  d="M 56 74 Q 210 4 364 74"
+                  pathLength={1}
+                  fill="none"
+                  stroke="var(--accent)"
+                  strokeWidth="2.8"
+                  className="anim-chord-ink"
+                />
+                <text x="210" y="28" textAnchor="middle" fill="var(--accent-bright)" fontSize="11" fontWeight="600" fontFamily="var(--font-mono)">
+                  {lang === "ka" ? activeBridge.spanKa : activeBridge.spanEn}
+                </text>
+
+                <circle cx="56" cy="74" r="10" fill="none" stroke="var(--accent)" strokeWidth="1.1" className="anim-ripple" />
+                <circle cx="56" cy="74" r="6" fill="var(--chrome-active-bg)" stroke="var(--bg-canvas)" strokeWidth="2" />
+                <text x="56" y="99" textAnchor="middle" fill="var(--text-primary)" fontSize="11.5" fontWeight="600" fontFamily="var(--font-sans)">
+                  {activeBridge[lang].from}
+                </text>
+
+                <circle cx="364" cy="74" r="10" fill="none" stroke="var(--accent)" strokeWidth="1.1" className="anim-ripple" />
+                <circle cx="364" cy="74" r="6" fill="var(--accent)" stroke="var(--bg-canvas)" strokeWidth="2" />
+                <text x="364" y="99" textAnchor="middle" fill="var(--text-primary)" fontSize="11.5" fontWeight="600" fontFamily="var(--font-sans)">
+                  {activeBridge[lang].to}
+                </text>
+              </svg>
+            </div>
+
+            {/* Plain-Language Bridge Explanation & 1-Click Jump */}
+            <div className="space-y-3">
+              <p className="text-[14.5px] leading-[1.68] text-[var(--text-primary)]">
+                {activeBridge[lang].story}
+              </p>
+              <div className="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  onClick={() => pickStory(activeBridge.fromId)}
+                  className="cursor-pointer rounded-[6px] bg-[var(--chrome-active-bg)] px-3.5 py-1.5 text-[12.5px] font-medium text-[var(--chrome-active-ink)] hover:opacity-90"
+                >
+                  {lang === "ka" ? "გახსენი პირველი ამბავი →" : "Open First Story →"}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => pickStory(activeBridge.toId)}
+                  className="cursor-pointer rounded-[6px] border border-[var(--accent-border)] bg-[var(--accent-soft)] px-3.5 py-1.5 text-[12.5px] font-medium text-[var(--accent-bright)] hover:bg-[var(--accent)] hover:text-[var(--chrome-active-ink)]"
+                >
+                  {lang === "ka" ? "გახსენი მეორე ამბავი →" : "Open Second Story →"}
+                </button>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -733,80 +848,6 @@ export function SimpleAtlasView() {
                 </div>
               </div>
             </article>
-          </div>
-        </section>
-
-        {/* Step 3: Fun Interactive Discovery Quiz */}
-        <section className="rounded-[10px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6">
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-hairline)] pb-4">
-            <div>
-              <div className="font-mono-num text-[10.5px] tracking-[0.1em] text-[var(--accent-bright)] uppercase">
-                {lang === "ka" ? "ნაბიჯი 3 · გაიგე თამაშით" : "STEP 3 · FUN DISCOVERY QUIZ"}
-              </div>
-              <h2 className="font-display mt-1 text-[24px] font-semibold text-[var(--text-primary)]">
-                {lang === "ka" ? "რამდენი საიდუმლო გამოიცანი?" : "How Many Mysteries Can You Solve?"}
-              </h2>
-            </div>
-            <div className="font-mono-num rounded-[6px] border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-3.5 py-1.5 text-[13px] font-semibold text-[var(--accent-bright)]">
-              ★ {correctCount} / {KIDS_QUIZ.length}
-            </div>
-          </div>
-
-          <div className="grid gap-4 md:grid-cols-2">
-            {KIDS_QUIZ.map((item, qIdx) => {
-              const loc = item[lang];
-              const picked = quizAnswers[item.id];
-              const isAnswered = picked !== undefined;
-              const isCorrect = picked === loc.answer;
-              return (
-                <div
-                  key={item.id}
-                  className="rounded-[8px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-4"
-                >
-                  <div className="font-mono-num text-[10.5px] text-[var(--text-muted)]">
-                    0{qIdx + 1} / 0{KIDS_QUIZ.length}
-                  </div>
-                  <div className="mt-1 text-[14.5px] font-semibold text-[var(--text-primary)]">
-                    {loc.q}
-                  </div>
-                  <div className="mt-3 flex flex-col gap-1.5">
-                    {loc.options.map((opt, idx) => {
-                      const chosen = picked === idx;
-                      const right = idx === loc.answer;
-                      return (
-                        <button
-                          key={idx}
-                          type="button"
-                          onClick={() => setQuizAnswers((prev) => ({ ...prev, [item.id]: idx }))}
-                          className={[
-                            "cursor-pointer rounded-[6px] border px-3 py-2 text-left text-[13px] font-medium transition",
-                            !isAnswered
-                              ? "border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--border-hover)]"
-                              : right
-                                ? "border-[#166960] bg-[#166960]/12 text-[#166960]"
-                                : chosen
-                                  ? "border-[var(--danger)] bg-[var(--danger-soft)] text-[var(--danger)]"
-                                  : "border-[var(--border-hairline)] bg-[var(--bg-surface)] opacity-55",
-                          ].join(" ")}
-                        >
-                          {opt}
-                        </button>
-                      );
-                    })}
-                  </div>
-                  {isAnswered && (
-                    <p
-                      className={`mt-2.5 text-[12.5px] leading-snug ${
-                        isCorrect ? "text-[#166960]" : "text-[var(--text-secondary)]"
-                      }`}
-                    >
-                      {isCorrect ? (lang === "ka" ? "სწორია! " : "Correct! ") : ""}
-                      {loc.explain}
-                    </p>
-                  )}
-                </div>
-              );
-            })}
           </div>
         </section>
       </div>
