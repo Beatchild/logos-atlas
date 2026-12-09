@@ -1,0 +1,391 @@
+"use client";
+
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
+import { KNOWLEDGE_GRAPH, NODE_BY_ID } from "@/data/knowledge";
+import { computeKnockoutImpact, computePageRank, computeShortestPath, filterEdges } from "@/domain/graph";
+import { filterNodesByCanon } from "@/domain/versification";
+import {
+  ERA_COLORS_DARK,
+  ERA_COLORS_LIGHT,
+  type AtlasEdge,
+  type AtlasNode,
+  type CanonMode,
+  type EdgeRelationType,
+  type EngineMode,
+  type EraId,
+  type LensId,
+  type Locale,
+  type ThemeMode,
+} from "@/domain/types";
+
+interface AtlasContextValue {
+  lang: Locale;
+  theme: ThemeMode;
+  canon: CanonMode;
+  lens: LensId;
+  engine: EngineMode;
+  arcFilter: EdgeRelationType | "all";
+  eraFilter: EraId | null;
+  lifeTheme: string;
+  timeCutoff: number;
+  timePlaying: boolean;
+  selectedNodeId: string | null;
+  selectedLinkId: string | null;
+  knockedOutId: string | null;
+  shortestPath: string[] | null;
+  pathFrom: string;
+  pathTo: string;
+  pathBarOpen: boolean;
+  guideOpen: boolean;
+  cmdOpen: boolean;
+  compassOpen: boolean;
+  dailyVisible: boolean;
+  tourActive: boolean;
+  tourStep: number;
+  activePassageId: string;
+
+  visibleNodes: AtlasNode[];
+  visibleEdges: AtlasEdge[];
+  pageRanks: Record<string, number>;
+  knockoutImpact: { directLinks: number; affectedNodes: Set<string>; impactPercent: number };
+  eraColors: Record<EraId, string>;
+
+  toggleLang: () => void;
+  toggleTheme: () => void;
+  toggleCanon: () => void;
+  setLens: (lens: LensId) => void;
+  setEngine: (engine: EngineMode) => void;
+  setArcFilter: (f: EdgeRelationType | "all") => void;
+  toggleEraFilter: (era: EraId) => void;
+  setLifeTheme: (id: string) => void;
+  setTimeCutoff: (y: number) => void;
+  toggleTimePlay: () => void;
+  selectNode: (id: string) => void;
+  selectLink: (id: string) => void;
+  closeDrawer: () => void;
+  toggleKnockout: (id: string | null) => void;
+  setPathFrom: (id: string) => void;
+  setPathTo: (id: string) => void;
+  setPathBarOpen: (v: boolean) => void;
+  runShortestPath: (fromOverride?: string, toOverride?: string) => void;
+  clearShortestPath: () => void;
+  setGuideOpen: (v: boolean) => void;
+  setCmdOpen: (v: boolean) => void;
+  setCompassOpen: (v: boolean) => void;
+  setDailyVisible: (v: boolean) => void;
+  startTour: () => void;
+  stopTour: () => void;
+  goTourStep: (step: number) => void;
+  openReadingPassage: (passageId: string) => void;
+  isNodeInLifeTheme: (id: string) => boolean;
+}
+
+const AtlasContext = createContext<AtlasContextValue | null>(null);
+
+export function AtlasProvider({ children }: { children: React.ReactNode }) {
+  const [lang, setLang] = useState<Locale>("ka");
+  const [theme, setTheme] = useState<ThemeMode>("dark");
+  const [canon, setCanon] = useState<CanonMode>(77);
+  const [lens, setLens] = useState<LensId>("atlas");
+  const [engine, setEngine] = useState<EngineMode>("circos");
+  const [arcFilter, setArcFilter] = useState<EdgeRelationType | "all">("all");
+  const [eraFilter, setEraFilter] = useState<EraId | null>(null);
+  const [lifeTheme, setLifeTheme] = useState<string>("all");
+  const [timeCutoff, setTimeCutoffState] = useState<number>(2000);
+  const [timePlaying, setTimePlaying] = useState<boolean>(false);
+
+  const [selectedNodeId, setSelectedNodeId] = useState<string | null>(null);
+  const [selectedLinkId, setSelectedLinkId] = useState<string | null>(null);
+  const [knockedOutId, setKnockedOutId] = useState<string | null>(null);
+  const [shortestPath, setShortestPath] = useState<string[] | null>(null);
+  const [pathFrom, setPathFrom] = useState<string>("gen-1");
+  const [pathTo, setPathTo] = useState<string>("petritsi");
+  const [pathBarOpen, setPathBarOpen] = useState<boolean>(false);
+
+  const [guideOpen, setGuideOpen] = useState<boolean>(true);
+  const [cmdOpen, setCmdOpen] = useState<boolean>(false);
+  const [compassOpen, setCompassOpen] = useState<boolean>(false);
+  const [dailyVisible, setDailyVisible] = useState<boolean>(true);
+  const [tourActive, setTourActive] = useState<boolean>(false);
+  const [tourStep, setTourStep] = useState<number>(0);
+  const [activePassageId, setActivePassageId] = useState<string>("john");
+
+  const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    document.documentElement.dataset.theme = theme;
+  }, [lang, theme]);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setCmdOpen((prev) => !prev);
+      } else if (e.key === "Escape") {
+        setGuideOpen(false);
+        setCmdOpen(false);
+        setCompassOpen(false);
+        setSelectedNodeId(null);
+        setSelectedLinkId(null);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
+
+  const stopTimePlay = useCallback(() => {
+    setTimePlaying(false);
+    if (timerRef.current) {
+      clearInterval(timerRef.current);
+      timerRef.current = null;
+    }
+  }, []);
+
+  useEffect(() => () => stopTimePlay(), [stopTimePlay]);
+
+  const visibleNodes = useMemo(
+    () => filterNodesByCanon(KNOWLEDGE_GRAPH.nodes, canon),
+    [canon]
+  );
+
+  const visibleEdges = useMemo(
+    () =>
+      filterEdges(KNOWLEDGE_GRAPH.nodes, KNOWLEDGE_GRAPH.edges, {
+        canon,
+        relationFilter: arcFilter,
+      }),
+    [canon, arcFilter]
+  );
+
+  const pageRanks = useMemo(
+    () => computePageRank(visibleNodes, visibleEdges),
+    [visibleNodes, visibleEdges]
+  );
+
+  const knockoutImpact = useMemo(
+    () => computeKnockoutImpact(visibleNodes, visibleEdges, knockedOutId),
+    [visibleNodes, visibleEdges, knockedOutId]
+  );
+
+  const eraColors = theme === "dark" ? ERA_COLORS_DARK : ERA_COLORS_LIGHT;
+
+  const isNodeInLifeTheme = useCallback(
+    (id: string) => {
+      if (lifeTheme === "all") return true;
+      const found = KNOWLEDGE_GRAPH.lifeThemes.find((lt) => lt.id === lifeTheme);
+      return !found || found.nodes.includes(id);
+    },
+    [lifeTheme]
+  );
+
+  const toggleCanon = useCallback(() => {
+    setCanon((prev) => {
+      const next: CanonMode = prev === 77 ? 66 : 77;
+      if (next === 66) {
+        if (selectedNodeId && NODE_BY_ID[selectedNodeId]?.isDeuterocanonical) {
+          setSelectedNodeId(null);
+        }
+        if (knockedOutId && NODE_BY_ID[knockedOutId]?.isDeuterocanonical) {
+          setKnockedOutId(null);
+        }
+        if (shortestPath?.some((id) => NODE_BY_ID[id]?.isDeuterocanonical)) {
+          const recomputed = computeShortestPath(KNOWLEDGE_GRAPH.nodes, KNOWLEDGE_GRAPH.edges, pathFrom, pathTo, {
+            canon: 66,
+            knockedOutId,
+          });
+          setShortestPath(recomputed);
+        }
+      }
+      return next;
+    });
+  }, [knockedOutId, pathFrom, pathTo, selectedNodeId, shortestPath]);
+
+  const selectNode = useCallback((id: string) => {
+    setSelectedNodeId(id);
+    setSelectedLinkId(null);
+    setDailyVisible(false);
+  }, []);
+
+  const selectLink = useCallback((id: string) => {
+    setSelectedLinkId(id);
+    setSelectedNodeId(null);
+    setDailyVisible(false);
+  }, []);
+
+  const closeDrawer = useCallback(() => {
+    setSelectedNodeId(null);
+    setSelectedLinkId(null);
+  }, []);
+
+  const toggleKnockout = useCallback(
+    (id: string | null) => {
+      setKnockedOutId((prev) => {
+        const next = id === null || prev === id ? null : id;
+        if (shortestPath) {
+          const updated = computeShortestPath(KNOWLEDGE_GRAPH.nodes, KNOWLEDGE_GRAPH.edges, pathFrom, pathTo, {
+            canon,
+            knockedOutId: next,
+          });
+          setShortestPath(updated);
+        }
+        return next;
+      });
+    },
+    [canon, pathFrom, pathTo, shortestPath]
+  );
+
+  const runShortestPath = useCallback(
+    (fromOverride?: string, toOverride?: string) => {
+      const f = fromOverride ?? pathFrom;
+      const to = toOverride ?? pathTo;
+      if (fromOverride) setPathFrom(fromOverride);
+      if (toOverride) setPathTo(toOverride);
+      const p = computeShortestPath(KNOWLEDGE_GRAPH.nodes, KNOWLEDGE_GRAPH.edges, f, to, {
+        canon,
+        knockedOutId,
+      });
+      setShortestPath(p);
+    },
+    [canon, knockedOutId, pathFrom, pathTo]
+  );
+
+  const clearShortestPath = useCallback(() => setShortestPath(null), []);
+
+  const setTimeCutoff = useCallback(
+    (y: number) => {
+      stopTimePlay();
+      setTimeCutoffState(y);
+    },
+    [stopTimePlay]
+  );
+
+  const toggleTimePlay = useCallback(() => {
+    if (timePlaying) {
+      stopTimePlay();
+      return;
+    }
+    setTimeCutoffState((prev) => (prev >= 1960 ? -1400 : prev));
+    setTimePlaying(true);
+    timerRef.current = setInterval(() => {
+      setTimeCutoffState((cur) => {
+        const next = cur + 60;
+        if (next >= 2000) {
+          stopTimePlay();
+          return 2000;
+        }
+        return next;
+      });
+    }, 90);
+  }, [stopTimePlay, timePlaying]);
+
+  const applyTourStep = useCallback(
+    (stepIndex: number) => {
+      const stop = KNOWLEDGE_GRAPH.tourStops[stepIndex];
+      if (!stop) return;
+      setTourStep(stepIndex);
+      if (stop.type === "node") {
+        setShortestPath(null);
+        setSelectedNodeId(stop.target);
+        setSelectedLinkId(null);
+      } else {
+        setSelectedNodeId(null);
+        setSelectedLinkId(null);
+        runShortestPath(stop.from, stop.to);
+      }
+    },
+    [runShortestPath]
+  );
+
+  const startTour = useCallback(() => {
+    setGuideOpen(false);
+    setLens("atlas");
+    setEngine("circos");
+    setKnockedOutId(null);
+    setEraFilter(null);
+    setLifeTheme("all");
+    setTimeCutoff(2000);
+    setDailyVisible(false);
+    setTourActive(true);
+    applyTourStep(0);
+  }, [applyTourStep, setTimeCutoff]);
+
+  const stopTour = useCallback(() => {
+    setTourActive(false);
+  }, []);
+
+  const openReadingPassage = useCallback((passageId: string) => {
+    setActivePassageId(passageId);
+    setLens("reading");
+    setSelectedNodeId(null);
+    setSelectedLinkId(null);
+  }, []);
+
+  const value: AtlasContextValue = {
+    lang,
+    theme,
+    canon,
+    lens,
+    engine,
+    arcFilter,
+    eraFilter,
+    lifeTheme,
+    timeCutoff,
+    timePlaying,
+    selectedNodeId,
+    selectedLinkId,
+    knockedOutId,
+    shortestPath,
+    pathFrom,
+    pathTo,
+    pathBarOpen,
+    guideOpen,
+    cmdOpen,
+    compassOpen,
+    dailyVisible,
+    tourActive,
+    tourStep,
+    activePassageId,
+    visibleNodes,
+    visibleEdges,
+    pageRanks,
+    knockoutImpact,
+    eraColors,
+    toggleLang: () => setLang((p) => (p === "ka" ? "en" : "ka")),
+    toggleTheme: () => setTheme((p) => (p === "dark" ? "light" : "dark")),
+    toggleCanon,
+    setLens,
+    setEngine,
+    setArcFilter,
+    toggleEraFilter: (era) => setEraFilter((p) => (p === era ? null : era)),
+    setLifeTheme,
+    setTimeCutoff,
+    toggleTimePlay,
+    selectNode,
+    selectLink,
+    closeDrawer,
+    toggleKnockout,
+    setPathFrom,
+    setPathTo,
+    setPathBarOpen,
+    runShortestPath,
+    clearShortestPath,
+    setGuideOpen,
+    setCmdOpen,
+    setCompassOpen,
+    setDailyVisible,
+    startTour,
+    stopTour,
+    goTourStep: applyTourStep,
+    openReadingPassage,
+    isNodeInLifeTheme,
+  };
+
+  return <AtlasContext.Provider value={value}>{children}</AtlasContext.Provider>;
+}
+
+export function useAtlas(): AtlasContextValue {
+  const ctx = useContext(AtlasContext);
+  if (!ctx) throw new Error("useAtlas must be used inside AtlasProvider");
+  return ctx;
+}
