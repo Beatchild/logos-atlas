@@ -1,282 +1,237 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { ERA_ORDER } from "@/domain/types";
-import { UI_STRINGS } from "@/data/ui-strings";
+import { polarToXY } from "@/domain/circosLayout";
 import { useAtlas } from "@/state/AtlasContext";
 
-interface StoryDoor {
-  id: string;
-  num: string;
-  from: string;
-  to: string;
-  ka: { title: string; sub: string; meta: string };
-  en: { title: string; sub: string; meta: string };
-}
-
-const STORY_DOORS: StoryDoor[] = [
+const COVER_ARCS = [
   {
-    id: "gelati-thread",
-    num: "I",
-    from: "gen-1",
-    to: "petritsi",
-    ka: {
-      title: "დაბადებიდან გელათის აკადემიამდე",
-      sub: "2,500-წლიანი უწყვეტი ხაზი: შესაქმე → იოანე 1:1 → იოანე პეტრიწი",
-      meta: "CIRCOS · 82",
-    },
-    en: {
-      title: "From Genesis to Gelati Academy",
-      sub: "2,500-year unbroken thread: Creation → John 1:1 → Ioane Petritsi",
-      meta: "CIRCOS · 82",
-    },
+    a: 24,
+    b: 246,
+    ka: "დაბადება 1:1 — იოანე 1:1 — იოანე პეტრიწი (გელათი)",
+    en: "Genesis 1:1 — John 1:1 — Ioane Petritsi (Gelati)",
   },
   {
-    id: "bible-338k",
-    num: "II",
-    from: "job",
-    to: "dostoevsky",
-    ka: {
-      title: "ბიბლიის 338,733 რეალური კავშირი",
-      sub: "66 წიგნის წრიული მატრიცა და ძველი ↔ ახალი აღთქმის ხიდები",
-      meta: "OPENBIBLE · 66",
-    },
-    en: {
-      title: "338,733 Real Biblical Cross-References",
-      sub: "66-book radial matrix & Old ↔ New Testament bridges",
-      meta: "OPENBIBLE · 66",
-    },
+    a: 62,
+    b: 318,
+    ka: "იობის წიგნი — ბლეზ პასკალი — ფ. დოსტოევსკი",
+    en: "Book of Job — Blaise Pascal — F. Dostoevsky",
   },
   {
-    id: "sinai-palimpsest",
-    num: "III",
-    from: "plato",
-    to: "arsen-ikaltoeli",
-    ka: {
-      title: "სინას ქართული პალიმფსესტი და ტაძრის ჭრილი",
-      sub: "V–VII სს. ხანმეტი ფენის UV გამოვლენა და 3,500-წლიანი რუკა",
-      meta: "არტეფაქტები",
-    },
-    en: {
-      title: "Sinai Georgian Palimpsest & Cathedral Section",
-      sub: "5th–7th c. Khanmeti UV reveal & 3,500-year Geo-Map",
-      meta: "ARTIFACTS",
-    },
+    a: 118,
+    b: 222,
+    ka: "პლატონი — კაპადოკიელი მამები — არსენ იყალთოელი",
+    en: "Plato — Cappadocian Fathers — Arsen of Ikalto",
   },
 ];
 
+// Deterministic fine-engraving chord geometry for the 2-ink cover plate
+const ENGRAVED_CHORDS: Array<[number, number]> = [
+  [12, 168], [24, 246], [38, 194], [52, 278], [62, 318],
+  [78, 212], [96, 294], [118, 222], [134, 336], [152, 260],
+  [184, 308], [206, 344], [28, 138], [88, 182], [144, 236],
+  [44, 310], [108, 268], [164, 326],
+];
+
+const CX = 280;
+const CY = 280;
+const R = 212;
+
+function chordPath(degA: number, degB: number): string {
+  const p1 = polarToXY(CX, CY, R, degA);
+  const p2 = polarToXY(CX, CY, R, degB);
+  const mx = (p1.x + p2.x) * 0.5;
+  const my = (p1.y + p2.y) * 0.5;
+  const ctrlX = CX + (mx - CX) * 0.18;
+  const ctrlY = CY + (my - CY) * 0.18;
+  return `M ${p1.x.toFixed(1)} ${p1.y.toFixed(1)} Q ${ctrlX.toFixed(1)} ${ctrlY.toFixed(1)} ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`;
+}
+
 export function WelcomeGuide() {
-  const {
-    lang,
-    guideOpen,
-    eraColors,
-    setGuideOpen,
-    startTour,
-    setCompassOpen,
-    setEngine,
-    setLens,
-    runShortestPath,
-    clearShortestPath,
-  } = useAtlas();
-
-  const [activeDoorIdx, setActiveDoorIdx] = useState<number>(0);
-
-  useEffect(() => {
-    if (!guideOpen) return;
-    const door = STORY_DOORS[activeDoorIdx];
-    if (door) {
-      runShortestPath(door.from, door.to);
-    }
-  }, [guideOpen, activeDoorIdx, runShortestPath]);
+  const { lang, toggleLang, guideOpen, setGuideOpen, startTour, clearShortestPath } = useAtlas();
+  const [arcIdx, setArcIdx] = useState(0);
 
   useEffect(() => {
     if (!guideOpen) return;
     const id = setInterval(() => {
-      setActiveDoorIdx((prev) => (prev + 1) % STORY_DOORS.length);
-    }, 4500);
+      setArcIdx((prev) => (prev + 1) % COVER_ARCS.length);
+    }, 4200);
     return () => clearInterval(id);
   }, [guideOpen]);
 
   if (!guideOpen) return null;
 
-  const ui = UI_STRINGS[lang];
+  const activeArc = COVER_ARCS[arcIdx];
+  const pStart = polarToXY(CX, CY, R, activeArc.a);
+  const pEnd = polarToXY(CX, CY, R, activeArc.b);
 
-  const handleEnterAtlas = () => {
+  const handleEnter = () => {
     clearShortestPath();
     setGuideOpen(false);
   };
 
-  const handleDoorClick = (door: StoryDoor) => {
-    setGuideOpen(false);
-    if (door.id === "gelati-thread") {
-      setLens("atlas");
-      setEngine("circos");
-      runShortestPath(door.from, door.to);
-    } else if (door.id === "bible-338k") {
-      clearShortestPath();
-      setLens("atlas");
-      setEngine("bible66");
-    } else {
-      clearShortestPath();
-      setLens("artifacts");
-    }
-  };
-
   return (
     <div
-      className="fixed inset-x-0 top-[60px] bottom-0 z-50 flex flex-col justify-between overflow-y-auto"
+      className="fixed inset-0 z-50 flex flex-col justify-between overflow-y-auto bg-[var(--bg-canvas)] text-[var(--text-primary)]"
       role="dialog"
       aria-modal="true"
-      aria-labelledby="guide-title"
-      style={{
-        background:
-          "linear-gradient(90deg, var(--bg-canvas) 0%, var(--bg-canvas) 41%, color-mix(in srgb, var(--bg-canvas) 82%, transparent) 54%, color-mix(in srgb, var(--bg-canvas) 8%, transparent) 72%, transparent 100%)",
-      }}
+      aria-labelledby="cover-title"
     >
-      {/* Swiss Archival Print Left Folio Column (Right half reveals giant crisp Circos plate) */}
-      <div className="mx-auto flex w-full max-w-[1480px] flex-1 flex-col justify-center px-6 py-8 md:px-12 lg:px-16">
-        <div className="max-w-[590px]">
-          {/* Editorial Issue Stamp */}
-          <div className="mb-4 flex items-center gap-3">
-            <span className="h-[2px] w-8 bg-[var(--accent)]" aria-hidden="true" />
-            <span className="font-mono-num text-[11px] tracking-[0.14em] text-[var(--accent-bright)] uppercase">
-              {lang === "ka"
-                ? "გამოცემა I · 1400 ძვ.წ. — 2026 ახ.წ."
-                : "EDITION I · 1400 BC — 2026 AD"}
-            </span>
-          </div>
+      {/* Quiet Exhibition Cover Top Margin (Zero navbar clutter) */}
+      <header className="mx-auto flex w-full max-w-[1400px] items-center justify-between px-7 pt-7 md:px-14 md:pt-9">
+        <span className="font-display text-[17px] font-semibold tracking-[0.04em] text-[var(--text-primary)]">
+          Logos Atlas
+        </span>
+        <button
+          type="button"
+          onClick={toggleLang}
+          className="cursor-pointer text-[13px] text-[var(--text-secondary)] underline-offset-4 hover:text-[var(--text-primary)] hover:underline"
+        >
+          {lang === "ka" ? "English" : "ქართული"}
+        </button>
+      </header>
 
-          {/* Monumental Letterpress Display Headline */}
+      {/* Main Asymmetric Art-Book Cover Spread (40%+ open paper breathing room) */}
+      <div className="mx-auto grid w-full max-w-[1400px] flex-1 grid-cols-1 items-center gap-10 px-7 py-10 md:px-14 lg:grid-cols-[1.08fr_0.92fr] lg:gap-16">
+        {/* Left: Pure Typography + ONE Singular Action */}
+        <div className="max-w-[600px]">
           <h1
-            id="guide-title"
-            className="font-display text-[46px] leading-[1.01] font-semibold tracking-[-0.03em] text-[var(--text-primary)] sm:text-[60px] lg:text-[72px]"
+            id="cover-title"
+            className="font-display text-[44px] leading-[1.08] font-medium text-[var(--text-primary)] sm:text-[58px] lg:text-[68px]"
           >
             {lang === "ka" ? (
               <>
-                3,500 წელი ერთ
+                სამი ათას ხუთასი
                 <br />
-                ცოცხალ რუკაზე.
+                წლის ცოცხალი ატლასი
               </>
             ) : (
               <>
-                3,500 Years on
+                A Living Atlas of
                 <br />
-                One Living Map.
+                3,500 Years
               </>
             )}
           </h1>
 
-          {/* Editorial Summary */}
-          <p className="font-serif-ed mt-5 max-w-[52ch] text-[17px] leading-[1.6] text-[var(--text-secondary)]">
+          <p className="mt-7 max-w-[46ch] text-[16.5px] leading-[1.7] text-[var(--text-secondary)]">
             {lang === "ka"
-              ? "წმინდა წერილი, ანტიკური ფილოსოფია, წმინდა მამები, გელათისა და ათონის აკადემიები და თანამედროვე აზროვნება — ერთ საარქივო ატლასში."
-              : "Scripture, Greek philosophy, the Church Fathers, Georgian monastic academies (Gelati, Athos, Sinai), and modern thought — bound in one archival atlas."}
+              ? "ძველი და ახალი აღთქმა, ანტიკური ფილოსოფია, წმინდა მამები და ქართული სკოლა — ერთ უწყვეტ წრიულ რუკაზე."
+              : "Scripture, Greek philosophy, the Church Fathers, and the Georgian academies — mapped on one unbroken circle."}
           </p>
 
-          {/* Sharp Architectural Action Row (Zero rounded-full pills!) */}
-          <div className="mt-7 flex flex-wrap items-center gap-3">
+          {/* ONE Primary Button + ONE Quiet Text Link */}
+          <div className="mt-10 flex flex-wrap items-center gap-7">
             <button
               type="button"
-              onClick={handleEnterAtlas}
-              className="inline-flex h-[46px] cursor-pointer items-center gap-3 whitespace-nowrap border border-[var(--border-strong)] bg-[var(--chrome-active-bg)] px-7 text-[13px] font-semibold tracking-[0.02em] text-[var(--chrome-active-ink)] transition hover:bg-[var(--accent)] hover:border-[var(--accent)] hover:text-[#FAF8F3]"
+              onClick={handleEnter}
+              className="inline-flex h-[48px] cursor-pointer items-center justify-center rounded-[4px] bg-[var(--chrome-active-bg)] px-8 text-[14px] font-medium text-[var(--chrome-active-ink)] hover:opacity-88"
             >
-              <span>{lang === "ka" ? "გახსენი ატლასი" : "Enter the Atlas"}</span>
-              <span aria-hidden="true">→</span>
+              {lang === "ka" ? "შედი ატლასში" : "Enter the Atlas"}
             </button>
 
             <button
               type="button"
               onClick={startTour}
-              className="inline-flex h-[46px] cursor-pointer items-center gap-2 whitespace-nowrap border border-[var(--border-strong)] bg-[var(--bg-surface)] px-5 text-[13px] font-medium text-[var(--text-primary)] transition hover:bg-[var(--bg-elevated)]"
+              className="cursor-pointer border-b border-[var(--border-hover)] pb-0.5 text-[14px] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
             >
-              <span>{ui.guide.ctaTour}</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => {
-                clearShortestPath();
-                setGuideOpen(false);
-                setCompassOpen(true);
-              }}
-              className="inline-flex h-[46px] cursor-pointer items-center whitespace-nowrap border-b border-[var(--border-hover)] bg-transparent px-2 text-[13px] font-medium text-[var(--text-secondary)] transition hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
-            >
-              {ui.guide.ctaCompass}
+              {lang === "ka" ? "ან გაიარე 1-წუთიანი ტური" : "or take the 1-minute tour"}
             </button>
           </div>
+        </div>
 
-          {/* Swiss Monograph Table-of-Contents Index (Hairline Rules — Zero Boxy Cards!) */}
-          <div className="mt-8 border-t border-[var(--border-strong)]">
-            {STORY_DOORS.map((door, idx) => {
-              const isActive = idx === activeDoorIdx;
-              return (
-                <button
-                  key={door.id}
-                  type="button"
-                  onMouseEnter={() => setActiveDoorIdx(idx)}
-                  onFocus={() => setActiveDoorIdx(idx)}
-                  onClick={() => handleDoorClick(door)}
-                  className={`flex w-full cursor-pointer items-baseline justify-between gap-4 border-b border-[var(--border-hairline)] py-3 text-left transition ${
-                    isActive
-                      ? "bg-[var(--bg-surface)]/80 px-2.5"
-                      : "hover:bg-[var(--bg-surface)]/50 hover:px-2.5"
-                  }`}
-                >
-                  <div className="flex items-baseline gap-3.5 min-w-0">
-                    <span
-                      className={`font-display w-6 shrink-0 text-[15px] font-semibold ${
-                        isActive ? "text-[var(--accent)]" : "text-[var(--text-muted)]"
-                      }`}
-                    >
-                      {door.num}.
-                    </span>
-                    <div className="min-w-0">
-                      <div className="text-[14px] font-semibold text-[var(--text-primary)]">
-                        {door[lang].title}
-                      </div>
-                      <div className="truncate text-[12px] text-[var(--text-secondary)]">
-                        {door[lang].sub}
-                      </div>
-                    </div>
-                  </div>
-                  <span className="font-mono-num shrink-0 text-[10px] tracking-[0.06em] text-[var(--text-muted)]">
-                    {door[lang].meta} →
-                  </span>
-                </button>
-              );
-            })}
-          </div>
+        {/* Right: Pure 2-Ink Copperplate Astrolabe Plate (Charcoal + Single Cinnabar Arc) */}
+        <div
+          onClick={handleEnter}
+          className="group mx-auto flex w-full max-w-[540px] cursor-pointer flex-col items-center"
+        >
+          <svg
+            viewBox="0 0 560 560"
+            className="h-auto w-full select-none"
+            role="img"
+            aria-label={lang === "ka" ? "ატლასის წრიული გრავიურა" : "Circular atlas engraving"}
+          >
+            {/* Outer & Inner Engraved Copperplate Rings */}
+            <circle cx={CX} cy={CY} r={R + 22} fill="none" stroke="var(--text-primary)" strokeOpacity="0.14" strokeWidth="0.75" />
+            <circle cx={CX} cy={CY} r={R + 12} fill="none" stroke="var(--text-primary)" strokeOpacity="0.22" strokeWidth="0.9" />
+            <circle cx={CX} cy={CY} r={R} fill="none" stroke="var(--text-primary)" strokeOpacity="0.34" strokeWidth="1" />
+            <circle cx={CX} cy={CY} r={104} fill="none" stroke="var(--text-primary)" strokeOpacity="0.12" strokeWidth="0.75" strokeDasharray="2 5" />
+
+            {/* 77-Book Subtle Perimeter Ticks */}
+            <g stroke="var(--text-primary)" strokeOpacity="0.28">
+              {Array.from({ length: 77 }).map((_, i) => {
+                const deg = (i / 77) * 360;
+                const major = i % 11 === 0;
+                const p1 = polarToXY(CX, CY, R + 12, deg);
+                const p2 = polarToXY(CX, CY, major ? R + 22 : R + 17, deg);
+                return (
+                  <line
+                    key={i}
+                    x1={p1.x.toFixed(1)}
+                    y1={p1.y.toFixed(1)}
+                    x2={p2.x.toFixed(1)}
+                    y2={p2.y.toFixed(1)}
+                    strokeWidth={major ? "1.1" : "0.6"}
+                  />
+                );
+              })}
+            </g>
+
+            {/* Delicate Monochrome Charcoal Chords */}
+            <g fill="none" stroke="var(--text-primary)" strokeOpacity="0.18" strokeWidth="1">
+              {ENGRAVED_CHORDS.map(([a, b], i) => (
+                <path key={i} d={chordPath(a, b)} />
+              ))}
+            </g>
+
+            {/* Singular Living Georgian Cinnabar Arc */}
+            <path
+              d={chordPath(activeArc.a, activeArc.b)}
+              fill="none"
+              stroke="var(--accent)"
+              strokeWidth="2.4"
+              className="transition-all duration-500"
+            />
+            <circle cx={pStart.x} cy={pStart.y} r="4.5" fill="var(--accent)" />
+            <circle cx={pEnd.x} cy={pEnd.y} r="4.5" fill="var(--accent)" />
+
+            {/* Quiet Engraved Center Mark */}
+            <text
+              x={CX}
+              y={CY + 5}
+              textAnchor="middle"
+              fill="var(--text-primary)"
+              fillOpacity="0.45"
+              fontFamily="var(--font-display)"
+              fontSize="16"
+              letterSpacing="2"
+            >
+              1400 BC — 2026
+            </text>
+          </svg>
+
+          {/* Single Quiet Caption Beneath the Engraving */}
+          <p className="mt-1 text-center text-[13px] text-[var(--text-muted)] transition-colors group-hover:text-[var(--text-primary)]">
+            {activeArc[lang]}
+          </p>
         </div>
       </div>
 
-      {/* Bottom Archival Colophon & Era Pigment Key */}
-      <div className="border-t border-[var(--border-strong)] bg-[var(--bg-canvas)]">
-        <div className="mx-auto flex max-w-[1480px] flex-wrap items-center justify-between gap-4 px-6 py-3 md:px-12 lg:px-16">
-          <div className="flex flex-wrap items-center gap-6 sm:gap-9">
-            {[
-              { val: "338,733", ka: "ბიბლიური პარალელი", en: "Biblical Cross-Refs" },
-              { val: "82", ka: "მოაზროვნე და ტექსტი", en: "Thinkers & Texts" },
-              { val: "77 / 66", ka: "კანონი (LXX ↔ MT)", en: "Canon (LXX ↔ MT)" },
-            ].map((stat) => (
-              <div key={stat.val} className="flex items-baseline gap-2">
-                <span className="font-mono-num text-[14px] font-semibold text-[var(--text-primary)]">
-                  {stat.val}
-                </span>
-                <span className="text-[11.5px] text-[var(--text-muted)]">{stat[lang]}</span>
-              </div>
-            ))}
-          </div>
-
-          <div className="hidden items-center gap-4 lg:flex">
-            {ERA_ORDER.map((era) => (
-              <span key={era} className="inline-flex items-center gap-1.5 text-[11px] text-[var(--text-secondary)]">
-                <span className="h-2 w-2" style={{ background: eraColors[era] }} />
-                {ui.eras[era]}
-              </span>
-            ))}
-          </div>
-        </div>
-      </div>
+      {/* Minimal Bottom Hairline Colophon (No noisy stat cards) */}
+      <footer className="mx-auto flex w-full max-w-[1400px] items-center justify-between px-7 pb-6 text-[12px] text-[var(--text-muted)] md:px-14">
+        <span>
+          {lang === "ka"
+            ? "338,733 ბიბლიური პარალელი · 82 მოაზროვნე · 77 / 66 კანონი"
+            : "338,733 biblical cross-references · 82 thinkers · 77 / 66 canon"}
+        </span>
+        <button
+          type="button"
+          onClick={handleEnter}
+          className="cursor-pointer hover:text-[var(--text-primary)]"
+        >
+          ESC
+        </button>
+      </footer>
     </div>
   );
 }
