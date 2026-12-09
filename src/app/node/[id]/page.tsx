@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { KNOWLEDGE_GRAPH, NODE_BY_ID } from "@/data/knowledge";
 import { resolveEdgeDossier } from "@/domain/edgeDossier";
 import { ERA_COLORS_LIGHT } from "@/domain/types";
+import { CiteCard } from "@/components/layout/CiteCard";
 
 interface NodePageProps {
   params: Promise<{ id: string }>;
@@ -241,6 +242,14 @@ export default async function NodeDossierPage({ params }: NodePageProps) {
             </ul>
           </section>
         )}
+
+        {/* Academic Citation Card (SEP Standard: APA 7, Chicago, BibTeX) */}
+        <CiteCard
+          nodeId={node.id}
+          titleKa={node.ka.name}
+          titleEn={node.en.name}
+          year={node.year}
+        />
       </main>
     </div>
   );

@@ -10,8 +10,10 @@ import { AlphabetsLab } from "./AlphabetsLab";
 import { PreservedInGeorgian } from "./PreservedInGeorgian";
 import { ArchaeologyAndFresco } from "./ArchaeologyAndFresco";
 import { ForgottenWorldsAndMonastery } from "./ForgottenWorldsAndMonastery";
+import { ManuscriptRoutesLab } from "./ManuscriptRoutesLab";
+import { ArchivalPlateZoom } from "./ArchivalPlateZoom";
 
-type ArtifactTab = "all" | "geomap" | "palimpsest" | "cathedral" | "liturgy" | "alphabets" | "preserved" | "archaeology" | "worlds";
+type ArtifactTab = "all" | "routes" | "platezoom" | "geomap" | "palimpsest" | "cathedral" | "liturgy" | "alphabets" | "preserved" | "archaeology" | "worlds";
 
 export function ArtifactsView() {
   const { lang } = useAtlas();
@@ -35,7 +37,9 @@ export function ArtifactsView() {
           <div className="inline-flex flex-wrap gap-1 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-1">
             {(
               [
-                ["all", lang === "ka" ? "ყველა (8)" : "All (8)"],
+                ["all", lang === "ka" ? "ყველა (10)" : "All (10)"],
+                ["routes", lang === "ka" ? "ORBIS მარშრუტები" : "ORBIS Routes"],
+                ["platezoom", lang === "ka" ? "IIIF ზუმი" : "IIIF Zoom"],
                 ["geomap", lang === "ka" ? "გეორუკა" : "Geo-Map"],
                 ["palimpsest", lang === "ka" ? "პალიმფსესტი" : "Palimpsest"],
                 ["cathedral", lang === "ka" ? "ტაძრის რენტგენი" : "Cathedral X-Ray"],
@@ -63,6 +67,8 @@ export function ArtifactsView() {
           </div>
         </div>
 
+        {(tab === "all" || tab === "routes") && <ManuscriptRoutesLab />}
+        {(tab === "all" || tab === "platezoom") && <ArchivalPlateZoom />}
         {(tab === "all" || tab === "geomap") && <GeoTimeMap />}
         {(tab === "all" || tab === "palimpsest") && <PalimpsestLab />}
         {(tab === "all" || tab === "cathedral") && <CathedralXRay />}

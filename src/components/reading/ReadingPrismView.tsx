@@ -7,6 +7,7 @@ import { normalizeOsisRef } from "@/domain/versification";
 import { useAtlas } from "@/state/AtlasContext";
 import { EusebianCanons } from "./EusebianCanons";
 import { StylometryLab } from "./StylometryLab";
+import { LexicalWordInspector } from "./LexicalWordInspector";
 
 interface CrossRefApiEntry {
   to: string;
@@ -525,6 +526,9 @@ export function ReadingPrismView() {
             ))}
           </div>
         </section>
+
+        {/* Perseus / Scaife Original Word Morphology Inspector */}
+        <LexicalWordInspector />
 
         {/* Eusebian 4th-Century Canon Tables & 4-Gospel Synoptic Matrix */}
         <EusebianCanons />

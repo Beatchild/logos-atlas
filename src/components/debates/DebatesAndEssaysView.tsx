@@ -8,8 +8,9 @@ import { ChurchRiverTree } from "./ChurchRiverTree";
 import { DesertPsychologyBridge } from "./DesertPsychologyBridge";
 import { CosmologyEvolution } from "./CosmologyEvolution";
 import { DeepDossiersIndex } from "./DeepDossiersIndex";
+import { ScrollytellingView } from "./ScrollytellingView";
 
-type SubTab = "debates" | "dossiers" | "river" | "psychology" | "cosmology" | "concepts" | "essays";
+type SubTab = "debates" | "dossiers" | "scrolly" | "river" | "psychology" | "cosmology" | "concepts" | "essays";
 
 export function DebatesAndEssaysView() {
   const { lang, eraColors, setLens, selectNode } = useAtlas();
@@ -43,6 +44,7 @@ export function DebatesAndEssaysView() {
               [
                 ["debates", lang === "ka" ? `დებატები (${KNOWLEDGE_GRAPH.debates.length})` : `Debates (${KNOWLEDGE_GRAPH.debates.length})`],
                 ["dossiers", lang === "ka" ? "კავშირების დოსიეები" : "Deep Dossiers"],
+                ["scrolly", lang === "ka" ? "Scrollytelling" : "Scrollytelling"],
                 ["river", lang === "ka" ? "2000 წლის მდინარე" : "2,000-Year River"],
                 ["psychology", lang === "ka" ? "უდაბნო ↔ ფსიქოლოგია" : "Desert ↔ Psych"],
                 ["cosmology", lang === "ka" ? "კოსმოლოგია და მეცნიერება" : "Cosmology & Science"],
@@ -69,6 +71,9 @@ export function DebatesAndEssaysView() {
 
         {/* Curated Deep Connection Dossiers Library */}
         {subTab === "dossiers" && <DeepDossiersIndex />}
+
+        {/* The Pudding-Inspired Interactive Visual Scrollytelling */}
+        {subTab === "scrolly" && <ScrollytellingView />}
 
         {/* 13 Great Historical & Contemporary Debates */}
         {subTab === "debates" && (
