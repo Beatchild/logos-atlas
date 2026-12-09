@@ -10,6 +10,15 @@ function formatYear(y: number, lang: "ka" | "en"): string {
   return lang === "ka" ? `${y} ახ.წ.` : `${y} AD`;
 }
 
+// #33 Parallel World & Georgian History Strip synchronized to yearLimit
+const PARALLEL_ERAS = [
+  { maxYear: -400, ka: { geo: "კოლხეთის სამეფო და ვანის ოქროს ეპოქა", world: "ბაბილონი · სპარსეთი · კლასიკური ათენი" }, en: { geo: "Kingdom of Colchis & Golden Vani", world: "Babylon · Persia · Classical Athens" } },
+  { maxYear: 100, ka: { geo: "იბერიის სამეფო (ფარნავაზ I · ქართული დამწერლობის საწყისები)", world: "ელინიზმი · ალექსანდრია · რომის იმპერია" }, en: { geo: "Kingdom of Iberia (King Pharnavaz I)", world: "Hellenism · Alexandria · Roman Empire" } },
+  { maxYear: 600, ka: { geo: "ქართლის გაქრისტიანება (326) · ბოლნისის სიონი (494) · ჯვარი", world: "კონსტანტინოპოლი · 7 მსოფლიო კრების დასაწყისი" }, en: { geo: "Christianization of Iberia (326) · Bolnisi Sioni (494)", world: "Constantinople · Age of Ecumenical Councils" } },
+  { maxYear: 1050, ka: { geo: "ტაო-კლარჯეთი (გრიგოლ ხანძთელი) · ათონის ივერთა მონასტერი (980)", world: "ბიზანტიის მაკედონური რენესანსი · ბაღდადის „სიბრძნის სახლი“" }, en: { geo: "Tao-Klarjeti · Mount Athos Iviron (980)", world: "Byzantine Renaissance · Baghdad House of Wisdom" } },
+  { maxYear: 1600, ka: { geo: "დავით აღმაშენებელი · გელათი (1106) · იყალთო · შოთა რუსთაველი", world: "პარიზის სორბონა · იტალიური რენესანსი · 1517 რეფორმაცია" }, en: { geo: "King David IV · Gelati (1106) · Ikalto · Rustaveli", world: "Paris Sorbonne · Italian Renaissance · 1517 Reformation" } },
+];
+
 export function GeoTimeMap() {
   const { lang, eraColors, setLens, selectNode } = useAtlas();
   const [yearLimit, setYearLimit] = useState<number>(1600);
@@ -211,6 +220,27 @@ export function GeoTimeMap() {
             />
             <span className="font-mono-num text-[10.5px] text-[var(--text-muted)]">1600 AD</span>
           </div>
+
+          {/* Parallel World & Georgian History Strip (#33) */}
+          {(() => {
+            const pEra = PARALLEL_ERAS.find((e) => yearLimit <= e.maxYear) ?? PARALLEL_ERAS[PARALLEL_ERAS.length - 1];
+            return (
+              <div className="mt-2 grid gap-2 border-t border-[var(--border-hairline)] px-3 pt-2.5 pb-1 text-[11.5px] sm:grid-cols-2">
+                <div>
+                  <span className="font-mono-num text-[9.5px] tracking-[0.08em] text-[var(--accent-bright)] uppercase">
+                    {lang === "ka" ? "პარალელურად საქართველოში:" : "MEANWHILE IN GEORGIA:"}
+                  </span>
+                  <div className="text-[var(--text-primary)]">{pEra[lang].geo}</div>
+                </div>
+                <div>
+                  <span className="font-mono-num text-[9.5px] tracking-[0.08em] text-[var(--text-muted)] uppercase">
+                    {lang === "ka" ? "პარალელურად მსოფლიოში:" : "MEANWHILE IN THE WORLD:"}
+                  </span>
+                  <div className="text-[var(--text-secondary)]">{pEra[lang].world}</div>
+                </div>
+              </div>
+            );
+          })()}
         </div>
 
         {/* Selected Hub Detail Card */}

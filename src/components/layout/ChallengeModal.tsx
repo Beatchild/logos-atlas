@@ -11,7 +11,14 @@ import {
 import { buildAnkiTsv, MICRO_COURSES } from "@/domain/ankiExport";
 import { useAtlas } from "@/state/AtlasContext";
 
-type Mode = "puzzle" | "quotes" | "courses";
+type Mode = "puzzle" | "quotes" | "courses" | "council";
+
+const SCRAMBLED_MANUSCRIPT = [
+  { order: 2, ka: "ყოველივე მის მიერ შეიქმნა და თჳნიერ მისა არცა ერთი რაჲ იქმნა.", en: "All things came into being through him, and without him not one thing came into being." },
+  { order: 0, ka: "პირველითგან იყო სიტყუაჲ, და სიტყუაჲ იგი იყო ღმრთისა თანა.", en: "In the beginning was the Word, and the Word was with God." },
+  { order: 3, ka: "და ნათელი იგი ბნელსა შინა ჩანს, და ბნელი იგი მას ვერ ეწია.", en: "The light shines in the darkness, and the darkness did not overcome it." },
+  { order: 1, ka: "ესე იყო პირველითგან ღმრთისა თანა.", en: "He was in the beginning with God." },
+];
 
 export function ChallengeModal() {
   const {
@@ -34,6 +41,8 @@ export function ChallengeModal() {
   const [quoteIdx, setQuoteIdx] = useState<number>(0);
   const [pickedChoice, setPickedChoice] = useState<string | null>(null);
   const [ankiSaved, setAnkiSaved] = useState<boolean>(false);
+  const [councilVote, setCouncilVote] = useState<"athanasius" | "arius" | null>(null);
+  const [restoredOrder, setRestoredOrder] = useState<number[]>([]);
 
   const handleExportAnki = () => {
     const tsv = buildAnkiTsv(lang);
@@ -134,6 +143,18 @@ export function ChallengeModal() {
               ].join(" ")}
             >
               {lang === "ka" ? "7-დღიანი კურსები & Anki" : "7-Day Courses & Anki"}
+            </button>
+            <button
+              type="button"
+              onClick={() => setMode("council")}
+              className={[
+                "rounded-full px-3 py-1 text-[12px] font-medium transition",
+                mode === "council"
+                  ? "bg-[var(--chrome-active-bg)] text-[var(--chrome-active-ink)]"
+                  : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]",
+              ].join(" ")}
+            >
+              {lang === "ka" ? "კრება & რესტავრაცია" : "Council & Scribe"}
             </button>
           </div>
           <button
@@ -391,7 +412,7 @@ export function ChallengeModal() {
                 </div>
               )}
             </div>
-          ) : (
+          ) : mode === "courses" ? (
             /* 7-Day Micro-Courses & Anki Spaced Repetition Export (#84 & #87) */
             <div className="space-y-5">
               <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--accent-border)] bg-[var(--accent-soft)] p-4">
@@ -452,6 +473,130 @@ export function ChallengeModal() {
                   </div>
                 </div>
               ))}
+            </div>
+          ) : (
+            /* #89 Historical Council Simulation + #83 Manuscript Restorer */
+            <div className="space-y-5">
+              {/* Council of Nicaea 325 Simulation */}
+              <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-4">
+                <div className="font-mono-num text-[10px] tracking-[0.08em] text-[var(--accent-bright)] uppercase">
+                  {lang === "ka" ? "ნიკეის კრების სიმულაცია · 325 წელი" : "COUNCIL OF NICAEA SIMULATION · 325 AD"}
+                </div>
+                <h3 className="font-display mt-1 text-[20px] font-semibold text-[var(--text-primary)]">
+                  {lang === "ka"
+                    ? "რომელ ფილოსოფიურ პოზიციას მისცემდი ხმას?"
+                    : "Which Philosophical Position Would You Vote For?"}
+                </h3>
+                <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
+                  <button
+                    type="button"
+                    onClick={() => setCouncilVote("athanasius")}
+                    className={[
+                      "rounded-lg border p-3 text-left text-[12.5px] transition",
+                      councilVote === "athanasius"
+                        ? "border-[var(--accent-border)] bg-[var(--accent-soft)]"
+                        : "border-[var(--border-hairline)] bg-[var(--bg-surface)] hover:border-[var(--border-hover)]",
+                    ].join(" ")}
+                  >
+                    <div className="font-semibold text-[var(--text-primary)]">
+                      {lang === "ka" ? "ათანასე — Homoousios (ერთარსი)" : "Athanasius — Homoousios"}
+                    </div>
+                    <p className="mt-1 text-[11.5px] text-[var(--text-secondary)]">
+                      {lang === "ka"
+                        ? "მხოლოდ ნამდვილ ღმერთს შეუძლია ადამიანის განღმრთობა და მატერიის განკურნება."
+                        : "Only true God—not an intermediary creature—can heal humanity and unite creation to eternity."}
+                    </p>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setCouncilVote("arius")}
+                    className={[
+                      "rounded-lg border p-3 text-left text-[12.5px] transition",
+                      councilVote === "arius"
+                        ? "border-[var(--danger)] bg-[var(--danger-soft)]"
+                        : "border-[var(--border-hairline)] bg-[var(--bg-surface)] hover:border-[var(--border-hover)]",
+                    ].join(" ")}
+                  >
+                    <div className="font-semibold text-[var(--text-primary)]">
+                      {lang === "ka" ? "არიოზი — ლოგოსი როგორც პირველი ქმნილება" : "Arius — Logos as First Creature"}
+                    </div>
+                    <p className="mt-1 text-[11.5px] text-[var(--text-secondary)]">
+                      {lang === "ka"
+                        ? "აბსოლუტური მონოთეიზმის დასაცავად ძე უნდა იყოს უმაღლესი ქმნილი შუამავალი."
+                        : "To protect strict philosophical monotheism, the Son must be the highest created mediator."}
+                    </p>
+                  </button>
+                </div>
+                {councilVote && (
+                  <p className="mt-3 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3 text-[12px] text-[var(--text-primary)]">
+                    {councilVote === "athanasius"
+                      ? lang === "ka"
+                        ? "ისტორიული შედეგი: ნიკეამ (325) აირჩია ეს გზა — სწორედ ამან დაბადა კაპადოკიელთა „პიროვნების“ ცნება, იოანე დამასკელის ხატის თეოლოგია და მაქსიმეს კოსმოსური ლიტურგია."
+                        : "Historical outcome: Nicaea affirmed this path—giving birth to Cappadocian personhood, the theology of icons, and Maximus's Cosmic Liturgy."
+                      : lang === "ka"
+                        ? "ალტერნატიული შედეგი: არიოზის გამარჯვების შემთხვევაში ქრისტიანობა მიუახლოვდებოდა ნეოპლატონურ იერარქიას, სადაც მატერიასა და მარადიულ ღმერთს შორის უფსკრული გადაულახავი დარჩებოდა."
+                        : "Counterfactual outcome: Had Arius prevailed, Christianity would have resembled a Neoplatonic hierarchy leaving an unbridgeable gulf between matter and God."}
+                  </p>
+                )}
+              </div>
+
+              {/* #83 Manuscript Restorer Mini-Game */}
+              <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-4">
+                <div className="flex items-center justify-between">
+                  <span className="font-mono-num text-[10px] tracking-[0.08em] text-[var(--era-antiquity)] uppercase">
+                    {lang === "ka" ? "ხელნაწერის რესტავრატორი · იოანე 1:1–5" : "MANUSCRIPT RESTORER · JOHN 1:1–5"}
+                  </span>
+                  {restoredOrder.length > 0 && (
+                    <button
+                      type="button"
+                      onClick={() => setRestoredOrder([])}
+                      className="font-mono-num text-[10.5px] text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                    >
+                      {lang === "ka" ? "თავიდან" : "Reset"}
+                    </button>
+                  )}
+                </div>
+                <p className="mt-1 text-[12px] text-[var(--text-secondary)]">
+                  {lang === "ka"
+                    ? "დაალაგე არეული პერგამენტის 4 ფრაგმენტი სწორი თანმიმდევრობით:"
+                    : "Click the 4 scrambled parchment lines in their original canonical order:"}
+                </p>
+                <div className="mt-3 space-y-1.5">
+                  {SCRAMBLED_MANUSCRIPT.map((frag) => {
+                    const pickedPos = restoredOrder.indexOf(frag.order);
+                    return (
+                      <button
+                        key={frag.order}
+                        type="button"
+                        disabled={pickedPos !== -1}
+                        onClick={() => setRestoredOrder((prev) => [...prev, frag.order])}
+                        className={[
+                          "flex w-full items-center gap-2.5 rounded-lg border px-3 py-2 text-left font-serif-ed text-[13px] transition",
+                          pickedPos !== -1
+                            ? "border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--text-primary)]"
+                            : "border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--border-hover)]",
+                        ].join(" ")}
+                      >
+                        <span className="font-mono-num w-5 shrink-0 text-[11px] text-[var(--accent-bright)]">
+                          {pickedPos !== -1 ? `#${pickedPos + 1}` : "—"}
+                        </span>
+                        <span>{frag[lang]}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+                {restoredOrder.length === 4 && (
+                  <div className="mt-2.5 font-mono-num text-[11.5px] text-[var(--accent-bright)]">
+                    {restoredOrder.every((v, i) => v === i)
+                      ? lang === "ka"
+                        ? "ხელნაწერი იდეალურად აღდგენილია!"
+                        : "Manuscript restored perfectly!"
+                      : lang === "ka"
+                        ? "რიგი ოდნავ არეულია — სცადე თავიდან."
+                        : "Order slightly off—click Reset and try again."}
+                  </div>
+                )}
+              </div>
             </div>
           )}
         </div>

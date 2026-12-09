@@ -41,6 +41,24 @@ const QUICK_VERSES = [
   "REV.21.1",
 ];
 
+// #28 Centuries of Commentators Strip
+const CENTURIES_COMMENTATORS: Record<
+  string,
+  Array<{ authorKa: string; authorEn: string; century: string; ka: string; en: string }>
+> = {
+  john: [
+    { authorKa: "წმ. იოანე ოქროპირი", authorEn: "St. John Chrysostom", century: "IV ს.", ka: "„პირველითგან“ ანგრევს დროის საზღვარს — სიტყვა არასდროს ყოფილა ქმნილება.", en: "'In the beginning' shatters every temporal boundary—the Word was never a creature." },
+    { authorKa: "წმ. ავგუსტინე", authorEn: "St. Augustine", century: "V ს.", ka: "„პლატონიკოსებთან ვნახე, რომ პირველად იყო სიტყვა, მაგრამ არსად ეწერა — სიტყვა ხორციელ იქმნა.“", en: "'In the Platonists I read that the Word was in the beginning, but never that the Word became flesh.'" },
+    { authorKa: "მაქსიმე აღმსარებელი", authorEn: "Maximus the Confessor", century: "VII ს.", ka: "ყოველი ქმნილების შიდა აზრი (ლოგოსი) ამ ერთ მარადიულ ლოგოსში იყრის თავს.", en: "Every creature's inner meaning (logos) converges into this one eternal Logos." },
+    { authorKa: "იოანე პეტრიწი", authorEn: "Ioane Petritsi", century: "XII ს.", ka: "გელათის სკოლაში იოანეს ლოგოსი პროკლეს „პირველი ერთის“ ქრისტიანული გასაღებია.", en: "At Gelati Academy, John's Logos becomes the Christian key interpreting Proclus's One." },
+  ],
+  default: [
+    { authorKa: "წმ. გრიგოლ ნოსელი", authorEn: "St. Gregory of Nyssa", century: "IV ს.", ka: "წმინდა წერილი არ არის გაყინული წესი — იგი ადამიანის უსასრულო სულიერი ზრდის (ეპექტასისის) რუკაა.", en: "Scripture is no static rulebook—it maps humanity's endless growth (epektasis) into mystery." },
+    { authorKa: "გიორგი მთაწმინდელი", authorEn: "Giorgi Mtatsmindeli", century: "XI ს.", ka: "ბერძნული დედნის სიზუსტე და ქართული ენის სიღრმე ერთმანეთს აცოცხლებს.", en: "Philological fidelity to the Greek original awakens the full depth of classical Georgian." },
+    { authorKa: "ბლეზ პასკალი", authorEn: "Blaise Pascal", century: "XVII ს.", ka: "წმინდა წერილში საკმარისი სინათლეა მათთვის, ვისაც დანახვა სურს, და საკმარისი ჩრდილი — გულგრილთათვის.", en: "Scripture holds enough light for those who wish to see, and enough shadow for those who do not." },
+  ],
+};
+
 function renderMarkedText(
   text: string,
   onSelectNote: (key: string) => void
@@ -477,6 +495,33 @@ export function ReadingPrismView() {
                   : "No cross-references found for this verse — try another chapter or verse."}
               </span>
             )}
+          </div>
+        </section>
+
+        {/* Centuries of Commentators Strip (#28) */}
+        <section className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5">
+          <div className="mb-3 font-mono-num text-[10.5px] tracking-[0.08em] text-[var(--accent-bright)] uppercase">
+            {lang === "ka"
+              ? "საუკუნეების კომენტატორების ზოლი (IV–XVII სს.)"
+              : "COMMENTATORS ACROSS THE CENTURIES (4TH–17TH C.)"}
+          </div>
+          <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-4">
+            {(CENTURIES_COMMENTATORS[passage.id] ?? CENTURIES_COMMENTATORS.default).map((c, idx) => (
+              <div
+                key={idx}
+                className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-3.5"
+              >
+                <div className="flex items-center justify-between gap-2 font-mono-num text-[10px]">
+                  <span className="font-semibold text-[var(--text-primary)]">
+                    {lang === "ka" ? c.authorKa : c.authorEn}
+                  </span>
+                  <span className="text-[var(--accent-bright)]">{c.century}</span>
+                </div>
+                <p className="mt-1.5 text-[12px] leading-relaxed text-[var(--text-secondary)]">
+                  {c[lang]}
+                </p>
+              </div>
+            ))}
           </div>
         </section>
 
