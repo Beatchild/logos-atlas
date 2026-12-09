@@ -173,6 +173,15 @@ export function AtlasProvider({ children }: { children: React.ReactNode }) {
     }
 
     const applyUrlFromLocation = () => {
+      const sp = new URLSearchParams(window.location.search);
+      const modeParam = sp.get("mode");
+      if (modeParam === "simple") {
+        setSimpleModeState(true);
+        setGuideOpenState(false);
+      } else if (modeParam === "full") {
+        setSimpleModeState(false);
+        setGuideOpenState(false);
+      }
       const urlState = parseAtlasUrlParams(window.location.search);
       if (urlState.lang) setLang(urlState.lang);
       if (urlState.theme) setTheme(urlState.theme);

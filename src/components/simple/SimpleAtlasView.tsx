@@ -318,6 +318,66 @@ const SIMPLE_STORIES: SimpleStory[] = [
       funFact: "300 years before Turing, a 19-year-old named Blaise Pascal built one of the world's very first mechanical calculators!",
     },
   },
+  {
+    id: "ps-110",
+    era: "ot",
+    year: "1000 ძვ.წ.",
+    friends: ["gen-1", "bach"],
+    ka: {
+      name: "მეფე დავითი და ფსალმუნები — უძველესი სიმღერები",
+      role: "პოეტი, მუსიკოსი და მეფე",
+      simple: "ფსალმუნები 150 უძველესი ლექსი და სიმღერაა, სადაც ადამიანი არაფერს მალავს — აქ არის სიხარულიც, შიშიც, მადლიერებაც და იმედიც.",
+      whyToday: "გვასწავლის, რომ მუსიკა და პოეზია ჩვენი გრძნობების გამოხატვის საუკეთესო ენაა.",
+      funFact: "ძველ საქართველოში ბავშვები წერა-კითხვას სწორედ ფსალმუნების წიგნით სწავლობდნენ!",
+    },
+    en: {
+      name: "King David & the Psalms — Ancient Songs",
+      role: "Poet, Musician & King",
+      simple: "The Psalms are 150 ancient poems and songs expressing every human feeling — joy, wonder, fear, and hope.",
+      whyToday: "Reminds us that music and poetry are humanity's timeless language of the heart.",
+      funFact: "In medieval Georgia, children learned to read and write using the Book of Psalms as their first textbook!",
+    },
+  },
+  {
+    id: "grigol-khandzteli",
+    era: "patristic",
+    year: "759–861",
+    friends: ["st-nino", "petritsi"],
+    ka: {
+      name: "გრიგოლ ხანძთელი — უდაბნოში აშენებული სკოლები",
+      role: "ტაო-კლარჯეთის სამონასტრო სკოლების დამფუძნებელი",
+      simple: "გრიგოლ ხანძთელმა კლდეებსა და უღრან ტყეებში ააშენა სკოლები და წიგნის სახელოსნოები (სკრიპტორიუმები), სადაც ბერები ულამაზეს ქართულ წიგნებს წერდნენ და ხატავდნენ.",
+      whyToday: "მისმა მოწაფემ დაწერა უკვდავი ფრაზა: საქართველო იქ არის, სადაც ქართული ენა, წიგნი და კულტურა ცოცხლობს.",
+      funFact: "ხანძთისა და შატბერდის სკოლებში გადაწერილი წიგნები 1,100 წლის შემდეგაც შენახულია!",
+    },
+    en: {
+      name: "Grigol of Khandzta — Schools Built in the Wilderness",
+      role: "Founder of Tao-Klarjeti Scriptoria",
+      simple: "Grigol built monasteries, schools, and book workshops deep in rugged canyons where monks copied and illustrated treasured Georgian manuscripts.",
+      whyToday: "Inspired the famous idea that a nation lives wherever its language, books, and culture thrive.",
+      funFact: "Books copied in his workshops are still preserved more than 1,100 years later!",
+    },
+  },
+  {
+    id: "kepler",
+    era: "modern",
+    year: "1571–1630",
+    friends: ["gen-1", "bach", "mendel"],
+    ka: {
+      name: "იოჰანეს კეპლერი — პლანეტების მუსიკა",
+      role: "ასტრონომი და მათემატიკოსი",
+      simple: "კეპლერმა აღმოაჩინა, რომ პლანეტები მზის გარშემო ზუსტი ელიფსებით მოძრაობენ და ამ კანონებს „სამყაროს ჰარმონია“ უწოდა.",
+      whyToday: "კეპლერის ფორმულებით დღესაც ითვლიან კოსმოსური რაკეტებისა და სატელიტების ფრენას!",
+      funFact: "კეპლერს სჯეროდა, რომ ყოველ პლანეტას თავისი მუსიკალური ნოტი აქვს და მზის სისტემა ერთ დიდ ორკესტრს ჰგავს!",
+    },
+    en: {
+      name: "Johannes Kepler — The Music of the Planets",
+      role: "Astronomer & Mathematician",
+      simple: "Kepler discovered that planets orbit the Sun in precise ellipses and called his discovery 'The Harmony of the World'.",
+      whyToday: "Space engineers still use Kepler's exact equations to launch rockets and satellites!",
+      funFact: "Kepler wrote musical notes for every planet, imagining the solar system as a cosmic orchestra!",
+    },
+  },
 ];
 
 const KIDS_QUIZ = [
@@ -387,7 +447,36 @@ export function SimpleAtlasView() {
   const { lang, eraColors, setSimpleMode, setLens, selectNode } = useAtlas();
   const [selectedEra, setSelectedEra] = useState<EraId | "all">("all");
   const [activeStoryId, setActiveStoryId] = useState<string>("gen-1");
+  const [readIds, setReadIds] = useState<string[]>(["gen-1"]);
+  const [speaking, setSpeaking] = useState<boolean>(false);
   const [quizAnswers, setQuizAnswers] = useState<Record<string, number>>({});
+
+  const pickStory = (id: string) => {
+    setActiveStoryId(id);
+    setReadIds((prev) => (prev.includes(id) ? prev : [...prev, id]));
+    if (typeof window !== "undefined" && "speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+      setSpeaking(false);
+    }
+  };
+
+  const toggleSpeak = (story: SimpleStory) => {
+    if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
+    if (speaking) {
+      window.speechSynthesis.cancel();
+      setSpeaking(false);
+      return;
+    }
+    const text = `${story[lang].name}. ${story[lang].simple} ${story[lang].whyToday} ${story[lang].funFact}`;
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = lang === "ka" ? "ka-GE" : "en-US";
+    utter.rate = 0.96;
+    utter.onend = () => setSpeaking(false);
+    utter.onerror = () => setSpeaking(false);
+    window.speechSynthesis.cancel();
+    setSpeaking(true);
+    window.speechSynthesis.speak(utter);
+  };
 
   const filteredStories =
     selectedEra === "all"
@@ -428,13 +517,28 @@ export function SimpleAtlasView() {
             </p>
           </div>
 
-          <button
-            type="button"
-            onClick={() => setSimpleMode(false)}
-            className="inline-flex h-[40px] shrink-0 cursor-pointer items-center justify-center rounded-[6px] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 text-[13px] font-medium text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]"
-          >
-            {lang === "ka" ? "გადართე სრულ 90-კვანძიან ატლასზე →" : "Switch to Full 90-Node Atlas →"}
-          </button>
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="font-mono-num rounded-[6px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-2 text-[12px] text-[var(--text-secondary)]">
+              {lang === "ka" ? "წაკითხული:" : "Read:"} {readIds.length}/{SIMPLE_STORIES.length}
+            </span>
+            {readIds.length >= 3 && (
+              <span className="font-mono-num rounded-[6px] border border-[var(--accent-border)] bg-[var(--accent-soft)] px-2.5 py-2 text-[11.5px] font-medium text-[var(--accent-bright)]">
+                ★ {lang === "ka" ? "მკვლევარი" : "Explorer"}
+              </span>
+            )}
+            {correctCount === KIDS_QUIZ.length && (
+              <span className="font-mono-num rounded-[6px] border border-[#166960] bg-[#166960]/12 px-2.5 py-2 text-[11.5px] font-medium text-[#166960]">
+                ★ {lang === "ka" ? "ვიქტორინის ჩემპიონი" : "Quiz Champion"}
+              </span>
+            )}
+            <button
+              type="button"
+              onClick={() => setSimpleMode(false)}
+              className="inline-flex h-[40px] shrink-0 cursor-pointer items-center justify-center rounded-[6px] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 text-[13px] font-medium text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]"
+            >
+              {lang === "ka" ? "სრული 90-კვანძიანი ატლასი →" : "Full 90-Node Atlas →"}
+            </button>
+          </div>
         </section>
 
         {/* Step 1: 5 Big Clear Era Doors */}
@@ -498,7 +602,7 @@ export function SimpleAtlasView() {
                   <button
                     key={st.id}
                     type="button"
-                    onClick={() => setActiveStoryId(st.id)}
+                    onClick={() => pickStory(st.id)}
                     className={[
                       "flex w-full cursor-pointer items-start gap-3 rounded-[8px] border p-3.5 text-left transition",
                       active
@@ -530,14 +634,33 @@ export function SimpleAtlasView() {
               key={activeStory.id}
               className="anim-drawer-reveal rounded-[10px] border border-[var(--border-strong)] bg-[var(--bg-surface)] p-6 shadow-[0_12px_32px_rgba(20,19,17,0.07)]"
             >
-              <div className="flex items-center gap-2 font-mono-num text-[11px] text-[var(--text-muted)]">
-                <span
-                  className="is-dot h-2.5 w-2.5"
-                  style={{ background: eraColors[activeStory.era] }}
-                />
-                <span>{activeStory.year}</span>
-                <span>·</span>
-                <span>{activeStory[lang].role}</span>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2 font-mono-num text-[11px] text-[var(--text-muted)]">
+                  <span
+                    className="is-dot h-2.5 w-2.5"
+                    style={{ background: eraColors[activeStory.era] }}
+                  />
+                  <span>{activeStory.year}</span>
+                  <span>·</span>
+                  <span>{activeStory[lang].role}</span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => toggleSpeak(activeStory)}
+                  className={`cursor-pointer rounded-[6px] border px-3 py-1 font-mono-num text-[11.5px] font-medium transition ${
+                    speaking
+                      ? "border-[var(--accent)] bg-[var(--accent)] text-[var(--chrome-active-ink)]"
+                      : "border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--text-primary)] hover:border-[var(--accent-border)]"
+                  }`}
+                >
+                  {speaking
+                    ? lang === "ka"
+                      ? "■ გაჩერება"
+                      : "■ Stop"
+                    : lang === "ka"
+                      ? "▶ წამიკითხე ხმამაღლა"
+                      : "▶ Read Aloud"}
+                </button>
               </div>
 
               <h3 className="font-display mt-2 text-[28px] leading-tight font-semibold text-[var(--text-primary)]">
@@ -585,7 +708,7 @@ export function SimpleAtlasView() {
                         <button
                           key={fid}
                           type="button"
-                          onClick={() => setActiveStoryId(fid)}
+                          onClick={() => pickStory(fid)}
                           className="inline-flex cursor-pointer items-center gap-1.5 rounded-[6px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3 py-1.5 text-[13px] font-medium text-[var(--text-primary)] hover:border-[var(--accent)] hover:text-[var(--accent-bright)]"
                         >
                           <span
