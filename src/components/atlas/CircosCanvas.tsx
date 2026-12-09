@@ -366,28 +366,28 @@ export function CircosCanvas({ svgRef }: CircosCanvasProps) {
       {...handlers}
       className="relative flex h-full w-full items-center justify-center overflow-hidden select-none"
     >
-      {/* Floating Zoom & Reset Control */}
+      {/* Architectural Zoom & Reset Control */}
       {!guideOpen && (
       <div
         onPointerDown={(e) => e.stopPropagation()}
-        className="absolute top-16 right-4 z-20 flex items-center gap-1 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-glass)] px-1.5 py-1 backdrop-blur-md"
+        className="absolute top-3 right-4 z-20 flex items-center border border-[var(--border-hairline)] bg-[var(--bg-surface)]"
       >
         <button
           type="button"
           onClick={zoomOut}
           aria-label="Zoom out"
-          className="flex h-6 w-6 items-center justify-center rounded-full text-[13px] text-[var(--text-secondary)] hover:bg-[var(--chrome-pill-hover)] hover:text-[var(--text-primary)]"
+          className="flex h-7 w-7 items-center justify-center border-r border-[var(--border-hairline)] text-[13px] text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)]"
         >
           −
         </button>
-        <span className="font-mono-num min-w-[38px] text-center text-[10.5px] text-[var(--text-muted)]">
+        <span className="font-mono-num min-w-[42px] text-center text-[10.5px] text-[var(--text-muted)]">
           {Math.round(view.scale * 100)}%
         </span>
         <button
           type="button"
           onClick={zoomIn}
           aria-label="Zoom in"
-          className="flex h-6 w-6 items-center justify-center rounded-full text-[13px] text-[var(--text-secondary)] hover:bg-[var(--chrome-pill-hover)] hover:text-[var(--text-primary)]"
+          className="flex h-7 w-7 items-center justify-center border-l border-[var(--border-hairline)] text-[13px] text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)]"
         >
           +
         </button>
@@ -395,7 +395,7 @@ export function CircosCanvas({ svgRef }: CircosCanvasProps) {
           <button
             type="button"
             onClick={resetView}
-            className="ml-0.5 rounded-full border border-[var(--border-hairline)] px-2 py-0.5 font-mono-num text-[10px] text-[var(--accent-bright)] hover:border-[var(--accent-border)]"
+            className="border-l border-[var(--border-hairline)] px-2 py-1 font-mono-num text-[10px] text-[var(--accent-bright)] hover:bg-[var(--bg-elevated)]"
           >
             {lang === "ka" ? "განულება" : "Reset"}
           </button>
@@ -421,7 +421,7 @@ export function CircosCanvas({ svgRef }: CircosCanvasProps) {
         role="img"
         aria-label={lang === "ka" ? "Logos Atlas Circos რუკა" : "Logos Atlas Circos Map"}
       >
-        {/* Architectural concentric guide rings */}
+        {/* Copperplate Engraving Concentric Rings & Compass Axes */}
         <circle
           cx={CX}
           cy={CY}
@@ -436,7 +436,15 @@ export function CircosCanvas({ svgRef }: CircosCanvasProps) {
           r={R_ERA}
           fill="none"
           stroke="var(--ring-guide)"
-          strokeWidth="0.75"
+          strokeWidth="0.9"
+        />
+        <circle
+          cx={CX}
+          cy={CY}
+          r={R_TICK_OUT + 4}
+          fill="none"
+          stroke="var(--ring-guide)"
+          strokeWidth="0.6"
         />
         <circle
           cx={CX}
@@ -444,9 +452,16 @@ export function CircosCanvas({ svgRef }: CircosCanvasProps) {
           r={118}
           fill="none"
           stroke="var(--ring-guide)"
-          strokeWidth="0.75"
+          strokeWidth="0.8"
           strokeDasharray="2 5"
         />
+        {/* Subtle cardinal celestial plate hairlines */}
+        <g stroke="var(--ring-guide)" strokeWidth="0.65" opacity="0.65">
+          <line x1={CX} y1={CY - R_TICK_OUT - 12} x2={CX} y2={CY - R_NODE + 12} />
+          <line x1={CX} y1={CY + R_NODE - 12} x2={CX} y2={CY + R_TICK_OUT + 12} />
+          <line x1={CX - R_TICK_OUT - 12} y1={CY} x2={CX - R_NODE + 12} y2={CY} />
+          <line x1={CX + R_NODE - 12} y1={CY} x2={CX + R_TICK_OUT + 12} y2={CY} />
+        </g>
 
         {/* 77/66-Book Micro-Tick Dial */}
         <g aria-hidden="true">

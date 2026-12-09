@@ -263,10 +263,10 @@ export function BibleBooksCircos({ svgRef }: BibleBooksCircosProps) {
       {...handlers}
       className="relative flex h-full w-full items-center justify-center overflow-hidden select-none"
     >
-      {/* Top-Left Cross-Testament Filter Pill */}
+      {/* Top-Left Cross-Testament Filter */}
       <div
         onPointerDown={(e) => e.stopPropagation()}
-        className="absolute top-16 left-4 z-20 flex items-center gap-1.5 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-glass)] p-1 backdrop-blur-md"
+        className="absolute top-3 left-4 z-20 flex items-center border border-[var(--border-hairline)] bg-[var(--bg-surface)]"
       >
         <button
           type="button"
@@ -297,7 +297,7 @@ export function BibleBooksCircos({ svgRef }: BibleBooksCircosProps) {
       {/* Top-Right Zoom & Reset Control */}
       <div
         onPointerDown={(e) => e.stopPropagation()}
-        className="absolute top-16 right-4 z-20 flex items-center gap-1 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-glass)] px-1.5 py-1 backdrop-blur-md"
+        className="absolute top-3 right-4 z-20 flex items-center border border-[var(--border-hairline)] bg-[var(--bg-surface)]"
       >
         <button
           type="button"

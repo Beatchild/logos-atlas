@@ -8,7 +8,7 @@ export default function manifest(): MetadataRoute.Manifest {
       "Bilingual (KA + EN) interactive visual atlas of Scripture, Greek Antiquity, Church Fathers, Georgian Gelati Academy, and Philosophy.",
     start_url: "/",
     display: "standalone",
-    background_color: "#08090C",
-    theme_color: "#08090C",
+    background_color: "#F4F1EA",
+    theme_color: "#F4F1EA",
   };
 }

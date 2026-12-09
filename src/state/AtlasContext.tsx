@@ -93,7 +93,7 @@ const AtlasContext = createContext<AtlasContextValue | null>(null);
 
 export function AtlasProvider({ children }: { children: React.ReactNode }) {
   const [lang, setLang] = useState<Locale>("ka");
-  const [theme, setTheme] = useState<ThemeMode>("dark");
+  const [theme, setTheme] = useState<ThemeMode>("light");
   const [canon, setCanon] = useState<CanonMode>(77);
   const [lens, setLens] = useState<LensId>("atlas");
   const [engine, setEngine] = useState<EngineMode>("circos");

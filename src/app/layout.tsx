@@ -9,19 +9,19 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Logos Atlas — 3,500 Years on One Living Map",
     description:
-      "Explore 340,000+ scriptural cross-references, Church Fathers, philosophers, debates, sacred acoustics, and Georgian cultural heritage.",
+      "Explore 338,733 real scriptural cross-references, Church Fathers, philosophers, debates, sacred acoustics, and Georgian cultural heritage.",
     type: "website",
   },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ka" data-theme="dark" suppressHydrationWarning>
+    <html lang="ka" data-theme="light" suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,wght@0,400;0,500;1,400;1,500&family=Noto+Sans+Georgian:wght@400;500;600;700&family=Noto+Serif+Georgian:wght@400;500;600&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&family=Noto+Sans+Georgian:wght@400;500;600;700&family=Noto+Serif+Georgian:wght@400;500;600;700&display=swap"
           rel="stylesheet"
         />
       </head>

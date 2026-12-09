@@ -3,16 +3,17 @@ import fs from "fs";
 import path from "path";
 
 describe("Design token foundation", () => {
-  it("defines all 5 preserved era pigments and Obsidian/Vellum surfaces in globals.css", () => {
+  it("defines Swiss Archival Print Cotton Paper, Museum Basalt, and all 5 mineral pigments in globals.css", () => {
     const cssPath = path.resolve(process.cwd(), "src/app/globals.css");
     expect(fs.existsSync(cssPath)).toBe(true);
     const css = fs.readFileSync(cssPath, "utf8");
-    expect(css).toContain("--bg-canvas: #08090C");
-    expect(css).toContain("--bg-canvas: #F7F4EE");
-    expect(css).toContain("--era-ot: #E8BE67");
-    expect(css).toContain("--era-antiquity: #52CFC2");
-    expect(css).toContain("--era-nt: #EB6F5B");
-    expect(css).toContain("--era-patristic: #6BAEF0");
-    expect(css).toContain("--era-modern: #DF977A");
+    expect(css).toContain("--bg-canvas: #F4F1EA");
+    expect(css).toContain("--bg-canvas: #121110");
+    expect(css).toContain("--accent: #B83B28");
+    expect(css).toContain("--era-ot: #9B6B14");
+    expect(css).toContain("--era-antiquity: #166960");
+    expect(css).toContain("--era-nt: #B83B28");
+    expect(css).toContain("--era-patristic: #1E4E8C");
+    expect(css).toContain("--era-modern: #8F4830");
   });
 });
