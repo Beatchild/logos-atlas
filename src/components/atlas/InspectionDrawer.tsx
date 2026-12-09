@@ -36,6 +36,19 @@ export function InspectionDrawer() {
   const t = UI_STRINGS[lang];
   const [depth, setDepth] = useState<DepthTab>("essence");
   const [dualLens, setDualLens] = useState<DualLensTab>("tradition");
+  const [copiedMode, setCopiedMode] = useState<"link" | "embed" | null>(null);
+
+  const handleCopyShare = (kind: "link" | "embed") => {
+    if (!node || typeof window === "undefined") return;
+    const origin = window.location.origin;
+    const text =
+      kind === "link"
+        ? `${origin}/?node=${encodeURIComponent(node.id)}&lang=${lang}&canon=${canon}`
+        : `<iframe src="${origin}/embed?node=${encodeURIComponent(node.id)}&lang=${lang}" width="100%" height="580" style="border:1px solid rgba(255,255,255,0.12);border-radius:12px;" loading="lazy"></iframe>`;
+    void navigator.clipboard?.writeText(text);
+    setCopiedMode(kind);
+    setTimeout(() => setCopiedMode(null), 1800);
+  };
 
   const node = selectedNodeId ? NODE_BY_ID[selectedNodeId] ?? null : null;
   const link = selectedLinkId ? visibleEdges.find((e) => e.id === selectedLinkId) ?? null : null;
@@ -345,28 +358,59 @@ export function InspectionDrawer() {
           )}
 
           {/* Action Footer */}
-          <div className="mt-auto flex shrink-0 flex-wrap gap-2 border-t border-[var(--border-hairline)] pt-3">
-            {node.readingAnchor && (
+          <div className="mt-auto flex shrink-0 flex-col gap-2 border-t border-[var(--border-hairline)] pt-3">
+            <div className="flex flex-wrap gap-2">
+              {node.readingAnchor && (
+                <button
+                  type="button"
+                  onClick={() => openReadingPassage(node.readingAnchor!)}
+                  className="flex-1 rounded-lg bg-[var(--chrome-active-bg)] px-3 py-2 text-[12px] font-medium text-[var(--chrome-active-ink)] transition hover:opacity-90"
+                >
+                  {t.drawer.openReading}
+                </button>
+              )}
               <button
                 type="button"
-                onClick={() => openReadingPassage(node.readingAnchor!)}
-                className="flex-1 rounded-lg bg-[var(--chrome-active-bg)] px-3 py-2 text-[12px] font-medium text-[var(--chrome-active-ink)] transition hover:opacity-90"
+                onClick={() => toggleKnockout(node.id)}
+                className={[
+                  "flex-1 rounded-lg border px-3 py-2 text-[12px] font-medium transition",
+                  isKnocked
+                    ? "border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent-bright)]"
+                    : "border-[var(--border-hairline)] bg-transparent text-[var(--text-secondary)] hover:border-[var(--danger)] hover:text-[var(--danger)]",
+                ].join(" ")}
               >
-                {t.drawer.openReading}
+                {isKnocked ? t.drawer.restoreThis : t.drawer.knockoutThis}
               </button>
-            )}
-            <button
-              type="button"
-              onClick={() => toggleKnockout(node.id)}
-              className={[
-                "flex-1 rounded-lg border px-3 py-2 text-[12px] font-medium transition",
-                isKnocked
-                  ? "border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent-bright)]"
-                  : "border-[var(--border-hairline)] bg-transparent text-[var(--text-secondary)] hover:border-[var(--danger)] hover:text-[var(--danger)]",
-              ].join(" ")}
-            >
-              {isKnocked ? t.drawer.restoreThis : t.drawer.knockoutThis}
-            </button>
+            </div>
+
+            <div className="flex gap-2">
+              <button
+                type="button"
+                onClick={() => handleCopyShare("link")}
+                className="flex-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2.5 py-1.5 font-mono-num text-[11px] text-[var(--text-secondary)] transition hover:border-[var(--border-hover)] hover:text-[var(--text-primary)]"
+              >
+                {copiedMode === "link"
+                  ? lang === "ka"
+                    ? "ბმული დაკოპირდა"
+                    : "Link Copied"
+                  : lang === "ka"
+                    ? "გაზიარების ბმული"
+                    : "Copy Deep Link"}
+              </button>
+              <button
+                type="button"
+                onClick={() => handleCopyShare("embed")}
+                className="flex-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2.5 py-1.5 font-mono-num text-[11px] text-[var(--text-secondary)] transition hover:border-[var(--border-hover)] hover:text-[var(--text-primary)]"
+              >
+                {copiedMode === "embed"
+                  ? lang === "ka"
+                    ? "Embed დაკოპირდა"
+                    : "Embed Copied"
+                  : lang === "ka"
+                    ? "Embed ვიჯეტი <>"
+                    : "Copy Embed <>"}
+              </button>
+            </div>
           </div>
         </div>
       )}

@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import { KNOWLEDGE_GRAPH } from "@/data/knowledge";
 import { normalizeOsisRef } from "@/domain/versification";
 import { useAtlas } from "@/state/AtlasContext";
+import { EusebianCanons } from "./EusebianCanons";
 
 interface CrossRefApiEntry {
   to: string;
@@ -296,6 +297,9 @@ export function ReadingPrismView() {
             )}
           </div>
         </section>
+
+        {/* Eusebian 4th-Century Canon Tables & 4-Gospel Synoptic Matrix */}
+        <EusebianCanons />
       </div>
     </div>
   );

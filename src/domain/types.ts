@@ -3,7 +3,7 @@ export type CanonMode = 77 | 66;
 export type Locale = "ka" | "en";
 export type ThemeMode = "dark" | "light";
 export type EngineMode = "circos" | "cosmos";
-export type LensId = "atlas" | "debates" | "reading" | "studio";
+export type LensId = "atlas" | "debates" | "reading" | "artifacts" | "studio";
 export type EdgeRelationType = "prophecy" | "typology" | "philosophy" | "patristic" | "tension";
 export type NodeTrack = "scripture" | "minds" | "council" | "artifact";
 

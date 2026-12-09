@@ -47,6 +47,7 @@ export function AtlasWorkspace() {
     dailyVisible,
     tourActive,
     tourStep,
+    exploredIds,
     setEngine,
     setArcFilter,
     toggleEraFilter,
@@ -64,6 +65,7 @@ export function AtlasWorkspace() {
     setDailyVisible,
     goTourStep,
     stopTour,
+    exportObsidianNotes,
   } = useAtlas();
 
   const t = UI_STRINGS[lang];
@@ -354,6 +356,27 @@ export function AtlasWorkspace() {
               className="mt-2.5 text-[11.5px] font-medium text-[var(--accent-bright)] hover:underline"
             >
               {t.daily.cta} →
+            </button>
+          </div>
+        )}
+
+        {/* Bottom-Right Fog-of-War Mastery & Obsidian Markdown Export Pill */}
+        {!tourActive && (
+          <div className="absolute right-4 bottom-24 z-20 hidden items-center gap-2 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-glass)] px-3 py-1.5 backdrop-blur-md xl:flex">
+            <span className="font-mono-num text-[11px] text-[var(--text-secondary)]">
+              {lang === "ka" ? "აღმოჩენილი:" : "Discovered:"}{" "}
+              <strong className="text-[var(--accent-bright)]">
+                {exploredIds.length}/{visibleNodes.length}
+              </strong>
+            </span>
+            <span className="h-3 w-px bg-[var(--border-hairline)]" />
+            <button
+              type="button"
+              onClick={exportObsidianNotes}
+              title={lang === "ka" ? "ჩამოტვირთე Obsidian Markdown ჩანაწერები" : "Export Obsidian Markdown Study Notes"}
+              className="font-mono-num text-[11px] text-[var(--text-secondary)] transition hover:text-[var(--text-primary)]"
+            >
+              .md ↗
             </button>
           </div>
         )}

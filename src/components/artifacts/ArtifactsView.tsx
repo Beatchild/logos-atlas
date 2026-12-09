@@ -1,0 +1,62 @@
+"use client";
+
+import React, { useState } from "react";
+import { useAtlas } from "@/state/AtlasContext";
+import { GeoTimeMap } from "./GeoTimeMap";
+import { PalimpsestLab } from "./PalimpsestLab";
+import { CathedralXRay } from "./CathedralXRay";
+
+type ArtifactTab = "all" | "geomap" | "palimpsest" | "cathedral";
+
+export function ArtifactsView() {
+  const { lang } = useAtlas();
+  const [tab, setTab] = useState<ArtifactTab>("all");
+
+  return (
+    <div className="h-full w-full flex-1 overflow-y-auto px-5 py-7 pb-24 md:px-10 md:py-9">
+      <div className="mx-auto max-w-[1120px] space-y-6">
+        <div className="flex flex-col justify-between gap-4 border-b border-[var(--border-hairline)] pb-5 md:flex-row md:items-end">
+          <div>
+            <div className="font-mono-num text-[11px] tracking-[0.12em] text-[var(--accent-bright)] uppercase">
+              {lang === "ka"
+                ? "ფაზა 2 · სენსორული, არქეოლოგიური და ქართული ხიდი"
+                : "PHASE 2 · ARCHAEOLOGY, ARCHITECTURE & THE GEORGIAN BRIDGE"}
+            </div>
+            <h1 className="font-display mt-1 text-[34px] leading-[1.1] font-semibold text-[var(--text-primary)]">
+              {lang === "ka" ? "არტეფაქტები და გეო-დროის რუკა" : "Artifacts & Geo-Chronological Atlas"}
+            </h1>
+          </div>
+
+          <div className="inline-flex flex-wrap gap-1 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-1">
+            {(
+              [
+                ["all", lang === "ka" ? "ყველა (3)" : "All (3)"],
+                ["geomap", lang === "ka" ? "გეორუკა" : "Geo-Map"],
+                ["palimpsest", lang === "ka" ? "პალიმფსესტი" : "Palimpsest"],
+                ["cathedral", lang === "ka" ? "ტაძრის რენტგენი" : "Cathedral X-Ray"],
+              ] as const
+            ).map(([k, label]) => (
+              <button
+                key={k}
+                type="button"
+                onClick={() => setTab(k)}
+                className={[
+                  "rounded-full px-3 py-1 text-[12px] font-medium transition",
+                  tab === k
+                    ? "bg-[var(--chrome-active-bg)] text-[var(--chrome-active-ink)]"
+                    : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]",
+                ].join(" ")}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {(tab === "all" || tab === "geomap") && <GeoTimeMap />}
+        {(tab === "all" || tab === "palimpsest") && <PalimpsestLab />}
+        {(tab === "all" || tab === "cathedral") && <CathedralXRay />}
+      </div>
+    </div>
+  );
+}

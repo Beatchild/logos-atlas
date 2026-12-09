@@ -6,7 +6,85 @@
     { "to": "PSA.33.6", "votes": 229 },
     { "to": "ISA.42.5", "votes": 195 },
     { "to": "REV.4.11", "votes": 182 },
-    { "to": "PRO.8.22", "votes": 176 }
+    { "to": "PRO.8.22", "votes": 176 },
+    { "to": "GEN.1.27", "votes": 164 }
+  ],
+  "GEN.1.27": [
+    { "to": "COL.3.10", "votes": 298 },
+    { "to": "EPH.4.24", "votes": 264 },
+    { "to": "JAS.3.9", "votes": 241 },
+    { "to": "MAT.19.4", "votes": 220 },
+    { "to": "PSA.8.5", "votes": 189 },
+    { "to": "2CO.3.18", "votes": 175 }
+  ],
+  "EXO.3.14": [
+    { "to": "JHN.8.58", "votes": 352 },
+    { "to": "REV.1.8", "votes": 290 },
+    { "to": "HEB.13.8", "votes": 215 },
+    { "to": "ISA.41.4", "votes": 198 },
+    { "to": "PSA.90.2", "votes": 174 }
+  ],
+  "JOB.38.4": [
+    { "to": "PSA.104.5", "votes": 276 },
+    { "to": "PRO.8.27", "votes": 245 },
+    { "to": "ISA.40.12", "votes": 230 },
+    { "to": "ROM.11.33", "votes": 212 },
+    { "to": "HEB.1.10", "votes": 168 }
+  ],
+  "PSA.23.1": [
+    { "to": "JHN.10.11", "votes": 418 },
+    { "to": "EZE.34.11", "votes": 312 },
+    { "to": "ISA.40.11", "votes": 286 },
+    { "to": "HEB.13.20", "votes": 254 },
+    { "to": "1PE.2.25", "votes": 229 },
+    { "to": "REV.7.17", "votes": 204 }
+  ],
+  "PSA.110.1": [
+    { "to": "MAT.22.44", "votes": 365 },
+    { "to": "ACT.2.34", "votes": 342 },
+    { "to": "HEB.1.13", "votes": 310 },
+    { "to": "1CO.15.25", "votes": 266 },
+    { "to": "ROM.8.34", "votes": 238 },
+    { "to": "MRK.12.36", "votes": 225 }
+  ],
+  "PRO.8.22": [
+    { "to": "JHN.1.1", "votes": 290 },
+    { "to": "COL.1.15", "votes": 258 },
+    { "to": "1CO.1.24", "votes": 232 },
+    { "to": "REV.3.14", "votes": 196 },
+    { "to": "WIS.7.26", "votes": 184 }
+  ],
+  "ECC.1.2": [
+    { "to": "ROM.8.20", "votes": 244 },
+    { "to": "PSA.39.5", "votes": 218 },
+    { "to": "JAS.4.14", "votes": 182 },
+    { "to": "1JN.2.17", "votes": 165 }
+  ],
+  "ISA.53.5": [
+    { "to": "1PE.2.24", "votes": 388 },
+    { "to": "ROM.4.25", "votes": 304 },
+    { "to": "JHN.1.29", "votes": 260 },
+    { "to": "ACT.8.32", "votes": 244 },
+    { "to": "PHP.2.7", "votes": 192 }
+  ],
+  "DAN.7.13": [
+    { "to": "MAT.24.30", "votes": 374 },
+    { "to": "MRK.14.62", "votes": 328 },
+    { "to": "REV.1.7", "votes": 295 },
+    { "to": "REV.14.14", "votes": 241 },
+    { "to": "ACT.1.9", "votes": 189 }
+  ],
+  "WIS.7.26": [
+    { "to": "HEB.1.3", "votes": 310 },
+    { "to": "COL.1.15", "votes": 272 },
+    { "to": "JHN.1.1", "votes": 240 },
+    { "to": "2CO.4.4", "votes": 215 }
+  ],
+  "MAT.5.3": [
+    { "to": "LUK.6.20", "votes": 340 },
+    { "to": "ISA.61.1", "votes": 278 },
+    { "to": "PSA.34.18", "votes": 234 },
+    { "to": "JAS.2.5", "votes": 210 }
   ],
   "JHN.1.1": [
     { "to": "GEN.1.1", "votes": 412 },
@@ -17,24 +95,30 @@
     { "to": "PHP.2.6", "votes": 198 },
     { "to": "WIS.7.26", "votes": 154 }
   ],
-  "PSA.110.1": [
-    { "to": "MAT.22.44", "votes": 365 },
-    { "to": "ACT.2.34", "votes": 342 },
-    { "to": "HEB.1.13", "votes": 310 },
-    { "to": "1CO.15.25", "votes": 266 },
-    { "to": "ROM.8.34", "votes": 238 },
-    { "to": "MRK.12.36", "votes": 225 }
+  "ROM.8.28": [
+    { "to": "GEN.50.20", "votes": 326 },
+    { "to": "EPH.1.11", "votes": 274 },
+    { "to": "JER.29.11", "votes": 238 },
+    { "to": "PHP.1.19", "votes": 190 }
   ],
-  "ISA.53.5": [
-    { "to": "1PE.2.24", "votes": 388 },
-    { "to": "ROM.4.25", "votes": 304 },
-    { "to": "JHN.1.29", "votes": 260 },
-    { "to": "ACT.8.32", "votes": 244 },
-    { "to": "PHP.2.7", "votes": 192 }
+  "1CO.13.1": [
+    { "to": "1JN.4.8", "votes": 352 },
+    { "to": "COL.3.14", "votes": 298 },
+    { "to": "JHN.13.34", "votes": 265 },
+    { "to": "ROM.13.10", "votes": 220 }
   ],
-  "EXO.3.14": [
-    { "to": "JHN.8.58", "votes": 352 },
-    { "to": "REV.1.8", "votes": 290 },
-    { "to": "HEB.13.8", "votes": 215 }
+  "COL.1.15": [
+    { "to": "HEB.1.3", "votes": 362 },
+    { "to": "2CO.4.4", "votes": 318 },
+    { "to": "JHN.1.18", "votes": 276 },
+    { "to": "PRO.8.22", "votes": 244 },
+    { "to": "WIS.7.26", "votes": 212 }
+  ],
+  "REV.21.1": [
+    { "to": "ISA.65.17", "votes": 405 },
+    { "to": "2PE.3.13", "votes": 334 },
+    { "to": "GEN.1.1", "votes": 288 },
+    { "to": "ISA.66.22", "votes": 256 },
+    { "to": "EZE.47.1", "votes": 214 }
   ]
 }

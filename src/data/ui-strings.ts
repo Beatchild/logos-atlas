@@ -84,9 +84,10 @@ export const UI_STRINGS: Record<Locale, UIStrings> = {
     themeLight: "პერგამენტი",
     lenses: {
       atlas: "ატლასი",
-      debates: "დებატები და ესეები",
-      reading: "კითხვა და პრიზმა",
-      studio: "აკუსტიკა და ოპტიკა",
+      debates: "დებატები",
+      reading: "კითხვა",
+      artifacts: "არტეფაქტები",
+      studio: "სტუდია",
     },
     arcFilters: {
       all: "ყველა კავშირი",
@@ -188,9 +189,10 @@ export const UI_STRINGS: Record<Locale, UIStrings> = {
     themeLight: "Parchment",
     lenses: {
       atlas: "Atlas",
-      debates: "Debates & Essays",
-      reading: "Reading & Prism",
-      studio: "Acoustics & Optics",
+      debates: "Debates",
+      reading: "Reading",
+      artifacts: "Artifacts",
+      studio: "Studio",
     },
     arcFilters: {
       all: "All Connections",

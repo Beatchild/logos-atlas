@@ -1,0 +1,14 @@
+import type { MetadataRoute } from "next";
+
+export default function manifest(): MetadataRoute.Manifest {
+  return {
+    name: "Logos Atlas — 3,500-Year Interactive Atlas",
+    short_name: "Logos Atlas",
+    description:
+      "Bilingual (KA + EN) interactive visual atlas of Scripture, Greek Antiquity, Church Fathers, Georgian Gelati Academy, and Philosophy.",
+    start_url: "/",
+    display: "standalone",
+    background_color: "#08090C",
+    theme_color: "#08090C",
+  };
+}

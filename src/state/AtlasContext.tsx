@@ -3,6 +3,8 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { KNOWLEDGE_GRAPH, NODE_BY_ID } from "@/data/knowledge";
 import { computeKnockoutImpact, computePageRank, computeShortestPath, filterEdges } from "@/domain/graph";
+import { buildObsidianMarkdown } from "@/domain/markdownExport";
+import { buildAtlasUrlQuery, parseAtlasUrlParams } from "@/domain/urlState";
 import { filterNodesByCanon } from "@/domain/versification";
 import {
   ERA_COLORS_DARK,
@@ -39,10 +41,12 @@ interface AtlasContextValue {
   guideOpen: boolean;
   cmdOpen: boolean;
   compassOpen: boolean;
+  challengeOpen: boolean;
   dailyVisible: boolean;
   tourActive: boolean;
   tourStep: number;
   activePassageId: string;
+  exploredIds: string[];
 
   visibleNodes: AtlasNode[];
   visibleEdges: AtlasEdge[];
@@ -72,12 +76,15 @@ interface AtlasContextValue {
   setGuideOpen: (v: boolean) => void;
   setCmdOpen: (v: boolean) => void;
   setCompassOpen: (v: boolean) => void;
+  setChallengeOpen: (v: boolean) => void;
   setDailyVisible: (v: boolean) => void;
   startTour: () => void;
   stopTour: () => void;
   goTourStep: (step: number) => void;
   openReadingPassage: (passageId: string) => void;
   isNodeInLifeTheme: (id: string) => boolean;
+  resetExplored: () => void;
+  exportObsidianNotes: () => void;
 }
 
 const AtlasContext = createContext<AtlasContextValue | null>(null);
@@ -105,12 +112,80 @@ export function AtlasProvider({ children }: { children: React.ReactNode }) {
   const [guideOpen, setGuideOpen] = useState<boolean>(true);
   const [cmdOpen, setCmdOpen] = useState<boolean>(false);
   const [compassOpen, setCompassOpen] = useState<boolean>(false);
+  const [challengeOpen, setChallengeOpen] = useState<boolean>(false);
   const [dailyVisible, setDailyVisible] = useState<boolean>(true);
   const [tourActive, setTourActive] = useState<boolean>(false);
   const [tourStep, setTourStep] = useState<number>(0);
   const [activePassageId, setActivePassageId] = useState<string>("john");
+  const [exploredIds, setExploredIds] = useState<string[]>([]);
+  const hydratedRef = useRef<boolean>(false);
 
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+
+  // Hydrate URL deep-link state + Fog-of-War explored progress on client mount
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem("logos-atlas-explored-v1");
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed)) {
+          setExploredIds(parsed.filter((x): x is string => typeof x === "string" && Boolean(NODE_BY_ID[x])));
+        }
+      }
+    } catch {
+      // ignore storage errors
+    }
+
+    const urlState = parseAtlasUrlParams(window.location.search);
+    if (urlState.lang) setLang(urlState.lang);
+    if (urlState.theme) setTheme(urlState.theme);
+    if (urlState.canon) setCanon(urlState.canon);
+    if (urlState.lens) setLens(urlState.lens);
+    if (urlState.engine) setEngine(urlState.engine);
+    if (urlState.node && NODE_BY_ID[urlState.node]) {
+      setSelectedNodeId(urlState.node);
+      setGuideOpen(false);
+      setDailyVisible(false);
+    }
+    if (urlState.from && urlState.to && NODE_BY_ID[urlState.from] && NODE_BY_ID[urlState.to]) {
+      setPathFrom(urlState.from);
+      setPathTo(urlState.to);
+      const p = computeShortestPath(KNOWLEDGE_GRAPH.nodes, KNOWLEDGE_GRAPH.edges, urlState.from, urlState.to, {
+        canon: urlState.canon ?? 77,
+      });
+      setShortestPath(p);
+      setGuideOpen(false);
+    }
+    hydratedRef.current = true;
+  }, []);
+
+  // Sync key interactive state back to shareable URL query string
+  useEffect(() => {
+    if (!hydratedRef.current || typeof window === "undefined") return;
+    if (window.location.pathname !== "/") return;
+    const query = buildAtlasUrlQuery({
+      node: selectedNodeId ?? undefined,
+      lens,
+      canon,
+      lang,
+      theme,
+      engine,
+      from: shortestPath && shortestPath.length > 1 ? shortestPath[0] : undefined,
+      to: shortestPath && shortestPath.length > 1 ? shortestPath[shortestPath.length - 1] : undefined,
+    });
+    const nextUrl = `${window.location.pathname}${query}`;
+    window.history.replaceState(null, "", nextUrl);
+  }, [selectedNodeId, lens, canon, lang, theme, engine, shortestPath]);
+
+  // Persist Fog-of-War explored nodes
+  useEffect(() => {
+    if (!hydratedRef.current) return;
+    try {
+      window.localStorage.setItem("logos-atlas-explored-v1", JSON.stringify(exploredIds));
+    } catch {
+      // ignore storage errors
+    }
+  }, [exploredIds]);
 
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -126,6 +201,7 @@ export function AtlasProvider({ children }: { children: React.ReactNode }) {
         setGuideOpen(false);
         setCmdOpen(false);
         setCompassOpen(false);
+        setChallengeOpen(false);
         setSelectedNodeId(null);
         setSelectedLinkId(null);
       }
@@ -205,6 +281,7 @@ export function AtlasProvider({ children }: { children: React.ReactNode }) {
     setSelectedNodeId(id);
     setSelectedLinkId(null);
     setDailyVisible(false);
+    setExploredIds((prev) => (prev.includes(id) ? prev : [...prev, id]));
   }, []);
 
   const selectLink = useCallback((id: string) => {
@@ -321,6 +398,30 @@ export function AtlasProvider({ children }: { children: React.ReactNode }) {
     setSelectedLinkId(null);
   }, []);
 
+  const resetExplored = useCallback(() => {
+    setExploredIds([]);
+  }, []);
+
+  const exportObsidianNotes = useCallback(() => {
+    const md = buildObsidianMarkdown({
+      exploredIds,
+      nodes: visibleNodes,
+      edges: visibleEdges,
+      shortestPath,
+      lang,
+      canon,
+    });
+    const blob = new Blob([md], { type: "text/markdown;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `logos-atlas-study-notes-${lang}.md`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }, [exploredIds, visibleNodes, visibleEdges, shortestPath, lang, canon]);
+
   const value: AtlasContextValue = {
     lang,
     theme,
@@ -342,10 +443,12 @@ export function AtlasProvider({ children }: { children: React.ReactNode }) {
     guideOpen,
     cmdOpen,
     compassOpen,
+    challengeOpen,
     dailyVisible,
     tourActive,
     tourStep,
     activePassageId,
+    exploredIds,
     visibleNodes,
     visibleEdges,
     pageRanks,
@@ -373,12 +476,15 @@ export function AtlasProvider({ children }: { children: React.ReactNode }) {
     setGuideOpen,
     setCmdOpen,
     setCompassOpen,
+    setChallengeOpen,
     setDailyVisible,
     startTour,
     stopTour,
     goTourStep: applyTourStep,
     openReadingPassage,
     isNodeInLifeTheme,
+    resetExplored,
+    exportObsidianNotes,
   };
 
   return <AtlasContext.Provider value={value}>{children}</AtlasContext.Provider>;

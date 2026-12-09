@@ -5,7 +5,7 @@ import { useAtlas } from "@/state/AtlasContext";
 import { UI_STRINGS } from "@/data/ui-strings";
 import type { LensId } from "@/domain/types";
 
-const LENS_KEYS: LensId[] = ["atlas", "debates", "reading", "studio"];
+const LENS_KEYS: LensId[] = ["atlas", "debates", "reading", "artifacts", "studio"];
 
 export function Header() {
   const {
@@ -20,6 +20,7 @@ export function Header() {
     setCmdOpen,
     setGuideOpen,
     setCompassOpen,
+    setChallengeOpen,
   } = useAtlas();
 
   const ui = UI_STRINGS[lang];
@@ -112,6 +113,21 @@ export function Header() {
             <circle cx="12" cy="17" r="0.8" fill="currentColor" />
           </svg>
           <span className="hidden sm:inline">{ui.guideBtn}</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setChallengeOpen(true)}
+          aria-label={lang === "ka" ? "6-ნაბიჯიანი თავსატეხი" : "6-Degrees Puzzle"}
+          title={lang === "ka" ? "6-ნაბიჯიანი თავსატეხი და ციტატები" : "6-Degrees Trail & Quote Quiz"}
+          className="grid h-[34px] w-[34px] shrink-0 cursor-pointer place-items-center rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-secondary)] transition-colors hover:border-[var(--border-hover)] hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)]"
+        >
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7">
+            <path d="M6 3v12" />
+            <circle cx="18" cy="6" r="3" />
+            <circle cx="6" cy="18" r="3" />
+            <path d="M18 9a9 9 0 0 1-9 9" />
+          </svg>
         </button>
 
         <button
