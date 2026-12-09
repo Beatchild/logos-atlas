@@ -14,7 +14,7 @@ export function PosterExportButton({ svgRef }: PosterExportButtonProps) {
   const t = UI_STRINGS[lang];
   const [exported, setExported] = useState(false);
 
-  if (engine !== "circos") return null;
+  if (engine !== "circos" && engine !== "bible66") return null;
 
   const handleExport = () => {
     const svgEl = svgRef.current;
@@ -28,7 +28,7 @@ export function PosterExportButton({ svgRef }: PosterExportButtonProps) {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `logos-atlas-circos-${canon}-${theme}.svg`;
+    a.download = `logos-atlas-${engine}-${canon}-${theme}.svg`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);

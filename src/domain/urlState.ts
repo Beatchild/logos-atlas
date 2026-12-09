@@ -34,7 +34,7 @@ export function parseAtlasUrlParams(search: string): AtlasUrlState {
   if (theme === "dark" || theme === "light") out.theme = theme;
 
   const engine = params.get("engine")?.trim();
-  if (engine === "circos" || engine === "cosmos") out.engine = engine;
+  if (engine === "circos" || engine === "bible66" || engine === "cosmos") out.engine = engine;
 
   const from = params.get("from")?.trim();
   const to = params.get("to")?.trim();

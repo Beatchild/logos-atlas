@@ -6,6 +6,7 @@ import { KNOWLEDGE_GRAPH, NODE_BY_ID } from "@/data/knowledge";
 import { UI_STRINGS } from "@/data/ui-strings";
 import { useAtlas } from "@/state/AtlasContext";
 import { CircosCanvas } from "./CircosCanvas";
+import { BibleBooksCircos } from "./BibleBooksCircos";
 import { CosmographCanvas } from "./CosmographCanvas";
 import { PosterExportButton } from "./PosterExportButton";
 import { MobileAtlasTrail } from "./MobileAtlasTrail";
@@ -162,6 +163,18 @@ export function AtlasWorkspace() {
                   ].join(" ")}
                 >
                   {t.toolbar.circos}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setEngine("bible66")}
+                  className={[
+                    "h-[26px] whitespace-nowrap rounded-full px-2.5 text-[12px] font-medium transition",
+                    engine === "bible66"
+                      ? "bg-[var(--chrome-active-bg)] text-[var(--chrome-active-ink)]"
+                      : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]",
+                  ].join(" ")}
+                >
+                  {lang === "ka" ? "ბიბლია · 66" : "Bible · 66"}
                 </button>
                 <button
                   type="button"
@@ -325,7 +338,9 @@ export function AtlasWorkspace() {
 
         {/* Core Visualization Stage */}
         <div className="relative min-h-0 flex-1">
-          {engine === "circos" ? <CircosCanvas svgRef={svgRef} /> : <CosmographCanvas />}
+          {engine === "circos" && <CircosCanvas svgRef={svgRef} />}
+          {engine === "bible66" && <BibleBooksCircos svgRef={svgRef} />}
+          {engine === "cosmos" && <CosmographCanvas />}
         </div>
 
         {/* Bottom-Left Daily Discovery Card */}
