@@ -66,6 +66,7 @@ export function CircosCanvas({ svgRef }: CircosCanvasProps) {
     selectedLinkId,
     knockedOutId,
     shortestPath,
+    guideOpen,
     selectNode,
     selectLink,
     toggleEraFilter,
@@ -366,6 +367,7 @@ export function CircosCanvas({ svgRef }: CircosCanvasProps) {
       className="relative flex h-full w-full items-center justify-center overflow-hidden select-none"
     >
       {/* Floating Zoom & Reset Control */}
+      {!guideOpen && (
       <div
         onPointerDown={(e) => e.stopPropagation()}
         className="absolute top-16 right-4 z-20 flex items-center gap-1 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-glass)] px-1.5 py-1 backdrop-blur-md"
@@ -399,13 +401,16 @@ export function CircosCanvas({ svgRef }: CircosCanvasProps) {
           </button>
         )}
       </div>
+      )}
 
       <div
         style={{
-          transform: `translate3d(${view.x}px, ${view.y}px, 0) scale(${view.scale})`,
+          transform: guideOpen
+            ? "translate3d(21%, 0, 0) scale(1.24)"
+            : `translate3d(${view.x}px, ${view.y}px, 0) scale(${view.scale})`,
           transformOrigin: "center center",
         }}
-        className="relative flex h-full w-full items-center justify-center transition-transform duration-75 will-change-transform"
+        className="relative flex h-full w-full items-center justify-center transition-transform duration-500 ease-[var(--ease)] will-change-transform"
       >
       <svg
         ref={svgRef}

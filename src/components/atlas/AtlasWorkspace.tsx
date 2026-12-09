@@ -48,6 +48,7 @@ export function AtlasWorkspace() {
     dailyVisible,
     tourActive,
     tourStep,
+    guideOpen,
     exploredIds,
     setEngine,
     setArcFilter,
@@ -109,7 +110,7 @@ export function AtlasWorkspace() {
         )}
 
         {/* Top Overlay: Either Non-Overlapping Curator Tour Bar OR Floating Engine Toolbar */}
-        {!presentationMode && (tourActive && activeTour ? (
+        {!presentationMode && !guideOpen && (tourActive && activeTour ? (
           <div className="z-20 mx-auto mt-3 flex w-[min(780px,calc(100%-28px))] shrink-0 items-center justify-between gap-4 rounded-xl border border-[var(--accent-border)] bg-[var(--bg-glass)] px-4 py-2.5 backdrop-blur-md">
             <div className="min-w-0">
               <div className="font-mono-num text-[10px] tracking-[0.1em] text-[var(--accent-bright)] uppercase">
@@ -366,7 +367,7 @@ export function AtlasWorkspace() {
         </div>
 
         {/* Bottom-Left Daily Discovery Card */}
-        {!presentationMode && dailyVisible && !selectedNodeId && !selectedLinkId && !tourActive && (
+        {!presentationMode && !guideOpen && dailyVisible && !selectedNodeId && !selectedLinkId && !tourActive && (
           <div className="absolute bottom-24 left-4 z-20 w-[268px] rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-glass)] p-3.5 backdrop-blur-md">
             <div className="mb-1 flex items-center justify-between">
               <span className="font-mono-num text-[10px] tracking-[0.08em] text-[var(--accent-bright)] uppercase">
@@ -398,7 +399,7 @@ export function AtlasWorkspace() {
         )}
 
         {/* Bottom-Right Fog-of-War Mastery & Obsidian Markdown Export Pill */}
-        {!presentationMode && !tourActive && (
+        {!presentationMode && !guideOpen && !tourActive && (
           <div className="absolute right-4 bottom-24 z-20 hidden items-center gap-2 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-glass)] px-3 py-1.5 backdrop-blur-md xl:flex">
             <span className="font-mono-num text-[11px] text-[var(--text-secondary)]">
               {lang === "ka" ? "აღმოჩენილი:" : "Discovered:"}{" "}
@@ -419,7 +420,7 @@ export function AtlasWorkspace() {
         )}
 
         {/* Bottom Center: Single-Line 5-Era Legend + Chronological Time-Scrubber */}
-        {!presentationMode && (
+        {!presentationMode && !guideOpen && (
         <div className="pointer-events-none absolute right-4 bottom-3 left-4 z-20 flex flex-col items-center gap-2">
           {/* Single-Line 5-Era Legend Pill */}
           <div className="pointer-events-auto flex max-w-full flex-nowrap items-center gap-1 overflow-x-auto rounded-full border border-[var(--border-hairline)] bg-[var(--bg-glass)] px-2.5 py-1 backdrop-blur-md">
