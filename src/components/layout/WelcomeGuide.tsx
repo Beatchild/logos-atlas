@@ -254,8 +254,8 @@ export function WelcomeGuide() {
       <footer className="mx-auto flex w-full max-w-[1400px] flex-wrap items-center justify-between gap-2 px-7 pb-6 text-[12px] text-[var(--text-muted)] md:px-14">
         <span>
           {lang === "ka"
-            ? "338,733 ბიბლიური პარალელი · 82 მოაზროვნე · OpenBible CC-BY 4.0 · TITUS · Sinai Palimpsests"
-            : "338,733 biblical cross-references · 82 thinkers · OpenBible CC-BY 4.0 · TITUS · Sinai Palimpsests"}
+            ? "338,733 ბიბლიური პარალელი · 86 მოაზროვნე · OpenBible CC-BY 4.0 · TITUS · Sinai Palimpsests"
+            : "338,733 biblical cross-references · 86 thinkers · OpenBible CC-BY 4.0 · TITUS · Sinai Palimpsests"}
         </span>
         <button
           type="button"

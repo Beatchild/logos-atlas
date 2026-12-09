@@ -228,7 +228,7 @@ export function AtlasWorkspace() {
                   <div className="inline-flex shrink-0 rounded-[7px] bg-[var(--bg-elevated)] p-0.5">
                     {(
                       [
-                        ["circos", lang === "ka" ? "წრიული · 82" : "Circos · 82"],
+                        ["circos", lang === "ka" ? "წრიული · 86" : "Circos · 86"],
                         ["bible66", lang === "ka" ? "ბიბლია · 66" : "Bible · 66"],
                         ["cosmos", lang === "ka" ? "გალაქტიკა" : "Galaxy 60fps"],
                       ] as const

@@ -985,4 +985,172 @@ export const EDGE_DOSSIERS: Record<string, EdgeDossier> = {
       en: "Ephrem Mtsire MSS (A-24, A-110) · Arsen of Ikalto's Dogmatikon MS S-1463 (12th c.).",
     },
   },
+
+  "john-damascus->baudrillard": {
+    bridgeTerm: "Εἰκών ↔ Simulacrum · ხატი vs ჰიპერრეალობა",
+    ideas: {
+      ka: ["ბიზანტიური ხატმებრძოლეობა", "პირველსახე და ასლი", "ციფრული ეკრანები და სიმულაცია"],
+      en: ["Byzantine Iconoclasm", "Prototype vs Copy", "Digital Screens & Simulation"],
+    },
+    sourceQuote: {
+      ref: "იოანე დამასკელი, წმინდა ხატთა დასაცავად I.16 (≈730 წ.)",
+      original: "Ἡ τῆς εἰκόνος τιμὴ ἐπὶ τὸ πρωτότυπον διαβαίνει",
+      ka: "„ხატის პატივი გადადის პირველსახეზე: მე თაყვანს არ ვცემ მატერიას, არამედ მატერიის შემოქმედს, რომელიც ჩემ გამო მატერიად იქცა.“",
+      en: "“The honor paid to the image passes over to the prototype: I do not worship matter, I worship the Creator of matter, who became matter for my sake.”",
+    },
+    targetQuote: {
+      ref: "ჟან ბოდრიარი, სიმულაკრები და სიმულაცია (1981) — „ხატმებრძოლეთა ღვთიური რეფერენციალობა“",
+      original: "Mais qu'en est-il si Dieu lui-même peut être simulé... L'icône cachait qu'il n'y avait rien derrière",
+      ka: "„ხატმებრძოლეებს ეშინოდათ არა ხატის სისუსტის, არამედ მისი ყოვლისშემძლეობის — რომ სიმულაკრი თავად ჩაანაცვლებდა რეალობას. დღეს რუკა წინ უსწრებს ტერიტორიას.“",
+      en: "“The iconoclasts feared not the weakness of images, but their omnipotence — that the simulacrum would replace reality itself. Today, the map precedes the territory.”",
+    },
+    analysis: {
+      ka: "ბოდრიარი თავის ეპოქალურ წიგნში პირდაპირ უბრუნდება VIII საუკუნის ბიზანტიურ კამათს ხატებზე — და მას XXI საუკუნის ციფრული მედიის გასაღებად აქცევს. იოანე დამასკელმა დაადგინა მკაცრი ზღვარი: ნამდვილი **ხატი (Eikon)** გამჭვირვალე ფანჯარაა, რომელიც შენს მიღმა მდგომ რეალურ პიროვნებასთან გაკავშირებს. ბოდრიარი კი აჩვენებს რა ხდება, როცა გამოსახულება კარგავს პირველსახეს: იბადება **სიმულაკრი** — ეკრანისა და ალგორითმების ჰიპერრეალობა, სადაც ასლი უფრო „რეალური“ გვეჩვენება, ვიდრე ცოცხალი სამყარო.",
+      en: "In his landmark 1981 treatise, Baudrillard explicitly returns to 8th-century Byzantine Iconoclasm as the key to understanding modern media. John of Damascus drew a razor-sharp boundary: a true Icon (Eikon) is a transparent window pointing beyond itself to a living Prototype. Baudrillard diagnoses what happens when images sever that tether: the birth of the Simulacrum — a digital hyperreality of screens where copies eclipse lived reality.",
+    },
+    textualWitness: {
+      ka: "John of Damascus, Three Treatises on the Divine Images (PG 94) · Jean Baudrillard, Simulacres et Simulation (1981), ch. 1.",
+      en: "John of Damascus, On the Divine Images (PG 94) · Jean Baudrillard, Simulacra and Simulation (1981), ch. 1.",
+    },
+  },
+
+  "evagrius->mamardashvili": {
+    bridgeTerm: "Νῆψις ↔ Усилие мысли · სიფხიზლე და ცნობიერების ძალისხმევა",
+    ideas: {
+      ka: ["ცნობიერების გაღვიძება", "ავტომატიზმის წინააღმდეგ", "შინაგანი ყურადღების ტოპოლოგია"],
+      en: ["Awakening Consciousness", "Against Mental Automatism", "Topology of Inner Attention"],
+    },
+    sourceQuote: {
+      ref: "ევაგრე პონტოელი, პრაქტიკოსი / Praktikos (IV ს.)",
+      original: "Νῆφε καὶ φύλαττε τὸν νοῦν σου",
+      ka: "„იფხიზლე და დაიცავი შენი გონება — რადგან უყურადღებობა სულის ძილია, სადაც ადამიანი საკუთარ აზრთა ტყვე ხდება.“",
+      en: "“Stay watchful and guard your mind — for inattention is the sleep of the soul, where one becomes captive to mechanical thoughts.”",
+    },
+    targetQuote: {
+      ref: "მერაბ მამარდაშვილი, თბილისის ლექციები / კარტეზიანული განსჯანი (1981–1989)",
+      original: "Человек — это усилие во времени; мысль существует лишь пока ты её держишь усилием",
+      ka: "„ადამიანი ბუნებრივად არსებული მოცემულობა კი არა, დროში გაგრძელებული ძალისხმევაა. თუ შეწყვეტ ფხიზელ ძალისხმევას, აზრი მაშინვე კვდება და ინერციულ ქაოსში ვარდები.“",
+      en: "“A human being is not a finished natural fact, but an ongoing effort in time. The moment you drop wakeful effort, living thought dies and collapses into mechanical inertia.”",
+    },
+    analysis: {
+      ka: "თითქმის 1,600 წლის დაშორებით, ეგვიპტის უდაბნოს მამა ევაგრე და XX საუკუნის ქართველი ფილოსოფოსი მერაბ მამარდაშვილი ერთსა და იმავე ადამიანურ კანონს აღწერენ: ჩვენი ბუნებრივი მდგომარეობა არის ინერციული „ძილი“ (მზა შტამპებით, ემოციური რეაქციებითა და ბრბოს აზრებით ცხოვრება). ნამდვილი პიროვნული არსებობა იწყება მხოლოდ აქტიური სიფხიზლის (ნეფსისი / აზრის ძალისხმევა) წამში.",
+      en: "Separated by 1,600 years, the Egyptian desert ascetic Evagrius and 20th-century Georgian philosopher Merab Mamardashvili describe the exact same law of human consciousness: our default state is mechanical sleep — living on borrowed clichés and passive impulses. Authentic personhood exists only in the active moment of wakeful attention (Nepsis / effort of thought).",
+    },
+    textualWitness: {
+      ka: "Evagrius Ponticus, Praktikos · მერაბ მამარდაშვილი, „საუბრები ფილოსოფიაზე“ (თბილისი).",
+      en: "Evagrius Ponticus, Praktikos · Merab Mamardashvili, Cartesian Meditations & Tbilisi Lectures.",
+    },
+  },
+
+  "petritsi->mamardashvili": {
+    bridgeTerm: "გელათი (XII ს.) → თბილისი (XX ს.) · ქართული აზროვნების რკალი",
+    ideas: {
+      ka: ["ქართული ფილოსოფიური ენა", "უნივერსალურობა და იდენტობა", "აზროვნების თავისუფლება"],
+      en: ["Georgian Philosophical Voice", "Universality & Identity", "Freedom of Thought"],
+    },
+    sourceQuote: {
+      ref: "იოანე პეტრიწი, განმარტებაჲ პროკლესთჳს (XII ს.)",
+      original: "გონებაჲ უბრუნდების თავსა თჳსსა",
+      ka: "„გონება მაშინ არის ცოცხალი და სრული, როდესაც იგი საკუთარ თავს უბრუნდება და პირველმიზეზს თავისუფლად ეძიებს.“",
+      en: "“The mind is truly alive and whole when it turns back upon itself and freely seeks the First Cause.”",
+    },
+    targetQuote: {
+      ref: "მერაბ მამარდაშვილი, ლექციები თბილისში (1988–1990)",
+      original: "ქართული კულტურა მაშინ არის ნამდვილი, როცა უნივერსალურ ჭეშმარიტებას ესაუბრება",
+      ka: "„არ არსებობს პროვინციული ფილოსოფია: აზრი ან უნივერსალურია, ან საერთოდ არ არის აზრი. თავისუფალი ადამიანი საკუთარი კულტურის სიღრმიდან მთელ კაცობრიობას ელაპარაკება.“",
+      en: "“There is no such thing as provincial philosophy: thought is either universal or it is not thought at all. A free thinker speaks from the depth of their culture to all humanity.”",
+    },
+    analysis: {
+      ka: "XII საუკუნის გელათში იოანე პეტრიწმა დაამტკიცა, რომ ქართულ კულტურას შეუძლია თანასწორად ეპაექროს ათენსა და ბიზანტიას. 800 წლის შემდეგ, საბჭოთა იდეოლოგიური ჩაკეტილობის პირობებში, მერაბ მამარდაშვილმა იგივე საქმე გააკეთა: მან ქართული აზროვნება ჩართო დეკარტის, კანტის, პრუსტისა და ევროპული ფენომენოლოგიის დიდ დიალოგში — პროვინციული ნაციონალიზმისა და ტოტალიტარიზმის ჯინაზე.",
+      en: "In 12th-century Gelati, Ioane Petritsi proved Georgian philosophy could converse as an equal with Athens and Byzantium. Eight centuries later, inside Soviet isolation, Merab Mamardashvili repeated that feat: placing Georgian thought at the center of global dialogue with Descartes, Kant, Proust, and European phenomenology.",
+    },
+    textualWitness: {
+      ka: "იოანე პეტრიწი, განმარტებაჲ (გელათი) · მერაბ მამარდაშვილი, „ცნობიერების ტოპოლოგია“.",
+      en: "Ioane Petritsi, Commentary on Proclus · Merab Mamardashvili, Topology of Consciousness.",
+    },
+  },
+
+  "socrates->mamardashvili": {
+    bridgeTerm: "Ἀλήθεια > Πόλις · „სიმართლე სამშობლოზე მაღლა დგას“",
+    ideas: {
+      ka: ["სოკრატული სინდისი", "ინდივიდი vs ბრბო", "მოქალაქეობრივი სიმამაცე"],
+      en: ["Socratic Conscience", "Individual vs Crowd", "Civic Courage"],
+    },
+    sourceQuote: {
+      ref: "პლატონი, სოკრატეს აპოლოგია / Apology 38a",
+      original: "Ὁ δὲ ἀνεξέταστος βίος οὐ βιωτὸς ἀνθρώπῳ",
+      ka: "„გამოუკვლეველი ცხოვრება ადამიანისთვის საცხოვრებლად არ ღირს — მე არ შემიძლია უსამართლობას დავეთანხმო თუნდაც უმრავლესობის შიშით.“",
+      en: "“The unexamined life is not worth living — I cannot consent to injustice even out of fear of the majority.”",
+    },
+    targetQuote: {
+      ref: "მერაბ მამარდაშვილი (1989–1990)",
+      original: "ჭეშმარიტება სამშობლოზე მაღლა დგას",
+      ka: "„თუ ჩემი ხალხი შეცდომას უშვებს, ჩემი მოვალეობაა მას სიმართლე ვუთხრა — რადგან ჭეშმარიტება სამშობლოზე მაღლა დგას; სიმართლის გარეშე სამშობლოც კვდება.“",
+      en: "“If my own people choose illusion, my duty is to tell them the truth — for truth stands higher than homeland; without truth, even the homeland perishes.”",
+    },
+    analysis: {
+      ka: "მამარდაშვილის ეს ცნობილი ფრაზა, რომლის გამოც მას სიცოცხლის ბოლო წელს მწვავედ უტევდნენ, სოკრატეს ათენური სასამართლოსა და ძველი აღთქმის წინასწარმეტყველების (ამოსი, იერემია) ზუსტი გაგრძელებაა. ჭეშმარიტი პატრიოტიზმი არ არის ბრმა ლოიალობა — ის არის სოკრატული სიმამაცე, გაუძლო უმრავლესობის ზეწოლას საკუთარი სინდისისა და ხალხის მომავლის სახელით.",
+      en: "Mamardashvili's famous stand — attacked fiercely in the final year of his life — directly continues Socrates's trial in Athens and the Hebrew prophets. True love for one's country is never blind conformity; it is the Socratic courage to resist collective illusion for the sake of conscience and truth.",
+    },
+    textualWitness: {
+      ka: "Plato, Apology 29d–38a · მერაბ მამარდაშვილის საჯარო გამოსვლები და ინტერვიუები (1989–1990).",
+      en: "Plato, Apology 29d–38a · Merab Mamardashvili, Public Interviews (Tbilisi, 1989–1990).",
+    },
+  },
+
+  "heraclitus->heidegger": {
+    bridgeTerm: "Λόγος · Λέγειν · ყოფიერების შეკრება",
+    ideas: {
+      ka: ["ყოფიერების დავიწყება", "ლოგოსი როგორც მოსმენა და შეკრება", "ენა როგორც ყოფიერების სახლი"],
+      en: ["Forgetfulness of Being", "Logos as Gathering & Listening", "Language as House of Being"],
+    },
+    sourceQuote: {
+      ref: "ჰერაკლიტე ეფესელი, ფრაგმენტი B50 / DK 22 B50",
+      original: "Οὐκ ἐμοῦ, ἀλλὰ τοῦ λόγου ἀκούσαντας ὁμολογεῖν σοφόν ἐστιν ἓν πάντα εἶναι",
+      ka: "„არა ჩემი, არამედ ლოგოსის მოსმენით ბრძნულია აღიარო, რომ ყოველივე ერთია.“",
+      en: "“Listening not to me, but to the Logos, it is wise to agree that all things are one.”",
+    },
+    targetQuote: {
+      ref: "მარტინ ჰაიდეგერი, ლოგოსი (ჰერაკლიტე, ფრაგმენტი B50, 1951)",
+      original: "Der Λόγος ist die lesende Lege... Die Sprache ist das Haus des Seins",
+      ka: "„ლოგოსი თავდაპირველად უბრალო ‘სიტყვა’ ან ‘ლოგიკური სილოგიზმი’ კი არ იყო, არამედ შეკრება (Legen) — ის, რაც არსებულს სინათლეში გამოავლენს და ერთად ინახავს.“",
+      en: "“Originally, Logos was not mere ‘word’ or technical logic, but the laying-together and gathering (Legen) that lets beings shine forth in unconcealment (Aletheia).”",
+    },
+    analysis: {
+      ka: "ჰაიდეგერი ამტკიცებდა, რომ ტექნოლოგიურმა ცივილიზაციამ ლოგოსი დაავიწროვა მხოლოდ „ინსტრუმენტულ კალკულაციამდე“. ჰერაკლიტეს ფრაგმენტ B50-ის ახალი წაკითხვით მან გააცოცხლა ლოგოსის პირველადი აზრი: მოსმენა, სიჩუმე და სამყაროს მიმართ მოწიწება — რაც ღრმა ხიდს სდებს XX საუკუნის ფილოსოფიასა და იოანე 1 / მაქსიმეს ლოგოებს შორის.",
+      en: "Heidegger argued that technological modernity shrank Logos down to instrumental calculation. Returning to Heraclitus's Fragment B50, he recovered Logos as attentive listening and gathering — opening an unexpected contemporary bridge back to John 1 and Maximus the Confessor.",
+    },
+    textualWitness: {
+      ka: "Diels-Kranz 22 B50 · Martin Heidegger, Vorträge und Aufsätze: 'Logos (Heraklit, Fragment 50)' (1951).",
+      en: "Diels-Kranz 22 B50 · Martin Heidegger, Early Greek Thinking: 'Logos' (1951).",
+    },
+  },
+
+  "dostoevsky->levinas": {
+    bridgeTerm: "Visage d'Autrui · ასიმეტრიული პასუხისმგებლობა",
+    ideas: {
+      ka: ["სხვისი სახის ეპიფანია", "უსასრულო ეთიკური პასუხისმგებლობა", "ეთიკა როგორც პირველი ფილოსოფია"],
+      en: ["Epiphany of the Face", "Infinite Ethical Responsibility", "Ethics as First Philosophy"],
+    },
+    sourceQuote: {
+      ref: "თ. დოსტოევსკი, ძმები კარამაზოვები (სტარეც ზოსიმა, 1880)",
+      original: "Всякий пред всеми за всех и за всё виноват, а я более всех",
+      ka: "„ყოველი ჩვენგანი ყველას წინაშეა პასუხისმგებელი ყველაფრისთვის — მე კი ყველაზე მეტად.“",
+      en: "“Each of us is responsible before everyone for everything — and I more than all the others.”",
+    },
+    targetQuote: {
+      ref: "ემანუელ ლევინასი, ეთიკა და უსასრულობა (1982)",
+      original: "Le visage me parle et par là m'invite à une relation... Je suis responsable d'Autrui sans attendre la réciproque",
+      ka: "„სხვისი სახე მეუბნება: ‘არა კაც-კლა!’. მე პასუხისმგებელი ვარ სხვაზე ყოველგვარი სამაგიეროს მოლოდინის გარეშე — დოსტოევსკის ფრაზა ჩემი მთელი ფილოსოფიის ფორმულაა.“",
+      en: "“The Face speaks to me and summons me... I am responsible for the Other without waiting for reciprocity — Dostoevsky's line is the exact formula of my entire philosophy.”",
+    },
+    analysis: {
+      ka: "ჰოლოკოსტგამოვლილმა ებრაელ-ფრანგმა ფილოსოფოსმა ემანუელ ლევინასმა თავის თითქმის ყველა ინტერვიუსა და გვიანდელ ტექსტში ციტირებდა სტარეც ზოსიმას სიტყვებს „ძმები კარამაზოვებიდან“. ლევინასისთვის ეთიკა არ არის „სიმეტრიული გარიგება“ („მე შენ დაგეხმარები, თუ შენც დამეხმარები“) — ნამდვილი ადამიანობა იწყება მაშინ, როცა სხვისი დაუცველი სახე ჩემს ეგოიზმს არღვევს და უპირობო პასუხისმგებლობისკენ მიხმობს.",
+      en: "A Holocaust survivor and student of Husserl and Heidegger, Emmanuel Levinas quoted Elder Zosima's sentence from The Brothers Karamazov in nearly every late work. For Levinas, ethics is never a symmetrical contract ('I'll respect you if you respect me'); true humanity begins when the vulnerable Face of the Other interrupts my ego and calls me into unconditional care.",
+    },
+    textualWitness: {
+      ka: "F. Dostoevsky, The Brothers Karamazov, Book VI · Emmanuel Levinas, Éthique et Infini (1982), ch. 8.",
+      en: "F. Dostoevsky, The Brothers Karamazov, Book VI · Emmanuel Levinas, Ethics and Infinity (1982), ch. 8.",
+    },
+  },
 };

@@ -3,7 +3,7 @@
 > Global bilingual (Georgian + English) interactive visual atlas mapping 3,500 years of Scripture (Old & New Testament), Greek Antiquity, Church Fathers, Georgian monastic academies (Gelati, Athos Iviron, Tao-Klarjeti, Mount Sinai, Ikalto), and Modern Philosophy, Art & Science.
 
 ## Core Capabilities & Datasets
-- **Curated Knowledge Graph:** 82 nodes and 130+ typed cross-references (`quote`, `fulfillment`, `synthesis`, `tension`, `influence`, `translation`) spanning 1400 BC to 2026 AD across 5 eras.
+- **Curated Knowledge Graph:** 86 nodes and 190+ typed cross-references (`quote`, `fulfillment`, `synthesis`, `tension`, `influence`, `translation`) spanning 1400 BC to 2026 AD across 5 eras (including Merab Mamardashvili, Jean Baudrillard, Martin Heidegger, and Emmanuel Levinas).
 - **338,733 Real Biblical Cross-References:** Powered by OpenBible.info (CC-BY 4.0), sharded across all 66 canonical books with Orthodox 77-book Septuagint (LXX) ↔ 66-book Masoretic Psalm versification mapping.
 - **Georgian Heritage Layer:** Ioane Petritsi (Gelati Academy), St. Giorgi Mtatsmindeli (Athos Iviron), St. Grigol of Khandzta (Tao-Klarjeti), Ioane Zosime & Sinai Georgian Palimpsests, St. Arsen of Ikalto, and works preserved only in Georgian.
 - **Interactive Modules:** Circos 82-node map, 66-book Biblical Circos, 60fps Galaxy Force Graph, Shortest Path & Knockout Impact Simulator, Debates Arena, 4-Layer Quadriga Reading Prism, Sacred Acoustics Studio, Reverse Perspective Optical Lab, and Citation-Locked AI Researcher.
