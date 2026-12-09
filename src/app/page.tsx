@@ -39,6 +39,10 @@ const TrailBuilderModal = dynamic(
   { ssr: false }
 );
 
+const SimpleAtlasView = dynamic(
+  () => import("@/components/simple/SimpleAtlasView").then((m) => m.SimpleAtlasView),
+  { ssr: false, loading: () => <SpaceLoadingFallback /> }
+);
 const DebatesAndEssaysView = dynamic(
   () => import("@/components/debates/DebatesAndEssaysView").then((m) => m.DebatesAndEssaysView),
   { ssr: false, loading: () => <SpaceLoadingFallback /> }
@@ -67,7 +71,7 @@ const SymbolsFieldGuide = dynamic(
 const MOBILE_LENSES: LensId[] = ["atlas", "debates", "reading", "artifacts", "studio"];
 
 function LogosAtlasShell() {
-  const { lang, lens, setLens, cmdOpen, compassOpen, challengeOpen, askOpen, trailOpen } = useAtlas();
+  const { lang, simpleMode, lens, setLens, cmdOpen, compassOpen, challengeOpen, askOpen, trailOpen } = useAtlas();
   const t = UI_STRINGS[lang];
 
   return (
@@ -75,25 +79,32 @@ function LogosAtlasShell() {
       <Header />
 
       <main className="relative flex min-h-0 flex-1 overflow-hidden">
-        {lens === "atlas" && <AtlasWorkspace />}
-        {lens === "debates" && <DebatesAndEssaysView />}
-        {lens === "reading" && <ReadingPrismView />}
-        {lens === "artifacts" && <ArtifactsView />}
-        {lens === "studio" && (
-          <div className="h-full w-full flex-1 overflow-y-auto px-5 py-7 pb-24 md:px-10 md:py-9">
-            <div className="mx-auto max-w-[1040px] space-y-6">
-              <AcousticsStudio />
-              <ReversePerspective />
-              <SymbolsFieldGuide />
-            </div>
-          </div>
-        )}
+        {simpleMode ? (
+          <SimpleAtlasView />
+        ) : (
+          <>
+            {lens === "atlas" && <AtlasWorkspace />}
+            {lens === "debates" && <DebatesAndEssaysView />}
+            {lens === "reading" && <ReadingPrismView />}
+            {lens === "artifacts" && <ArtifactsView />}
+            {lens === "studio" && (
+              <div className="h-full w-full flex-1 overflow-y-auto px-5 py-7 pb-24 md:px-10 md:py-9">
+                <div className="mx-auto max-w-[1040px] space-y-6">
+                  <AcousticsStudio />
+                  <ReversePerspective />
+                  <SymbolsFieldGuide />
+                </div>
+              </div>
+            )}
 
-        {/* Flex-reflow Right Inspection Drawer (never overlaps canvas on desktop) */}
-        <InspectionDrawer />
+            {/* Flex-reflow Right Inspection Drawer (never overlaps canvas on desktop) */}
+            <InspectionDrawer />
+          </>
+        )}
       </main>
 
-      {/* Mobile Bottom Navigation Bar (<768px) with iOS safe-area support */}
+      {/* Mobile Bottom Navigation Bar (<768px) with iOS safe-area support (hidden in Simple Mode) */}
+      {!simpleMode && (
       <nav
         aria-label={lang === "ka" ? "მობილური ნავიგაცია" : "Mobile navigation"}
         style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
@@ -118,6 +129,7 @@ function LogosAtlasShell() {
           );
         })}
       </nav>
+      )}
 
       {/* Overlays & Conditionally Loaded Modals */}
       <WelcomeGuide />

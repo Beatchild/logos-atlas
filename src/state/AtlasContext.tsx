@@ -25,6 +25,7 @@ interface AtlasContextValue {
   lang: Locale;
   theme: ThemeMode;
   canon: CanonMode;
+  simpleMode: boolean;
   lens: LensId;
   engine: EngineMode;
   arcFilter: EdgeRelationType | "all";
@@ -60,6 +61,7 @@ interface AtlasContextValue {
   toggleLang: () => void;
   toggleTheme: () => void;
   toggleCanon: () => void;
+  setSimpleMode: (v: boolean) => void;
   setLens: (lens: LensId) => void;
   setEngine: (engine: EngineMode) => void;
   setArcFilter: (f: EdgeRelationType | "all") => void;
@@ -98,6 +100,17 @@ export function AtlasProvider({ children }: { children: React.ReactNode }) {
   const [lang, setLang] = useState<Locale>("ka");
   const [theme, setTheme] = useState<ThemeMode>("light");
   const [canon, setCanon] = useState<CanonMode>(77);
+  const [simpleMode, setSimpleModeState] = useState<boolean>(false);
+  const setSimpleMode = useCallback((v: boolean) => {
+    setSimpleModeState(v);
+    if (typeof window !== "undefined") {
+      try {
+        window.localStorage.setItem("logos-atlas-simple-mode", v ? "1" : "0");
+      } catch {
+        // ignore storage errors
+      }
+    }
+  }, []);
   const [lens, setLens] = useState<LensId>("atlas");
   const [engine, setEngine] = useState<EngineMode>("circos");
   const [arcFilter, setArcFilter] = useState<EdgeRelationType | "all">("all");
@@ -151,6 +164,9 @@ export function AtlasProvider({ children }: { children: React.ReactNode }) {
       }
       if (window.localStorage.getItem("logos-atlas-cover-seen") === "1") {
         setGuideOpenState(false);
+      }
+      if (window.localStorage.getItem("logos-atlas-simple-mode") === "1") {
+        setSimpleModeState(true);
       }
     } catch {
       // ignore storage errors
@@ -481,6 +497,7 @@ export function AtlasProvider({ children }: { children: React.ReactNode }) {
     lang,
     theme,
     canon,
+    simpleMode,
     lens,
     engine,
     arcFilter,
@@ -514,6 +531,7 @@ export function AtlasProvider({ children }: { children: React.ReactNode }) {
     toggleLang: () => setLang((p) => (p === "ka" ? "en" : "ka")),
     toggleTheme: () => setTheme((p) => (p === "dark" ? "light" : "dark")),
     toggleCanon,
+    setSimpleMode,
     setLens,
     setEngine,
     setArcFilter,

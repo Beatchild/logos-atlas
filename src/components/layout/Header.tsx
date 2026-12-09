@@ -67,7 +67,9 @@ export function Header() {
     lang,
     theme,
     canon,
+    simpleMode,
     lens,
+    setSimpleMode,
     setLens,
     toggleCanon,
     toggleTheme,
@@ -127,33 +129,60 @@ export function Header() {
           </div>
         </button>
 
-        {/* Center: Clear Icon + Label Primary Navigation */}
-        <nav className="hidden items-center gap-1 md:flex" aria-label="Primary Navigation">
-          {NAV_ITEMS.map(({ id, icon }) => {
-            const active = lens === id;
-            return (
-              <button
-                key={id}
-                type="button"
-                onClick={() => setLens(id)}
-                className={`relative inline-flex h-[36px] cursor-pointer items-center gap-2 whitespace-nowrap rounded-[6px] px-3 text-[13px] transition ${
-                  active
-                    ? "bg-[var(--bg-elevated)] font-semibold text-[var(--text-primary)] shadow-[inset_0_0_0_1px_var(--border-hairline)]"
-                    : "font-medium text-[var(--text-secondary)] hover:bg-[var(--chrome-pill-hover)] hover:text-[var(--text-primary)]"
-                }`}
-              >
-                <span className={active ? "text-[var(--accent)]" : "text-[var(--text-muted)]"}>
-                  {icon}
-                </span>
-                <span>{ui.lenses[id]}</span>
-              </button>
-            );
-          })}
-        </nav>
+        {/* Center: Clear Icon + Label Primary Navigation (hidden in calm Simple/Kids Mode) */}
+        {!simpleMode && (
+          <nav className="hidden items-center gap-1 md:flex" aria-label="Primary Navigation">
+            {NAV_ITEMS.map(({ id, icon }) => {
+              const active = lens === id;
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  onClick={() => setLens(id)}
+                  className={`relative inline-flex h-[36px] cursor-pointer items-center gap-2 whitespace-nowrap rounded-[6px] px-3 text-[13px] transition ${
+                    active
+                      ? "bg-[var(--bg-elevated)] font-semibold text-[var(--text-primary)] shadow-[inset_0_0_0_1px_var(--border-hairline)]"
+                      : "font-medium text-[var(--text-secondary)] hover:bg-[var(--chrome-pill-hover)] hover:text-[var(--text-primary)]"
+                  }`}
+                >
+                  <span className={active ? "text-[var(--accent)]" : "text-[var(--text-muted)]"}>
+                    {icon}
+                  </span>
+                  <span>{ui.lenses[id]}</span>
+                </button>
+              );
+            })}
+          </nav>
+        )}
       </div>
 
-      {/* Right: Refined 3-Tier Utility Controls */}
+      {/* Right: Mode Switch + Refined Utility Controls */}
       <div className="flex shrink-0 items-center gap-2">
+        {/* Simple / Kids vs Full Atlas Switch */}
+        <div className="inline-flex shrink-0 rounded-[6px] bg-[var(--bg-elevated)] p-0.5">
+          <button
+            type="button"
+            onClick={() => setSimpleMode(true)}
+            className={`h-[28px] cursor-pointer whitespace-nowrap rounded-[5px] px-2.5 text-[11.5px] font-medium transition ${
+              simpleMode
+                ? "bg-[var(--bg-surface)] font-semibold text-[var(--accent-bright)] shadow-[0_1px_2px_rgba(20,19,17,0.1)]"
+                : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+            }`}
+          >
+            {lang === "ka" ? "მარტივი" : "Simple"}
+          </button>
+          <button
+            type="button"
+            onClick={() => setSimpleMode(false)}
+            className={`h-[28px] cursor-pointer whitespace-nowrap rounded-[5px] px-2.5 text-[11.5px] font-medium transition ${
+              !simpleMode
+                ? "bg-[var(--bg-surface)] font-semibold text-[var(--text-primary)] shadow-[0_1px_2px_rgba(20,19,17,0.1)]"
+                : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+            }`}
+          >
+            {lang === "ka" ? "სრული" : "Full"}
+          </button>
+        </div>
         {/* Search Trigger */}
         <button
           type="button"

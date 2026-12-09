@@ -49,7 +49,7 @@ function chordPath(degA: number, degB: number): string {
 }
 
 export function WelcomeGuide() {
-  const { lang, toggleLang, guideOpen, setGuideOpen, startTour, clearShortestPath } = useAtlas();
+  const { lang, toggleLang, guideOpen, setGuideOpen, setSimpleMode, startTour, clearShortestPath } = useAtlas();
   const [arcIdx, setArcIdx] = useState(0);
 
   useEffect(() => {
@@ -68,6 +68,14 @@ export function WelcomeGuide() {
 
   const handleEnter = (method: "primary_cta" | "plate_click" | "esc" = "primary_cta") => {
     trackEvent("cover_enter", { method });
+    setSimpleMode(false);
+    clearShortestPath();
+    setGuideOpen(false);
+  };
+
+  const handleEnterSimple = () => {
+    trackEvent("cover_enter", { method: "primary_cta" });
+    setSimpleMode(true);
     clearShortestPath();
     setGuideOpen(false);
   };
@@ -127,22 +135,30 @@ export function WelcomeGuide() {
               : "Scripture, Greek philosophy, the Church Fathers, and the Georgian academies — mapped on one unbroken circle."}
           </p>
 
-          {/* ONE Primary Button + ONE Quiet Text Link */}
-          <div className="anim-cover-3 mt-10 flex flex-wrap items-center gap-7">
+          {/* Clear Dual Entry: Simple / Kids Mode vs Full Researcher Atlas */}
+          <div className="anim-cover-3 mt-10 flex flex-wrap items-center gap-3.5">
+            <button
+              type="button"
+              onClick={handleEnterSimple}
+              className="inline-flex h-[48px] cursor-pointer items-center justify-center rounded-[4px] bg-[var(--chrome-active-bg)] px-6 text-[14px] font-medium text-[var(--chrome-active-ink)] hover:opacity-88"
+            >
+              {lang === "ka" ? "მარტივი რეჟიმი · დამწყებთათვის" : "Simple & Kids Mode"}
+            </button>
+
             <button
               type="button"
               onClick={() => handleEnter("primary_cta")}
-              className="inline-flex h-[48px] cursor-pointer items-center justify-center rounded-[4px] bg-[var(--chrome-active-bg)] px-8 text-[14px] font-medium text-[var(--chrome-active-ink)] hover:opacity-88"
+              className="inline-flex h-[48px] cursor-pointer items-center justify-center rounded-[4px] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-6 text-[14px] font-medium text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]"
             >
-              {lang === "ka" ? "შედი ატლასში" : "Enter the Atlas"}
+              {lang === "ka" ? "სრული ატლასი (90 კვანძი)" : "Full Atlas (90 Nodes)"}
             </button>
 
             <button
               type="button"
               onClick={handleStartTour}
-              className="cursor-pointer border-b border-[var(--border-hover)] pb-0.5 text-[14px] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+              className="ml-1 cursor-pointer border-b border-[var(--border-hover)] pb-0.5 text-[13.5px] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
             >
-              {lang === "ka" ? "ან გაიარე 1-წუთიანი ტური" : "or take the 1-minute tour"}
+              {lang === "ka" ? "ან 1-წუთიანი ტური" : "or 1-minute tour"}
             </button>
           </div>
         </div>
