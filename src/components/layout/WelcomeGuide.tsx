@@ -124,7 +124,7 @@ export function WelcomeGuide() {
 
   return (
     <div
-      className="fixed inset-x-0 top-[56px] bottom-0 z-50 flex flex-col justify-between overflow-y-auto"
+      className="fixed inset-x-0 top-[60px] bottom-0 z-50 flex flex-col justify-between overflow-y-auto"
       role="dialog"
       aria-modal="true"
       aria-labelledby="guide-title"

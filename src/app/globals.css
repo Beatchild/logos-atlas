@@ -105,13 +105,19 @@ html, body {
   transition: background-color 200ms var(--ease), color 200ms var(--ease);
 }
 
-/* Global architectural crispness: override generic rounded-2xl/rounded-xl AI slop cards into Swiss 2px editorial frames */
-.rounded-2xl { border-radius: 2px !important; }
-.rounded-xl { border-radius: 2px !important; }
-.rounded-lg { border-radius: 2px !important; }
-.rounded-full { border-radius: 2px !important; }
-/* Preserve true circular dots/rings only when explicitly marked */
+/* Refined Swiss Editorial Geometry: subtle tactile 6px–8px architectural corners (zero bloated 24px pills, zero harsh 0px boxes) */
+.rounded-2xl { border-radius: 10px !important; }
+.rounded-xl { border-radius: 8px !important; }
+.rounded-lg { border-radius: 6px !important; }
+.rounded-full { border-radius: 6px !important; }
 .is-dot { border-radius: 9999px !important; }
+
+button {
+  transition: background-color 150ms var(--ease), border-color 150ms var(--ease), color 150ms var(--ease), transform 120ms var(--ease), box-shadow 150ms var(--ease);
+}
+button:active:not(:disabled) {
+  transform: scale(0.985);
+}
 
 button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible {
   outline: 1.5px solid var(--accent);

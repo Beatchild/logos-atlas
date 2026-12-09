@@ -159,16 +159,16 @@ export function AtlasWorkspace() {
             </div>
           ) : (
             <div className="z-20 flex shrink-0 flex-col border-b border-[var(--border-hairline)] bg-[var(--bg-surface)]">
-              {/* Primary Full-Width Hairline Instrument Bar */}
-              <div className="flex h-[42px] items-center justify-between gap-3 overflow-x-auto px-5">
-                <div className="flex shrink-0 items-center gap-2">
-                  {/* 3-Way Architectural Engine Switch */}
-                  <div className="flex shrink-0 border border-[var(--border-hairline)] bg-[var(--bg-canvas)]">
+              {/* Primary Full-Width Refined Instrument Bar */}
+              <div className="flex h-[50px] items-center justify-between gap-3 overflow-x-auto px-5">
+                <div className="flex shrink-0 items-center gap-2.5">
+                  {/* Refined 3-Way Segmented View Switcher */}
+                  <div className="inline-flex shrink-0 rounded-[7px] bg-[var(--bg-elevated)] p-0.5">
                     {(
                       [
-                        ["circos", t.toolbar.circos],
+                        ["circos", lang === "ka" ? "წრიული · 82" : "Circos · 82"],
                         ["bible66", lang === "ka" ? "ბიბლია · 66" : "Bible · 66"],
-                        ["cosmos", t.toolbar.cosmos],
+                        ["cosmos", lang === "ka" ? "გალაქტიკა" : "Galaxy 60fps"],
                       ] as const
                     ).map(([id, label]) => (
                       <button
@@ -176,9 +176,9 @@ export function AtlasWorkspace() {
                         type="button"
                         onClick={() => setEngine(id)}
                         className={[
-                          "h-[28px] whitespace-nowrap px-3 text-[11.5px] font-medium transition",
+                          "h-[30px] whitespace-nowrap rounded-[5px] px-3 text-[12px] font-medium transition",
                           engine === id
-                            ? "bg-[var(--chrome-active-bg)] text-[var(--chrome-active-ink)]"
+                            ? "bg-[var(--bg-surface)] font-semibold text-[var(--text-primary)] shadow-[0_1px_2px_rgba(20,19,17,0.10)]"
                             : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]",
                         ].join(" ")}
                       >
@@ -193,7 +193,7 @@ export function AtlasWorkspace() {
                         aria-label={lang === "ka" ? "კავშირის ფილტრი" : "Connection filter"}
                         value={arcFilter}
                         onChange={(e) => setArcFilter(e.target.value as EdgeRelationType | "all")}
-                        className="h-[28px] shrink-0 border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2 text-[11.5px] text-[var(--text-primary)]"
+                        className="h-[32px] shrink-0 cursor-pointer rounded-[6px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2.5 text-[12px] font-medium text-[var(--text-primary)] hover:border-[var(--border-hover)]"
                       >
                         {(Object.keys(t.arcFilters) as Array<EdgeRelationType | "all">).map((key) => (
                           <option key={key} value={key}>
@@ -206,7 +206,7 @@ export function AtlasWorkspace() {
                         aria-label={lang === "ka" ? "ადამიანური თემა" : "Human Life Theme"}
                         value={lifeTheme}
                         onChange={(e) => setLifeTheme(e.target.value)}
-                        className="h-[28px] max-w-[210px] shrink-0 border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2 text-[11.5px] text-[var(--text-primary)]"
+                        className="h-[32px] max-w-[210px] shrink-0 cursor-pointer rounded-[6px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2.5 text-[12px] font-medium text-[var(--text-primary)] hover:border-[var(--border-hover)]"
                       >
                         {KNOWLEDGE_GRAPH.lifeThemes.map((lt) => (
                           <option key={lt.id} value={lt.id}>
@@ -218,17 +218,17 @@ export function AtlasWorkspace() {
                   )}
                 </div>
 
-                <div className="flex shrink-0 items-center gap-1.5">
+                <div className="flex shrink-0 items-center gap-2">
                   {engine !== "bible66" && (
                     <>
                       <button
                         type="button"
                         onClick={() => setPathBarOpen(!pathBarOpen)}
                         className={[
-                          "h-[28px] shrink-0 whitespace-nowrap border px-2.5 text-[11.5px] font-medium transition",
+                          "h-[32px] shrink-0 cursor-pointer whitespace-nowrap rounded-[6px] border px-3 text-[12px] font-medium transition",
                           pathBarOpen || shortestPath
                             ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent-bright)]"
-                            : "border-[var(--border-hairline)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]",
+                            : "border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--text-primary)] hover:border-[var(--border-hover)] hover:bg-[var(--bg-elevated)]",
                         ].join(" ")}
                       >
                         {t.toolbar.shortestPath}
@@ -238,10 +238,10 @@ export function AtlasWorkspace() {
                         type="button"
                         onClick={() => toggleKnockout("plato")}
                         className={[
-                          "h-[28px] shrink-0 whitespace-nowrap border px-2.5 text-[11.5px] font-medium transition",
+                          "h-[32px] shrink-0 cursor-pointer whitespace-nowrap rounded-[6px] border px-3 text-[12px] font-medium transition",
                           knockedOutId === "plato"
                             ? "border-[var(--danger)] bg-[var(--danger-soft)] text-[var(--danger)]"
-                            : "border-[var(--border-hairline)] text-[var(--text-secondary)] hover:border-[var(--danger)] hover:text-[var(--danger)]",
+                            : "border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:border-[var(--danger)] hover:text-[var(--danger)]",
                         ].join(" ")}
                       >
                         {knockedOutId === "plato" ? t.toolbar.restore : t.toolbar.removePlato}
@@ -254,7 +254,7 @@ export function AtlasWorkspace() {
                   <button
                     type="button"
                     onClick={() => setPresentationMode(true)}
-                    className="h-[28px] shrink-0 whitespace-nowrap border border-[var(--border-hairline)] px-2.5 text-[11.5px] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+                    className="h-[32px] shrink-0 cursor-pointer whitespace-nowrap rounded-[6px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3 text-[12px] font-medium text-[var(--text-secondary)] hover:border-[var(--border-hover)] hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)]"
                   >
                     {lang === "ka" ? "პრეზენტაცია" : "Present"}
                   </button>
