@@ -147,7 +147,7 @@ export const UI_STRINGS: Record<Locale, UIStrings> = {
     cmd: {
       hint: "ESC დასახურად · აკრიფე სახელი, წელი ან ბრძანება",
       actionsTitle: "სწრაფი ბრძანებები",
-      nodesTitle: "ცოდნის კვანძები (76)",
+      nodesTitle: "ცოდნის კვანძები (79)",
       noResults: "შედეგი ვერ მოიძებნა. სცადე „პლატონი“, „პეტრიწი“, „იობი“, „ნიკეა“ ან „Logos“.",
     },
     guide: {
@@ -251,7 +251,7 @@ export const UI_STRINGS: Record<Locale, UIStrings> = {
     cmd: {
       hint: "ESC close · type a name, year, or simulator command",
       actionsTitle: "Quick Actions",
-      nodesTitle: "Knowledge Nodes (76)",
+      nodesTitle: "Knowledge Nodes (79)",
       noResults: "No matches found. Try 'Plato', 'Petritsi', 'Job', 'Nicaea', or 'Logos'.",
     },
     guide: {
