@@ -1,0 +1,709 @@
+"use client";
+
+import React, { useEffect, useMemo, useRef, useState } from "react";
+import { computeCircosLayout, describeArc, polarToXY } from "@/domain/circosLayout";
+import { ERA_ORDER, type AtlasEdge, type EraId } from "@/domain/types";
+import { UI_STRINGS } from "@/data/ui-strings";
+import { NODE_BY_ID } from "@/data/knowledge";
+import { useAtlas } from "@/state/AtlasContext";
+
+interface CircosCanvasProps {
+  svgRef: React.RefObject<SVGSVGElement | null>;
+}
+
+const VB_W = 1120;
+const VB_H = 760;
+const CX = 560;
+const CY = 380;
+const R_NODE = 232;
+const R_ERA = 248;
+const R_TICK_IN = 255;
+const R_TICK_OUT = 261;
+const R_ELBOW = 276;
+
+function isEdgeInPath(edge: AtlasEdge, path: string[] | null): boolean {
+  if (!path || path.length < 2) return false;
+  for (let i = 0; i < path.length - 1; i++) {
+    const a = path[i];
+    const b = path[i + 1];
+    if ((edge.source === a && edge.target === b) || (edge.source === b && edge.target === a)) {
+      return true;
+    }
+  }
+  return false;
+}
+
+function quadPoint(
+  x0: number,
+  y0: number,
+  cx: number,
+  cy: number,
+  x1: number,
+  y1: number,
+  t: number
+): { x: number; y: number } {
+  const mt = 1 - t;
+  return {
+    x: mt * mt * x0 + 2 * mt * t * cx + t * t * x1,
+    y: mt * mt * y0 + 2 * mt * t * cy + t * t * y1,
+  };
+}
+
+export function CircosCanvas({ svgRef }: CircosCanvasProps) {
+  const {
+    lang,
+    canon,
+    theme,
+    visibleNodes,
+    visibleEdges,
+    pageRanks,
+    eraColors,
+    eraFilter,
+    lifeTheme,
+    timeCutoff,
+    selectedNodeId,
+    selectedLinkId,
+    knockedOutId,
+    shortestPath,
+    selectNode,
+    selectLink,
+    toggleEraFilter,
+    isNodeInLifeTheme,
+  } = useAtlas();
+
+  const t = UI_STRINGS[lang];
+  const [hoveredNodeId, setHoveredNodeId] = useState<string | null>(null);
+  const [hoveredEdgeId, setHoveredEdgeId] = useState<string | null>(null);
+  const particleCanvasRef = useRef<HTMLCanvasElement | null>(null);
+  const containerRef = useRef<HTMLDivElement | null>(null);
+
+  const focusNodeId = hoveredNodeId ?? selectedNodeId;
+
+  const connectedToFocus = useMemo(() => {
+    const set = new Set<string>();
+    if (!focusNodeId) return set;
+    set.add(focusNodeId);
+    for (const e of visibleEdges) {
+      if (e.source === focusNodeId) set.add(e.target);
+      if (e.target === focusNodeId) set.add(e.source);
+    }
+    return set;
+  }, [focusNodeId, visibleEdges]);
+
+  const priorityIds = useMemo(() => {
+    const set = new Set<string>();
+    if (selectedNodeId) set.add(selectedNodeId);
+    if (hoveredNodeId) set.add(hoveredNodeId);
+    if (knockedOutId) set.add(knockedOutId);
+    if (shortestPath) shortestPath.forEach((id) => set.add(id));
+    if (selectedLinkId) {
+      const edge = visibleEdges.find((e) => e.id === selectedLinkId);
+      if (edge) {
+        set.add(edge.source);
+        set.add(edge.target);
+      }
+    }
+    if (eraFilter) {
+      for (const n of visibleNodes) {
+        if (n.era === eraFilter) set.add(n.id);
+      }
+    }
+    if (lifeTheme !== "all") {
+      for (const n of visibleNodes) {
+        if (isNodeInLifeTheme(n.id)) set.add(n.id);
+      }
+    }
+    return set;
+  }, [
+    selectedNodeId,
+    hoveredNodeId,
+    knockedOutId,
+    shortestPath,
+    selectedLinkId,
+    visibleEdges,
+    eraFilter,
+    lifeTheme,
+    visibleNodes,
+    isNodeInLifeTheme,
+  ]);
+
+  const layout = useMemo(
+    () =>
+      computeCircosLayout(visibleNodes, {
+        cx: CX,
+        cy: CY,
+        rNode: R_NODE,
+        rEra: R_ERA,
+        rElbow: R_ELBOW,
+        maxPerSide: 12,
+        priorityIds,
+        pageRanks,
+      }),
+    [visibleNodes, priorityIds, pageRanks]
+  );
+
+  // Subtle 77-book (or 66-book) micro-tick dial around outer perimeter
+  const dialTicks = useMemo(() => {
+    const count = canon;
+    const arr: Array<{ x1: number; y1: number; x2: number; y2: number; major: boolean }> = [];
+    for (let i = 0; i < count; i++) {
+      const deg = (i / count) * 360;
+      const major = i % 10 === 0;
+      const p1 = polarToXY(CX, CY, R_TICK_IN, deg);
+      const p2 = polarToXY(CX, CY, major ? R_TICK_OUT + 3 : R_TICK_OUT, deg);
+      arr.push({ x1: p1.x, y1: p1.y, x2: p2.x, y2: p2.y, major });
+    }
+    return arr;
+  }, [canon]);
+
+  // Compute chord Bezier curves & active state
+  const chordData = useMemo(() => {
+    const hasFilter = Boolean(
+      focusNodeId || selectedLinkId || shortestPath || eraFilter || lifeTheme !== "all"
+    );
+
+    return visibleEdges
+      .map((edge) => {
+        const p1 = layout.nodePositions[edge.source];
+        const p2 = layout.nodePositions[edge.target];
+        if (!p1 || !p2) return null;
+
+        // Pull control point slightly based on angular distance for Visual Cinnamon sculpted bundling
+        let dAng = Math.abs(p1.angle - p2.angle);
+        if (dAng > 180) dAng = 360 - dAng;
+        const pull = 0.12 + (1 - dAng / 180) * 0.24;
+        const midX = (p1.x + p2.x) * 0.5;
+        const midY = (p1.y + p2.y) * 0.5;
+        const ctrlX = CX + (midX - CX) * pull;
+        const ctrlY = CY + (midY - CY) * pull;
+
+        const d = `M ${p1.x.toFixed(1)} ${p1.y.toFixed(1)} Q ${ctrlX.toFixed(1)} ${ctrlY.toFixed(1)} ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`;
+
+        const inTime = p1.node.yearNum <= timeCutoff && p2.node.yearNum <= timeCutoff;
+        const isKnocked =
+          Boolean(knockedOutId) &&
+          (edge.source === knockedOutId || edge.target === knockedOutId);
+        const onPath = isEdgeInPath(edge, shortestPath);
+        const isSelected = edge.id === selectedLinkId || edge.id === hoveredEdgeId;
+        const touchesFocus =
+          Boolean(focusNodeId) && (edge.source === focusNodeId || edge.target === focusNodeId);
+        const matchesEra =
+          !eraFilter || p1.node.era === eraFilter || p2.node.era === eraFilter;
+        const matchesTheme =
+          lifeTheme === "all" || (isNodeInLifeTheme(edge.source) && isNodeInLifeTheme(edge.target));
+
+        let opacity = 0.22;
+        let width = edge.strength === 3 ? 1.55 : edge.strength === 2 ? 1.15 : 0.8;
+        let active = false;
+
+        if (!inTime) {
+          opacity = 0.03;
+        } else if (isKnocked) {
+          opacity = 0.05;
+        } else if (onPath) {
+          opacity = 0.96;
+          width = 2.9;
+          active = true;
+        } else if (isSelected) {
+          opacity = 0.95;
+          width = 2.7;
+          active = true;
+        } else if (touchesFocus) {
+          opacity = 0.84;
+          width = edge.strength === 3 ? 2.4 : edge.strength === 2 ? 1.9 : 1.5;
+          active = true;
+        } else if (hasFilter) {
+          if (shortestPath) {
+            opacity = 0.06;
+          } else if (focusNodeId || selectedLinkId) {
+            opacity = 0.055;
+          } else if (matchesEra && matchesTheme) {
+            opacity = 0.42;
+            width = edge.strength === 3 ? 1.65 : 1.2;
+          } else {
+            opacity = 0.045;
+          }
+        } else {
+          opacity = edge.strength === 3 ? 0.34 : edge.strength === 2 ? 0.22 : 0.13;
+        }
+
+        const stroke = onPath
+          ? eraColors.ot
+          : active
+            ? eraColors[p1.node.era]
+            : edge.type === "tension"
+              ? eraColors.nt
+              : eraColors[p1.node.era];
+
+        return {
+          edge,
+          p1,
+          p2,
+          ctrlX,
+          ctrlY,
+          d,
+          opacity,
+          width,
+          stroke,
+          onPath,
+          isSelected,
+          active,
+          inTime,
+          isKnocked,
+        };
+      })
+      .filter((x): x is NonNullable<typeof x> => x !== null);
+  }, [
+    visibleEdges,
+    layout.nodePositions,
+    timeCutoff,
+    knockedOutId,
+    shortestPath,
+    selectedLinkId,
+    hoveredEdgeId,
+    focusNodeId,
+    eraFilter,
+    lifeTheme,
+    isNodeInLifeTheme,
+    eraColors,
+  ]);
+
+  // 60 FPS subtle flowing directional particles on active or landmark chords
+  useEffect(() => {
+    const canvas = particleCanvasRef.current;
+    const container = containerRef.current;
+    if (!canvas || !container) return;
+    if (typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
+
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const highlighted = chordData.filter((c) => c.active && c.inTime && !c.isKnocked);
+    const pool =
+      highlighted.length > 0
+        ? highlighted.slice(0, 26)
+        : chordData.filter((c) => c.edge.strength === 3 && c.inTime && !c.isKnocked).slice(0, 16);
+
+    const particles = pool.map((c, idx) => ({
+      chord: c,
+      t: (idx * 0.19) % 1,
+      speed: c.onPath ? 0.0055 : highlighted.length > 0 ? 0.004 : 0.0022,
+    }));
+
+    let rafId = 0;
+
+    const renderFrame = () => {
+      const rect = container.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = Math.max(1, Math.floor(rect.width));
+      const h = Math.max(1, Math.floor(rect.height));
+
+      if (canvas.width !== Math.floor(w * dpr) || canvas.height !== Math.floor(h * dpr)) {
+        canvas.width = Math.floor(w * dpr);
+        canvas.height = Math.floor(h * dpr);
+      }
+
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+
+      // Compute SVG meet transform (preserveAspectRatio="xMidYMid meet")
+      const scale = Math.min(w / VB_W, h / VB_H);
+      const offX = (w - VB_W * scale) * 0.5;
+      const offY = (h - VB_H * scale) * 0.5;
+
+      for (const p of particles) {
+        p.t = (p.t + p.speed) % 1;
+        const pt = quadPoint(
+          p.chord.p1.x,
+          p.chord.p1.y,
+          p.chord.ctrlX,
+          p.chord.ctrlY,
+          p.chord.p2.x,
+          p.chord.p2.y,
+          p.t
+        );
+        const sx = offX + pt.x * scale;
+        const sy = offY + pt.y * scale;
+        const alpha = Math.sin(p.t * Math.PI) * (highlighted.length > 0 ? 0.85 : 0.45);
+        ctx.beginPath();
+        ctx.arc(sx, sy, p.chord.onPath ? 2.4 : 1.7, 0, Math.PI * 2);
+        ctx.fillStyle = p.chord.stroke;
+        ctx.globalAlpha = alpha;
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+
+      rafId = requestAnimationFrame(renderFrame);
+    };
+
+    rafId = requestAnimationFrame(renderFrame);
+    return () => cancelAnimationFrame(rafId);
+  }, [chordData, theme]);
+
+  // Center medallion readout
+  const activeNode = focusNodeId ? NODE_BY_ID[focusNodeId] : null;
+  const activeLink = selectedLinkId
+    ? visibleEdges.find((e) => e.id === selectedLinkId)
+    : hoveredEdgeId
+      ? visibleEdges.find((e) => e.id === hoveredEdgeId)
+      : null;
+
+  const activeTimeCount = useMemo(
+    () => visibleNodes.filter((n) => n.yearNum <= timeCutoff).length,
+    [visibleNodes, timeCutoff]
+  );
+
+  const pathSet = useMemo(() => new Set(shortestPath ?? []), [shortestPath]);
+
+  return (
+    <div
+      ref={containerRef}
+      className="relative flex h-full w-full items-center justify-center overflow-hidden select-none"
+    >
+      <svg
+        ref={svgRef}
+        id="circos-svg"
+        viewBox={`0 0 ${VB_W} ${VB_H}`}
+        preserveAspectRatio="xMidYMid meet"
+        className="h-full w-full max-h-full max-w-full"
+        role="img"
+        aria-label={lang === "ka" ? "Logos Atlas Circos რუკა" : "Logos Atlas Circos Map"}
+      >
+        {/* Architectural concentric guide rings */}
+        <circle
+          cx={CX}
+          cy={CY}
+          r={R_NODE}
+          fill="none"
+          stroke="var(--ring-guide)"
+          strokeWidth="1"
+        />
+        <circle
+          cx={CX}
+          cy={CY}
+          r={R_ERA}
+          fill="none"
+          stroke="var(--ring-guide)"
+          strokeWidth="0.75"
+        />
+        <circle
+          cx={CX}
+          cy={CY}
+          r={118}
+          fill="none"
+          stroke="var(--ring-guide)"
+          strokeWidth="0.75"
+          strokeDasharray="2 5"
+        />
+
+        {/* 77/66-Book Micro-Tick Dial */}
+        <g aria-hidden="true">
+          {dialTicks.map((tk, i) => (
+            <line
+              key={i}
+              x1={tk.x1.toFixed(1)}
+              y1={tk.y1.toFixed(1)}
+              x2={tk.x2.toFixed(1)}
+              y2={tk.y2.toFixed(1)}
+              stroke="var(--ring-guide)"
+              strokeWidth={tk.major ? 1.1 : 0.65}
+            />
+          ))}
+        </g>
+
+        {/* 5 Preserved Era Outer Arcs */}
+        <g>
+          {ERA_ORDER.map((era: EraId) => {
+            const span = layout.eraSpans[era];
+            if (!span) return null;
+            const isDim = Boolean(eraFilter && eraFilter !== era);
+            return (
+              <path
+                key={era}
+                d={describeArc(CX, CY, R_ERA, span.start, span.end)}
+                fill="none"
+                stroke={eraColors[era]}
+                strokeWidth={eraFilter === era ? 7 : 4.5}
+                strokeLinecap="round"
+                opacity={isDim ? 0.18 : 0.92}
+                className="cursor-pointer transition-opacity duration-200"
+                onClick={() => toggleEraFilter(era)}
+              />
+            );
+          })}
+        </g>
+
+        {/* Chords (rendered stably by edge.id so hover never breaks clicks) */}
+        <g>
+          {chordData.map((c) => (
+            <path
+              key={c.edge.id}
+              d={c.d}
+              stroke={c.stroke}
+              strokeWidth={c.width}
+              opacity={c.opacity}
+              className={`circos-chord${c.onPath ? " path-active" : ""}`}
+              onMouseEnter={() => setHoveredEdgeId(c.edge.id)}
+              onMouseLeave={() => setHoveredEdgeId((prev) => (prev === c.edge.id ? null : prev))}
+              onClick={() => selectLink(c.edge.id)}
+            />
+          ))}
+        </g>
+
+        {/* All 79 Visible Ring Dots (stably keyed by node.id) */}
+        <g>
+          {visibleNodes.map((node) => {
+            const pos = layout.nodePositions[node.id];
+            if (!pos) return null;
+            const inTime = node.yearNum <= timeCutoff;
+            const isKnocked = knockedOutId === node.id;
+            const isSelected = selectedNodeId === node.id;
+            const isHovered = hoveredNodeId === node.id;
+            const isOnPath = pathSet.has(node.id);
+            const matchesEra = !eraFilter || node.era === eraFilter;
+            const matchesTheme = isNodeInLifeTheme(node.id);
+
+            let opacity = 1;
+            if (!inTime) opacity = 0.08;
+            else if (isKnocked) opacity = 0.25;
+            else if (shortestPath && !isOnPath) opacity = 0.16;
+            else if (focusNodeId && !connectedToFocus.has(node.id)) opacity = 0.18;
+            else if (!matchesEra || !matchesTheme) opacity = 0.15;
+
+            const baseR = node.weight >= 9 ? 4.4 : node.weight >= 7 ? 3.5 : 2.7;
+            const radius = isSelected || isHovered || isOnPath ? baseR + 2 : baseR;
+
+            return (
+              <g
+                key={node.id}
+                data-node-id={node.id}
+                className="cursor-pointer"
+                opacity={opacity}
+                onMouseEnter={() => setHoveredNodeId(node.id)}
+                onMouseLeave={() => setHoveredNodeId((prev) => (prev === node.id ? null : prev))}
+                onClick={() => selectNode(node.id)}
+              >
+                {/* Generous invisible hit area for reliable clicking */}
+                <circle cx={pos.x} cy={pos.y} r={9} fill="transparent" />
+                {(isSelected || isHovered || isOnPath) && (
+                  <circle
+                    cx={pos.x}
+                    cy={pos.y}
+                    r={radius + 4}
+                    fill="none"
+                    stroke={isOnPath ? eraColors.ot : eraColors[node.era]}
+                    strokeWidth="1.2"
+                    opacity="0.85"
+                  />
+                )}
+                <circle
+                  cx={pos.x}
+                  cy={pos.y}
+                  r={radius}
+                  fill={isKnocked ? "transparent" : eraColors[node.era]}
+                  stroke={isKnocked ? "var(--danger)" : "var(--bg-canvas)"}
+                  strokeWidth={isKnocked ? 1.5 : 1.1}
+                  strokeDasharray={isKnocked ? "2 2" : undefined}
+                />
+              </g>
+            );
+          })}
+        </g>
+
+        {/* Horizontal Editorial Callout Labels with Bent Leader Lines */}
+        <g>
+          {layout.callouts.map((c) => {
+            const inTime = c.node.yearNum <= timeCutoff;
+            const isSelected = selectedNodeId === c.id;
+            const isHovered = hoveredNodeId === c.id;
+            const isOnPath = pathSet.has(c.id);
+            const isKnocked = knockedOutId === c.id;
+            const matchesEra = !eraFilter || c.node.era === eraFilter;
+            const matchesTheme = isNodeInLifeTheme(c.id);
+
+            let opacity = 0.92;
+            if (!inTime) opacity = 0.08;
+            else if (isKnocked) opacity = 0.35;
+            else if (shortestPath && !isOnPath) opacity = 0.16;
+            else if (focusNodeId && !connectedToFocus.has(c.id)) opacity = 0.18;
+            else if (!matchesEra || !matchesTheme) opacity = 0.15;
+
+            const isProminent = isSelected || isHovered || isOnPath;
+            const labelText = c.node[lang].shortName;
+
+            return (
+              <g
+                key={`callout-${c.id}`}
+                data-callout-id={c.id}
+                className="cursor-pointer"
+                opacity={opacity}
+                onMouseEnter={() => setHoveredNodeId(c.id)}
+                onMouseLeave={() => setHoveredNodeId((prev) => (prev === c.id ? null : prev))}
+                onClick={() => selectNode(c.id)}
+              >
+                <polyline
+                  points={`${c.outerPt.x.toFixed(1)},${c.outerPt.y.toFixed(1)} ${c.elbow.x.toFixed(1)},${c.ly.toFixed(1)} ${c.edgeX.toFixed(1)},${c.ly.toFixed(1)}`}
+                  fill="none"
+                  stroke={isProminent ? eraColors[c.node.era] : "var(--border-hover)"}
+                  strokeWidth={isProminent ? 1.25 : 0.75}
+                />
+                <circle
+                  cx={c.edgeX}
+                  cy={c.ly}
+                  r={isProminent ? 2.4 : 1.6}
+                  fill={eraColors[c.node.era]}
+                />
+                <text
+                  x={c.textX}
+                  y={c.ly + 4}
+                  textAnchor={c.isLeft ? "end" : "start"}
+                  fill={isProminent ? "var(--text-primary)" : "var(--text-secondary)"}
+                  fontSize={isProminent ? "12.5" : "11.5"}
+                  fontWeight={isProminent ? "600" : "500"}
+                  fontFamily="var(--font-sans)"
+                  style={{ textDecoration: isKnocked ? "line-through" : undefined }}
+                >
+                  {labelText}
+                </text>
+              </g>
+            );
+          })}
+        </g>
+
+        {/* Center Editorial Medallion */}
+        <g pointerEvents="none">
+          {activeNode ? (
+            <>
+              <text
+                x={CX}
+                y={CY - 22}
+                textAnchor="middle"
+                fill={eraColors[activeNode.era]}
+                fontSize="10"
+                fontFamily="var(--font-mono)"
+                letterSpacing="1.6"
+              >
+                {`${activeNode.code} · ${activeNode.year}`}
+              </text>
+              <text
+                x={CX}
+                y={CY + 4}
+                textAnchor="middle"
+                fill="var(--text-primary)"
+                fontSize="21"
+                fontWeight="600"
+                fontFamily="var(--font-display)"
+              >
+                {activeNode[lang].shortName}
+              </text>
+              <text
+                x={CX}
+                y={CY + 25}
+                textAnchor="middle"
+                fill="var(--text-secondary)"
+                fontSize="11"
+                fontFamily="var(--font-sans)"
+              >
+                {activeNode.geo[lang]}
+              </text>
+            </>
+          ) : activeLink ? (
+            <>
+              <text
+                x={CX}
+                y={CY - 14}
+                textAnchor="middle"
+                fill="var(--accent)"
+                fontSize="10"
+                fontFamily="var(--font-mono)"
+                letterSpacing="1.4"
+              >
+                {t.arcFilters[activeLink.type].toUpperCase()}
+              </text>
+              <text
+                x={CX}
+                y={CY + 10}
+                textAnchor="middle"
+                fill="var(--text-primary)"
+                fontSize="15"
+                fontWeight="600"
+                fontFamily="var(--font-display)"
+              >
+                {`${NODE_BY_ID[activeLink.source]?.[lang].shortName ?? ""} ↔ ${NODE_BY_ID[activeLink.target]?.[lang].shortName ?? ""}`}
+              </text>
+            </>
+          ) : shortestPath ? (
+            <>
+              <text
+                x={CX}
+                y={CY - 16}
+                textAnchor="middle"
+                fill="var(--accent)"
+                fontSize="10"
+                fontFamily="var(--font-mono)"
+                letterSpacing="1.5"
+              >
+                {`${shortestPath.length - 1} ${t.toolbar.hops.toUpperCase()}`}
+              </text>
+              <text
+                x={CX}
+                y={CY + 8}
+                textAnchor="middle"
+                fill="var(--text-primary)"
+                fontSize="18"
+                fontWeight="600"
+                fontFamily="var(--font-display)"
+              >
+                {`${NODE_BY_ID[shortestPath[0]]?.[lang].shortName ?? ""} → ${NODE_BY_ID[shortestPath[shortestPath.length - 1]]?.[lang].shortName ?? ""}`}
+              </text>
+            </>
+          ) : (
+            <>
+              <text
+                x={CX}
+                y={CY - 18}
+                textAnchor="middle"
+                fill="var(--text-muted)"
+                fontSize="10"
+                fontFamily="var(--font-mono)"
+                letterSpacing="2"
+              >
+                {`${activeTimeCount} / ${visibleNodes.length} · ${canon} CANON`}
+              </text>
+              <text
+                x={CX}
+                y={CY + 8}
+                textAnchor="middle"
+                fill="var(--text-primary)"
+                fontSize="24"
+                fontWeight="600"
+                fontFamily="var(--font-display)"
+              >
+                LOGOS ATLAS
+              </text>
+              <text
+                x={CX}
+                y={CY + 28}
+                textAnchor="middle"
+                fill="var(--text-muted)"
+                fontSize="11"
+                fontFamily="var(--font-sans)"
+              >
+                {t.toolbar.centerHint}
+              </text>
+            </>
+          )}
+        </g>
+      </svg>
+
+      {/* Non-interactive 60 FPS Chord Light Particle Overlay */}
+      <canvas
+        ref={particleCanvasRef}
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 h-full w-full"
+      />
+    </div>
+  );
+}
