@@ -200,34 +200,45 @@ export function CircosCanvas({ svgRef }: CircosCanvasProps) {
         let active = false;
 
         if (!inTime) {
-          opacity = 0.03;
+          opacity = 0.04;
         } else if (isKnocked) {
-          opacity = 0.05;
+          opacity = 0.06;
         } else if (onPath) {
           opacity = 0.96;
-          width = 2.9;
+          width = 3.1;
           active = true;
         } else if (isSelected) {
-          opacity = 0.95;
-          width = 2.7;
+          opacity = 0.96;
+          width = 2.8;
           active = true;
         } else if (touchesFocus) {
-          opacity = 0.84;
-          width = edge.strength === 3 ? 2.4 : edge.strength === 2 ? 1.9 : 1.5;
+          opacity = 0.88;
+          width = edge.strength === 3 ? 2.5 : edge.strength === 2 ? 2.0 : 1.6;
           active = true;
         } else if (hasFilter) {
           if (shortestPath) {
-            opacity = 0.06;
+            opacity = 0.08;
           } else if (focusNodeId || selectedLinkId) {
-            opacity = 0.055;
+            opacity = 0.07;
           } else if (matchesEra && matchesTheme) {
-            opacity = 0.42;
-            width = edge.strength === 3 ? 1.65 : 1.2;
+            opacity = 0.52;
+            width = edge.strength === 3 ? 1.85 : 1.3;
           } else {
-            opacity = 0.045;
+            opacity = 0.06;
           }
         } else {
-          opacity = edge.strength === 3 ? 0.34 : edge.strength === 2 ? 0.22 : 0.13;
+          opacity =
+            theme === "light"
+              ? edge.strength === 3
+                ? 0.44
+                : edge.strength === 2
+                  ? 0.3
+                  : 0.19
+              : edge.strength === 3
+                ? 0.36
+                : edge.strength === 2
+                  ? 0.24
+                  : 0.14;
         }
 
         const stroke = onPath

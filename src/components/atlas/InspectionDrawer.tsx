@@ -85,18 +85,19 @@ export function InspectionDrawer() {
       {node && (
         <div className="flex h-full min-h-0 flex-col overflow-y-auto px-5 py-4">
           {/* Header Row */}
-          <div className="mb-3 flex shrink-0 items-center justify-between gap-2">
+          <div className="mb-3 flex shrink-0 items-center justify-between gap-2 border-b border-[var(--border-hairline)] pb-3">
             <div className="flex flex-wrap items-center gap-2">
               <span
-                className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-hairline)] px-2.5 py-0.5 font-mono-num text-[10.5px] font-medium"
+                className="inline-flex items-center gap-1.5 font-mono-num text-[11px] font-semibold"
                 style={{ color: eraColors[node.era] }}
               >
                 <span
-                  className="h-1.5 w-1.5 rounded-full"
+                  className="is-dot h-2 w-2"
                   style={{ background: eraColors[node.era] }}
                 />
                 {t.eras[node.era]}
               </span>
+              <span className="text-[var(--border-hover)]">·</span>
               <span className="font-mono-num text-[11px] text-[var(--text-muted)]">
                 {node.osisRef
                   ? canon === 77
@@ -106,7 +107,7 @@ export function InspectionDrawer() {
                 · {node.year}
               </span>
               {node.isDeuterocanonical && (
-                <span className="rounded border border-[var(--accent-border)] bg-[var(--accent-soft)] px-1.5 py-0.5 font-mono-num text-[10px] text-[var(--accent-bright)]">
+                <span className="rounded bg-[var(--accent-soft)] px-1.5 py-0.5 font-mono-num text-[10px] font-medium text-[var(--accent-bright)]">
                   {t.drawer.deuterocanonBadge}
                 </span>
               )}
@@ -115,7 +116,7 @@ export function InspectionDrawer() {
               type="button"
               onClick={closeDrawer}
               aria-label={lang === "ka" ? "დახურვა" : "Close"}
-              className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-[var(--border-hairline)] text-[var(--text-secondary)] transition hover:border-[var(--border-hover)] hover:text-[var(--text-primary)]"
+              className="flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-[6px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:border-[var(--border-hover)] hover:text-[var(--text-primary)]"
             >
               ×
             </button>
@@ -196,8 +197,8 @@ export function InspectionDrawer() {
             </div>
           </div>
 
-          {/* 3-Level Depth Switcher */}
-          <div className="mb-3 grid shrink-0 grid-cols-3 gap-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-1">
+          {/* Refined Segmented 3-Level Depth Switcher */}
+          <div className="mb-3.5 grid shrink-0 grid-cols-3 gap-1 rounded-[7px] bg-[var(--bg-elevated)] p-0.5">
             {(
               [
                 ["essence", t.drawer.depth30],
@@ -210,9 +211,9 @@ export function InspectionDrawer() {
                 type="button"
                 onClick={() => setDepth(key)}
                 className={[
-                  "rounded-md px-2 py-1.5 text-[11.5px] font-medium transition",
+                  "cursor-pointer rounded-[5px] px-2 py-1.5 text-[11.5px] font-medium transition",
                   depth === key
-                    ? "bg-[var(--chrome-active-bg)] text-[var(--chrome-active-ink)]"
+                    ? "bg-[var(--bg-surface)] font-semibold text-[var(--text-primary)] shadow-[0_1px_2px_rgba(20,19,17,0.10)]"
                     : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]",
                 ].join(" ")}
               >

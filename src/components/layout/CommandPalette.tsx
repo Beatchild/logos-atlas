@@ -29,12 +29,22 @@ export function CommandPalette() {
     () => [
       {
         id: "switch-engine",
-        title: isKa ? "გადართე Cosmograph 60 FPS გალაქტიკაზე / Circos-ზე" : "Toggle Cosmograph 60 FPS / Circos",
-        sub: isKa ? "ინტერაქტიული ძალოვანი გრაფი 79 კვანძით" : "Live force-directed physics across 79 nodes",
+        title: isKa ? "გადართე გალაქტიკაზე (60 FPS) / წრიულ ატლასზე" : "Toggle Galaxy 60 FPS / Circos Atlas",
+        sub: isKa ? "ინტერაქტიული ძალოვანი გრაფი 82 კვანძით" : "Live force-directed physics across 82 nodes",
         code: "60FPS",
         run: () => {
           setLens("atlas");
           setEngine(engine === "circos" ? "cosmos" : "circos");
+        },
+      },
+      {
+        id: "bible-66",
+        title: isKa ? "გახსენი ბიბლიის 66 წიგნის 338,733 რეალური კავშირი" : "Open 66-Book 338,733 Real Biblical Cross-Refs",
+        sub: isKa ? "OpenBible.info წიგნთაშორისი ქორდების რუკა" : "OpenBible.info inter-book radial matrix",
+        code: "338K",
+        run: () => {
+          setLens("atlas");
+          setEngine("bible66");
         },
       },
       {
@@ -93,7 +103,7 @@ export function CommandPalette() {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center bg-black/70 px-4 pt-[11vh] backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-start justify-center bg-black/45 px-4 pt-[11vh] backdrop-blur-[2px]"
       role="dialog"
       aria-modal="true"
       onClick={(e) => {
