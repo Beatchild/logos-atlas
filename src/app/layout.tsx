@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
   title: "Logos Atlas — 3,500-Year Interactive Atlas of Scripture, Fathers & Philosophy",
   description:
     "Global bilingual (KA + EN) interactive visual atlas connecting the Old Testament, Greek Antiquity, New Testament, Church Fathers, Georgian Gelati Academy, and Modern Philosophy.",

@@ -12,18 +12,27 @@ interface PosterExportButtonProps {
 export function PosterExportButton({ svgRef }: PosterExportButtonProps) {
   const { lang, theme, canon, engine } = useAtlas();
   const t = UI_STRINGS[lang];
-  const [exported, setExported] = useState(false);
+  const [status, setStatus] = useState<"idle" | "svg" | "png">("idle");
 
   if (engine !== "circos" && engine !== "bible66") return null;
 
-  const handleExport = () => {
+  const getSvgText = () => {
     const svgEl = svgRef.current;
-    if (!svgEl) return;
+    if (!svgEl) return null;
     const title =
-      lang === "ka"
-        ? `3,500 წელი · ${canon} კანონი`
-        : `3,500 Years · ${canon}-Book Canon`;
-    const svgText = serializeSvgForExport(svgEl, title, theme);
+      engine === "bible66"
+        ? lang === "ka"
+          ? "66 წიგნი · 338,733 კავშირი (OpenBible.info)"
+          : "66 Books · 338,733 Cross-References (OpenBible.info)"
+        : lang === "ka"
+          ? `3,500 წელი · ${canon} კანონი`
+          : `3,500 Years · ${canon}-Book Canon`;
+    return serializeSvgForExport(svgEl, title, theme);
+  };
+
+  const handleExportSvg = () => {
+    const svgText = getSvgText();
+    if (!svgText) return;
     const blob = new Blob([svgText], { type: "image/svg+xml;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
@@ -33,27 +42,65 @@ export function PosterExportButton({ svgRef }: PosterExportButtonProps) {
     a.click();
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
-    setExported(true);
-    setTimeout(() => setExported(false), 1800);
+    setStatus("svg");
+    setTimeout(() => setStatus("idle"), 1800);
+  };
+
+  const handleExportPng = () => {
+    const svgText = getSvgText();
+    if (!svgText) return;
+    const svgBlob = new Blob([svgText], { type: "image/svg+xml;charset=utf-8" });
+    const url = URL.createObjectURL(svgBlob);
+    const img = new Image();
+    img.onload = () => {
+      const width = 3200;
+      const height = 2100;
+      const canvas = document.createElement("canvas");
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext("2d");
+      if (ctx) {
+        ctx.fillStyle = theme === "dark" ? "#08090C" : "#F7F4EE";
+        ctx.fillRect(0, 0, width, height);
+        ctx.drawImage(img, 0, 0, width, height);
+        canvas.toBlob((pngBlob) => {
+          if (!pngBlob) return;
+          const pngUrl = URL.createObjectURL(pngBlob);
+          const a = document.createElement("a");
+          a.href = pngUrl;
+          a.download = `logos-atlas-${engine}-${canon}-${theme}-2x.png`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(pngUrl);
+          setStatus("png");
+          setTimeout(() => setStatus("idle"), 1800);
+        }, "image/png");
+      }
+      URL.revokeObjectURL(url);
+    };
+    img.onerror = () => URL.revokeObjectURL(url);
+    img.src = url;
   };
 
   return (
-    <button
-      type="button"
-      onClick={handleExport}
-      title={t.toolbar.exportPoster}
-      className="inline-flex h-[30px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-[var(--border-hairline)] bg-transparent px-2.5 text-[12px] font-medium text-[var(--text-secondary)] transition hover:border-[var(--border-hover)] hover:text-[var(--text-primary)]"
-    >
-      <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-        <path
-          d="M8 2.5v7.5m0 0L5.2 7.2M8 10l2.8-2.8M3 12.5h10"
-          stroke="currentColor"
-          strokeWidth="1.4"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      </svg>
-      <span>{exported ? (lang === "ka" ? "შენახულია" : "Saved SVG") : t.toolbar.exportPoster}</span>
-    </button>
+    <div className="inline-flex shrink-0 items-center gap-1">
+      <button
+        type="button"
+        onClick={handleExportSvg}
+        title={t.toolbar.exportPoster}
+        className="inline-flex h-[30px] shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-[var(--border-hairline)] bg-transparent px-2.5 text-[11.5px] font-medium text-[var(--text-secondary)] transition hover:border-[var(--border-hover)] hover:text-[var(--text-primary)]"
+      >
+        <span>{status === "svg" ? (lang === "ka" ? "შენახულია" : "Saved") : "SVG"}</span>
+      </button>
+      <button
+        type="button"
+        onClick={handleExportPng}
+        title={lang === "ka" ? "2x მაღალი გარჩევადობის PNG პოსტერი" : "Export 2x Retina PNG Poster"}
+        className="inline-flex h-[30px] shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-[var(--border-hairline)] bg-transparent px-2.5 text-[11.5px] font-medium text-[var(--text-secondary)] transition hover:border-[var(--border-hover)] hover:text-[var(--text-primary)]"
+      >
+        <span>{status === "png" ? (lang === "ka" ? "PNG მზადაა" : "Saved PNG") : "PNG 2x"}</span>
+      </button>
+    </div>
   );
 }

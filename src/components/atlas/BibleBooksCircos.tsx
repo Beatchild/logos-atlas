@@ -3,6 +3,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import rawMatrix from "@/data/openbible-book-matrix.json";
 import { describeArc, polarToXY } from "@/domain/circosLayout";
+import { useStageZoomPan } from "@/hooks/useStageZoomPan";
 import { useAtlas } from "@/state/AtlasContext";
 import type {
   BibleBookMatrix,
@@ -59,6 +60,7 @@ export function BibleBooksCircos({ svgRef }: BibleBooksCircosProps) {
 
   const containerRef = useRef<HTMLDivElement | null>(null);
   const particleCanvasRef = useRef<HTMLCanvasElement | null>(null);
+  const { view, isDefault, zoomIn, zoomOut, resetView, handlers } = useStageZoomPan();
 
   const divColors: Record<BookDivision, string> = useMemo(
     () => ({
@@ -258,10 +260,14 @@ export function BibleBooksCircos({ svgRef }: BibleBooksCircosProps) {
   return (
     <div
       ref={containerRef}
+      {...handlers}
       className="relative flex h-full w-full items-center justify-center overflow-hidden select-none"
     >
       {/* Top-Left Cross-Testament Filter Pill */}
-      <div className="absolute top-16 left-4 z-20 flex items-center gap-1.5 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-glass)] p-1 backdrop-blur-md">
+      <div
+        onPointerDown={(e) => e.stopPropagation()}
+        className="absolute top-16 left-4 z-20 flex items-center gap-1.5 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-glass)] p-1 backdrop-blur-md"
+      >
         <button
           type="button"
           onClick={() => setCrossTestamentOnly(false)}
@@ -288,7 +294,49 @@ export function BibleBooksCircos({ svgRef }: BibleBooksCircosProps) {
         </button>
       </div>
 
+      {/* Top-Right Zoom & Reset Control */}
+      <div
+        onPointerDown={(e) => e.stopPropagation()}
+        className="absolute top-16 right-4 z-20 flex items-center gap-1 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-glass)] px-1.5 py-1 backdrop-blur-md"
+      >
+        <button
+          type="button"
+          onClick={zoomOut}
+          aria-label="Zoom out"
+          className="flex h-6 w-6 items-center justify-center rounded-full text-[13px] text-[var(--text-secondary)] hover:bg-[var(--chrome-pill-hover)] hover:text-[var(--text-primary)]"
+        >
+          −
+        </button>
+        <span className="font-mono-num min-w-[38px] text-center text-[10.5px] text-[var(--text-muted)]">
+          {Math.round(view.scale * 100)}%
+        </span>
+        <button
+          type="button"
+          onClick={zoomIn}
+          aria-label="Zoom in"
+          className="flex h-6 w-6 items-center justify-center rounded-full text-[13px] text-[var(--text-secondary)] hover:bg-[var(--chrome-pill-hover)] hover:text-[var(--text-primary)]"
+        >
+          +
+        </button>
+        {!isDefault && (
+          <button
+            type="button"
+            onClick={resetView}
+            className="ml-0.5 rounded-full border border-[var(--border-hairline)] px-2 py-0.5 font-mono-num text-[10px] text-[var(--accent-bright)] hover:border-[var(--accent-border)]"
+          >
+            {lang === "ka" ? "განულება" : "Reset"}
+          </button>
+        )}
+      </div>
+
       {/* Main 66-Book Circos SVG */}
+      <div
+        style={{
+          transform: `translate3d(${view.x}px, ${view.y}px, 0) scale(${view.scale})`,
+          transformOrigin: "center center",
+        }}
+        className="relative flex h-full w-full items-center justify-center transition-transform duration-75 will-change-transform"
+      >
       <svg
         ref={svgRef}
         id="bible66-circos-svg"
@@ -497,6 +545,7 @@ export function BibleBooksCircos({ svgRef }: BibleBooksCircosProps) {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 h-full w-full"
       />
+      </div>
 
       {/* Selected Book Real Cross-Reference Card */}
       {selectedBookObj && (

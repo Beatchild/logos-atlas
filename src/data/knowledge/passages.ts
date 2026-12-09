@@ -234,4 +234,217 @@ export const PASSAGES: ReadingPassage[] = [
       },
     },
   },
+  {
+    id: "job",
+    code: "JOB 38:1–7",
+    osisRef: "JOB.38.4",
+    ka: {
+      title: "იობი 38:1–7 — ქარიშხლის პასუხი და სამყაროს საფუძვლები",
+      oldGeorgian: [
+        { v: "4", text: "სადა იყავ, <mark data-note='foundation'>რაჟამს დავამყარებდ ქუეყანასა</mark>? მითხარ მე, უკუეთუ გაქუს მეცნიერებაჲ." },
+        { v: "7", text: "რაჟამს შეიქმნეს <mark data-note='stars'>ვარსკულავნი</mark>, მაქებდეს მე ჴმითა დიდითა ყოველნი ანგელოზნი ჩემნი." },
+      ],
+      modern: [
+        { v: "4", text: "სად იყავი, <mark data-note='foundation'>როცა დედამიწას ვაფუძნებდი</mark>? მითხარი, თუკი გაქვს გონიერება." },
+        { v: "7", text: "როცა ერთად გალობდნენ <mark data-note='stars'>ცისკრის ვარსკვლავნი</mark> და ყიჟინებდნენ ღვთის ძენი." },
+      ],
+      original: [
+        { v: "4", text: "אֵיפֹה הָיִיתָ <mark data-note='foundation'>בְּיָסְדִי־אָרֶץ</mark> הַגֵּד אִם־יָדַעְתָּ בִינָה" },
+        { v: "7", text: "בְּרָן־יַחַד <mark data-note='stars'>כּוֹכְבֵי בֹקֶר</mark> וַיָּרִיעוּ כָּל־בְּנֵי אֱלֹהִים" },
+      ],
+      notes: {
+        foundation: "בְּיָסְדִי־אָרֶץ (be-yasdi aretz): არქიტექტურული მეტაფორა — სამყარო წარმოდგენილია როგორც გაზომილი ტაძარი და არა ქაოსი.",
+        stars: "כּוֹכְבֵי בֹקֶר (ცისკრის ვარსკვლავნი): შესაქმის პირველი მუსიკა — კეპლერის „სფეროთა ჰარმონიის“ ბიბლიური წყარო.",
+      },
+      chiasm: [
+        { code: "A", level: 0, label: "38:1–3 · ქარიშხლიდან მოსული ხმა და გამოწვევა" },
+        { code: "B", level: 1, label: "38:4–6 · დედამიწის საძირკველი და საზომი ლარი" },
+        { code: "C", level: 2, label: "38:7 · ცისკრის ვარსკვლავთა გალობა (კოსმიური მშვენიერება)", highlight: true },
+        { code: "B'", level: 1, label: "38:8–11 · ზღვის საზღვრები და ქაოსის მოთვინიერება" },
+        { code: "A'", level: 0, label: "42:5 · იობის დუმილი და პირისპირ ხედვა" },
+      ],
+      prism: {
+        literal: { label: "1. ისტორიული", text: "ძველი აღთქმის სიბრძნის პოეზიის მწვერვალი, რომელიც უარყოფს მარტივ „ცოდვა = სასჯელი“ მორალიზმს." },
+        allegorical: { label: "2. ალეგორიული", text: "სამყაროს „ქვაკუთხედი“ წმინდა მამებთან (გრიგოლ დიდი, ოქროპირი) ქრისტე-ლოგოსის სიმბოლოდ იკითხება." },
+        moral: { label: "3. მორალური", text: "გულწრფელი პროტესტი და კითხვა ღვთისთვის უფრო ძვირფასია, ვიდრე იობის მეგობრების ყალბი ფორმულები." },
+        anagogical: { label: "4. მისტიკური", text: "ტანჯვის საიდუმლო იხსნება არა მშრალი არგუმენტით, არამედ სამყაროს უსაზღვრო მშვენიერებასთან შეხვედრით." },
+      },
+    },
+    en: {
+      title: "Job 38:1–7 — Voice from the Whirlwind & Cosmic Foundations",
+      oldGeorgian: [
+        { v: "4", text: "Sada iqav, <mark data-note='foundation'>razhams davamqarebd kueqanasa</mark>? Mitkhar me, ukuetu gakus metsnierebai." },
+        { v: "7", text: "Razhams sheikmnes <mark data-note='stars'>varskulavni</mark>, makebdes me khmita didita qovelni angelozni chemni." },
+      ],
+      modern: [
+        { v: "4", text: "Where were you when I <mark data-note='foundation'>laid the foundation of the earth</mark>? Tell me, if you have understanding." },
+        { v: "7", text: "When the <mark data-note='stars'>morning stars</mark> sang together and all the sons of God shouted for joy." },
+      ],
+      original: [
+        { v: "4", text: "אֵיפֹה הָיִיתָ <mark data-note='foundation'>בְּיָסְדִי־אָרֶץ</mark> הַגֵּד אִם־יָדַעְתָּ בִינָה" },
+        { v: "7", text: "בְּרָן־יַחַד <mark data-note='stars'>כּוֹכְבֵי בֹקֶר</mark> וַיָּרִיעוּ כָּל־בְּנֵי אֱלֹהִים" },
+      ],
+      notes: {
+        foundation: "Architectural Hebrew metaphor depicting creation as a measured cosmic sanctuary rather than blind chaos.",
+        stars: "The 'morning stars singing together' inspired Kepler's Harmonices Mundi and medieval cosmic music.",
+      },
+      chiasm: [
+        { code: "A", level: 0, label: "38:1–3 · Voice from the Whirlwind" },
+        { code: "B", level: 1, label: "38:4–6 · Earth's Cornerstone & Measuring Line" },
+        { code: "C", level: 2, label: "38:7 · Morning Stars Singing Together (Cosmic Wonder)", highlight: true },
+        { code: "B'", level: 1, label: "38:8–11 · Boundaries Set for the Sea" },
+        { code: "A'", level: 0, label: "42:5 · Job's Silence & Direct Encounter" },
+      ],
+      prism: {
+        literal: { label: "1. Historical", text: "Pinnacle of Hebrew wisdom drama dismantling simplistic retribution theology." },
+        allegorical: { label: "2. Allegorical", text: "Patristic exegesis reads the cosmic cornerstone as Christ the Logos sustaining creation." },
+        moral: { label: "3. Moral", text: "Honest protest before mystery outshines the pious clichés of Job's friends." },
+        anagogical: { label: "4. Mystical", text: "The mystery of suffering opens not to a syllogism but to awe before an unbounded cosmos." },
+      },
+    },
+  },
+  {
+    id: "isaiah",
+    code: "ISA 53:3–5",
+    osisRef: "ISA.53.5",
+    ka: {
+      title: "ესაია 53:3–5 — ტანჯული მსახურის საგალობელი",
+      oldGeorgian: [
+        { v: "4", text: "ესე <mark data-note='sins'>ცოდვათა ჩუენთა</mark> იტჳრთავს და ჩუენთჳს ივნებს." },
+        { v: "5", text: "ხოლო იგი <mark data-note='wounded'>იწყლა</mark> ცოდვათა ჩუენთათჳს... და <mark data-note='healed'>წყლულებითა მისითა</mark> ჩუენ განვიკურნენით." },
+      ],
+      modern: [
+        { v: "4", text: "ნამდვილად მან იტვირთა <mark data-note='sins'>ჩვენი სნეულებანი</mark> და იკისრა ჩვენი ტკივილები." },
+        { v: "5", text: "ის <mark data-note='wounded'>განგმირული იყო</mark> ჩვენი დანაშაულისთვის... და <mark data-note='healed'>მისი ჭრილობებით</mark> ჩვენ განვიკურნეთ." },
+      ],
+      original: [
+        { v: "4", text: "אָכֵן <mark data-note='sins'>חֳלָיֵנוּ</mark> הוּא נָשָׂא וּמַכְאֹבֵינוּ סְבָלָם" },
+        { v: "5", text: "וְהוּא <mark data-note='wounded'>מְחֹלָל</mark> מִפְּשָׁעֵנוּ... <mark data-note='healed'>וּבַחֲבֻרָתוֹ</mark> נִרְפָּא־לָנוּ" },
+      ],
+      notes: {
+        sins: "ებრაული ხოლაიენუ (სნეულებანი) სეპტუაგინტამ და ძველმა ქართულმა „ცოდვებად“ თარგმნა — აერთიანებს ფიზიკურ და სულიერ განკურნებას.",
+        wounded: "მეხოლალ (מְחֹלָל): განგმირული, ღრმად დაჭრილი — უძველესი ძველი აღთქმის ტექსტი უდანაშაულო თანაგრძნობაზე.",
+        healed: "ნირფა-ლანუ (განვიკურნეთ): მსხვერპლი აქ არა შურისძიება, არამედ ჭრილობების თერაპიული განკურნებაა.",
+      },
+      chiasm: [
+        { code: "A", level: 0, label: "52:13 · მსახურის ამაღლება" },
+        { code: "B", level: 1, label: "53:1–3 · უარყოფილი და მწუხარებათა კაცი" },
+        { code: "C", level: 2, label: "53:4–6 · „მისი ჭრილობებით ჩვენ განვიკურნეთ“ (ცენტრი)", highlight: true },
+        { code: "B'", level: 1, label: "53:7–9 · დუმილი და უდანაშაულო სიკვდილი" },
+        { code: "A'", level: 0, label: "53:10–12 · სინათლის ხილვა და გამართლება" },
+      ],
+      prism: {
+        literal: { label: "1. ისტორიული", text: "ბაბილონის გადასახლების ეპოქის (ძვ.წ. VI ს.) საგალობელი, რომელიც ყუმრანის გრაგნილშიც სრულად შემონახულია." },
+        allegorical: { label: "2. ალეგორიული", text: "ახალ აღთქმაში (1 პეტრე 2:24, საქმე 8:32) ეს მონაკვეთი ქრისტეს ვნების პირდაპირ წინასწარმეტყველებად იხსნება." },
+        moral: { label: "3. მორალური", text: "სიდიადე ძალადობით არ მოიპოვება — ნამდვილი ძალა სხვისი ტკივილის საკუთარ მხრებზე აღებაა." },
+        anagogical: { label: "4. მისტიკური", text: "ისტორიის ყველა ჭრილობა მარადისობაში განკურნებისა და მშვიდობის წყაროდ გარდაიქმნება." },
+      },
+    },
+    en: {
+      title: "Isaiah 53:3–5 — The Song of the Suffering Servant",
+      oldGeorgian: [
+        { v: "4", text: "Ese <mark data-note='sins'>tsodvata chuentatvis</mark> itvirtavs da chuentvis ivnebs." },
+        { v: "5", text: "Kholo igi <mark data-note='wounded'>itsqla</mark>... da <mark data-note='healed'>tsqlulebita misita</mark> chuen ganvikurnenit." },
+      ],
+      modern: [
+        { v: "4", text: "Surely he has borne <mark data-note='sins'>our griefs</mark> and carried our sorrows." },
+        { v: "5", text: "He was <mark data-note='wounded'>pierced</mark> for our transgressions... and <mark data-note='healed'>by his wounds</mark> we are healed." },
+      ],
+      original: [
+        { v: "4", text: "אָכֵן <mark data-note='sins'>חֳלָיֵנוּ</mark> הוּא נָשָׂא וּמַכְאֹבֵינוּ סְבָלָם" },
+        { v: "5", text: "וְהוּא <mark data-note='wounded'>מְחֹלָל</mark> מִפְּשָׁעֵנוּ... <mark data-note='healed'>וּבַחֲבֻרָתוֹ</mark> נִרְפָּא־לָנוּ" },
+      ],
+      notes: {
+        sins: "Hebrew 'sicknesses/griefs' vs. Septuagint/Old Georgian 'sins'—uniting physical and spiritual healing.",
+        wounded: "Mecholal (pierced through) — preserved virtually verbatim in the Great Isaiah Scroll at Qumran.",
+        healed: "Nirpa-lanu ('healing came to us'): frames sacrifice as therapeutic restoration rather than vengeance.",
+      },
+      chiasm: [
+        { code: "A", level: 0, label: "52:13 · Exaltation of the Servant" },
+        { code: "B", level: 1, label: "53:1–3 · Despised & Acquainted with Grief" },
+        { code: "C", level: 2, label: "53:4–6 · 'By His Wounds We Are Healed' (Pivot)", highlight: true },
+        { code: "B'", level: 1, label: "53:7–9 · Silent Before His Shearers" },
+        { code: "A'", level: 0, label: "53:10–12 · He Shall See Light & Be Satisfied" },
+      ],
+      prism: {
+        literal: { label: "1. Historical", text: "6th-century BC exilic song preserved completely in the Dead Sea Great Isaiah Scroll." },
+        allegorical: { label: "2. Allegorical", text: "Quoted across the New Testament (1 Pet 2:24, Acts 8:32) as the Passion's Old Testament mirror." },
+        moral: { label: "3. Moral", text: "Redefines greatness from imperial domination to compassionate solidarity with the wounded." },
+        anagogical: { label: "4. Mystical", text: "In eternity, scars of love become fountains of healing for the cosmos." },
+      },
+    },
+  },
+  {
+    id: "corinthians",
+    code: "1CO 13:1–8",
+    osisRef: "1CO.13.1",
+    ka: {
+      title: "1 კორინთელთა 13:1–8 — სიყვარულის (აგაპეს) ჰიმნი",
+      oldGeorgian: [
+        { v: "1", text: "ენათა თუ კაცთასა და ანგელოზთასა ვიტყოდი, ხოლო <mark data-note='agape'>სიყუარული</mark> არა მაქუნდეს, ვიქმენ მე ვითარცა რვალი, რომელი ოხრინ." },
+        { v: "4", text: "სიყუარული <mark data-note='patient'>სულგრძელ</mark> არს და ტკბილ; სიყუარულსა არა ჰშურნ..." },
+        { v: "8", text: "სიყუარული <mark data-note='neverfails'>არასადა დავარდების</mark>." },
+      ],
+      modern: [
+        { v: "1", text: "ადამიანთა და ანგელოზთა ენებითაც რომ ვლაპარაკობდე, <mark data-note='agape'>სიყვარული</mark> კი არ მქონდეს, მჟღერი სპილენძი ვიქნებოდი." },
+        { v: "4", text: "სიყვარული <mark data-note='patient'>სულგრძელია</mark> და კეთილი; სიყვარულს არ შურს..." },
+        { v: "8", text: "სიყვარული <mark data-note='neverfails'>არასოდეს მთავრდება</mark>." },
+      ],
+      original: [
+        { v: "1", text: "Ἐὰν ταῖς γλώσσαις τῶν ἀνθρώπων λαλῶ... <mark data-note='agape'>ἀγάπην</mark> δὲ μὴ ἔχω, γέγονα χαλκὸς ἠχῶν." },
+        { v: "4", text: "Ἡ ἀγάπη <mark data-note='patient'>μακροθυμεῖ</mark>, χρηστεύεται· ἡ ἀγάπη οὐ ζηλοῖ..." },
+        { v: "8", text: "Ἡ ἀγάπη οὐδέποτε <mark data-note='neverfails'>πίπτει</mark>." },
+      ],
+      notes: {
+        agape: "Ἀγάπη (G26): პავლემ იშვიათი ბერძნული სიტყვა აიღო და უანგარო, თავისუფალი სიყვარულის ეთიკურ მწვერვალად აქცია (განსხვავებით ეროსისა და ფილიასგან).",
+        patient: "μακροθυμεῖ (სულგრძელ არს): სიტყვასიტყვით „დიდსულოვანი“, ვინც ადვილად არ ბრაზდება — ძველი ქართული „სულგრძელ“ ზუსტად ინახავს ბერძნულ ფუძეს.",
+        neverfails: "οὐδέποτε πίπτει: სიტყვასიტყვით „არასდროს ეცემა / არ ქრება“ — მაქსიმე აღმსარებლისა და რუსთაველის მთავარი ღერძი.",
+      },
+      chiasm: [
+        { code: "A", level: 0, label: "13:1–3 · ნიჭები და ცოდნა სიყვარულის გარეშე = ნული" },
+        { code: "B", level: 1, label: "13:4–7 · აგაპეს 15 ქმედება (სულგრძელია, არ შურს, ყველაფერს ითმენს)", highlight: true },
+        { code: "A'", level: 0, label: "13:8–13 · ნაწილობრივი ცოდნა გაქრება, სიყვარული რჩება მარადიულად" },
+      ],
+      prism: {
+        literal: { label: "1. ისტორიული", text: "55 წელს ეფესოდან კორინთის დაყოფილ თემს გაგზავნილი პავლეს პოეტური ჰიმნი." },
+        allegorical: { label: "2. ალეგორიული", text: "„სარკეში ბუნდოვნად ხედვა“ (13:12) დიალოგშია პლატონის გამოქვაბულისა და კორინთის ბრინჯაოს სარკეების ხელობასთან." },
+        moral: { label: "3. მორალური", text: "ინტელექტი, რიტორიკა და ძალაუფლება სიყვარულის გარეშე მხოლოდ ხმაურიანი სპილენძია." },
+        anagogical: { label: "4. მისტიკური", text: "რწმენა და იმედიც კი ხილვაში გადავა — მხოლოდ აგაპე რჩება მარადისობის ენად (მაქსიმე აღმსარებელი)." },
+      },
+    },
+    en: {
+      title: "1 Corinthians 13:1–8 — The Hymn of Agape",
+      oldGeorgian: [
+        { v: "1", text: "Enata tu katstasa da angelozta vitqodi, kholo <mark data-note='agape'>siquaruli</mark> ara makundes, vikmen me vitartsa rvali." },
+        { v: "4", text: "Siquaruli <mark data-note='patient'>sulgrdzel</mark> ars da tkbil; siquaruls ara hshurn..." },
+        { v: "8", text: "Siquaruli <mark data-note='neverfails'>arasada davardebis</mark>." },
+      ],
+      modern: [
+        { v: "1", text: "If I speak in the tongues of mortals and of angels, but do not have <mark data-note='agape'>love</mark>, I am a noisy gong." },
+        { v: "4", text: "Love is <mark data-note='patient'>patient</mark>; love is kind; love is not envious..." },
+        { v: "8", text: "Love <mark data-note='neverfails'>never ends</mark>." },
+      ],
+      original: [
+        { v: "1", text: "Ἐὰν ταῖς γλώσσαις τῶν ἀνθρώπων λαλῶ... <mark data-note='agape'>ἀγάπην</mark> δὲ μὴ ἔχω, γέγονα χαλκὸς ἠχῶν." },
+        { v: "4", text: "Ἡ ἀγάπη <mark data-note='patient'>μακροθυμεῖ</mark>, χρηστεύεται· ἡ ἀγάπη οὐ ζηλοῖ..." },
+        { v: "8", text: "Ἡ ἀγάπη οὐδέποτε <mark data-note='neverfails'>πίπτει</mark>." },
+      ],
+      notes: {
+        agape: "Ἀγάπη (G26): Paul elevated a rare Greek noun into the ethical summit of self-giving love (distinct from eros and philia).",
+        patient: "Makrothymei ('long-souled'): preserved literally in Old Georgian 'sulgrdzel' (long of spirit).",
+        neverfails: "Oudepote piptei ('never falls'): love alone endures beyond every partial human system of knowledge.",
+      },
+      chiasm: [
+        { code: "A", level: 0, label: "13:1–3 · Genius & Knowledge Without Love = Nothing" },
+        { code: "B", level: 1, label: "13:4–7 · Fifteen Verbs of Agape in Action (Pivot)", highlight: true },
+        { code: "A'", level: 0, label: "13:8–13 · Partial Knowledge Passes; Love Remains Forever" },
+      ],
+      prism: {
+        literal: { label: "1. Historical", text: "Written around 55 AD from Ephesus to heal faction-torn Corinth—famous for its bronze mirrors." },
+        allegorical: { label: "2. Allegorical", text: "'Seeing dimly in a mirror' (13:12) converses with both Platonic epistemology and Corinth's artisan mirrors." },
+        moral: { label: "3. Moral", text: "Brilliance, eloquence, and power without compassion reduce to hollow noise." },
+        anagogical: { label: "4. Mystical", text: "Even faith and hope give way to vision; Agape alone is the grammar of eternity." },
+      },
+    },
+  },
 ];

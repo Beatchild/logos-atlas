@@ -5,6 +5,7 @@ import { computeCircosLayout, describeArc, polarToXY } from "@/domain/circosLayo
 import { ERA_ORDER, type AtlasEdge, type EraId } from "@/domain/types";
 import { UI_STRINGS } from "@/data/ui-strings";
 import { NODE_BY_ID } from "@/data/knowledge";
+import { useStageZoomPan } from "@/hooks/useStageZoomPan";
 import { useAtlas } from "@/state/AtlasContext";
 
 interface CircosCanvasProps {
@@ -76,6 +77,7 @@ export function CircosCanvas({ svgRef }: CircosCanvasProps) {
   const [hoveredEdgeId, setHoveredEdgeId] = useState<string | null>(null);
   const particleCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const { view, isDefault, zoomIn, zoomOut, resetView, handlers } = useStageZoomPan();
 
   const focusNodeId = hoveredNodeId ?? selectedNodeId;
 
@@ -360,8 +362,51 @@ export function CircosCanvas({ svgRef }: CircosCanvasProps) {
   return (
     <div
       ref={containerRef}
+      {...handlers}
       className="relative flex h-full w-full items-center justify-center overflow-hidden select-none"
     >
+      {/* Floating Zoom & Reset Control */}
+      <div
+        onPointerDown={(e) => e.stopPropagation()}
+        className="absolute top-16 right-4 z-20 flex items-center gap-1 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-glass)] px-1.5 py-1 backdrop-blur-md"
+      >
+        <button
+          type="button"
+          onClick={zoomOut}
+          aria-label="Zoom out"
+          className="flex h-6 w-6 items-center justify-center rounded-full text-[13px] text-[var(--text-secondary)] hover:bg-[var(--chrome-pill-hover)] hover:text-[var(--text-primary)]"
+        >
+          −
+        </button>
+        <span className="font-mono-num min-w-[38px] text-center text-[10.5px] text-[var(--text-muted)]">
+          {Math.round(view.scale * 100)}%
+        </span>
+        <button
+          type="button"
+          onClick={zoomIn}
+          aria-label="Zoom in"
+          className="flex h-6 w-6 items-center justify-center rounded-full text-[13px] text-[var(--text-secondary)] hover:bg-[var(--chrome-pill-hover)] hover:text-[var(--text-primary)]"
+        >
+          +
+        </button>
+        {!isDefault && (
+          <button
+            type="button"
+            onClick={resetView}
+            className="ml-0.5 rounded-full border border-[var(--border-hairline)] px-2 py-0.5 font-mono-num text-[10px] text-[var(--accent-bright)] hover:border-[var(--accent-border)]"
+          >
+            {lang === "ka" ? "განულება" : "Reset"}
+          </button>
+        )}
+      </div>
+
+      <div
+        style={{
+          transform: `translate3d(${view.x}px, ${view.y}px, 0) scale(${view.scale})`,
+          transformOrigin: "center center",
+        }}
+        className="relative flex h-full w-full items-center justify-center transition-transform duration-75 will-change-transform"
+      >
       <svg
         ref={svgRef}
         id="circos-svg"
@@ -704,6 +749,7 @@ export function CircosCanvas({ svgRef }: CircosCanvasProps) {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 h-full w-full"
       />
+      </div>
     </div>
   );
 }
