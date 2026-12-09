@@ -282,6 +282,16 @@ const RAW_EDGES: RawEdge[] = [
   ["st-nino", "ephrem-mtsire", "patristic", 2, "ეფრემ მცირემ სპეციალური ისტორიული ტრაქტატი მიუძღვნა წმ. ნინოსა და ქართველთა მოქცევას.", "Ephrem Mtsire authored a critical historical treatise documenting St. Nino and Georgia's conversion."],
   ["philippians-2", "kierkegaard", "philosophy", 2, "კირკეგორის „ინკოგნიტო ღმერთი“ (მსახურის სახით მოსული მეფე) ფილიპელთა 2-ის კენოზისზეა აგებული.", "Kierkegaard's parable of the King appearing incognito as a servant builds directly on Philippians 2."],
   ["matthew-sermon", "simone-weil", "philosophy", 2, "სიმონა ვეილის უანგარო სიკეთისა და თანაგრძნობის ფილოსოფია მთაზე ქადაგების უშუალო ნაყოფია.", "Simone Weil's radical ethic of compassion grows straight from the Sermon on the Mount."],
+
+  // Expanded Georgian Intellectual Hubs (Tao-Klarjeti, Mount Sinai, Ikalto)
+  ["st-nino", "grigol-khandzteli", "patristic", 2, "წმ. ნინოს გაქრისტიანებული ქართლი IX საუკუნეში გრიგოლ ხანძთელმა სამონასტრო აკადემიების ქსელად აქცია.", "Grigol of Khandzta transformed St. Nino's Christian Iberia into a flourishing monastic-literary network."],
+  ["grigol-khandzteli", "giorgi-mtatsmindeli", "patristic", 3, "ტაო-კლარჯეთის სკრიპტორიუმების ტრადიცია პირდაპირ გადაიზარდა ათონის ივერთა მონასტრის ოქროს ხანაში.", "Tao-Klarjeti's scriptoria flowed directly into Mount Athos Iviron's translation golden age."],
+  ["john-1", "ioane-zosime", "typology", 2, "იოანე ზოსიმემ ქართული ენის მისია სახარებისეული ლაზარეს აღდგინების სიმბოლიკას დაუკავშირა.", "Ioane Zosime linked the destiny of the Georgian language to the Gospel typology of Lazarus."],
+  ["ioane-zosime", "giorgi-mtatsmindeli", "patristic", 2, "სინას მთისა და ათონის ქართული საძმოები ერთიანი ხელნაწერთა კულტურის ორი საყრდენი იყო.", "Mount Sinai and Mount Athos formed twin pillars of medieval Georgian manuscript culture."],
+  ["ephrem-mtsire", "arsen-ikaltoeli", "patristic", 3, "არსენ იყალთოელი შავ მთაზე ეფრემ მცირის მოწაფე იყო და მისი ფილოლოგიური სიზუსტე იყალთოსა და გელათში გადმოიტანა.", "Arsen of Ikalto studied under Ephrem Mtsire at the Black Mountain before founding Ikalto Academy."],
+  ["john-damascus", "arsen-ikaltoeli", "patristic", 3, "არსენ იყალთოელმა ქართულად თარგმნა იოანე დამასკელის „წყარო ცოდნისა“ და შეიტანა თავის „დოგმატიკონში“.", "Arsen translated John of Damascus's Fount of Knowledge into Georgian for his monumental Dogmatikon."],
+  ["arsen-ikaltoeli", "petritsi", "philosophy", 3, "არსენ იყალთოელი (არისტოტელურ-დამასკური ხაზი) და იოანე პეტრიწი (ნეოპლატონური ხაზი) გელათის ოქროს ხანის ორი პოლუსია.", "Arsen of Ikalto (Aristotelian-Damascene) and Ioane Petritsi (Neoplatonic) formed the twin poles of Gelati."],
+  ["arsen-ikaltoeli", "rustaveli", "philosophy", 2, "იყალთოსა და გელათის აკადემიების სისტემურმა განათლებამ შექმნა შოთა რუსთაველის ეპოქის ინტელექტუალური გარემო.", "The Ikalto and Gelati academies cultivated the intellectual milieu that produced Shota Rustaveli."],
 ];
 
 export const EDGES: AtlasEdge[] = RAW_EDGES.map(([source, target, type, strength, ka, en], idx) => ({

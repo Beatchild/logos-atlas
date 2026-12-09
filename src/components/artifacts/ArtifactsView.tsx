@@ -5,8 +5,10 @@ import { useAtlas } from "@/state/AtlasContext";
 import { GeoTimeMap } from "./GeoTimeMap";
 import { PalimpsestLab } from "./PalimpsestLab";
 import { CathedralXRay } from "./CathedralXRay";
+import { LiturgicalWheel } from "./LiturgicalWheel";
+import { AlphabetsLab } from "./AlphabetsLab";
 
-type ArtifactTab = "all" | "geomap" | "palimpsest" | "cathedral";
+type ArtifactTab = "all" | "geomap" | "palimpsest" | "cathedral" | "liturgy" | "alphabets";
 
 export function ArtifactsView() {
   const { lang } = useAtlas();
@@ -30,10 +32,12 @@ export function ArtifactsView() {
           <div className="inline-flex flex-wrap gap-1 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-1">
             {(
               [
-                ["all", lang === "ka" ? "ყველა (3)" : "All (3)"],
+                ["all", lang === "ka" ? "ყველა (5)" : "All (5)"],
                 ["geomap", lang === "ka" ? "გეორუკა" : "Geo-Map"],
                 ["palimpsest", lang === "ka" ? "პალიმფსესტი" : "Palimpsest"],
                 ["cathedral", lang === "ka" ? "ტაძრის რენტგენი" : "Cathedral X-Ray"],
+                ["liturgy", lang === "ka" ? "დროის წრე" : "Liturgical Year"],
+                ["alphabets", lang === "ka" ? "ანბანები" : "Alphabets"],
               ] as const
             ).map(([k, label]) => (
               <button
@@ -56,6 +60,8 @@ export function ArtifactsView() {
         {(tab === "all" || tab === "geomap") && <GeoTimeMap />}
         {(tab === "all" || tab === "palimpsest") && <PalimpsestLab />}
         {(tab === "all" || tab === "cathedral") && <CathedralXRay />}
+        {(tab === "all" || tab === "liturgy") && <LiturgicalWheel />}
+        {(tab === "all" || tab === "alphabets") && <AlphabetsLab />}
       </div>
     </div>
   );

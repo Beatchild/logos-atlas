@@ -9,6 +9,7 @@ import { WelcomeGuide } from "@/components/layout/WelcomeGuide";
 import { CommandPalette } from "@/components/layout/CommandPalette";
 import { CompassModal } from "@/components/layout/CompassModal";
 import { ChallengeModal } from "@/components/layout/ChallengeModal";
+import { AskAtlasModal } from "@/components/layout/AskAtlasModal";
 import { AtlasWorkspace } from "@/components/atlas/AtlasWorkspace";
 import { InspectionDrawer } from "@/components/atlas/InspectionDrawer";
 import { DebatesAndEssaysView } from "@/components/debates/DebatesAndEssaysView";
@@ -75,6 +76,7 @@ function LogosAtlasShell() {
       <CommandPalette />
       <CompassModal />
       <ChallengeModal />
+      <AskAtlasModal />
     </div>
   );
 }

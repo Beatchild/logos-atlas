@@ -4,8 +4,10 @@ import React, { useState } from "react";
 import { KNOWLEDGE_GRAPH, NODE_BY_ID } from "@/data/knowledge";
 import { UI_STRINGS } from "@/data/ui-strings";
 import { useAtlas } from "@/state/AtlasContext";
+import { ChurchRiverTree } from "./ChurchRiverTree";
+import { DesertPsychologyBridge } from "./DesertPsychologyBridge";
 
-type SubTab = "debates" | "concepts" | "essays";
+type SubTab = "debates" | "river" | "psychology" | "concepts" | "essays";
 
 export function DebatesAndEssaysView() {
   const { lang, eraColors, setLens, selectNode } = useAtlas();
@@ -34,12 +36,14 @@ export function DebatesAndEssaysView() {
             </h1>
           </div>
 
-          <div className="inline-flex self-start rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-1">
+          <div className="inline-flex flex-wrap gap-1 self-start rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-1">
             {(
               [
-                ["debates", lang === "ka" ? "დიდი დებატები (10)" : "Great Debates (10)"],
-                ["concepts", lang === "ka" ? "ცნებების ბიოგრაფია (6)" : "Concepts (6)"],
-                ["essays", lang === "ka" ? "ვიზუალური ესეები (3)" : "Visual Essays (3)"],
+                ["debates", lang === "ka" ? "დებატები (10)" : "Debates (10)"],
+                ["river", lang === "ka" ? "2000 წლის მდინარე" : "2,000-Year River"],
+                ["psychology", lang === "ka" ? "უდაბნო ↔ ფსიქოლოგია" : "Desert ↔ Psych"],
+                ["concepts", lang === "ka" ? "ცნებები (6)" : "Concepts (6)"],
+                ["essays", lang === "ka" ? "ესეები (3)" : "Essays (3)"],
               ] as const
             ).map(([key, label]) => (
               <button
@@ -138,6 +142,12 @@ export function DebatesAndEssaysView() {
             })}
           </div>
         )}
+
+        {/* 2,000-Year Ecumenical Councils & Denominations Tree */}
+        {subTab === "river" && <ChurchRiverTree />}
+
+        {/* Desert Fathers <-> Modern Psychology Mirror */}
+        {subTab === "psychology" && <DesertPsychologyBridge />}
 
         {/* 6 Concept Biographies */}
         {subTab === "concepts" && (

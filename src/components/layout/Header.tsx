@@ -21,6 +21,7 @@ export function Header() {
     setGuideOpen,
     setCompassOpen,
     setChallengeOpen,
+    setAskOpen,
   } = useAtlas();
 
   const ui = UI_STRINGS[lang];
@@ -74,6 +75,14 @@ export function Header() {
       </div>
 
       <div className="flex shrink-0 items-center gap-2">
+        <button
+          type="button"
+          onClick={() => setAskOpen(true)}
+          className="inline-flex h-[32px] shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full border border-[var(--accent-border)] bg-[var(--accent-soft)] px-3 text-[12px] font-medium text-[var(--accent-bright)] transition hover:opacity-90"
+        >
+          <span>{lang === "ka" ? "ჰკითხე AI-ს" : "Ask AI"}</span>
+        </button>
+
         <button
           type="button"
           onClick={() => setCmdOpen(true)}
