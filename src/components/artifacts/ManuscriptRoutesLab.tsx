@@ -188,9 +188,9 @@ export function ManuscriptRoutesLab() {
                   />
                   <text
                     x={hub.x}
-                    y={hub.y - 3}
+                    y={hub.id === "athos" ? hub.y + 5.2 : hub.id === "constantinople" ? hub.y - 3.6 : hub.y - 3}
                     textAnchor="middle"
-                    fontSize="2.7"
+                    fontSize="2.5"
                     fontWeight={isEnd ? "700" : "500"}
                     fill={isEnd ? "var(--text-primary)" : "var(--text-muted)"}
                     fontFamily="var(--font-sans)"

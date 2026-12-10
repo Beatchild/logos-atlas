@@ -30,15 +30,15 @@ const PLATES: ArchivalPlate[] = [
     hotspots: [
       {
         id: "h1",
-        x: 34,
-        y: 38,
+        x: 24,
+        y: 30,
         ka: { label: "ხანმეტი ზმნის ფორმა (ხ-)", detail: "V–VII საუკუნის უძველესი ქართული გრამატიკული ფენა, რომელიც პერგამენტის გაფხეკის შემდეგაც რკინა-გალის მელნით დარჩა ქვედა შრეში." },
         en: { label: "Khanmeti Verb Prefix (kh-)", detail: "5th–7th century archaic Georgian grammar preserved via iron-gall ink trace beneath the scraped parchment surface." },
       },
       {
         id: "h2",
-        x: 68,
-        y: 62,
+        x: 132,
+        y: 66,
         ka: { label: "იოანე ზოსიმეს მარგინალია", detail: "X საუკუნის გადამწერის მინაწერი სინას მთის წმ. ეკატერინეს მონასტრიდან — „შეუნდვეთ გლახაკსა იოანეს“." },
         en: { label: "Ioane Zosime's Marginal Note", detail: "10th-century colophon from St. Catherine's Monastery on Mount Sinai linking liturgical calendars and manuscript preservation." },
       },
@@ -53,15 +53,15 @@ const PLATES: ArchivalPlate[] = [
     hotspots: [
       {
         id: "g1",
-        x: 50,
-        y: 32,
+        x: 80,
+        y: 34,
         ka: { label: "შეუქმნელი ნათლის ოქრო", detail: "ფურცლოვანი ოქრო ფონზე არ აღნიშნავს სიმდიდრეს — ეს არის ბიზანტიურ-ქართული თეოლოგიის სიმბოლო მარადიული, უჩრდილო ნათლისა." },
         en: { label: "Gold Leaf of Uncreated Light", detail: "Burnished gold background signifies not material wealth, but shadowless, uncreated divine light." },
       },
       {
         id: "g2",
-        x: 36,
-        y: 70,
+        x: 46,
+        y: 72,
         ka: { label: "ბუნებრივი სინგური (HgS)", detail: "სწორედ ამ მინერალური წითელი პიგმენტით იწერებოდა საზედაო ასოები და სათაურები (სინგურის აქცენტი Logos Atlas-ში)." },
         en: { label: "Natural Cinnabar Pigment (HgS)", detail: "Mineral vermilion used for rubricated initials and titles — the direct inspiration for Logos Atlas's Cinnabar accent." },
       },
@@ -137,28 +137,28 @@ export function ArchivalPlateZoom() {
       <div className="grid gap-5 md:grid-cols-[1.2fr_0.8fr]">
         <div className="relative h-[260px] overflow-hidden rounded-[8px] border border-[var(--border-hairline)] bg-[#EAE3D2]">
           <div
-            style={{ transform: `scale(${zoom})`, transformOrigin: `${currentSpot.x}% ${currentSpot.y}%` }}
+            style={{ transform: `scale(${zoom})`, transformOrigin: `${(currentSpot.x / 160) * 100}% ${currentSpot.y}%` }}
             className="relative h-full w-full transition-transform duration-300 ease-[var(--ease)]"
           >
-            {/* Archival Illuminated Manuscript Engraved Plate Simulation */}
-            <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="h-full w-full">
-              <rect x="6" y="6" width="88" height="88" fill="none" stroke="#9B6B14" strokeWidth="0.6" strokeDasharray="1.5 1" />
-              <rect x="10" y="10" width="80" height="80" fill="none" stroke="#141311" strokeOpacity="0.25" strokeWidth="0.4" />
+            {/* Archival Illuminated Manuscript Engraved Plate Simulation (true-aspect 160x100) */}
+            <svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid meet" className="h-full w-full">
+              <rect x="8" y="6" width="144" height="88" fill="none" stroke="#9B6B14" strokeWidth="0.6" strokeDasharray="1.8 1.2" />
+              <rect x="13" y="10" width="134" height="80" fill="none" stroke="#141311" strokeOpacity="0.25" strokeWidth="0.4" />
               {plateIdx === 0 ? (
                 <g fontFamily="var(--font-serif)" fill="#141311">
-                  <text x="15" y="28" fontSize="4.2" fillOpacity="0.24" letterSpacing="0.8">ႱႨႲႷႳႠჂ · ႾႠႬႫႤႲႨ · ႱႨႬႠჂ</text>
-                  <text x="15" y="42" fontSize="3.4" fill="#B83B28" fillOpacity="0.78">პირველითგან იყო სიტყუაჲ და სიტყუაჲ იყო ღმრთისა თანა</text>
-                  <text x="15" y="54" fontSize="3.8" fillOpacity="0.22" letterSpacing="0.7">ႬႠႧႤႪႨ ႡႬႤႪႱႠ ႸႨႬႠ ႫႬႠႧႭႡႱ</text>
-                  <text x="15" y="66" fontSize="3.2" fillOpacity="0.72">შეუნდვეთ გლახაკსა იოანე ზოსიმეს სინას მთასა...</text>
-                  <text x="15" y="78" fontSize="3.6" fillOpacity="0.2">ႠႱႭႫႧႠႥႰႳႪႨ ႴႤႬႠ V–VII Ⴑ.</text>
+                  <text x="34" y="28" fontSize="4.6" fillOpacity="0.24" letterSpacing="0.8">ႱႨႲႷႳႠჂ · ႾႠႬႫႤႲႨ · ႱႨႬႠჂ</text>
+                  <text x="24" y="42" fontSize="3.8" fill="#B83B28" fillOpacity="0.82">პირველითგან იყო სიტყუაჲ და სიტყუაჲ იყო ღმრთისა თანა</text>
+                  <text x="24" y="54" fontSize="4.2" fillOpacity="0.22" letterSpacing="0.7">ႬႠႧႤႪႨ ႡႬႤႪႱႠ ႸႨႬႠ ႫႬႠႧႭႡႱ</text>
+                  <text x="24" y="66" fontSize="3.5" fillOpacity="0.72">შეუნდვეთ გლახაკსა იოანე ზოსიმეს სინას მთასა...</text>
+                  <text x="24" y="78" fontSize="3.9" fillOpacity="0.2">ႠႱႭႫႧႠႥႰႳႪႨ ႴႤႬႠ V–VII Ⴑ.</text>
                 </g>
               ) : (
                 <g>
-                  <circle cx="50" cy="34" r="18" fill="#D4A44B" fillOpacity="0.32" stroke="#9B6B14" strokeWidth="0.7" />
-                  <circle cx="50" cy="34" r="12" fill="none" stroke="#1E4E8C" strokeWidth="0.6" />
-                  <path d="M 28 74 Q 50 56 72 74" fill="none" stroke="#B83B28" strokeWidth="1.2" />
-                  <text x="50" y="36" textAnchor="middle" fontSize="4.2" fill="#141311" fontFamily="var(--font-display)">ΙϹ ΧϹ · ΓΕΛΑΤΙ</text>
-                  <text x="50" y="84" textAnchor="middle" fontSize="3" fill="#5F5A50" fontFamily="var(--font-mono)">NCM Q-908 · XII CENTURY</text>
+                  <circle cx="80" cy="36" r="18" fill="#D4A44B" fillOpacity="0.32" stroke="#9B6B14" strokeWidth="0.7" />
+                  <circle cx="80" cy="36" r="12" fill="none" stroke="#1E4E8C" strokeWidth="0.6" />
+                  <path d="M 46 74 Q 80 56 114 74" fill="none" stroke="#B83B28" strokeWidth="1.2" />
+                  <text x="80" y="38" textAnchor="middle" fontSize="4.5" fill="#141311" fontFamily="var(--font-display)">ΙϹ ΧϹ · ΓΕΛΑΤΙ</text>
+                  <text x="80" y="84" textAnchor="middle" fontSize="3.2" fill="#5F5A50" fontFamily="var(--font-mono)">NCM Q-908 · XII CENTURY</text>
                 </g>
               )}
               {plate.hotspots.map((hs, i) => {
@@ -172,9 +172,9 @@ export function ArchivalPlateZoom() {
                       setZoom(2);
                     }}
                   >
-                    <circle cx={hs.x} cy={hs.y} r="4.5" fill="none" stroke="#B83B28" strokeWidth="0.6" className={isActive ? "anim-ripple" : ""} />
-                    <circle cx={hs.x} cy={hs.y} r="2.6" fill={isActive ? "#B83B28" : "#141311"} />
-                    <text x={hs.x} y={hs.y + 1} textAnchor="middle" fontSize="2.2" fill="#FAF8F3" fontFamily="var(--font-mono)">
+                    <circle cx={hs.x} cy={hs.y} r="5.5" fill="none" stroke="#B83B28" strokeWidth="0.7" className={isActive ? "anim-ripple" : ""} />
+                    <circle cx={hs.x} cy={hs.y} r="3.4" fill={isActive ? "#B83B28" : "#141311"} />
+                    <text x={hs.x} y={hs.y + 1.2} textAnchor="middle" fontSize="2.8" fill="#FAF8F3" fontFamily="var(--font-mono)">
                       {i + 1}
                     </text>
                   </g>

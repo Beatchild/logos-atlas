@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 
 interface CiteCardProps {
   nodeId: string;
@@ -14,11 +14,13 @@ type CiteFormat = "apa" | "chicago" | "bibtex";
 export function CiteCard({ nodeId, titleKa, titleEn, year }: CiteCardProps) {
   const [format, setFormat] = useState<CiteFormat>("apa");
   const [copied, setCopied] = useState(false);
+  const [origin, setOrigin] = useState("https://logos-atlas.org");
 
-  const url =
-    typeof window !== "undefined"
-      ? `${window.location.origin}/node/${nodeId}`
-      : `https://logos-atlas.org/node/${nodeId}`;
+  useEffect(() => {
+    setOrigin(window.location.origin);
+  }, []);
+
+  const url = `${origin}/node/${nodeId}`;
   const today = "2026";
 
   const citations: Record<CiteFormat, string> = {

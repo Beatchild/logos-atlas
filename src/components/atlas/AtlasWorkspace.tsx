@@ -539,16 +539,16 @@ export function AtlasWorkspace() {
 
             {/* Integrated Chronological Time-Scrubber */}
             {engine !== "bible66" && (
-              <div className="flex min-w-[280px] flex-1 max-w-[440px] items-center gap-2.5">
+              <div className="flex min-w-[220px] max-w-[380px] flex-1 items-center gap-2.5">
                 <button
                   type="button"
                   onClick={toggleTimePlay}
                   aria-label={timePlaying ? "Pause timeline" : "Play timeline"}
-                  className="flex h-6 w-6 shrink-0 items-center justify-center border border-[var(--border-strong)] bg-[var(--chrome-active-bg)] text-[9px] text-[var(--chrome-active-ink)]"
+                  className="flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-[4px] border border-[var(--border-strong)] bg-[var(--chrome-active-bg)] text-[9px] text-[var(--chrome-active-ink)]"
                 >
                   {timePlaying ? "❚❚" : "▶"}
                 </button>
-                <span className="font-mono-num w-[72px] shrink-0 text-[11px] font-semibold text-[var(--accent-bright)]">
+                <span className="font-mono-num w-[76px] shrink-0 whitespace-nowrap text-[11px] font-semibold text-[var(--accent-bright)]">
                   {formatYear(timeCutoff, lang)}
                 </span>
                 <input
@@ -559,15 +559,15 @@ export function AtlasWorkspace() {
                   step={20}
                   value={timeCutoff}
                   onChange={(e) => setTimeCutoff(Number(e.target.value))}
-                  className="h-1 flex-1 cursor-pointer accent-[var(--accent)]"
+                  className="h-1 min-w-[80px] flex-1 cursor-pointer accent-[var(--accent)]"
                 />
-                <div className="hidden items-center gap-1 xl:flex">
+                <div className="hidden shrink-0 items-center gap-1 2xl:flex">
                   {TIME_MILESTONES.slice(0, 4).map((m) => (
                     <button
                       key={m.year}
                       type="button"
                       onClick={() => setTimeCutoff(m.year)}
-                      className="font-mono-num px-1 text-[10px] text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                      className="font-mono-num shrink-0 cursor-pointer whitespace-nowrap px-1 text-[10px] text-[var(--text-muted)] hover:text-[var(--text-primary)]"
                     >
                       {m[lang]}
                     </button>
@@ -577,7 +577,7 @@ export function AtlasWorkspace() {
             )}
 
             {/* Mastery & Obsidian .md Export */}
-            <div className="hidden items-center gap-2 font-mono-num text-[11px] text-[var(--text-secondary)] lg:flex">
+            <div className="hidden shrink-0 items-center gap-2 whitespace-nowrap font-mono-num text-[11px] text-[var(--text-secondary)] lg:flex">
               <span>
                 {exploredIds.length}/{visibleNodes.length}
               </span>
