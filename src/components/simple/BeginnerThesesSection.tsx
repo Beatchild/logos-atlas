@@ -1,0 +1,290 @@
+"use client";
+
+import React, { useMemo, useState } from "react";
+import {
+  CHRISTIANITY_THESES,
+  THESIS_CATEGORIES,
+  type BeginnerThesis,
+  type ThesisCategory,
+} from "@/data/knowledge/christianity-theses";
+import { NODE_BY_ID } from "@/data/knowledge";
+import { useAtlas } from "@/state/AtlasContext";
+
+export function BeginnerThesesSection({
+  compact = false,
+  onJumpNode,
+}: {
+  compact?: boolean;
+  onJumpNode?: () => void;
+}) {
+  const { lang, eraColors, setSimpleMode, setLens, selectNode } = useAtlas();
+  const [category, setCategory] = useState<ThesisCategory | "all">("all");
+  const [activeId, setActiveId] = useState<string>(CHRISTIANITY_THESES[0].id);
+  const [speaking, setSpeaking] = useState<boolean>(false);
+
+  const filtered = useMemo(
+    () =>
+      category === "all"
+        ? CHRISTIANITY_THESES
+        : CHRISTIANITY_THESES.filter((item) => item.category === category),
+    [category]
+  );
+
+  const active: BeginnerThesis =
+    filtered.find((item) => item.id === activeId) ?? filtered[0] ?? CHRISTIANITY_THESES[0];
+
+  const activeIdx = filtered.findIndex((item) => item.id === active.id);
+  const prevThesis = activeIdx > 0 ? filtered[activeIdx - 1] : null;
+  const nextThesis = activeIdx >= 0 && activeIdx < filtered.length - 1 ? filtered[activeIdx + 1] : null;
+
+  const stopSpeech = () => {
+    if (typeof window !== "undefined" && "speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+    }
+    setSpeaking(false);
+  };
+
+  const selectThesis = (id: string) => {
+    stopSpeech();
+    setActiveId(id);
+  };
+
+  const toggleSpeak = () => {
+    if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
+    if (speaking) {
+      stopSpeech();
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const loc = active[lang];
+    const utter = new SpeechSynthesisUtterance(`${loc.question}. ${loc.thesis} ${loc.explanation}`);
+    utter.lang = lang === "ka" ? "ka-GE" : "en-US";
+    utter.rate = 0.94;
+    utter.onend = () => setSpeaking(false);
+    utter.onerror = () => setSpeaking(false);
+    setSpeaking(true);
+    window.speechSynthesis.speak(utter);
+  };
+
+  const jumpToAtlasNode = (nodeId: string) => {
+    stopSpeech();
+    setSimpleMode(false);
+    setLens("atlas");
+    selectNode(nodeId);
+    onJumpNode?.();
+  };
+
+  const loc = active[lang];
+
+  return (
+    <section
+      id="christianity-theses"
+      className={compact ? "space-y-4" : "border-b border-[var(--border-hairline)] pb-10"}
+    >
+      {/* Editorial Section Header + Category Tabs */}
+      <div className="flex flex-col justify-between gap-4 border-b border-[var(--border-hairline)] pb-4 md:flex-row md:items-end">
+        <div>
+          <div className="font-mono-num text-[10.5px] tracking-[0.1em] text-[var(--accent-bright)] uppercase">
+            {lang === "ka"
+              ? "12 მთავარი თეზისი · გზამკვლევი დამწყებთათვის"
+              : "12 CORE THESES · BEGINNER GUIDE TO CHRISTIANITY"}
+          </div>
+          <h2 className="font-display mt-1 text-[26px] leading-tight font-semibold text-[var(--text-primary)] md:text-[30px]">
+            {lang === "ka"
+              ? "ქრისტიანობის მთავარი იდეები — მარტივად და გულწრფელად"
+              : "Core Ideas of Christianity — Clearly & Honestly"}
+          </h2>
+          <p className="mt-1 max-w-[64ch] text-[13.5px] text-[var(--text-secondary)]">
+            {lang === "ka"
+              ? "თუ ახლა იწყებ ქრისტიანობის გაცნობას: 12 მოკლე თეზისი, რთული ტერმინებისა და ზედმეტი პათოსის გარეშე."
+              : "New to Christianity? Twelve clear, plain-language theses without jargon or preaching."}
+          </p>
+        </div>
+
+        {/* Clean Underline Category Filter */}
+        <div className="flex flex-wrap gap-x-4 gap-y-1.5">
+          {THESIS_CATEGORIES.map((cat) => {
+            const selected = category === cat.id;
+            return (
+              <button
+                key={cat.id}
+                type="button"
+                onClick={() => {
+                  stopSpeech();
+                  setCategory(cat.id);
+                }}
+                className={`cursor-pointer whitespace-nowrap border-b-[1.5px] pb-1 text-[12px] transition ${
+                  selected
+                    ? "border-[var(--accent)] font-semibold text-[var(--text-primary)]"
+                    : "border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                }`}
+              >
+                {cat[lang]}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Two-Column Editorial Book Index + Thesis Reading Plate */}
+      <div className="mt-5 grid gap-6 lg:grid-cols-[0.4fr_0.6fr]">
+        {/* Left: Crisp Numbered Thesis Index */}
+        <div className="divide-y divide-[var(--border-hairline)] border-t border-b border-[var(--border-hairline)] bg-[var(--bg-surface)] lg:self-start">
+          {filtered.map((item) => {
+            const isSelected = item.id === active.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => selectThesis(item.id)}
+                className={`flex w-full cursor-pointer items-baseline gap-3 px-4 py-3 text-left transition ${
+                  isSelected
+                    ? "bg-[var(--bg-canvas)] text-[var(--text-primary)]"
+                    : "text-[var(--text-secondary)] hover:bg-[var(--bg-canvas)]/60 hover:text-[var(--text-primary)]"
+                }`}
+              >
+                <span
+                  className={`font-mono-num shrink-0 text-[11px] font-semibold ${
+                    isSelected ? "text-[var(--accent-bright)]" : "text-[var(--text-muted)]"
+                  }`}
+                >
+                  {item.number}
+                </span>
+                <span className={`text-[13.5px] leading-snug ${isSelected ? "font-semibold" : "font-normal"}`}>
+                  {item[lang].shortTitle}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Right: Calm Archival Thesis Reading Sheet */}
+        <article
+          key={active.id}
+          className="anim-drawer-reveal flex flex-col justify-between border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6 md:p-7"
+        >
+          <div>
+            {/* Top Meta + Read Aloud */}
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2 font-mono-num text-[11px] text-[var(--text-muted)]">
+                <span className="font-semibold text-[var(--accent-bright)]">
+                  {lang === "ka" ? `თეზისი ${active.number} / 12` : `THESIS ${active.number} / 12`}
+                </span>
+                <span>·</span>
+                <span>{active.scriptureRef}</span>
+              </div>
+
+              <button
+                type="button"
+                onClick={toggleSpeak}
+                className={
+                  speaking
+                    ? "btn-primary h-[30px] px-3 font-mono-num text-[11px]"
+                    : "btn-outline h-[30px] px-3 font-mono-num text-[11px]"
+                }
+              >
+                {speaking
+                  ? lang === "ka"
+                    ? "■ გაჩერება"
+                    : "■ Stop"
+                  : lang === "ka"
+                    ? "▶ წამიკითხე"
+                    : "▶ Read Aloud"}
+              </button>
+            </div>
+
+            {/* Question Heading */}
+            <h3 className="font-display mt-3 text-[24px] leading-[1.22] font-semibold text-[var(--text-primary)] md:text-[27px]">
+              {loc.question}
+            </h3>
+
+            {/* Highlighted 1-Sentence Thesis */}
+            <blockquote className="mt-5 border-l-2 border-[var(--accent)] bg-[var(--bg-canvas)] px-4 py-3.5 text-[15.5px] leading-[1.68] font-medium text-[var(--text-primary)]">
+              {loc.thesis}
+            </blockquote>
+
+            {/* Plain-Language 30-Second Explanation */}
+            <div className="mt-5">
+              <div className="font-mono-num text-[10px] tracking-[0.09em] text-[var(--text-muted)] uppercase">
+                {lang === "ka" ? "მარტივი ახსნა (30 წამში)" : "PLAIN EXPLANATION (30 SECONDS)"}
+              </div>
+              <p className="mt-1.5 text-[14.5px] leading-[1.72] text-[var(--text-secondary)]">
+                {loc.explanation}
+              </p>
+            </div>
+
+            {/* Myth vs. Reality Side-by-Side */}
+            <div className="mt-5 grid gap-3 border-t border-[var(--border-hairline)] pt-5 sm:grid-cols-2">
+              <div className="border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-3.5">
+                <div className="font-mono-num text-[10px] tracking-[0.08em] text-[var(--text-muted)] uppercase">
+                  {lang === "ka" ? "ხშირი მითი" : "COMMON MYTH"}
+                </div>
+                <p className="mt-1 text-[13px] leading-[1.58] text-[var(--text-secondary)]">
+                  {loc.myth}
+                </p>
+              </div>
+              <div className="border border-[var(--accent-border)] bg-[var(--accent-soft)] p-3.5">
+                <div className="font-mono-num text-[10px] tracking-[0.08em] text-[var(--accent-bright)] uppercase">
+                  {lang === "ka" ? "რეალური აზრი" : "REAL MEANING"}
+                </div>
+                <p className="mt-1 text-[13px] leading-[1.58] text-[var(--text-primary)]">
+                  {loc.reality}
+                </p>
+              </div>
+            </div>
+
+            {/* Practical Daily Takeaway */}
+            <div className="mt-4 border-t border-[var(--border-hairline)] pt-4">
+              <span className="font-mono-num text-[10px] tracking-[0.08em] text-[var(--text-muted)] uppercase">
+                {lang === "ka" ? "მთავარი დასკვნა დღეისთვის · " : "KEY TAKEAWAY · "}
+              </span>
+              <span className="text-[13.5px] font-medium text-[var(--text-primary)]">
+                {loc.dailyTakeaway}
+              </span>
+            </div>
+          </div>
+
+          {/* Footer: Related Atlas Nodes + Prev/Next Thesis Navigation */}
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-hairline)] pt-4">
+            <div className="flex flex-wrap items-center gap-1.5">
+              {active.relatedNodes.map((nid) => {
+                const n = NODE_BY_ID[nid];
+                if (!n) return null;
+                return (
+                  <button
+                    key={nid}
+                    type="button"
+                    onClick={() => jumpToAtlasNode(nid)}
+                    className="btn-outline h-[28px] gap-1.5 bg-[var(--bg-canvas)] px-2.5 text-[11.5px]"
+                  >
+                    <span className="h-1.5 w-1.5 rounded-[1px]" style={{ background: eraColors[n.era] }} />
+                    {n[lang].shortName} →
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                disabled={!prevThesis}
+                onClick={() => prevThesis && selectThesis(prevThesis.id)}
+                className="btn-outline h-[30px] px-2.5 text-[12px] disabled:opacity-35"
+              >
+                ← {lang === "ka" ? "წინა" : "Prev"}
+              </button>
+              <button
+                type="button"
+                disabled={!nextThesis}
+                onClick={() => nextThesis && selectThesis(nextThesis.id)}
+                className="btn-primary h-[30px] px-3 text-[12px] disabled:opacity-35"
+              >
+                {lang === "ka" ? "შემდეგი" : "Next"} →
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  );
+}

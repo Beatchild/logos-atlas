@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import type { EraId } from "@/domain/types";
 import { useAtlas } from "@/state/AtlasContext";
+import { BeginnerThesesSection } from "./BeginnerThesesSection";
 
 interface SimpleStory {
   id: string;
@@ -710,6 +711,9 @@ export function SimpleAtlasView() {
             </div>
           </div>
         </section>
+
+        {/* Core Beginner Guide: 12 Theses of Christianity */}
+        <BeginnerThesesSection />
 
         {/* Clean Numbered Horizontal Era Index (replaces 5-column boxed card grid) */}
         <section className="border-b border-[var(--border-hairline)] pb-6">

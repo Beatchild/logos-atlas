@@ -182,6 +182,15 @@ export function Header() {
           </button>
         </div>
 
+        {/* Direct 1-Click Beginner Theses & Core Ideas Trigger */}
+        <button
+          type="button"
+          onClick={() => setGlossaryOpen(true)}
+          className="btn-outline hidden h-[32px] border-[var(--accent-border)] bg-[var(--accent-soft)] px-2.5 text-[12px] text-[var(--accent-bright)] hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-[var(--chrome-active-ink)] sm:inline-flex"
+        >
+          {lang === "ka" ? "თეზისები · 12" : "Theses · 12"}
+        </button>
+
         {/* Search Trigger */}
         <button
           type="button"

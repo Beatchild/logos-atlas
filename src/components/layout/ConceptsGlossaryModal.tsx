@@ -3,9 +3,17 @@
 import React, { useMemo, useState } from "react";
 import { KNOWLEDGE_GRAPH, NODE_BY_ID } from "@/data/knowledge";
 import { useAtlas } from "@/state/AtlasContext";
+import { BeginnerThesesSection } from "@/components/simple/BeginnerThesesSection";
 
-export function ConceptsGlossaryModal({ onClose }: { onClose: () => void }) {
+export function ConceptsGlossaryModal({
+  onClose,
+  initialTab = "theses",
+}: {
+  onClose: () => void;
+  initialTab?: "theses" | "concepts";
+}) {
   const { lang, eraColors, setLens, setSimpleMode, selectNode } = useAtlas();
+  const [tab, setTab] = useState<"theses" | "concepts">(initialTab);
   const [query, setQuery] = useState("");
   const [activeId, setActiveId] = useState<string>(KNOWLEDGE_GRAPH.concepts[0]?.id ?? "logos");
 
@@ -34,42 +42,63 @@ export function ConceptsGlossaryModal({ onClose }: { onClose: () => void }) {
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="animate-modal flex max-h-[86vh] w-full max-w-[920px] flex-col overflow-hidden border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-primary)]"
+        className="animate-modal flex max-h-[88vh] w-full max-w-[980px] flex-col overflow-hidden rounded-[4px] border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-primary)]"
       >
-        {/* Header */}
+        {/* Header with 2-Tab Switch: 12 Beginner Theses vs 16 Core Concepts */}
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-hairline)] px-6 py-4">
-          <div>
-            <h2 className="font-display text-[22px] font-semibold">
+          <div className="flex flex-wrap items-center gap-5">
+            <button
+              type="button"
+              onClick={() => setTab("theses")}
+              className={`cursor-pointer border-b-[1.5px] pb-1 text-[14px] transition ${
+                tab === "theses"
+                  ? "border-[var(--accent)] font-semibold text-[var(--text-primary)]"
+                  : "border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+              }`}
+            >
+              {lang === "ka" ? "12 მთავარი თეზისი · დამწყებთათვის" : "12 Core Theses · Beginners"}
+            </button>
+            <button
+              type="button"
+              onClick={() => setTab("concepts")}
+              className={`cursor-pointer border-b-[1.5px] pb-1 text-[14px] transition ${
+                tab === "concepts"
+                  ? "border-[var(--accent)] font-semibold text-[var(--text-primary)]"
+                  : "border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+              }`}
+            >
               {lang === "ka"
-                ? `იდეებისა და ტერმინების განმარტება (${KNOWLEDGE_GRAPH.concepts.length})`
-                : `Glossary of Core Ideas (${KNOWLEDGE_GRAPH.concepts.length})`}
-            </h2>
-            <p className="text-[12.5px] text-[var(--text-secondary)]">
-              {lang === "ka"
-                ? "ატლასის ყველა საკვანძო ცნება — მარტივი ახსნით და 3,500-წლიანი ევოლუციით."
-                : "Every key concept in the Atlas — explained clearly across 3,500 years."}
-            </p>
+                ? `16 ფუნდამენტური ცნება (${KNOWLEDGE_GRAPH.concepts.length})`
+                : `16 Core Concepts (${KNOWLEDGE_GRAPH.concepts.length})`}
+            </button>
           </div>
           <div className="flex items-center gap-2">
-            <input
-              type="search"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder={lang === "ka" ? "მოძებნე იდეა..." : "Filter concepts..."}
-              className="h-[32px] w-[190px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2.5 text-[12.5px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
-            />
+            {tab === "concepts" && (
+              <input
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder={lang === "ka" ? "მოძებნე იდეა..." : "Filter concepts..."}
+                className="h-[32px] w-[190px] rounded-[3px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2.5 text-[12.5px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
+              />
+            )}
             <button
               type="button"
               onClick={onClose}
               aria-label="Close"
-              className="flex h-8 w-8 cursor-pointer items-center justify-center border border-[var(--border-hairline)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+              className="btn-outline h-8 w-8 p-0 text-[15px]"
             >
               ×
             </button>
           </div>
         </div>
 
-        {/* Split Index + Explanation Sheet */}
+        {/* Body: Either 12 Beginner Theses OR 16 Concept Biographies */}
+        {tab === "theses" ? (
+          <div className="min-h-0 flex-1 overflow-y-auto bg-[var(--bg-canvas)] p-6">
+            <BeginnerThesesSection compact onJumpNode={onClose} />
+          </div>
+        ) : (
         <div className="grid min-h-0 flex-1 md:grid-cols-[0.42fr_0.58fr]">
           {/* Left Index */}
           <div className="overflow-y-auto border-b border-[var(--border-hairline)] md:border-r md:border-b-0">
@@ -143,7 +172,7 @@ export function ConceptsGlossaryModal({ onClose }: { onClose: () => void }) {
                           selectNode(nid);
                           onClose();
                         }}
-                        className="inline-flex cursor-pointer items-center gap-1.5 border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2.5 py-1 text-[12px] text-[var(--text-primary)] hover:border-[var(--border-strong)]"
+                        className="btn-outline h-[28px] gap-1.5 bg-[var(--bg-canvas)] px-2.5 text-[12px]"
                       >
                         <span className="is-dot h-2 w-2" style={{ background: eraColors[n.era] }} />
                         {n[lang].shortName} →
@@ -155,6 +184,7 @@ export function ConceptsGlossaryModal({ onClose }: { onClose: () => void }) {
             </div>
           )}
         </div>
+        )}
       </div>
     </div>
   );
