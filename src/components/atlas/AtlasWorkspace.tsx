@@ -221,8 +221,8 @@ export function AtlasWorkspace() {
             </div>
           ) : (
             <div className="z-20 flex shrink-0 flex-col border-b border-[var(--border-hairline)] bg-[var(--bg-surface)]">
-              {/* Primary Full-Width Refined Instrument Bar */}
-              <div className="flex h-[50px] items-center justify-between gap-3 overflow-x-auto px-5">
+              {/* Primary Full-Width Refined Instrument Bar (wraps cleanly when right drawer is open) */}
+              <div className="flex min-h-[50px] flex-wrap items-center justify-between gap-x-3 gap-y-2 px-5 py-2">
                 <div className="flex shrink-0 items-center gap-2.5">
                   {/* Refined 3-Way Segmented View Switcher */}
                   <div className="inline-flex shrink-0 rounded-[7px] bg-[var(--bg-elevated)] p-0.5">

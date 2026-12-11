@@ -94,6 +94,43 @@ const STORIES: VisualStory[] = [
       },
     ],
   },
+  {
+    id: "icon-to-simulacrum",
+    ka: {
+      title: "ხატიდან სიმულაკრამდე",
+      lead: "VIII საუკუნის ხატმებრძოლეობიდან — კინოსა და XXI საუკუნის ციფრულ ეკრანებამდე.",
+    },
+    en: {
+      title: "From Icon to Simulacrum",
+      lead: "From 8th-century Byzantine Iconoclasm to poetic cinema and 21st-century digital screens.",
+    },
+    steps: [
+      {
+        nodeId: "john-damascus",
+        year: "730 AD",
+        ka: { heading: "1. იოანე დამასკელი — ხატი როგორც ფანჯარა", body: "ხატმებრძოლეობის კრიზისში დამასკელმა დაადგინა ოქროს წესი: „ხატის პატივი გადადის პირველსახეზე“ — გამოსახულება რეალობის გამტარი ფანჯარაა და არა კერპი." },
+        en: { heading: "1. John of Damascus — Icon as Window", body: "During Iconoclasm, Damascus framed a timeless distinction: honor paid to an image passes to its living Prototype — true art opens onto reality." },
+      },
+      {
+        nodeId: "tarkovsky",
+        year: "1966 AD",
+        ka: { heading: "2. ანდრეი ტარკოვსკი — ხატი კინოში", body: "„ანდრეი რუბლიოვში“ და „სარკეში“ ტარკოვსკიმ XX საუკუნის კამერა ხატმწერის ფუნჯად აქცია — სიჩუმით, დროითა და ბახის მუსიკით." },
+        en: { heading: "2. Andrei Tarkovsky — The Icon in Cinema", body: "In Andrei Rublev and Mirror, Tarkovsky turned the movie camera into an iconographer's brush, sculpting time, stillness, and Bach's polyphony." },
+      },
+      {
+        nodeId: "baudrillard",
+        year: "1981 AD",
+        ka: { heading: "3. ჟან ბოდრიარი — სიმულაკრი და ჰიპერრეალობა", body: "ბოდრიარმა პირდაპირ გაიხსენა VIII საუკუნის ხატმებრძოლეობა და აჩვენა საფრთხე: როცა ეკრანის ასლი წყვეტს კავშირს რეალობასთან, იბადება სიმულაკრი." },
+        en: { heading: "3. Jean Baudrillard — Simulacrum & Hyperreality", body: "Returning explicitly to 8th-century Iconoclasm, Baudrillard warned that when screen copies sever their link to reality, the Simulacrum takes over." },
+      },
+      {
+        nodeId: "turing",
+        year: "1950–2026",
+        ka: { heading: "4. გენერაციული AI — რა არის ნამდვილი?", body: "დღეს, როცა სურათები და ვიდეოები წამებში გენერირდება, დამასკელისა და ბოდრიარის დიალოგი გვასწავლის, როგორ გავარჩიოთ ცოცხალი რეალობა ცარიელი სიმულაციისგან." },
+        en: { heading: "4. Generative AI — What Remains Real?", body: "As synthetic images flood every feed, the dialogue between Damascus and Baudrillard teaches us how to distinguish living presence from hollow simulation." },
+      },
+    ],
+  },
 ];
 
 export function ScrollytellingView() {

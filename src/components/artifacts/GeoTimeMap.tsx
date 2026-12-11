@@ -61,11 +61,11 @@ export function GeoTimeMap() {
           </p>
         </div>
 
-        <div className="flex items-center gap-3">
-          <span className="font-mono-num text-[12px] font-semibold text-[var(--accent-bright)]">
+        <div className="flex shrink-0 items-center gap-3">
+          <span className="font-mono-num whitespace-nowrap text-[12px] font-semibold text-[var(--accent-bright)]">
             ≤ {formatYear(yearLimit, lang)}
           </span>
-          <span className="font-mono-num rounded-full border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2.5 py-0.5 text-[11px] text-[var(--text-muted)]">
+          <span className="font-mono-num whitespace-nowrap rounded-[6px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2.5 py-0.5 text-[11px] text-[var(--text-muted)]">
             {activeHubs.length} / {GEO_HUBS.length}
           </span>
         </div>
@@ -184,9 +184,13 @@ export function GeoTimeMap() {
                   {visible && (
                     <text
                       x={hub.x}
-                      y={hub.y - 10}
+                      y={
+                        hub.id === "mtskheta" || hub.id === "athos" || hub.id === "antioch"
+                          ? hub.y + 18
+                          : hub.y - 11
+                      }
                       textAnchor="middle"
-                      fontSize={isSelected ? "11.5" : "10"}
+                      fontSize={isSelected ? "11" : "9.5"}
                       fontWeight={isSelected || hub.isGeorgianHub ? "600" : "500"}
                       fontFamily="var(--font-sans)"
                       fill={

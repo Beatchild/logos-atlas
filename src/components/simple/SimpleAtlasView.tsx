@@ -469,6 +469,78 @@ const OPENING_BRIDGES: OpeningBridge[] = [
   },
 ];
 
+const ETERNAL_QUESTIONS = [
+  {
+    id: "friendship",
+    ka: {
+      q: "რა არის ნამდვილი მეგობრობა?",
+      answers: [
+        { era: "ot" as EraId, who: "იგავნი (950 ძვ.წ.)", text: "„მეგობარი ყოველ დროს მოყვარულია, ძმა კი გასაჭირისთვის იბადება.“" },
+        { era: "antiquity" as EraId, who: "არისტოტელე (340 ძვ.წ.)", text: "„ნამდვილი მეგობრობა ერთი სულია ორ სხეულში — როცა მეგობარს სიკეთეს უსურვებ მხოლოდ მისივე გულისთვის.“" },
+        { era: "nt" as EraId, who: "იოანე 15 (90 ახ.წ.)", text: "„იმაზე დიდი სიყვარული არავის აქვს, რომ სული დადოს თავისი მეგობრებისთვის.“" },
+        { era: "patristic" as EraId, who: "შოთა რუსთაველი (1200)", text: "„ხამს მოყვარე მოყვრისათვის თავი ჭირსა არ დამრიდად, გული მისცეს გულისათვის, სიყვარული გზად და ხიდად.“" },
+        { era: "modern" as EraId, who: "მამარდაშვილი (1984)", text: "„ნამდვილი მეგობარი ის არის, ვინც არ გიფარავს სიმართლეს და გეხმარება, უკეთესი გახდე.“" },
+      ],
+    },
+    en: {
+      q: "What is true friendship?",
+      answers: [
+        { era: "ot" as EraId, who: "Proverbs (950 BC)", text: "“A friend loves at all times, and a brother is born for a time of adversity.”" },
+        { era: "antiquity" as EraId, who: "Aristotle (340 BC)", text: "“True friendship is a single soul dwelling in two bodies — wishing good for your friend for their own sake.”" },
+        { era: "nt" as EraId, who: "John 15 (90 AD)", text: "“Greater love has no one than this: to lay down one's life for one's friends.”" },
+        { era: "patristic" as EraId, who: "Shota Rustaveli (1200)", text: "“A true friend does not spare himself in hardship, giving heart for heart as road and bridge.”" },
+        { era: "modern" as EraId, who: "Mamardashvili (1984)", text: "“A real friend never flatters you with illusions, but stands beside you in honesty.”" },
+      ],
+    },
+  },
+  {
+    id: "freedom",
+    ka: {
+      q: "რა არის თავისუფლება?",
+      answers: [
+        { era: "ot" as EraId, who: "გამოსვლა (1300 ძვ.წ.)", text: "„მონობიდან გამოსვლა მხოლოდ პირველი ნაბიჯია — ნამდვილი თავისუფლება პასუხისმგებლობაა.“" },
+        { era: "antiquity" as EraId, who: "სოკრატე (400 ძვ.წ.)", text: "„თავისუფალია ის, ვინც საკუთარი შიშებისა და ბრბოს აზრის მონა არ არის.“" },
+        { era: "nt" as EraId, who: "იოანე 8:32 (90 ახ.წ.)", text: "„შეიცნობთ ჭეშმარიტებას და ჭეშმარიტება გაგათავისუფლებთ თქვენ.“" },
+        { era: "patristic" as EraId, who: "გრიგოლ ნოსელი (379)", text: "„არავის აქვს უფლება სხვა ადამიანი იყიდოს ან დაიმონოს — ყველა თავისუფლად იბადება.“" },
+        { era: "modern" as EraId, who: "ჰანა არენდტი (1958)", text: "„თავისუფლება არის ძალა, შეწყვიტო ძველი შეცდომა და დაიწყო სრულიად ახალი, კეთილი საქმე.“" },
+      ],
+    },
+    en: {
+      q: "What is real freedom?",
+      answers: [
+        { era: "ot" as EraId, who: "Exodus (1300 BC)", text: "“Leaving bondage is only step one — true freedom means caring for the vulnerable.”" },
+        { era: "antiquity" as EraId, who: "Socrates (400 BC)", text: "“Free is the person who refuses to be ruled by fear or the pressure of the crowd.”" },
+        { era: "nt" as EraId, who: "John 8:32 (90 AD)", text: "“You will know the truth, and the truth will set you free.”" },
+        { era: "patristic" as EraId, who: "Gregory of Nyssa (379)", text: "“No one has the right to own another human being — every person is born free.”" },
+        { era: "modern" as EraId, who: "Hannah Arendt (1958)", text: "“Freedom is the human power to interrupt old cycles and begin something genuinely new.”" },
+      ],
+    },
+  },
+  {
+    id: "beauty",
+    ka: {
+      q: "რატომ არსებობს სილამაზე და მუსიკა?",
+      answers: [
+        { era: "ot" as EraId, who: "ფსალმუნები (1000 ძვ.წ.)", text: "„ცანი უთხრობენ ღვთის დიდებას — მთელი სამყარო ერთი დიდი საგალობელია.“" },
+        { era: "antiquity" as EraId, who: "პლატონი (380 ძვ.წ.)", text: "„მშვენიერება არის ფანჯარა, რომელიც ადამიანს ყოველდღიურობიდან უმაღლესი სიკეთისკენ ახედებს.“" },
+        { era: "nt" as EraId, who: "მათე 6 (70 ახ.წ.)", text: "„შეხედეთ ველის შროშანებს — მეფე სოლომონიც კი არ შემოსილა მათსავით ლამაზად.“" },
+        { era: "patristic" as EraId, who: "იოანე დამასკელი (730)", text: "„ხელოვნება, ფერი და მუსიკა არ არის ზედმეტი — ისინი გვეხმარება უხილავი სიკეთის დანახვაში.“" },
+        { era: "modern" as EraId, who: "ბახი & კეპლერი (1619–1750)", text: "„ვარსკვლავების ორბიტები და მუსიკის ნოტები ერთი და იმავე კოსმიური ჰარმონიის ენაა.“" },
+      ],
+    },
+    en: {
+      q: "Why do beauty and music exist?",
+      answers: [
+        { era: "ot" as EraId, who: "Psalms (1000 BC)", text: "“The heavens declare the glory of God — the whole universe is one grand song.”" },
+        { era: "antiquity" as EraId, who: "Plato (380 BC)", text: "“Beauty is the window that lifts our eyes from ordinary routines toward the highest Good.”" },
+        { era: "nt" as EraId, who: "Matthew 6 (70 AD)", text: "“Look at the wildflowers of the field — not even Solomon in all his splendor was dressed like one of these.”" },
+        { era: "patristic" as EraId, who: "John of Damascus (730)", text: "“Color, painting, and song are not extras — they help our senses glimpse invisible beauty.”" },
+        { era: "modern" as EraId, who: "Bach & Kepler (1619–1750)", text: "“Planetary orbits and musical harmony speak the exact same mathematical language.”" },
+      ],
+    },
+  },
+];
+
 export function SimpleAtlasView() {
   const { lang, eraColors, setSimpleMode, setLens, selectNode } = useAtlas();
   const [selectedEra, setSelectedEra] = useState<EraId | "all">("all");
@@ -476,6 +548,7 @@ export function SimpleAtlasView() {
   const [readIds, setReadIds] = useState<string[]>(["gen-1"]);
   const [speaking, setSpeaking] = useState<boolean>(false);
   const [bridgeIdx, setBridgeIdx] = useState<number>(0);
+  const [questionIdx, setQuestionIdx] = useState<number>(0);
 
   const pickStory = (id: string) => {
     setActiveStoryId(id);
@@ -848,6 +921,63 @@ export function SimpleAtlasView() {
                 </div>
               </div>
             </article>
+          </div>
+        </section>
+
+        {/* Step 3: One Eternal Question — 5 Answers Across 3,500 Years */}
+        <section className="rounded-[10px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6">
+          <div className="mb-4 flex flex-col justify-between gap-3 border-b border-[var(--border-hairline)] pb-4 md:flex-row md:items-end">
+            <div>
+              <div className="font-mono-num text-[10.5px] tracking-[0.1em] text-[var(--accent-bright)] uppercase">
+                {lang === "ka"
+                  ? "ერთი კითხვა · 5 ეპოქის პასუხი"
+                  : "ONE ETERNAL QUESTION · 5 ANSWERS ACROSS 3,500 YEARS"}
+              </div>
+              <h2 className="font-display mt-1 text-[24px] font-semibold text-[var(--text-primary)]">
+                {ETERNAL_QUESTIONS[questionIdx][lang].q}
+              </h2>
+            </div>
+
+            <div className="flex flex-wrap gap-1.5">
+              {ETERNAL_QUESTIONS.map((item, idx) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => setQuestionIdx(idx)}
+                  className={[
+                    "cursor-pointer rounded-[6px] border px-3 py-1.5 text-[12px] font-medium transition",
+                    questionIdx === idx
+                      ? "border-[var(--border-strong)] bg-[var(--chrome-active-bg)] text-[var(--chrome-active-ink)]"
+                      : "border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:border-[var(--border-hover)] hover:text-[var(--text-primary)]",
+                  ].join(" ")}
+                >
+                  {item[lang].q}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div
+            key={ETERNAL_QUESTIONS[questionIdx].id}
+            className="anim-drawer-reveal grid gap-3 sm:grid-cols-2 lg:grid-cols-5"
+          >
+            {ETERNAL_QUESTIONS[questionIdx][lang].answers.map((ans, idx) => (
+              <div
+                key={idx}
+                className="flex flex-col rounded-[8px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-3.5"
+              >
+                <span
+                  className="mb-2 block h-1.5 w-7 rounded-[2px]"
+                  style={{ background: eraColors[ans.era] }}
+                />
+                <div className="font-mono-num text-[10.5px] font-semibold text-[var(--text-primary)]">
+                  {ans.who}
+                </div>
+                <p className="mt-1.5 text-[12.5px] leading-[1.6] text-[var(--text-secondary)]">
+                  {ans.text}
+                </p>
+              </div>
+            ))}
           </div>
         </section>
       </div>
