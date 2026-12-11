@@ -102,41 +102,43 @@ export function ArchaeologyAndFresco() {
           </h2>
         </div>
 
-        {/* Interactive Before / After Curtain */}
-        <div className="relative h-[220px] overflow-hidden rounded-xl border border-[var(--border-hover)] select-none">
-          {/* BEFORE: Aged 800-Year Faded Plaster */}
-          <div className="absolute inset-0 flex items-center justify-center bg-[#2A2926]">
-            <svg viewBox="0 0 600 220" className="h-full w-full">
-              <rect width="600" height="220" fill="#2B2A27" />
-              <circle cx="300" cy="108" r="72" fill="#46433C" opacity="0.7" />
-              <circle cx="300" cy="108" r="56" fill="none" stroke="#7A7467" strokeWidth="2" strokeDasharray="6 4" />
-              <path d="M 160 190 Q 300 50 440 190" fill="none" stroke="#6E695E" strokeWidth="14" opacity="0.5" />
-              <text x="300" y="114" textAnchor="middle" fill="#9E9789" fontFamily="var(--font-display)" fontSize="22">
-                {lang === "ka" ? "დროისგან გახუნებული ბათქაში" : "800-Year Aged Fresco"}
-              </text>
-            </svg>
+        {/* Interactive Before / After Curtain on Real Kintsvisi Archangel Photograph */}
+        <div className="relative h-[300px] overflow-hidden border border-[var(--border-hover)] bg-[#141311] select-none">
+          {/* BEFORE: Aged 800-Year Desaturated Patina */}
+          <div className="absolute inset-0 flex items-center justify-center">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/plates/kintsvisi-archangel.jpg"
+              alt={lang === "ka" ? "ყინწვისის ფრესკა — გახუნებული" : "Kintsvisi Fresco — Aged"}
+              style={{ filter: "sepia(0.55) saturate(0.35) brightness(0.76) contrast(0.92)" }}
+              className="h-full w-full object-contain"
+            />
+            <span className="pointer-events-none absolute right-3 bottom-2.5 bg-[#141311]/80 px-2 py-0.5 font-mono-num text-[10px] text-[#ECE7DC]">
+              {lang === "ka" ? "დროისგან გახუნებული" : "Aged Patina"}
+            </span>
           </div>
 
-          {/* AFTER: Scientifically Reconstructed Lapis Lazuli + Gold Leaf + Singuri */}
+          {/* AFTER: Vivid Lapis Lazuli + Gold + Cinnabar Pigment Restoration */}
           <div
             style={{ clipPath: `inset(0 ${100 - restorePct}% 0 0)` }}
-            className="absolute inset-0 flex items-center justify-center"
+            className="absolute inset-0 flex items-center justify-center bg-[#141311]"
           >
-            <svg viewBox="0 0 600 220" className="h-full w-full">
-              <rect width="600" height="220" fill="#12315E" />
-              <circle cx="300" cy="108" r="74" fill="#E8BE67" opacity="0.22" />
-              <circle cx="300" cy="108" r="58" fill="none" stroke="#E8BE67" strokeWidth="2.4" />
-              <path d="M 160 190 Q 300 50 440 190" fill="none" stroke="#C84B39" strokeWidth="14" opacity="0.82" />
-              <text x="300" y="114" textAnchor="middle" fill="#F5F4F0" fontFamily="var(--font-display)" fontSize="22" fontWeight="600">
-                {lang === "ka" ? "პირველადი ლაზურიტი · ოქრო · სინგური" : "Reconstructed Lapis · Gold · Singuri"}
-              </text>
-            </svg>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/plates/kintsvisi-archangel.jpg"
+              alt={lang === "ka" ? "ყინწვისის ფრესკა — აღდგენილი პიგმენტები" : "Kintsvisi Fresco — Reconstructed"}
+              style={{ filter: "saturate(1.45) contrast(1.12) brightness(1.04)" }}
+              className="h-full w-full object-contain"
+            />
+            <span className="pointer-events-none absolute bottom-2.5 left-3 bg-[#141311]/80 px-2 py-0.5 font-mono-num text-[10px] text-[#E8BE67]">
+              {lang === "ka" ? "ლაზურიტი · ოქრო · სინგური" : "Lapis · Gold · Cinnabar"}
+            </span>
           </div>
 
-          {/* Crisp 1px Vertical Divider Line */}
+          {/* Crisp 1.5px Vertical Divider Line */}
           <div
             style={{ left: `${restorePct}%` }}
-            className="pointer-events-none absolute top-0 bottom-0 w-[1.5px] bg-[var(--accent-bright)]"
+            className="pointer-events-none absolute top-0 bottom-0 w-[1.5px] bg-[#FAF8F3]"
           />
         </div>
 
