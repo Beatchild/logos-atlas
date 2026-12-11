@@ -129,34 +129,65 @@ export function WelcomeGuide() {
             )}
           </h1>
 
-          <p className="anim-cover-2 mt-7 max-w-[46ch] text-[16.5px] leading-[1.7] text-[var(--text-secondary)]">
+          <p className="anim-cover-2 mt-6 max-w-[46ch] text-[16px] leading-[1.7] text-[var(--text-secondary)]">
             {lang === "ka"
               ? "ძველი და ახალი აღთქმა, ანტიკური ფილოსოფია, წმინდა მამები და ქართული სკოლა — ერთ უწყვეტ წრიულ რუკაზე."
               : "Scripture, Greek philosophy, the Church Fathers, and the Georgian academies — mapped on one unbroken circle."}
           </p>
 
+          {/* 3-Step Visual Beginner Guide (Instant clarity in 5 seconds) */}
+          <ol className="anim-cover-2 mt-7 space-y-2.5 border-l border-[var(--border-hover)] pl-4 text-[13.5px] text-[var(--text-secondary)]">
+            <li className="flex items-baseline gap-2.5">
+              <span className="font-mono-num text-[11px] font-semibold text-[var(--accent-bright)]">01</span>
+              <span>
+                <strong className="font-semibold text-[var(--text-primary)]">
+                  {lang === "ka" ? "დააჭირე სახელს" : "Click any name"}
+                </strong>{" "}
+                — {lang === "ka" ? "გაიხსნება მოკლე ახსნა, წყარო და ფუნდამენტური იდეები." : "opens a concise summary, source, and core ideas."}
+              </span>
+            </li>
+            <li className="flex items-baseline gap-2.5">
+              <span className="font-mono-num text-[11px] font-semibold text-[var(--accent-bright)]">02</span>
+              <span>
+                <strong className="font-semibold text-[var(--text-primary)]">
+                  {lang === "ka" ? "დააჭირე რკალს" : "Click any arc"}
+                </strong>{" "}
+                — {lang === "ka" ? "ნახავ, როგორ უპასუხა ერთმა ეპოქამ მეორეს." : "reveals how one era answered another."}
+              </span>
+            </li>
+            <li className="flex items-baseline gap-2.5">
+              <span className="font-mono-num text-[11px] font-semibold text-[var(--accent-bright)]">03</span>
+              <span>
+                <strong className="font-semibold text-[var(--text-primary)]">
+                  {lang === "ka" ? "გაშალე დრო" : "Unfold history"}
+                </strong>{" "}
+                — {lang === "ka" ? "ატლასი თანდათან გაჩვენებს 3,500 წელს, ან დაიწყე მარტივი რეჟიმით." : "watch 3,500 years unfold live, or begin in Simple Mode."}
+              </span>
+            </li>
+          </ol>
+
           {/* Clear Dual Entry: Simple / Kids Mode vs Full Researcher Atlas */}
-          <div className="anim-cover-3 mt-10 flex flex-wrap items-center gap-3.5">
+          <div className="anim-cover-3 mt-9 flex flex-wrap items-center gap-3">
             <button
               type="button"
               onClick={handleEnterSimple}
-              className="inline-flex h-[48px] cursor-pointer items-center justify-center rounded-[4px] bg-[var(--chrome-active-bg)] px-6 text-[14px] font-medium text-[var(--chrome-active-ink)] hover:opacity-88"
+              className="btn-primary h-[46px] px-6 text-[14px]"
             >
-              {lang === "ka" ? "მარტივი რეჟიმი · დამწყებთათვის" : "Simple & Kids Mode"}
+              {lang === "ka" ? "დაიწყე მარტივად · დამწყებთათვის" : "Start Simply · Beginner Mode"}
             </button>
 
             <button
               type="button"
               onClick={() => handleEnter("primary_cta")}
-              className="inline-flex h-[48px] cursor-pointer items-center justify-center rounded-[4px] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-6 text-[14px] font-medium text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]"
+              className="btn-outline h-[46px] border-[var(--border-strong)] px-6 text-[14px]"
             >
-              {lang === "ka" ? "სრული ატლასი (90 კვანძი)" : "Full Atlas (90 Nodes)"}
+              {lang === "ka" ? "სრული ატლასი" : "Full Atlas"}
             </button>
 
             <button
               type="button"
               onClick={handleStartTour}
-              className="ml-1 cursor-pointer border-b border-[var(--border-hover)] pb-0.5 text-[13.5px] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+              className="ml-1 cursor-pointer border-b border-[var(--border-hover)] pb-0.5 text-[13px] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
             >
               {lang === "ka" ? "ან 1-წუთიანი ტური" : "or 1-minute tour"}
             </button>

@@ -589,7 +589,7 @@ export function CircosCanvas({ svgRef }: CircosCanvasProps) {
               <g
                 key={node.id}
                 data-node-id={node.id}
-                className="cursor-pointer"
+                className="circos-node-fade cursor-pointer"
                 opacity={opacity}
                 onMouseEnter={() => setHoveredNodeId(node.id)}
                 onMouseLeave={() => setHoveredNodeId((prev) => (prev === node.id ? null : prev))}
@@ -673,7 +673,7 @@ export function CircosCanvas({ svgRef }: CircosCanvasProps) {
                 role="button"
                 tabIndex={0}
                 aria-label={`${c.node[lang].name} (${c.node.year})`}
-                className="cursor-pointer"
+                className="circos-node-fade cursor-pointer"
                 opacity={opacity}
                 onMouseEnter={() => setHoveredNodeId(c.id)}
                 onMouseLeave={() => setHoveredNodeId((prev) => (prev === c.id ? null : prev))}

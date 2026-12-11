@@ -437,14 +437,14 @@ export function AtlasProvider({ children }: { children: React.ReactNode }) {
     setTimePlaying(true);
     timerRef.current = setInterval(() => {
       setTimeCutoffState((cur) => {
-        const next = cur + 60;
+        const next = cur + 40;
         if (next >= 2000) {
           stopTimePlay();
           return 2000;
         }
         return next;
       });
-    }, 100);
+    }, 70);
   }, [stopTimePlay]);
 
   // Automatically begin with the 3,500-year history unfolding animation on first entry to Full Atlas

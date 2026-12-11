@@ -116,10 +116,44 @@ input.rounded-full { border-radius: 3px; }
 .is-dot { border-radius: 9999px; }
 
 button {
-  transition: background-color 150ms var(--ease), border-color 150ms var(--ease), color 150ms var(--ease), transform 120ms var(--ease), box-shadow 150ms var(--ease);
+  transition: background-color 160ms var(--ease), border-color 160ms var(--ease), color 160ms var(--ease), transform 110ms var(--ease), opacity 160ms var(--ease);
 }
 button:active:not(:disabled) {
-  transform: scale(0.985);
+  transform: scale(0.98);
+}
+
+/* Unified Editorial Button Primitives */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 3px;
+  border: 1px solid var(--chrome-active-bg);
+  background: var(--chrome-active-bg);
+  color: var(--chrome-active-ink);
+  font-weight: 500;
+  cursor: pointer;
+}
+.btn-primary:hover {
+  opacity: 0.88;
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  border-radius: 3px;
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-weight: 500;
+  cursor: pointer;
+}
+.btn-outline:hover {
+  border-color: var(--border-strong);
+  background: var(--bg-canvas);
 }
 
 button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible, g[role="button"]:focus-visible {
@@ -139,7 +173,11 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
   fill: none;
   stroke-linecap: butt;
   cursor: pointer;
-  transition: opacity 180ms var(--ease), stroke-width 180ms var(--ease);
+  transition: opacity 420ms var(--ease), stroke-width 220ms var(--ease);
+}
+
+.circos-node-fade {
+  transition: opacity 420ms var(--ease);
 }
 
 .circos-chord.path-active {
