@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useMemo, useState } from "react";
-import { NODE_BY_ID } from "@/data/knowledge";
+import { KNOWLEDGE_GRAPH, NODE_BY_ID } from "@/data/knowledge";
 import { UI_STRINGS } from "@/data/ui-strings";
 import { resolveEdgeDossier } from "@/domain/edgeDossier";
 import { normalizeOsisRef } from "@/domain/versification";
@@ -42,8 +42,10 @@ export function InspectionDrawer() {
   const [dualLens, setDualLens] = useState<DualLensTab>("tradition");
   const [copiedMode, setCopiedMode] = useState<"link" | "embed" | null>(null);
   const [bookmarked, setBookmarked] = useState<boolean>(false);
+  const [openConceptId, setOpenConceptId] = useState<string | null>(null);
 
   useEffect(() => {
+    setOpenConceptId(null);
     if (!selectedNodeId) {
       setBookmarked(false);
       return;
@@ -74,6 +76,11 @@ export function InspectionDrawer() {
       outgoing: visibleEdges.filter((e) => e.source === node.id),
     };
   }, [node, visibleEdges]);
+
+  const relatedConcepts = useMemo(() => {
+    if (!node) return [];
+    return KNOWLEDGE_GRAPH.concepts.filter((c) => c.relatedNodes.includes(node.id));
+  }, [node]);
 
   const depthText = node
     ? depth === "essence"
@@ -143,6 +150,65 @@ export function InspectionDrawer() {
             <p className="mt-1 text-[12.5px] leading-snug text-[var(--text-secondary)]">
               {node[lang].subtitle}
             </p>
+
+            {/* Inline Clickable Core Idea Explainers */}
+            {relatedConcepts.length > 0 && (
+              <div className="mt-2.5">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                  <span className="font-mono-num text-[10px] text-[var(--text-muted)] uppercase">
+                    {lang === "ka" ? "იდეები:" : "IDEAS:"}
+                  </span>
+                  {relatedConcepts.map((c) => {
+                    const expanded = openConceptId === c.id;
+                    return (
+                      <button
+                        key={c.id}
+                        type="button"
+                        onClick={() => setOpenConceptId(expanded ? null : c.id)}
+                        className={`cursor-pointer border-b text-[11.5px] transition ${
+                          expanded
+                            ? "border-[var(--accent)] font-semibold text-[var(--accent-bright)]"
+                            : "border-[var(--border-hairline)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+                        }`}
+                      >
+                        {c.term}
+                      </button>
+                    );
+                  })}
+                </div>
+                {openConceptId && (() => {
+                  const c = relatedConcepts.find((item) => item.id === openConceptId);
+                  if (!c) return null;
+                  return (
+                    <div className="anim-drawer-reveal mt-2.5 border border-[var(--border-hairline)] border-l-2 border-l-[var(--accent)] bg-[var(--bg-canvas)] p-3">
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="text-[12.5px] font-semibold text-[var(--text-primary)]">
+                          {c[lang].title}
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => setOpenConceptId(null)}
+                          aria-label="Close idea explanation"
+                          className="cursor-pointer text-[12px] text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                        >
+                          ×
+                        </button>
+                      </div>
+                      <ul className="mt-2 space-y-1.5 text-[12px] leading-relaxed text-[var(--text-secondary)]">
+                        {c[lang].stages.map((st, i) => (
+                          <li key={i}>
+                            <span className="font-mono-num text-[10px] font-semibold text-[var(--text-primary)]">
+                              {st.era}:{" "}
+                            </span>
+                            {st.text}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  );
+                })()}
+              </div>
+            )}
           </div>
 
           {/* Engraved Mediterranean–Caucasus Geo Mini-Map (shrink-0 prevents 0px collapse!) */}

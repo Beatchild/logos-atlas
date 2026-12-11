@@ -14,6 +14,10 @@ const NotebookModal = dynamic(
   () => import("./NotebookModal").then((m) => m.NotebookModal),
   { ssr: false }
 );
+const ConceptsGlossaryModal = dynamic(
+  () => import("./ConceptsGlossaryModal").then((m) => m.ConceptsGlossaryModal),
+  { ssr: false }
+);
 
 const NAV_ITEMS: Array<{ id: LensId; icon: React.ReactNode }> = [
   {
@@ -85,6 +89,7 @@ export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [compareOpen, setCompareOpen] = useState(false);
   const [notebookOpen, setNotebookOpen] = useState(false);
+  const [glossaryOpen, setGlossaryOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement | null>(null);
   const ui = UI_STRINGS[lang];
 
@@ -237,6 +242,18 @@ export function Header() {
               <button
                 type="button"
                 onClick={() => {
+                  setGlossaryOpen(true);
+                  setMenuOpen(false);
+                }}
+                className="flex w-full items-center justify-between rounded-[3px] px-2.5 py-2 text-left text-[13px] font-medium text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]"
+              >
+                <span>{lang === "ka" ? "იდეებისა და ტერმინების განმარტება" : "Glossary of Core Ideas (16)"}</span>
+                <span className="text-[11px] text-[var(--text-muted)]">→</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
                   setCompareOpen(true);
                   setMenuOpen(false);
                 }}
@@ -355,6 +372,7 @@ export function Header() {
       </div>
       {compareOpen && <ComparatorModal onClose={() => setCompareOpen(false)} />}
       {notebookOpen && <NotebookModal onClose={() => setNotebookOpen(false)} />}
+      {glossaryOpen && <ConceptsGlossaryModal onClose={() => setGlossaryOpen(false)} />}
     </header>
   );
 }

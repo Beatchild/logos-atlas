@@ -139,4 +139,234 @@ export const CONCEPTS: ConceptBiography[] = [
       ],
     },
   },
+  {
+    id: "apophaticism",
+    term: "Ἀποφατική (Apophaticism)",
+    relatedNodes: ["exodus", "plato", "proclus", "dionysius", "petritsi", "palamas", "heidegger"],
+    ka: {
+      title: "„აპოფატიკა“ — რატომ არის სიჩუმე სიტყვაზე ღრმა?",
+      stages: [
+        { era: "სინას მთა (გამოსვლა 20)", text: "მოსე უახლოვდება წყვდიადს: უსასრულო ღმერთი ადამიანურ კატეგორიებსა და კერპებში არ ეტევა." },
+        { era: "პლატონი და პროკლე", text: "„სიკეთე არსებაზე მაღლა დგას“ — უმაღლესი საწყისი ყოველგვარ განსაზღვრებას აღემატება." },
+        { era: "დიონისე და გელათი (VI–XII ს.)", text: "აპოფატიკური გზა გვათავისუფლებს ყალბი წარმოდგენებისგან: უფრო ზუსტია თქვა, რა *არ* არის ღმერთი, ვიდრე იგი ჩარჩოში ჩასვა." },
+        { era: "ჰაიდეგერი (XX ს.)", text: "„ონტო-თეოლოგიის“ კრიტიკა აბრუნებს სიჩუმესა და მოწიწებას ტექნოლოგიურ ეპოქაში." },
+      ],
+    },
+    en: {
+      title: "'Apophaticism' — Knowing Beyond Words and Labels",
+      stages: [
+        { era: "Mount Sinai (Exodus 20)", text: "Moses enters the thick cloud: infinite reality refuses to be boxed into idols or rigid definitions." },
+        { era: "Plato & Proclus", text: "'The Good stands beyond Being' — the ultimate source transcends finite concepts." },
+        { era: "Dionysius & Gelati (6th–12th c.)", text: "Negative theology strips away false mental projections so wonder and silence can speak." },
+        { era: "Heidegger (20th c.)", text: "Critiquing 'onto-theology' recovers humility and listening in a hyper-calculated world." },
+      ],
+    },
+  },
+  {
+    id: "epektasis",
+    term: "Ἐπέκτασις (Epektasis)",
+    relatedNodes: ["exodus", "gregory-nyssa", "song-of-songs", "maximus"],
+    ka: {
+      title: "„ეპექტასისი“ — უსასრულო სულიერი ზრდა",
+      stages: [
+        { era: "ანტიკური იდეალი", text: "ბერძნული ფილოსოფია ცვლილებას ნაკლად თვლიდა, სრულყოფილებას კი — უძრავ წერტილად." },
+        { era: "ფილიპელთა 3:13", text: "პავლე იყენებს სიტყვას „წინ სწრაფვა“ (epekteinomenos) — ადამიანი არასოდეს ჩერდება მიღწეულზე." },
+        { era: "გრიგოლ ნოსელი (IV ს.)", text: "თუ სიკეთე და ჭეშმარიტება უსასრულოა, სრულყოფილება უძრაობა კი არა, მარადიული აღმასვლა და აღმოჩენაა." },
+        { era: "დღევანდელი აზრი", text: "ადამიანის განვითარებას ჭერი არ აქვს: ყოველი პასუხი ახალი, უფრო ღრმა კითხვის დასაწყისია." },
+      ],
+    },
+    en: {
+      title: "'Epektasis' — Infinite Growth Without Stagnation",
+      stages: [
+        { era: "Ancient Static Ideal", text: "Classical Greek thought viewed change as imperfection and perfection as immobility." },
+        { era: "Philippians 3:13", text: "Paul introduces 'straining forward' (epekteinomenos) toward an open horizon." },
+        { era: "Gregory of Nyssa (4th c.)", text: "Because Goodness is infinite, perfection is never a static finish line, but eternal discovery." },
+        { era: "Modern Meaning", text: "Human growth has no ceiling: every summit opens a wider horizon." },
+      ],
+    },
+  },
+  {
+    id: "kenosis",
+    term: "Κένωσις (Kenosis)",
+    relatedNodes: ["isa-53", "philippians-2", "kierkegaard", "simone-weil"],
+    ka: {
+      title: "„კენოზისი“ — თავმდაბალი დაცლა და ძალაუფლების პარადოქსი",
+      stages: [
+        { era: "ესაია 53 (ძვ.წ. VIII ს.)", text: "ტანჯული მსახურის სახე: გამარჯვება არა ძალადობით, არამედ სხვისი ტკივილის გაზიარებით." },
+        { era: "ფილიპელთა 2:7 (I ს.)", text: "„დაიმდაბლა (დაიცალა) თავი თვისი“ — ჭეშმარიტი სიდიადე თავს არ იკეტავს ძალაუფლებაში, არამედ სხვას უთმობს სივრცეს." },
+        { era: "კირკეგორი (XIX ს.)", text: "„ინკოგნიტო მეფე“: ღმერთი ძალით კი არ იმორჩილებს, არამედ თანასწორი სიყვარულით მოდის." },
+        { era: "სიმონა ვეილი (XX ს.)", text: "კენოზისი როგორც წმინდა ყურადღება: საკუთარი ეგოს დაწევა, რათა სხვა ადამიანი მართლა დაინახო." },
+      ],
+    },
+    en: {
+      title: "'Kenosis' — Self-Emptying and the Paradox of Strength",
+      stages: [
+        { era: "Isaiah 53 (8th c. BC)", text: "The Suffering Servant heals not by imperial force, but by bearing others' wounds." },
+        { era: "Philippians 2:7 (1st c.)", text: "'Emptied himself' — true greatness makes room for the other instead of dominating." },
+        { era: "Kierkegaard (19th c.)", text: "The King appearing incognito as a servant so love remains wholly uncoerced." },
+        { era: "Simone Weil (20th c.)", text: "Kenosis as pure attention: stepping back from ego so another person becomes truly visible." },
+      ],
+    },
+  },
+  {
+    id: "theosis",
+    term: "Θέωσις (Theosis)",
+    relatedNodes: ["gen-1", "irenaeus", "athanasius", "maximus", "palamas"],
+    ka: {
+      title: "„თეოზისი“ — ადამიანის უმაღლესი მოწოდება",
+      stages: [
+        { era: "დაბადება 1:26", text: "„ხატება“ ადამიანს დაბადებიდან აქვს, „მსგავსება“ კი თავისუფალი ზრდის გზაა." },
+        { era: "ირინეოსი და ათანასე (II–IV ს.)", text: "ცნობილი ფორმულა: „ღმერთი განკაცდა, რათა ადამიანი განღმრთობილიყო“ (სიყვარულითა და მადლით ზიარება)." },
+        { era: "მაქსიმე და პალამა (VII–XIV ს.)", text: "ადამიანი ბუნებით ღმერთი არ ხდება, მაგრამ მისი ცხოვრება და მთელი კოსმოსი შეუქმნელი ნათლით გარდაიქმნება." },
+        { era: "სულიერი აზრი", text: "ადამიანი მხოლოდ გადარჩენისთვის კი არა, მშვენიერებაში, სიბრძნესა და სიყვარულში სრული გაშლისთვისაა შექმნილი." },
+      ],
+    },
+    en: {
+      title: "'Theosis' — Transformation & Human Flourishing",
+      stages: [
+        { era: "Genesis 1:26", text: "The 'image' is given at birth; 'likeness' is a free lifelong journey." },
+        { era: "Irenaeus & Athanasius (2nd–4th c.)", text: "Classic formula: 'God became human so that humanity might share in divine life.'" },
+        { era: "Maximus & Palamas (7th–14th c.)", text: "Humans remain fully human while participating in uncreated light and transfiguring the cosmos." },
+        { era: "Existential Meaning", text: "Human destiny is not mere survival, but radiant growth in wisdom, beauty, and love." },
+      ],
+    },
+  },
+  {
+    id: "eikon-simulacrum",
+    term: "Εἰκών ↔ Simulacrum",
+    relatedNodes: ["john-damascus", "tarkovsky", "baudrillard", "turing"],
+    ka: {
+      title: "„ხატი vs სიმულაკრი“ — ფანჯარა რეალობაში თუ ცარიელი ასლი?",
+      stages: [
+        { era: "იოანე დამასკელი (VIII ს.)", text: "ხატი (Eikon) გამჭვირვალე ფანჯარაა, რომლის პატივიც ცოცხალ პირველსახეზე გადადის." },
+        { era: "ბიზანტიური ხატმებრძოლეობა", text: "შიში, რომ გამოსახულება თავად ჩაანაცვლებდა რეალობას და კერპად იქცეოდა." },
+        { era: "ანდრეი ტარკოვსკი (XX ს.)", text: "კინო როგორც ხატი: ხელოვნება, რომელიც გვაბრუნებს სინდისთან, ბუნებასა და ნამდვილ დროსთან." },
+        { era: "ჟან ბოდრიარი და AI (XX–XXI ს.)", text: "სიმულაკრი არის ასლი ორიგინალის გარეშე — როცა ეკრანები და ალგორითმები ცოცხალ სამყაროს ანაცვლებს." },
+      ],
+    },
+    en: {
+      title: "'Icon vs. Simulacrum' — Window to Reality or Hollow Copy?",
+      stages: [
+        { era: "John of Damascus (8th c.)", text: "A true Icon (Eikon) is a transparent window directing attention to a living Prototype." },
+        { era: "Byzantine Iconoclasm", text: "The anxiety that images could eclipse and replace reality itself." },
+        { era: "Andrei Tarkovsky (20th c.)", text: "Cinema as icon: images that restore stillness, conscience, and real presence." },
+        { era: "Baudrillard & AI (20th–21st c.)", text: "The Simulacrum is a copy without an original — screens replacing lived reality." },
+      ],
+    },
+  },
+  {
+    id: "theodicy",
+    term: "Θεοδικία (Theodicy)",
+    relatedNodes: ["job", "augustine", "dostoevsky", "kierkegaard", "ricoeur", "levinas"],
+    ka: {
+      title: "„თეოდიცეა“ — რატომ არსებობს უმიზეზო ტანჯვა?",
+      stages: [
+        { era: "იობის წიგნი (ძვ.წ. VI ს.)", text: "ანგრევს მარტივ სქემას („ცუდი მხოლოდ ცოდვილს ემართება“) და ამართლებს ადამიანის გულწრფელ პროტესტს." },
+        { era: "წმ. ავგუსტინე და დიონისე", text: "ბოროტება დამოუკიდებელი არსება კი არა, სიკეთის ნაკლებობა და თავისუფლების ბოროტად გამოყენებაა." },
+        { era: "დოსტოევსკი (XIX ს.)", text: "ივან კარამაზოვის აჯანყება („ბავშვის ერთი ცრემლი“) — ტანჯვა თეორიით არ იხსნება, მხოლოდ თანაგრძნობით იძლევა." },
+        { era: "რიკიორი და ლევინასი (XX ს.)", text: "ბოროტება არ არის მხოლოდ „ასახსნელი პრობლემა“, არამედ ძახილი პასუხისმგებლობისა და მოქმედებისკენ." },
+      ],
+    },
+    en: {
+      title: "'Theodicy' — Confronting Innocent Suffering Honestly",
+      stages: [
+        { era: "Book of Job (6th c. BC)", text: "Shatters shallow moral bookkeeping and vindicates honest human protest." },
+        { era: "Augustine & Dionysius", text: "Evil has no independent substance; it is privation of good and distorted freedom." },
+        { era: "Dostoevsky (19th c.)", text: "Ivan Karamazov's rebellion shows suffering is never solved by cold theory — only met by active love." },
+        { era: "Ricoeur & Levinas (20th c.)", text: "Suffering is less a puzzle to explain away than a summons to solidarity and care." },
+      ],
+    },
+  },
+  {
+    id: "nepsis-consciousness",
+    term: "Νῆψις · ცნობიერების ძალისხმევა",
+    relatedNodes: ["stoics", "evagrius", "socrates", "mamardashvili", "simone-weil", "arendt"],
+    ka: {
+      title: "„ნეფსისი და ძალისხმევა“ — როგორ არ ჩავიძინოთ შინაგანად?",
+      stages: [
+        { era: "სოკრატე და სტოიკოსები", text: "„გამოუკვლეველი ცხოვრება საცხოვრებლად არ ღირს“ — საკუთარ აზრებზე დაკვირვება." },
+        { era: "ევაგრე პონტოელი (IV ს.)", text: "ნეფსისი (სიფხიზლე): აზრი თავისით მოდის, მაგრამ მისი გაჩერება ან გაშვება ჩვენს ყურადღებაზეა დამოკიდებული." },
+        { era: "ჰანა არენდტი (XX ს.)", text: "„ბოროტების ბანალურობა“ ჩნდება იქ, სადაც ადამიანი უარს ამბობს აზროვნებაზე და ინერციას ემორჩილება." },
+        { era: "მერაბ მამარდაშვილი (XX ს.)", text: "„ადამიანი არის ძალისხმევა დროში“ — თუ არ იღვიძებ, აზრი და თავისუფლება მაშინვე კვდება." },
+      ],
+    },
+    en: {
+      title: "'Nepsis & Wakeful Effort' — Staying Mentally Awake",
+      stages: [
+        { era: "Socrates & Stoics", text: "'The unexamined life is not worth living' — disciplined attention to one's own judgments." },
+        { era: "Evagrius Ponticus (4th c.)", text: "Nepsis (watchfulness): intrusive thoughts arrive uninvited, yet whether they linger is up to us." },
+        { era: "Hannah Arendt (20th c.)", text: "The 'banality of evil' grows wherever people surrender thinking to routine and conformity." },
+        { era: "Merab Mamardashvili (20th c.)", text: "'Man is an effort in time' — living thought survives only while we actively hold it awake." },
+      ],
+    },
+  },
+  {
+    id: "synergy",
+    term: "Συνεργία (Synergy)",
+    relatedNodes: ["romans", "james", "augustine", "maximus", "palamas"],
+    ka: {
+      title: "„სინერგია“ — მადლისა და თავისუფალი ნების თანამშრომლობა",
+      stages: [
+        { era: "პავლე და იაკობი (I ს.)", text: "რწმენა (მადლის მიღება) და საქმენი (თავისუფალი პასუხი) ერთი ცოცხალი რეალობის ორი მხარეა." },
+        { era: "ავგუსტინე vs პელაგიუსი (V ს.)", text: "დასავლური დავა: ადამიანი მხოლოდ საკუთარი ძალით ვერ იკურნება, მაგრამ არც უსულო მარიონეტია." },
+        { era: "მაქსიმე აღმსარებელი (VII ს.)", text: "სინერგია: ღმერთი ადამიანის თავისუფლებას არ არღვევს — იგი მასთან თანამშრომლობს." },
+        { era: "პრაქტიკული აზრი", text: "არც პასიური ლოდინი და არც ამპარტავნული თვითკმარობა — ნამდვილი ზრდა დიალოგში ხდება." },
+      ],
+    },
+    en: {
+      title: "'Synergy' — Cooperation of Grace and Freedom",
+      stages: [
+        { era: "Paul & James (1st c.)", text: "Trusting grace and acting in mercy form two sides of one living reality." },
+        { era: "Augustine vs. Pelagius (5th c.)", text: "Humans cannot heal themselves by sheer pride, yet are never reduced to puppets." },
+        { era: "Maximus the Confessor (7th c.)", text: "Synergy: divine love never overrides human freedom, but invites free partnership." },
+        { era: "Lived Meaning", text: "Neither passive fatalism nor arrogant self-sufficiency — true growth happens in partnership." },
+      ],
+    },
+  },
+  {
+    id: "natality",
+    term: "Initium · Natality (ახალი დასაწყისი)",
+    relatedNodes: ["gen-1", "augustine", "arendt", "levinas"],
+    ka: {
+      title: "„ახალი დასაწყისი“ — რატომ არ არის მომავალი განწირული?",
+      stages: [
+        { era: "დაბადება 1", text: "შექმნა ნიშნავს, რომ სამყაროში სრულიად ახალი რეალობის დაწყება შესაძლებელია." },
+        { era: "წმ. ავგუსტინე (V ს.)", text: "„იმისათვის, რომ არსებულიყო დასაწყისი, შეიქმნა ადამიანი.“" },
+        { era: "ჰანა არენდტი (XX ს.)", text: "ადამიანები სიკვდილისთვის კი არა, ახალი დასაწყისისთვის (Natality) იბადებიან — პატიება წყვეტს შურისძიების ჯაჭვს." },
+        { era: "თანამედროვე მნიშვნელობა", text: "ისტორია არ არის დაპროგრამებული მანქანა: ერთი თავისუფალი ქმედება მთელ დინებას ცვლის." },
+      ],
+    },
+    en: {
+      title: "'Natality' — The Human Power to Begin Anew",
+      stages: [
+        { era: "Genesis 1", text: "Creation establishes that genuine newness can enter the world." },
+        { era: "St. Augustine (5th c.)", text: "'That a beginning be made, humanity was created.'" },
+        { era: "Hannah Arendt (20th c.)", text: "Humans are born not to die, but to begin — forgiveness breaks endless cycles of vengeance." },
+        { era: "Modern Relevance", text: "History is never a closed deterministic loop: one free act can open a new future." },
+      ],
+    },
+  },
+  {
+    id: "typology-chiasm",
+    term: "Τύπος · Χιασμός (ტიპოლოგია და ხიაზმი)",
+    relatedNodes: ["gen-1", "exodus", "isa-53", "john-1", "revelation", "ricoeur"],
+    ka: {
+      title: "„ტიპოლოგია და ხიაზმი“ — როგორ აგებს ბიბლია შინაგან არქიტექტურას?",
+      stages: [
+        { era: "ძველი აღთქმა", text: "ავტორები ტექსტს სარკისებურად (A → B → C → B' → A') აწყობდნენ, რომ მთავარი აზრი ცენტრში (C) გამოჩენილიყო." },
+        { era: "ახალი აღთქმა", text: "ძველი სიმბოლოები (პასექის კრავი, სინას მთა, სიცოცხლის ხე) ბრუნდება ახალ, უფრო ღრმა მასშტაბში — ეს არის ტიპოლოგია." },
+        { era: "ოთხშრიანი კითხვა (Quadriga)", text: "შუა საუკუნეებამდე ტექსტი არასდროს იკითხებოდა ბრტყლად: ისტორიული, სიმბოლური, ეთიკური და მისტიკური შრეები ერთად მუშაობდა." },
+        { era: "პოლ რიკიორი (XX ს.)", text: "„სიმბოლო გვაძლევს სააზროვნოს“ — პოეტური სტრუქტურა ადამიანურ გამოცდილებას ყველაზე ღრმად იტევს." },
+      ],
+    },
+    en: {
+      title: "'Typology & Chiasm' — The Hidden Architecture of Scripture",
+      stages: [
+        { era: "Old Testament", text: "Authors arranged passages as mirrors (A → B → C → B' → A') placing the decisive message at the center (C)." },
+        { era: "New Testament", text: "Earlier patterns (Passover, Sinai, Tree of Life) return on a wider cosmic scale — called Typology." },
+        { era: "Fourfold Reading (Quadriga)", text: "Classical readers refused flat literalism, reading historical, symbolic, ethical, and mystical layers together." },
+        { era: "Paul Ricoeur (20th c.)", text: "'The symbol gives rise to thought' — layered narrative holds human meaning deeper than flat prose." },
+      ],
+    },
+  },
 ];
