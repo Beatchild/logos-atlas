@@ -129,25 +129,22 @@ export function Header() {
           </div>
         </button>
 
-        {/* Center: Clear Icon + Label Primary Navigation (hidden in calm Simple/Kids Mode) */}
+        {/* Center: Clean Editorial Underline Navigation (zero pill-box clutter) */}
         {!simpleMode && (
-          <nav className="hidden items-center gap-1 md:flex" aria-label="Primary Navigation">
-            {NAV_ITEMS.map(({ id, icon }) => {
+          <nav className="hidden h-[60px] items-stretch gap-5 md:flex" aria-label="Primary Navigation">
+            {NAV_ITEMS.map(({ id }) => {
               const active = lens === id;
               return (
                 <button
                   key={id}
                   type="button"
                   onClick={() => setLens(id)}
-                  className={`relative inline-flex h-[36px] cursor-pointer items-center gap-2 whitespace-nowrap rounded-[6px] px-3 text-[13px] transition ${
+                  className={`relative inline-flex cursor-pointer items-center whitespace-nowrap border-b-2 text-[13px] transition ${
                     active
-                      ? "bg-[var(--bg-elevated)] font-semibold text-[var(--text-primary)] shadow-[inset_0_0_0_1px_var(--border-hairline)]"
-                      : "font-medium text-[var(--text-secondary)] hover:bg-[var(--chrome-pill-hover)] hover:text-[var(--text-primary)]"
+                      ? "border-[var(--border-strong)] font-semibold text-[var(--text-primary)]"
+                      : "border-transparent font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                   }`}
                 >
-                  <span className={active ? "text-[var(--accent)]" : "text-[var(--text-muted)]"}>
-                    {icon}
-                  </span>
                   <span>{ui.lenses[id]}</span>
                 </button>
               );
@@ -156,28 +153,29 @@ export function Header() {
         )}
       </div>
 
-      {/* Right: Mode Switch + Refined Utility Controls */}
-      <div className="flex shrink-0 items-center gap-2">
-        {/* Simple / Kids vs Full Atlas Switch */}
-        <div className="inline-flex shrink-0 rounded-[6px] bg-[var(--bg-elevated)] p-0.5">
+      {/* Right: Quiet Editorial Controls (zero sparkle icons, zero shadow bloat) */}
+      <div className="flex shrink-0 items-center gap-2.5">
+        {/* Quiet Simple vs Full Text Toggle */}
+        <div className="inline-flex shrink-0 items-center border-r border-[var(--border-hairline)] pr-2.5 text-[12px]">
           <button
             type="button"
             onClick={() => setSimpleMode(true)}
-            className={`h-[28px] cursor-pointer whitespace-nowrap rounded-[5px] px-2.5 text-[11.5px] font-medium transition ${
+            className={`cursor-pointer whitespace-nowrap px-1.5 py-1 transition ${
               simpleMode
-                ? "bg-[var(--bg-surface)] font-semibold text-[var(--accent-bright)] shadow-[0_1px_2px_rgba(20,19,17,0.1)]"
-                : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                ? "font-semibold text-[var(--accent-bright)] underline decoration-[1.5px] underline-offset-4"
+                : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
             }`}
           >
             {lang === "ka" ? "მარტივი" : "Simple"}
           </button>
+          <span className="text-[var(--border-hover)]">/</span>
           <button
             type="button"
             onClick={() => setSimpleMode(false)}
-            className={`h-[28px] cursor-pointer whitespace-nowrap rounded-[5px] px-2.5 text-[11.5px] font-medium transition ${
+            className={`cursor-pointer whitespace-nowrap px-1.5 py-1 transition ${
               !simpleMode
-                ? "bg-[var(--bg-surface)] font-semibold text-[var(--text-primary)] shadow-[0_1px_2px_rgba(20,19,17,0.1)]"
-                : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                ? "font-semibold text-[var(--text-primary)] underline decoration-[1.5px] underline-offset-4"
+                : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
             }`}
           >
             {lang === "ka" ? "სრული" : "Full"}
@@ -187,28 +185,19 @@ export function Header() {
         <button
           type="button"
           onClick={() => setCmdOpen(true)}
-          className="inline-flex h-[34px] shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap rounded-[6px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3 text-[12.5px] text-[var(--text-secondary)] hover:border-[var(--border-hover)] hover:text-[var(--text-primary)]"
+          className="inline-flex h-[32px] shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap rounded-[3px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2.5 text-[12px] text-[var(--text-secondary)] hover:border-[var(--border-hover)] hover:text-[var(--text-primary)]"
         >
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-            <circle cx="11" cy="11" r="7" />
-            <path d="m20 20-3.5-3.5" />
-          </svg>
           <span className="hidden sm:inline">{ui.searchShort}</span>
-          <kbd className="font-mono-num hidden rounded border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-1.5 py-0.5 text-[10px] text-[var(--text-muted)] lg:inline">
-            ⌘K
-          </kbd>
+          <kbd className="font-mono-num text-[10px] text-[var(--text-muted)]">⌘K</kbd>
         </button>
 
-        {/* Primary CTA: Ask AI Researcher */}
+        {/* Quiet Researcher Query Button (zero AI sparkle icon) */}
         <button
           type="button"
           onClick={() => setAskOpen(true)}
-          className="inline-flex h-[34px] shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[6px] bg-[var(--chrome-active-bg)] px-3.5 text-[12.5px] font-medium text-[var(--chrome-active-ink)] shadow-[0_1px_2px_rgba(20,19,17,0.12)] hover:opacity-90"
+          className="inline-flex h-[32px] shrink-0 cursor-pointer items-center whitespace-nowrap rounded-[3px] bg-[var(--chrome-active-bg)] px-3 text-[12px] font-medium text-[var(--chrome-active-ink)] hover:opacity-88"
         >
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-            <path d="M12 3v3m0 12v3M3 12h3m12 0h3m-2.6-6.4-2.1 2.1m-6.6 6.6-2.1 2.1m0-10.8 2.1 2.1m6.6 6.6 2.1 2.1" />
-          </svg>
-          <span>{lang === "ka" ? "ჰკითხე AI-ს" : "Ask AI"}</span>
+          <span>{lang === "ka" ? "კვლევა" : "Ask"}</span>
         </button>
 
         {/* Language Toggle */}

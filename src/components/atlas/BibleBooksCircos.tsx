@@ -439,25 +439,14 @@ export function BibleBooksCircos({ svgRef }: BibleBooksCircosProps) {
               >
                 <circle cx={pos.x} cy={pos.y} r="9" fill="transparent" />
                 {(isSelected || isHovered) && (
-                  <>
-                    <circle
-                      cx={pos.x}
-                      cy={pos.y}
-                      r={dotR + 5}
-                      fill="none"
-                      stroke={color}
-                      strokeWidth="1.1"
-                      className="anim-ripple"
-                    />
-                    <circle
-                      cx={pos.x}
-                      cy={pos.y}
-                      r={dotR + 4}
-                      fill="none"
-                      stroke={color}
-                      strokeWidth="1.2"
-                    />
-                  </>
+                  <circle
+                    cx={pos.x}
+                    cy={pos.y}
+                    r={dotR + 4}
+                    fill="none"
+                    stroke={color}
+                    strokeWidth="1.25"
+                  />
                 )}
                 <circle
                   cx={pos.x}

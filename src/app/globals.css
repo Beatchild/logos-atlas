@@ -105,14 +105,14 @@ html, body {
   transition: background-color 200ms var(--ease), color 200ms var(--ease);
 }
 
-/* Refined Swiss Editorial Geometry: subtle tactile 6px–8px architectural corners on interactive controls (true circles preserved on dot indicators) */
-.rounded-2xl { border-radius: 10px; }
-.rounded-xl { border-radius: 8px; }
-.rounded-lg { border-radius: 6px; }
+/* Pure Swiss Editorial Geometry: crisp 3px–4px archival corners (zero bloated SaaS pills or rounded-2xl bubbles) */
+.rounded-2xl { border-radius: 4px; }
+.rounded-xl { border-radius: 4px; }
+.rounded-lg { border-radius: 3px; }
 button.rounded-full,
 a.rounded-full,
 select.rounded-full,
-input.rounded-full { border-radius: 6px; }
+input.rounded-full { border-radius: 3px; }
 .is-dot { border-radius: 9999px; }
 
 button {
@@ -212,12 +212,6 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
   stroke-dasharray: 1;
   stroke-dashoffset: 0;
   animation: chordInkDraw 520ms var(--ease) both;
-}
-
-.anim-ripple {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: archivalRipple 1.9s var(--ease) infinite;
 }
 
 .anim-drawer-reveal {

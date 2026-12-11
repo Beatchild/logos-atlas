@@ -82,10 +82,8 @@ export function ArchivalPlateZoom() {
     <section className="rounded-[10px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5 md:p-6">
       <div className="mb-4 flex flex-col justify-between gap-3 border-b border-[var(--border-hairline)] pb-4 md:flex-row md:items-end">
         <div>
-          <div className="font-mono-num text-[10.5px] tracking-[0.1em] text-[var(--accent-bright)] uppercase">
-            {lang === "ka"
-              ? "THE MET / IIIF DEEP-ZOOM · ხელნაწერთა მაღალი გარჩევადობის ინსპექტორი"
-              : "THE MET / IIIF DEEP-ZOOM · ARCHIVAL PLATE INSPECTOR"}
+          <div className="font-mono-num text-[10.5px] tracking-[0.08em] text-[var(--text-muted)] uppercase">
+            {lang === "ka" ? "პალეოგრაფიული ფირფიტა" : "PALAEOGRAPHIC PLATE"}
           </div>
           <h2 className="font-display mt-1 text-[24px] font-semibold text-[var(--text-primary)]">
             {plate[lang].title}
@@ -172,7 +170,7 @@ export function ArchivalPlateZoom() {
                       setZoom(2);
                     }}
                   >
-                    <circle cx={hs.x} cy={hs.y} r="5.5" fill="none" stroke="#B83B28" strokeWidth="0.7" className={isActive ? "anim-ripple" : ""} />
+                    <circle cx={hs.x} cy={hs.y} r="5.2" fill="none" stroke="#B83B28" strokeWidth="0.7" opacity={isActive ? 0.9 : 0.3} />
                     <circle cx={hs.x} cy={hs.y} r="3.4" fill={isActive ? "#B83B28" : "#141311"} />
                     <text x={hs.x} y={hs.y + 1.2} textAnchor="middle" fontSize="2.8" fill="#FAF8F3" fontFamily="var(--font-mono)">
                       {i + 1}
@@ -205,8 +203,8 @@ export function ArchivalPlateZoom() {
                       : "border-[var(--border-hairline)] bg-[var(--bg-canvas)] hover:border-[var(--border-hover)]"
                   }`}
                 >
-                  <div className="font-mono-num text-[10px] text-[var(--accent-bright)]">
-                    0{idx + 1} · HOTSPOT ({hs.x}%, {hs.y}%)
+                  <div className="font-mono-num text-[10px] text-[var(--text-muted)]">
+                    0{idx + 1}
                   </div>
                   <div className="mt-0.5 text-[14px] font-semibold text-[var(--text-primary)]">
                     {hs[lang].label}

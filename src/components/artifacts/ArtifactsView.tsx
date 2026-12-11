@@ -22,32 +22,25 @@ export function ArtifactsView() {
   return (
     <div className="h-full w-full flex-1 overflow-y-auto px-5 py-7 pb-24 md:px-10 md:py-9">
       <div className="mx-auto max-w-[1120px] space-y-6">
-        <div className="flex flex-col justify-between gap-4 border-b border-[var(--border-hairline)] pb-5 md:flex-row md:items-end">
-          <div>
-            <div className="font-mono-num text-[11px] tracking-[0.12em] text-[var(--accent-bright)] uppercase">
-              {lang === "ka"
-                ? "ფაზა 2 · სენსორული, არქეოლოგიური და ქართული ხიდი"
-                : "PHASE 2 · ARCHAEOLOGY, ARCHITECTURE & THE GEORGIAN BRIDGE"}
-            </div>
-            <h1 className="font-display mt-1 text-[34px] leading-[1.1] font-semibold text-[var(--text-primary)]">
-              {lang === "ka" ? "არტეფაქტები და გეო-დროის რუკა" : "Artifacts & Geo-Chronological Atlas"}
-            </h1>
-          </div>
+        <div className="space-y-4 border-b border-[var(--border-hairline)] pb-4">
+          <h1 className="font-display text-[34px] leading-[1.1] font-semibold tracking-[-0.02em] text-[var(--text-primary)]">
+            {lang === "ka" ? "არტეფაქტები და გეო-დროის რუკა" : "Artifacts & Geo-Chronological Atlas"}
+          </h1>
 
-          <div className="inline-flex flex-wrap gap-1 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-1">
+          <div className="flex flex-wrap gap-x-5 gap-y-2 border-t border-[var(--border-hairline)] pt-3">
             {(
               [
-                ["all", lang === "ka" ? "ყველა (10)" : "All (10)"],
-                ["routes", lang === "ka" ? "ORBIS მარშრუტები" : "ORBIS Routes"],
-                ["platezoom", lang === "ka" ? "IIIF ზუმი" : "IIIF Zoom"],
+                ["all", lang === "ka" ? "ყველა" : "All"],
+                ["routes", lang === "ka" ? "ხელნაწერთა გზები" : "Manuscript Routes"],
+                ["platezoom", lang === "ka" ? "პალეოგრაფია" : "Palaeography"],
                 ["geomap", lang === "ka" ? "გეორუკა" : "Geo-Map"],
                 ["palimpsest", lang === "ka" ? "პალიმფსესტი" : "Palimpsest"],
                 ["cathedral", lang === "ka" ? "ტაძრის რენტგენი" : "Cathedral X-Ray"],
                 ["liturgy", lang === "ka" ? "დროის წრე" : "Liturgical Year"],
                 ["alphabets", lang === "ka" ? "ანბანები" : "Alphabets"],
                 ["preserved", lang === "ka" ? "მხოლოდ ქართულში" : "Only in Georgian"],
-                ["archaeology", lang === "ka" ? "არქეოლოგია და ფრესკა" : "Archaeology & Fresco"],
-                ["worlds", lang === "ka" ? "სამყაროები & მონასტერი" : "Worlds & Monastery"],
+                ["archaeology", lang === "ka" ? "არქეოლოგია" : "Archaeology"],
+                ["worlds", lang === "ka" ? "სამყაროები" : "Worlds"],
               ] as const
             ).map(([k, label]) => (
               <button
@@ -55,10 +48,10 @@ export function ArtifactsView() {
                 type="button"
                 onClick={() => setTab(k)}
                 className={[
-                  "rounded-full px-3 py-1 text-[12px] font-medium transition",
+                  "cursor-pointer border-b-2 pb-1 text-[12.5px] transition",
                   tab === k
-                    ? "bg-[var(--chrome-active-bg)] text-[var(--chrome-active-ink)]"
-                    : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]",
+                    ? "border-[var(--border-strong)] font-semibold text-[var(--text-primary)]"
+                    : "border-transparent font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]",
                 ].join(" ")}
               >
                 {label}

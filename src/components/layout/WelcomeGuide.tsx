@@ -212,11 +212,9 @@ export function WelcomeGuide() {
                 pathLength={1}
                 fill="none"
                 stroke="var(--accent)"
-                strokeWidth="2.5"
+                strokeWidth="2.4"
                 className="anim-chord-ink"
               />
-              <circle cx={pStart.x} cy={pStart.y} r="7" fill="none" stroke="var(--accent)" strokeWidth="1" className="anim-ripple" />
-              <circle cx={pEnd.x} cy={pEnd.y} r="7" fill="none" stroke="var(--accent)" strokeWidth="1" className="anim-ripple" />
               <circle cx={pStart.x} cy={pStart.y} r="4.5" fill="var(--accent)" />
               <circle cx={pEnd.x} cy={pEnd.y} r="4.5" fill="var(--accent)" />
             </g>

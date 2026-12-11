@@ -83,10 +83,8 @@ export function ManuscriptRoutesLab() {
     <section className="rounded-[10px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5 md:p-6">
       <div className="mb-4 flex flex-col justify-between gap-3 border-b border-[var(--border-hairline)] pb-4 md:flex-row md:items-end">
         <div>
-          <div className="font-mono-num text-[10.5px] tracking-[0.1em] text-[var(--accent-bright)] uppercase">
-            {lang === "ka"
-              ? "STANFORD ORBIS მოდელი · ხელნაწერთა მოგზაურობის სიმულატორი"
-              : "STANFORD ORBIS MODEL · MANUSCRIPT TRAVEL SIMULATOR"}
+          <div className="font-mono-num text-[10.5px] tracking-[0.08em] text-[var(--text-muted)] uppercase">
+            {lang === "ka" ? "ხელნაწერთა გზები" : "MANUSCRIPT CORRIDORS"}
           </div>
           <h2 className="font-display mt-1 text-[24px] font-semibold text-[var(--text-primary)]">
             {lang === "ka"
@@ -173,11 +171,10 @@ export function ManuscriptRoutesLab() {
                     <circle
                       cx={hub.x}
                       cy={hub.y}
-                      r="3.8"
+                      r="3.6"
                       fill="none"
                       stroke="var(--accent)"
                       strokeWidth="0.6"
-                      className="anim-ripple"
                     />
                   )}
                   <circle

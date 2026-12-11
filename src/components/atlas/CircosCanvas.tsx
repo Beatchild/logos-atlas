@@ -598,26 +598,15 @@ export function CircosCanvas({ svgRef }: CircosCanvasProps) {
                 {/* Generous invisible hit area for reliable clicking */}
                 <circle cx={pos.x} cy={pos.y} r={9} fill="transparent" />
                 {(isSelected || isHovered || isOnPath) && (
-                  <>
-                    <circle
-                      cx={pos.x}
-                      cy={pos.y}
-                      r={radius + 5}
-                      fill="none"
-                      stroke={isOnPath ? eraColors.ot : eraColors[node.era]}
-                      strokeWidth="1.1"
-                      className="anim-ripple"
-                    />
-                    <circle
-                      cx={pos.x}
-                      cy={pos.y}
-                      r={radius + 4}
-                      fill="none"
-                      stroke={isOnPath ? eraColors.ot : eraColors[node.era]}
-                      strokeWidth="1.2"
-                      opacity="0.85"
-                    />
-                  </>
+                  <circle
+                    cx={pos.x}
+                    cy={pos.y}
+                    r={radius + 4}
+                    fill="none"
+                    stroke={isOnPath ? eraColors.ot : eraColors[node.era]}
+                    strokeWidth="1.25"
+                    opacity="0.9"
+                  />
                 )}
                 <circle
                   cx={pos.x}

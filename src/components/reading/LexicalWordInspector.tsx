@@ -83,10 +83,8 @@ export function LexicalWordInspector() {
   return (
     <section className="rounded-[10px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5 md:p-6">
       <div className="mb-4 border-b border-[var(--border-hairline)] pb-4">
-        <div className="font-mono-num text-[10.5px] tracking-[0.1em] text-[var(--accent-bright)] uppercase">
-          {lang === "ka"
-            ? "PERSEUS / SCAIFE ლექსიკური ლაბორატორია · ორიგინალი სიტყვების მორფოლოგია"
-            : "PERSEUS / SCAIFE LEXICAL INSPECTOR · ORIGINAL WORD MORPHOLOGY"}
+        <div className="font-mono-num text-[10.5px] tracking-[0.08em] text-[var(--text-muted)] uppercase">
+          {lang === "ka" ? "ორიგინალი სიტყვების ლექსიკონი" : "ORIGINAL LEXICON"}
         </div>
         <h2 className="font-display mt-1 text-[24px] font-semibold text-[var(--text-primary)]">
           {lang === "ka"

@@ -38,8 +38,8 @@ export function CiteCard({ nodeId, titleKa, titleEn, year }: CiteCardProps) {
   return (
     <section className="mt-8 rounded-[8px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="font-mono-num text-[10.5px] tracking-[0.1em] text-[var(--accent-bright)] uppercase">
-          CITE THIS DOSSIER · აკადემიური ციტირება (SEP STANDARD)
+        <div className="font-mono-num text-[10.5px] tracking-[0.08em] text-[var(--text-muted)] uppercase">
+          {`ციტირება · CITE THIS DOSSIER`}
         </div>
         <div className="flex items-center gap-1">
           {(["apa", "chicago", "bibtex"] as const).map((fmt) => (

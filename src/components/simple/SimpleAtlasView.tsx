@@ -596,75 +596,59 @@ export function SimpleAtlasView() {
   return (
     <div className="h-full w-full flex-1 overflow-y-auto bg-[var(--bg-canvas)] px-5 py-7 pb-24 md:px-10 md:py-9">
       <div className="mx-auto max-w-[1060px] space-y-8">
-        {/* Friendly Welcome Banner */}
+        {/* Calm Editorial Book Opening */}
         <section className="flex flex-col justify-between gap-4 border-b border-[var(--border-hairline)] pb-6 md:flex-row md:items-end">
           <div>
-            <div className="font-mono-num text-[11px] tracking-[0.1em] text-[var(--accent-bright)] uppercase">
-              {lang === "ka"
-                ? "მარტივი და საბავშვო რეჟიმი · რთული ტერმინების გარეშე"
-                : "SIMPLE & KIDS MODE · ZERO JARGON"}
-            </div>
-            <h1 className="font-display mt-1 text-[32px] leading-[1.12] font-semibold text-[var(--text-primary)] md:text-[40px]">
+            <h1 className="font-display text-[34px] leading-[1.1] font-semibold tracking-[-0.02em] text-[var(--text-primary)] md:text-[42px]">
               {lang === "ka"
                 ? "როგორ უკავშირდება დიდი იდეები ერთმანეთს?"
                 : "How Do Big Ideas Connect Across Time?"}
             </h1>
-            <p className="mt-2 max-w-[60ch] text-[15px] leading-relaxed text-[var(--text-secondary)]">
+            <p className="mt-2.5 max-w-[58ch] text-[15px] leading-relaxed text-[var(--text-secondary)]">
               {lang === "ka"
-                ? "შეეხე ქვემოთ მოცემულ საწყის ინტერაქტიულ ბარათს, შემდეგ კი აირჩიე ნებისმიერი ეპოქა ან გმირი და წაიკითხე მისი ამბავი 20 წამში."
-                : "Touch the interactive opening card below to see how ideas connect across centuries, then explore any era or story in 20 seconds."}
+                ? "აირჩიე კავშირი, ეპოქა ან ამბავი — მარტივი, გასაგები ენით."
+                : "Pick a bridge, an era, or a story — told in clear, everyday language."}
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="font-mono-num rounded-[6px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-2 text-[12px] text-[var(--text-secondary)]">
-              {lang === "ka" ? "წაკითხული:" : "Read:"} {readIds.length}/{SIMPLE_STORIES.length}
+          <div className="flex flex-wrap items-center gap-3">
+            <span className="font-mono-num text-[11.5px] text-[var(--text-muted)]">
+              {readIds.length} / {SIMPLE_STORIES.length}
             </span>
-            {readIds.length >= 3 && (
-              <span className="font-mono-num rounded-[6px] border border-[var(--accent-border)] bg-[var(--accent-soft)] px-2.5 py-2 text-[11.5px] font-medium text-[var(--accent-bright)]">
-                ★ {lang === "ka" ? "მკვლევარი" : "Explorer"}
-              </span>
-            )}
             <button
               type="button"
               onClick={() => setSimpleMode(false)}
-              className="inline-flex h-[40px] shrink-0 cursor-pointer items-center justify-center rounded-[6px] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 text-[13px] font-medium text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]"
+              className="cursor-pointer border-b border-[var(--border-strong)] pb-0.5 text-[13px] font-medium text-[var(--text-primary)] hover:text-[var(--accent-bright)] hover:border-[var(--accent-bright)]"
             >
-              {lang === "ka" ? "სრული 90-კვანძიანი ატლასი →" : "Full 90-Node Atlas →"}
+              {lang === "ka" ? "სრული ატლასი (90) →" : "Full Atlas (90) →"}
             </button>
           </div>
         </section>
 
-        {/* Interactive Opening Card (Touch & See How Two Eras Connect) */}
-        <section className="rounded-[10px] border border-[var(--border-strong)] bg-[var(--bg-surface)] p-5 shadow-[0_10px_28px_rgba(20,19,17,0.06)] md:p-6">
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <div className="font-mono-num text-[10.5px] tracking-[0.1em] text-[var(--accent-bright)] uppercase">
-                {lang === "ka"
-                  ? "საწყისი ინტერაქტიული ბარათი · შეეხე და დაინახე კავშირი"
-                  : "INTERACTIVE OPENING CARD · TOUCH TO SEE THE BRIDGE"}
-              </div>
-              <h2 className="font-display mt-0.5 text-[22px] font-semibold text-[var(--text-primary)]">
-                {lang === "ka"
-                  ? "როგორ ხვდება ერთმანეთს ორი სხვადასხვა საუკუნე?"
-                  : "How Do Two Different Centuries Meet?"}
-              </h2>
-            </div>
+        {/* Interactive Opening Plate (No drop shadows, no pulsing radar rings) */}
+        <section className="border-b border-[var(--border-hairline)] pb-8">
+          <div className="mb-4 flex flex-wrap items-baseline justify-between gap-3">
+            <h2 className="font-display text-[22px] font-semibold text-[var(--text-primary)]">
+              {lang === "ka"
+                ? "ორი საუკუნის შეხვედრა"
+                : "Where Two Centuries Meet"}
+            </h2>
 
-            <div className="flex flex-wrap gap-1.5">
+            <div className="flex flex-wrap gap-x-5 gap-y-2">
               {OPENING_BRIDGES.map((b, idx) => (
                 <button
                   key={b.id}
                   type="button"
                   onClick={() => setBridgeIdx(idx)}
                   className={[
-                    "cursor-pointer rounded-[6px] border px-3 py-1.5 text-[12px] font-medium transition",
+                    "cursor-pointer border-b-2 pb-1 text-[12.5px] transition",
                     bridgeIdx === idx
-                      ? "border-[var(--accent)] bg-[var(--accent)] text-[var(--chrome-active-ink)]"
-                      : "border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:border-[var(--border-hover)] hover:text-[var(--text-primary)]",
+                      ? "border-[var(--accent)] font-semibold text-[var(--text-primary)]"
+                      : "border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)]",
                   ].join(" ")}
                 >
-                  0{idx + 1} · {b[lang].label}
+                  <span className="font-mono-num mr-1 text-[10.5px] text-[var(--text-muted)]">0{idx + 1}</span>
+                  {b[lang].label}
                 </button>
               ))}
             </div>
@@ -672,9 +656,9 @@ export function SimpleAtlasView() {
 
           <div
             key={activeBridge.id}
-            className="anim-drawer-reveal grid items-center gap-5 rounded-[8px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-4 md:grid-cols-[1.1fr_0.9fr] md:p-5"
+            className="anim-drawer-reveal grid items-center gap-6 border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5 md:grid-cols-[1.1fr_0.9fr] md:p-6"
           >
-            {/* Animated Live 2-Node Ink Bridge */}
+            {/* Clean Engraved 2-Node Ink Bridge */}
             <div>
               <svg viewBox="0 0 420 112" className="h-[104px] w-full" role="img" aria-label={activeBridge[lang].label}>
                 <line x1="56" y1="74" x2="364" y2="74" stroke="var(--border-hairline)" strokeWidth="1" strokeDasharray="3 4" />
@@ -683,21 +667,19 @@ export function SimpleAtlasView() {
                   pathLength={1}
                   fill="none"
                   stroke="var(--accent)"
-                  strokeWidth="2.8"
+                  strokeWidth="2.4"
                   className="anim-chord-ink"
                 />
                 <text x="210" y="28" textAnchor="middle" fill="var(--accent-bright)" fontSize="11" fontWeight="600" fontFamily="var(--font-mono)">
                   {lang === "ka" ? activeBridge.spanKa : activeBridge.spanEn}
                 </text>
 
-                <circle cx="56" cy="74" r="10" fill="none" stroke="var(--accent)" strokeWidth="1.1" className="anim-ripple" />
-                <circle cx="56" cy="74" r="6" fill="var(--chrome-active-bg)" stroke="var(--bg-canvas)" strokeWidth="2" />
+                <circle cx="56" cy="74" r="5.5" fill="var(--chrome-active-bg)" stroke="var(--bg-surface)" strokeWidth="2" />
                 <text x="56" y="99" textAnchor="middle" fill="var(--text-primary)" fontSize="11.5" fontWeight="600" fontFamily="var(--font-sans)">
                   {activeBridge[lang].from}
                 </text>
 
-                <circle cx="364" cy="74" r="10" fill="none" stroke="var(--accent)" strokeWidth="1.1" className="anim-ripple" />
-                <circle cx="364" cy="74" r="6" fill="var(--accent)" stroke="var(--bg-canvas)" strokeWidth="2" />
+                <circle cx="364" cy="74" r="5.5" fill="var(--accent)" stroke="var(--bg-surface)" strokeWidth="2" />
                 <text x="364" y="99" textAnchor="middle" fill="var(--text-primary)" fontSize="11.5" fontWeight="600" fontFamily="var(--font-sans)">
                   {activeBridge[lang].to}
                 </text>
@@ -705,35 +687,35 @@ export function SimpleAtlasView() {
             </div>
 
             {/* Plain-Language Bridge Explanation & 1-Click Jump */}
-            <div className="space-y-3">
-              <p className="text-[14.5px] leading-[1.68] text-[var(--text-primary)]">
+            <div className="space-y-3.5">
+              <p className="text-[15px] leading-[1.7] text-[var(--text-primary)]">
                 {activeBridge[lang].story}
               </p>
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap gap-4 text-[13px]">
                 <button
                   type="button"
                   onClick={() => pickStory(activeBridge.fromId)}
-                  className="cursor-pointer rounded-[6px] bg-[var(--chrome-active-bg)] px-3.5 py-1.5 text-[12.5px] font-medium text-[var(--chrome-active-ink)] hover:opacity-90"
+                  className="cursor-pointer border-b border-[var(--border-strong)] pb-0.5 font-medium text-[var(--text-primary)] hover:text-[var(--accent-bright)]"
                 >
-                  {lang === "ka" ? "გახსენი პირველი ამბავი →" : "Open First Story →"}
+                  {lang === "ka" ? "პირველი ამბავი →" : "First Story →"}
                 </button>
                 <button
                   type="button"
                   onClick={() => pickStory(activeBridge.toId)}
-                  className="cursor-pointer rounded-[6px] border border-[var(--accent-border)] bg-[var(--accent-soft)] px-3.5 py-1.5 text-[12.5px] font-medium text-[var(--accent-bright)] hover:bg-[var(--accent)] hover:text-[var(--chrome-active-ink)]"
+                  className="cursor-pointer border-b border-[var(--accent)] pb-0.5 font-medium text-[var(--accent-bright)]"
                 >
-                  {lang === "ka" ? "გახსენი მეორე ამბავი →" : "Open Second Story →"}
+                  {lang === "ka" ? "მეორე ამბავი →" : "Second Story →"}
                 </button>
               </div>
             </div>
           </div>
         </section>
 
-        {/* Step 1: 5 Big Clear Era Doors */}
-        <section>
+        {/* Clean Numbered Horizontal Era Index (replaces 5-column boxed card grid) */}
+        <section className="border-b border-[var(--border-hairline)] pb-6">
           <div className="mb-3 flex items-center justify-between">
             <h2 className="font-display text-[20px] font-semibold text-[var(--text-primary)]">
-              {lang === "ka" ? "ნაბიჯი 1 · აირჩიე ეპოქა" : "Step 1 · Pick an Era"}
+              {lang === "ka" ? "ხუთი ეპოქა" : "Five Eras"}
             </h2>
             {selectedEra !== "all" && (
               <button
@@ -741,11 +723,11 @@ export function SimpleAtlasView() {
                 onClick={() => setSelectedEra("all")}
                 className="cursor-pointer font-mono-num text-[11.5px] text-[var(--accent-bright)] hover:underline"
               >
-                {lang === "ka" ? "მაჩვენე ხუთივე ეპოქა" : "Show all 5 eras"}
+                {lang === "ka" ? "ყველა ეპოქა" : "All eras"}
               </button>
             )}
           </div>
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+          <div className="grid divide-y divide-[var(--border-hairline)] border-t border-[var(--border-hairline)] lg:grid-cols-5 lg:divide-x lg:divide-y-0">
             {SIMPLE_ERAS.map((era) => {
               const active = selectedEra === era.id;
               return (
@@ -754,17 +736,17 @@ export function SimpleAtlasView() {
                   type="button"
                   onClick={() => setSelectedEra(active ? "all" : era.id)}
                   className={[
-                    "cursor-pointer rounded-[8px] border p-4 text-left transition",
+                    "cursor-pointer p-3.5 text-left transition",
                     active
-                      ? "border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-[0_6px_18px_rgba(20,19,17,0.08)]"
-                      : "border-[var(--border-hairline)] bg-[var(--bg-surface)] hover:border-[var(--border-hover)]",
+                      ? "bg-[var(--bg-surface)]"
+                      : "hover:bg-[var(--bg-surface)]/60",
                   ].join(" ")}
                 >
                   <span
-                    className="mb-2 block h-2 w-8 rounded-[2px]"
+                    className="mb-2 block h-[2px] w-7"
                     style={{ background: eraColors[era.id] }}
                   />
-                  <div className="text-[14px] font-semibold text-[var(--text-primary)]">
+                  <div className={`text-[13.5px] ${active ? "font-semibold text-[var(--accent-bright)]" : "font-medium text-[var(--text-primary)]"}`}>
                     {era[lang].title}
                   </div>
                   <p className="mt-1 text-[12px] leading-snug text-[var(--text-secondary)]">
@@ -816,11 +798,11 @@ export function SimpleAtlasView() {
             </div>
           </div>
 
-          {/* Right: Warm, Large-Print Story Card */}
+          {/* Right: Calm Editorial Book Sheet (zero heavy drop shadows, zero nested boxes) */}
           <div className="lg:sticky lg:top-6 lg:self-start">
             <article
               key={activeStory.id}
-              className="anim-drawer-reveal rounded-[10px] border border-[var(--border-strong)] bg-[var(--bg-surface)] p-6 shadow-[0_12px_32px_rgba(20,19,17,0.07)]"
+              className="anim-drawer-reveal border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6 md:p-7"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2 font-mono-num text-[11px] text-[var(--text-muted)]">

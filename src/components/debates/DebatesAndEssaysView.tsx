@@ -27,29 +27,22 @@ export function DebatesAndEssaysView() {
     <div className="h-full w-full flex-1 overflow-y-auto px-5 py-7 pb-24 md:px-10 md:py-9">
       <div className="mx-auto max-w-[1060px]">
         {/* Editorial Header */}
-        <div className="mb-7 flex flex-col justify-between gap-4 border-b border-[var(--border-hairline)] pb-6 md:flex-row md:items-end">
-          <div>
-            <div className="font-mono-num text-[11px] tracking-[0.12em] text-[var(--accent-bright)] uppercase">
-              {lang === "ka"
-                ? `${KNOWLEDGE_GRAPH.debates.length} დიდი პოლემიკა · ღრმა კავშირების დოსიეები · ცნებები · ესეები`
-                : `${KNOWLEDGE_GRAPH.debates.length} GREAT DEBATES · DEEP CONNECTION DOSSIERS · CONCEPTS · ESSAYS`}
-            </div>
-            <h1 className="font-display mt-1 text-[34px] leading-[1.1] font-semibold tracking-[-0.02em] text-[var(--text-primary)] md:text-[40px]">
-              {t.lenses.debates}
-            </h1>
-          </div>
+        <div className="mb-7 space-y-4 border-b border-[var(--border-hairline)] pb-4">
+          <h1 className="font-display text-[34px] leading-[1.1] font-semibold tracking-[-0.02em] text-[var(--text-primary)] md:text-[40px]">
+            {t.lenses.debates}
+          </h1>
 
-          <div className="inline-flex flex-wrap gap-1 self-start rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-1">
+          <div className="flex flex-wrap gap-x-5 gap-y-2 border-t border-[var(--border-hairline)] pt-3">
             {(
               [
                 ["debates", lang === "ka" ? `დებატები (${KNOWLEDGE_GRAPH.debates.length})` : `Debates (${KNOWLEDGE_GRAPH.debates.length})`],
-                ["dossiers", lang === "ka" ? "კავშირების დოსიეები" : "Deep Dossiers"],
-                ["scrolly", lang === "ka" ? "Scrollytelling" : "Scrollytelling"],
+                ["dossiers", lang === "ka" ? "კავშირების დოსიეები" : "Connection Dossiers"],
+                ["scrolly", lang === "ka" ? "ვიზუალური თხრობა" : "Visual Stories"],
                 ["river", lang === "ka" ? "2000 წლის მდინარე" : "2,000-Year River"],
                 ["psychology", lang === "ka" ? "უდაბნო ↔ ფსიქოლოგია" : "Desert ↔ Psych"],
-                ["cosmology", lang === "ka" ? "კოსმოლოგია და მეცნიერება" : "Cosmology & Science"],
-                ["concepts", lang === "ka" ? "ცნებები (6)" : "Concepts (6)"],
-                ["essays", lang === "ka" ? "ესეები (3)" : "Essays (3)"],
+                ["cosmology", lang === "ka" ? "კოსმოლოგია" : "Cosmology"],
+                ["concepts", lang === "ka" ? "ცნებები" : "Concepts"],
+                ["essays", lang === "ka" ? "ესეები" : "Essays"],
               ] as const
             ).map(([key, label]) => (
               <button
@@ -57,10 +50,10 @@ export function DebatesAndEssaysView() {
                 type="button"
                 onClick={() => setSubTab(key)}
                 className={[
-                  "whitespace-nowrap rounded-full px-3.5 py-1.5 text-[12px] font-medium transition",
+                  "cursor-pointer whitespace-nowrap border-b-2 pb-1 text-[12.5px] transition",
                   subTab === key
-                    ? "bg-[var(--chrome-active-bg)] text-[var(--chrome-active-ink)]"
-                    : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]",
+                    ? "border-[var(--border-strong)] font-semibold text-[var(--text-primary)]"
+                    : "border-transparent font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]",
                 ].join(" ")}
               >
                 {label}

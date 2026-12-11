@@ -167,8 +167,8 @@ export function ScrollytellingView() {
             </button>
           ))}
         </div>
-        <span className="font-mono-num text-[10.5px] tracking-[0.08em] text-[var(--accent-bright)] uppercase">
-          THE PUDDING · VISUAL SCROLLYTELLING
+        <span className="font-mono-num text-[10.5px] tracking-[0.08em] text-[var(--text-muted)] uppercase">
+          {lang === "ka" ? "ვიზუალური თხრობა" : "VISUAL ESSAY"}
         </span>
       </div>
 
@@ -263,7 +263,7 @@ export function ScrollytellingView() {
                     onClick={() => setStepIdx(i)}
                   >
                     {isCurrent && (
-                      <circle cx={pt.x} cy={pt.y} r="10" fill="none" stroke={col} strokeWidth="1.2" className="anim-ripple" />
+                      <circle cx={pt.x} cy={pt.y} r="10" fill="none" stroke={col} strokeWidth="1.2" opacity="0.75" />
                     )}
                     <circle
                       cx={pt.x}
