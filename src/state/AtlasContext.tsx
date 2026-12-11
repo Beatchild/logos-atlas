@@ -69,6 +69,7 @@ interface AtlasContextValue {
   setLifeTheme: (id: string) => void;
   setTimeCutoff: (y: number) => void;
   toggleTimePlay: () => void;
+  startHistoryUnfold: () => void;
   selectNode: (id: string) => void;
   selectLink: (id: string) => void;
   closeDrawer: () => void;
@@ -149,6 +150,7 @@ export function AtlasProvider({ children }: { children: React.ReactNode }) {
   const [activePassageId, setActivePassageId] = useState<string>("john");
   const [exploredIds, setExploredIds] = useState<string[]>([]);
   const hydratedRef = useRef<boolean>(false);
+  const hasAutoUnfoldedRef = useRef<boolean>(false);
 
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
@@ -342,6 +344,12 @@ export function AtlasProvider({ children }: { children: React.ReactNode }) {
 
   const selectNode = useCallback(
     (id: string) => {
+      if (timerRef.current) {
+        clearInterval(timerRef.current);
+        timerRef.current = null;
+        setTimePlaying(false);
+        setTimeCutoffState(2000);
+      }
       setSelectedNodeId(id);
       setSelectedLinkId(null);
       setDailyVisible(false);
@@ -415,6 +423,45 @@ export function AtlasProvider({ children }: { children: React.ReactNode }) {
     },
     [stopTimePlay]
   );
+
+  const startHistoryUnfold = useCallback(() => {
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      setTimeCutoffState(2000);
+      return;
+    }
+    stopTimePlay();
+    setTimeCutoffState(-1400);
+    setTimePlaying(true);
+    timerRef.current = setInterval(() => {
+      setTimeCutoffState((cur) => {
+        const next = cur + 60;
+        if (next >= 2000) {
+          stopTimePlay();
+          return 2000;
+        }
+        return next;
+      });
+    }, 100);
+  }, [stopTimePlay]);
+
+  // Automatically begin with the 3,500-year history unfolding animation on first entry to Full Atlas
+  useEffect(() => {
+    if (!hydratedRef.current || hasAutoUnfoldedRef.current) return;
+    if (typeof window === "undefined" || window.location.pathname !== "/") return;
+    if (guideOpen || simpleMode || lens !== "atlas" || engine !== "circos") return;
+    if (selectedNodeId || selectedLinkId || shortestPath || tourActive) {
+      hasAutoUnfoldedRef.current = true;
+      return;
+    }
+    hasAutoUnfoldedRef.current = true;
+    const delayId = setTimeout(() => {
+      startHistoryUnfold();
+    }, 180);
+    return () => clearTimeout(delayId);
+  }, [guideOpen, simpleMode, lens, engine, selectedNodeId, selectedLinkId, shortestPath, tourActive, startHistoryUnfold]);
 
   const toggleTimePlay = useCallback(() => {
     if (timePlaying) {
@@ -548,6 +595,7 @@ export function AtlasProvider({ children }: { children: React.ReactNode }) {
     setLifeTheme,
     setTimeCutoff,
     toggleTimePlay,
+    startHistoryUnfold,
     selectNode,
     selectLink,
     closeDrawer,
