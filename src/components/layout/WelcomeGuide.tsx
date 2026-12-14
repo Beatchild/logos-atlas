@@ -105,13 +105,11 @@ export function WelcomeGuide() {
       <div className="mx-auto grid w-full max-w-[1400px] flex-1 grid-cols-1 items-center gap-10 px-7 py-10 md:px-14 lg:grid-cols-[1.08fr_0.92fr] lg:gap-16">
         {/* Left: Extreme Typographic Scale + Archival Hairline Stamp */}
         <div className="max-w-[620px]">
-          {/* Awwwards-Style Hairline Archival Metadata Stamp */}
-          <div className="anim-cover-1 mb-6 inline-flex flex-wrap items-center gap-2 font-mono-num text-[11px] text-[var(--text-secondary)]">
-            <span>{lang === "ka" ? "ცოცხალი ატლასი" : "Living Atlas"}</span>
-            <span className="rounded-[3px] border border-[var(--border-hover)] bg-[var(--bg-surface)] px-2 py-0.5 text-[10.5px] font-medium text-[var(--text-primary)]">
-              1400 BC — 2026
-            </span>
-            <span>{lang === "ka" ? "12 თეზისი · 90 კვანძი" : "12 Theses · 90 Nodes"}</span>
+          {/* Quiet Localized Archival Date Eyebrow (Zero boxed badge confusion) */}
+          <div className="anim-cover-1 mb-5 font-mono-num text-[11.5px] tracking-[0.06em] text-[var(--text-muted)]">
+            {lang === "ka"
+              ? "1400 ძვ.წ. — 2026  ·  12 თეზისი  ·  90 მოაზროვნე"
+              : "1400 BC — 2026  ·  12 THESES  ·  90 THINKERS"}
           </div>
 
           <h1
@@ -223,10 +221,10 @@ export function WelcomeGuide() {
               fill="var(--text-primary)"
               fillOpacity="0.48"
               fontFamily="var(--font-display)"
-              fontSize="16"
-              letterSpacing="2"
+              fontSize="15"
+              letterSpacing="1.6"
             >
-              1400 BC — 2026
+              {lang === "ka" ? "1400 ძვ.წ. — 2026" : "1400 BC — 2026"}
             </text>
           </svg>
 

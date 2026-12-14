@@ -304,45 +304,29 @@ export function AtlasWorkspace() {
           {engine === "bible66" && <BibleBooksCircos svgRef={svgRef} />}
           {engine === "cosmos" && <CosmographCanvas />}
 
-          {/* Cinematic Epoch Unfolding Narrative Strip (visible while unfolding time < 2000) */}
+          {/* Slim Top-Left Epoch Unfolding Caption (never overlaps bottom labels, zero duplicate pause button) */}
           {!presentationMode && !guideOpen && engine !== "bible66" && (timePlaying || timeCutoff < 2000) && (() => {
             const ep = getEpochChapter(timeCutoff, lang);
-            const unfoldedCount = visibleNodes.filter((n) => n.yearNum <= timeCutoff).length;
             return (
               <div
                 key={ep.chapter}
-                className="anim-drawer-reveal absolute bottom-4 left-1/2 z-20 flex w-[min(620px,calc(100%-32px))] -translate-x-1/2 items-center justify-between gap-4 rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2.5 shadow-[0_8px_24px_rgba(20,19,17,0.08)]"
+                className="anim-drawer-reveal absolute top-4 left-5 z-20 flex max-w-[360px] items-center justify-between gap-3 rounded-[6px] border border-[var(--border-hairline)] bg-[var(--bg-surface)]/95 px-3.5 py-2 backdrop-blur-sm"
               >
                 <div className="min-w-0">
-                  <div className="flex items-center gap-2 font-mono-num text-[10px] tracking-[0.08em] text-[var(--accent-bright)] uppercase">
-                    <span>{formatYear(timeCutoff, lang)}</span>
-                    <span>·</span>
-                    <span>{ep.chapter}</span>
-                    <span>·</span>
-                    <span>
-                      {unfoldedCount}/{visibleNodes.length}
-                    </span>
+                  <div className="font-mono-num text-[10px] tracking-[0.06em] text-[var(--accent-bright)]">
+                    {formatYear(timeCutoff, lang)} · {ep.chapter}
                   </div>
-                  <div className="mt-0.5 truncate text-[12.5px] font-medium text-[var(--text-primary)]">
+                  <div className="mt-0.5 truncate text-[12px] text-[var(--text-secondary)]">
                     {ep.caption}
                   </div>
                 </div>
-                <div className="flex shrink-0 items-center gap-1.5">
-                  <button
-                    type="button"
-                    onClick={toggleTimePlay}
-                    className="cursor-pointer rounded-[5px] border border-[var(--border-strong)] bg-[var(--chrome-active-bg)] px-2.5 py-1 font-mono-num text-[11px] text-[var(--chrome-active-ink)]"
-                  >
-                    {timePlaying ? "❚❚" : "▶"}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setTimeCutoff(2000)}
-                    className="cursor-pointer rounded-[5px] border border-[var(--border-hairline)] px-2 py-1 font-mono-num text-[10.5px] text-[var(--text-secondary)] hover:border-[var(--border-hover)] hover:text-[var(--text-primary)]"
-                  >
-                    {lang === "ka" ? "2026" : "All"}
-                  </button>
-                </div>
+                <button
+                  type="button"
+                  onClick={() => setTimeCutoff(2000)}
+                  className="btn-outline h-[24px] shrink-0 px-2 font-mono-num text-[10px]"
+                >
+                  2026
+                </button>
               </div>
             );
           })()}

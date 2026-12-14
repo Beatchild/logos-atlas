@@ -81,50 +81,76 @@ export function BeginnerThesesSection({
       id="christianity-theses"
       className={compact ? "space-y-4" : "border-b border-[var(--border-hairline)] pb-10"}
     >
-      {/* Editorial Section Header + Category Tabs */}
-      <div className="flex flex-col justify-between gap-4 border-b border-[var(--border-hairline)] pb-4 md:flex-row md:items-end">
-        <div>
-          <div className="font-mono-num text-[10.5px] tracking-[0.1em] text-[var(--accent-bright)] uppercase">
+      {/* When embedded in Simple Mode (compact), skip duplicate H2 and show a single calm filter strip */}
+      {compact ? (
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <p className="text-[13.5px] text-[var(--text-secondary)]">
             {lang === "ka"
-              ? "12 მთავარი თეზისი · გზამკვლევი დამწყებთათვის"
-              : "12 CORE THESES · BEGINNER GUIDE TO CHRISTIANITY"}
-          </div>
-          <h2 className="font-display mt-1 text-[26px] leading-tight font-semibold text-[var(--text-primary)] md:text-[30px]">
-            {lang === "ka"
-              ? "ქრისტიანობის მთავარი იდეები — მარტივად და გულწრფელად"
-              : "Core Ideas of Christianity — Clearly & Honestly"}
-          </h2>
-          <p className="mt-1 max-w-[64ch] text-[13.5px] text-[var(--text-secondary)]">
-            {lang === "ka"
-              ? "თუ ახლა იწყებ ქრისტიანობის გაცნობას: 12 მოკლე თეზისი, რთული ტერმინებისა და ზედმეტი პათოსის გარეშე."
-              : "New to Christianity? Twelve clear, plain-language theses without jargon or preaching."}
+              ? "12 მოკლე თეზისი რთული ტერმინების გარეშე — აირჩიე თემა ან იკითხე თანმიმდევრობით."
+              : "12 plain-language theses without jargon — filter by topic or read in order."}
           </p>
+          <div className="flex flex-wrap gap-1.5">
+            {THESIS_CATEGORIES.map((cat) => {
+              const selected = category === cat.id;
+              return (
+                <button
+                  key={cat.id}
+                  type="button"
+                  onClick={() => {
+                    stopSpeech();
+                    setCategory(cat.id);
+                  }}
+                  className={`cursor-pointer whitespace-nowrap rounded-[5px] px-2.5 py-1 text-[12px] transition ${
+                    selected
+                      ? "bg-[var(--chrome-active-bg)] font-medium text-[var(--chrome-active-ink)]"
+                      : "text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)]"
+                  }`}
+                >
+                  {cat[lang]}
+                </button>
+              );
+            })}
+          </div>
         </div>
+      ) : (
+        <div className="flex flex-col justify-between gap-4 border-b border-[var(--border-hairline)] pb-4 md:flex-row md:items-end">
+          <div>
+            <div className="font-mono-num text-[10.5px] tracking-[0.1em] text-[var(--accent-bright)] uppercase">
+              {lang === "ka"
+                ? "12 მთავარი თეზისი · გზამკვლევი დამწყებთათვის"
+                : "12 CORE THESES · BEGINNER GUIDE TO CHRISTIANITY"}
+            </div>
+            <h2 className="font-display mt-1 text-[26px] leading-tight font-semibold text-[var(--text-primary)] md:text-[30px]">
+              {lang === "ka"
+                ? "ქრისტიანობის მთავარი იდეები — მარტივად და გულწრფელად"
+                : "Core Ideas of Christianity — Clearly & Honestly"}
+            </h2>
+          </div>
 
-        {/* Clean Underline Category Filter */}
-        <div className="flex flex-wrap gap-x-4 gap-y-1.5">
-          {THESIS_CATEGORIES.map((cat) => {
-            const selected = category === cat.id;
-            return (
-              <button
-                key={cat.id}
-                type="button"
-                onClick={() => {
-                  stopSpeech();
-                  setCategory(cat.id);
-                }}
-                className={`cursor-pointer whitespace-nowrap border-b-[1.5px] pb-1 text-[12px] transition ${
-                  selected
-                    ? "border-[var(--accent)] font-semibold text-[var(--text-primary)]"
-                    : "border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-                }`}
-              >
-                {cat[lang]}
-              </button>
-            );
-          })}
+          <div className="flex flex-wrap gap-1.5">
+            {THESIS_CATEGORIES.map((cat) => {
+              const selected = category === cat.id;
+              return (
+                <button
+                  key={cat.id}
+                  type="button"
+                  onClick={() => {
+                    stopSpeech();
+                    setCategory(cat.id);
+                  }}
+                  className={`cursor-pointer whitespace-nowrap rounded-[5px] px-2.5 py-1 text-[12px] transition ${
+                    selected
+                      ? "bg-[var(--chrome-active-bg)] font-medium text-[var(--chrome-active-ink)]"
+                      : "text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)]"
+                  }`}
+                >
+                  {cat[lang]}
+                </button>
+              );
+            })}
+          </div>
         </div>
-      </div>
+      )}
 
       {/* Two-Column Editorial Book Index + Thesis Reading Plate */}
       <div className="mt-5 grid gap-6 lg:grid-cols-[0.4fr_0.6fr]">

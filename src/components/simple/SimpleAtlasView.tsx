@@ -605,25 +605,22 @@ export function SimpleAtlasView() {
   ] as const;
 
   return (
-    <div className="h-full w-full flex-1 overflow-y-auto bg-[var(--bg-canvas)] px-5 py-8 pb-20 md:px-10 md:py-10">
-      <div className="mx-auto max-w-[1040px] space-y-8">
-        {/* Quiet Editorial Book Header + 4 Clean Chapter Tabs (Zero Floating Dock, Zero Button Soup) */}
-        <section className="space-y-5 border-b border-[var(--border-hairline)] pb-4">
+    <div className="h-full w-full flex-1 overflow-y-auto bg-[var(--bg-canvas)] px-5 py-6 pb-16 md:px-10 md:py-7">
+      <div className="mx-auto max-w-[1060px] space-y-6">
+        {/* Compact Single-Row Editorial Header + Segmented Chapter Switcher (Fits 12 Theses Above Fold!) */}
+        <section className="flex flex-col justify-between gap-4 border-b border-[var(--border-hairline)] pb-4 lg:flex-row lg:items-end">
           <div>
-            <div className="mb-2.5 inline-flex flex-wrap items-center gap-2 font-mono-num text-[11px] text-[var(--text-secondary)]">
-              <span>{lang === "ka" ? "დამწყების გზამკვლევი" : "Beginner Guide"}</span>
-              <span className="rounded-[3px] border border-[var(--border-hover)] bg-[var(--bg-surface)] px-2 py-0.5 text-[10.5px] font-medium text-[var(--text-primary)]">
-                1400 BC — 2026
-              </span>
+            <div className="font-mono-num text-[10.5px] tracking-[0.08em] text-[var(--text-muted)]">
+              {lang === "ka" ? "დამწყების გზამკვლევი · 1400 ძვ.წ. — 2026" : "BEGINNER GUIDE · 1400 BC — 2026"}
             </div>
-            <h1 className="font-display text-[34px] leading-[1.08] font-semibold tracking-[-0.02em] text-[var(--text-primary)] md:text-[44px]">
+            <h1 className="font-display mt-1 text-[28px] leading-[1.1] font-semibold tracking-[-0.02em] text-[var(--text-primary)] md:text-[34px]">
               {lang === "ka"
-                ? "ქრისტიანობისა და აზროვნების მთავარი იდეები"
-                : "Core Ideas of Christianity & Thought"}
+                ? "ქრისტიანობის მთავარი იდეები — მარტივად"
+                : "Core Ideas of Christianity — Clearly"}
             </h1>
           </div>
 
-          <div className="flex flex-wrap gap-x-6 gap-y-2 border-t border-[var(--border-hairline)] pt-3">
+          <div className="inline-flex flex-wrap gap-1 rounded-[7px] bg-[var(--bg-elevated)] p-1">
             {CHAPTER_TABS.map((t) => {
               const active = chapter === t.id;
               return (
@@ -631,10 +628,10 @@ export function SimpleAtlasView() {
                   key={t.id}
                   type="button"
                   onClick={() => setChapter(t.id)}
-                  className={`cursor-pointer whitespace-nowrap border-b-[1.5px] pb-1 text-[13px] transition ${
+                  className={`cursor-pointer whitespace-nowrap rounded-[5px] px-3 py-1.5 text-[12.5px] transition ${
                     active
-                      ? "border-[var(--accent)] font-semibold text-[var(--text-primary)]"
-                      : "border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                      ? "bg-[var(--bg-surface)] font-semibold text-[var(--text-primary)] shadow-[0_1px_2px_rgba(20,19,17,0.08)]"
+                      : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                   }`}
                 >
                   {t[lang]}

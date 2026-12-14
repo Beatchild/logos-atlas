@@ -128,14 +128,16 @@ button:active:not(:disabled) {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  border-radius: 3px;
+  border-radius: 6px;
   border: 1px solid var(--chrome-active-bg);
   background: var(--chrome-active-bg);
   color: var(--chrome-active-ink);
   font-weight: 500;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
   cursor: pointer;
 }
-.btn-primary:hover {
+.btn-primary:hover:not(:disabled) {
   opacity: 0.88;
 }
 
@@ -144,16 +146,18 @@ button:active:not(:disabled) {
   align-items: center;
   justify-content: center;
   gap: 0.45rem;
-  border-radius: 3px;
-  border: 1px solid var(--border-hairline);
+  border-radius: 6px;
+  border: 1px solid var(--border-hover);
   background: var(--bg-surface);
   color: var(--text-primary);
   font-weight: 500;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
   cursor: pointer;
 }
-.btn-outline:hover {
+.btn-outline:hover:not(:disabled) {
   border-color: var(--border-strong);
-  background: var(--bg-canvas);
+  background: var(--bg-elevated);
 }
 
 button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible, g[role="button"]:focus-visible {

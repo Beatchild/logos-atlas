@@ -805,6 +805,8 @@ export function CircosCanvas({ svgRef }: CircosCanvasProps) {
             </>
           ) : (
             <>
+              {/* Subtle warm cotton-paper halo so center typography reads effortlessly over chords */}
+              <circle cx={CX} cy={CY + 4} r={92} fill="var(--bg-canvas)" fillOpacity="0.82" />
               <text
                 x={CX}
                 y={CY - 18}
@@ -812,16 +814,18 @@ export function CircosCanvas({ svgRef }: CircosCanvasProps) {
                 fill="var(--text-muted)"
                 fontSize="10"
                 fontFamily="var(--font-mono)"
-                letterSpacing="2"
+                letterSpacing="1.6"
               >
-                {`${activeTimeCount} / ${visibleNodes.length} · ${canon} CANON`}
+                {lang === "ka"
+                  ? `${activeTimeCount} / ${visibleNodes.length} · ${canon} კანონი`
+                  : `${activeTimeCount} / ${visibleNodes.length} · ${canon} CANON`}
               </text>
               <text
                 x={CX}
                 y={CY + 8}
                 textAnchor="middle"
                 fill="var(--text-primary)"
-                fontSize="24"
+                fontSize="23"
                 fontWeight="600"
                 fontFamily="var(--font-display)"
               >
@@ -831,7 +835,7 @@ export function CircosCanvas({ svgRef }: CircosCanvasProps) {
                 x={CX}
                 y={CY + 28}
                 textAnchor="middle"
-                fill="var(--text-muted)"
+                fill="var(--text-secondary)"
                 fontSize="11"
                 fontFamily="var(--font-sans)"
               >
