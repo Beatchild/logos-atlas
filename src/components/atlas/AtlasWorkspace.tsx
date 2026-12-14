@@ -24,6 +24,23 @@ function formatYear(y: number, lang: "ka" | "en"): string {
   return lang === "ka" ? `${y} ახ.წ.` : `${y} AD`;
 }
 
+const SHORT_ERA_LABELS: Record<"ka" | "en", Record<string, string>> = {
+  ka: {
+    ot: "ძვ. აღთქმა",
+    antiquity: "ანტიკურობა",
+    nt: "ახ. აღთქმა",
+    patristic: "მამები",
+    modern: "ახალი დრო",
+  },
+  en: {
+    ot: "Old Test.",
+    antiquity: "Antiquity",
+    nt: "New Test.",
+    patristic: "Fathers",
+    modern: "Modern",
+  },
+};
+
 function getEpochChapter(year: number, lang: "ka" | "en"): { chapter: string; caption: string } {
   if (year < -600) {
     return lang === "ka"
@@ -338,7 +355,7 @@ export function AtlasWorkspace() {
         {/* Spatial Floating Glass-Dock Bottom Islands (Full-Bleed Astrolabe Canvas) */}
         {!presentationMode && !guideOpen && (
           <div className="pointer-events-none absolute right-4 bottom-4 left-4 z-20 flex items-center justify-between gap-3">
-            {/* Left Floating Island: 5-Era Key */}
+            {/* Left Floating Island: Quiet 5-Era Key */}
             <div className="glass-dock pointer-events-auto no-scrollbar flex h-10 min-w-0 items-center gap-0.5 overflow-x-auto rounded-xl px-2">
               {ERA_ORDER.map((era) => {
                 const active = eraFilter === era;
@@ -357,75 +374,42 @@ export function AtlasWorkspace() {
                     ].join(" ")}
                   >
                     <span className="h-2 w-2 shrink-0 rounded-full" style={{ background: eraColors[era] }} />
-                    {t.eras[era]}
+                    {SHORT_ERA_LABELS[lang][era] ?? t.eras[era]}
                   </button>
                 );
               })}
             </div>
 
-            {/* Right Floating Island: Chronology Scrubber + View/Filter Popover */}
-            <div className="glass-dock pointer-events-auto flex h-10 shrink-0 items-center gap-2.5 rounded-xl px-2.5">
+            {/* Right Floating Island: Compact Chronology Scrubber + Filter Popover */}
+            <div className="glass-dock pointer-events-auto flex h-10 shrink-0 items-center gap-2 rounded-xl px-2.5">
               {engine !== "bible66" && (
-                <div className="flex items-center gap-2.5">
-                  {!selectedNodeId && !selectedLinkId && (
-                  <div className="hidden items-center gap-0.5 border-r border-[var(--border-hairline)] pr-2.5 2xl:flex">
-                    {(
-                      [
-                        [-1400, lang === "ka" ? "1400 ძვ.წ." : "1400 BC"],
-                        [-380, lang === "ka" ? "400 ძვ.წ." : "400 BC"],
-                        [33, "33"],
-                        [381, "381"],
-                        [1106, "1106"],
-                        [2000, "2026"],
-                      ] as const
-                    ).map(([yr, label]) => {
-                      const near = Math.abs(timeCutoff - yr) <= 60;
-                      return (
-                        <button
-                          key={yr}
-                          type="button"
-                          onClick={() => setTimeCutoff(yr)}
-                          className={`font-mono-num cursor-pointer rounded-md px-1.5 py-0.5 text-[10.5px] transition ${
-                            near
-                              ? "bg-[var(--bg-elevated)] font-semibold text-[var(--accent-bright)]"
-                              : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
-                          }`}
-                        >
-                          {label}
-                        </button>
-                      );
-                    })}
-                  </div>
-                  )}
-
-                  <div className="flex w-[195px] items-center gap-2 lg:w-[230px]">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        if (!timePlaying && timeCutoff >= 1960) {
-                          setTimeCutoff(-1400);
-                        }
-                        toggleTimePlay();
-                      }}
-                      aria-label={timePlaying ? "Pause timeline" : "Play timeline"}
-                      className="btn-primary h-6 w-6 shrink-0 rounded-md p-0 text-[9px]"
-                    >
-                      {timePlaying ? "❚❚" : "▶"}
-                    </button>
-                    <span className="font-mono-num w-[68px] shrink-0 whitespace-nowrap text-[11px] font-semibold text-[var(--accent-bright)]">
-                      {formatYear(timeCutoff, lang)}
-                    </span>
-                    <input
-                      type="range"
-                      aria-label="Chronological timeline"
-                      min={-1400}
-                      max={2000}
-                      step={20}
-                      value={timeCutoff}
-                      onChange={(e) => setTimeCutoff(Number(e.target.value))}
-                      className="h-1 min-w-[65px] flex-1 cursor-pointer accent-[var(--accent)]"
-                    />
-                  </div>
+                <div className="flex w-[180px] items-center gap-2 lg:w-[210px]">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (!timePlaying && timeCutoff >= 1960) {
+                        setTimeCutoff(-1400);
+                      }
+                      toggleTimePlay();
+                    }}
+                    aria-label={timePlaying ? "Pause timeline" : "Play timeline"}
+                    className="btn-primary h-6 w-6 shrink-0 rounded-md p-0 text-[9px]"
+                  >
+                    {timePlaying ? "❚❚" : "▶"}
+                  </button>
+                  <span className="font-mono-num w-[64px] shrink-0 whitespace-nowrap text-[11px] font-semibold text-[var(--accent-bright)]">
+                    {formatYear(timeCutoff, lang)}
+                  </span>
+                  <input
+                    type="range"
+                    aria-label="Chronological timeline"
+                    min={-1400}
+                    max={2000}
+                    step={20}
+                    value={timeCutoff}
+                    onChange={(e) => setTimeCutoff(Number(e.target.value))}
+                    className="h-1 min-w-[60px] flex-1 cursor-pointer accent-[var(--accent)]"
+                  />
                 </div>
               )}
 
@@ -443,7 +427,7 @@ export function AtlasWorkspace() {
                       : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                   }`}
                 >
-                  <span>{lang === "ka" ? "ხედი და ფილტრი" : "View & Filter"}</span>
+                  <span>{lang === "ka" ? "ფილტრი" : "Filter"}</span>
                   {activeFilterCount > 0 && (
                     <span className="font-mono-num inline-flex h-4 min-w-[16px] items-center justify-center rounded-[4px] bg-[var(--accent)] px-1 text-[10px] font-semibold text-[#09090B]">
                       {activeFilterCount}

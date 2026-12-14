@@ -603,10 +603,10 @@ export function SimpleAtlasView() {
   };
 
   const CHAPTER_TABS = [
-    { id: "theses", ka: "12 თეზისი", en: "12 Theses" },
-    { id: "gospel", ka: "იგავები და ფრაზები", en: "Parables & Phrases" },
-    { id: "stories", ka: "ამბები და საქართველო", en: "Stories & Georgia" },
-    { id: "roadmap", ka: "მარშრუტი და FAQ", en: "Roadmap & FAQ" },
+    { id: "theses", ka: "თეზისები", en: "Theses" },
+    { id: "gospel", ka: "იგავები", en: "Parables" },
+    { id: "stories", ka: "ამბები", en: "Stories" },
+    { id: "roadmap", ka: "მარშრუტი", en: "Roadmap" },
   ] as const;
 
   return (
@@ -902,20 +902,20 @@ export function SimpleAtlasView() {
                   </p>
                 </div>
 
-                <div className="rounded-[8px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-4">
+                <div className="border-t border-[var(--border-hairline)] pt-4">
                   <div className="font-mono-num text-[10.5px] tracking-[0.08em] text-[var(--text-muted)] uppercase">
                     {lang === "ka" ? "რატომ არის ეს დღესაც მნიშვნელოვანი?" : "WHY DOES IT MATTER TODAY?"}
                   </div>
-                  <p className="mt-1 text-[14px] leading-[1.65] text-[var(--text-primary)]">
+                  <p className="mt-1 text-[14px] leading-[1.68] text-[var(--text-secondary)]">
                     {activeStory[lang].whyToday}
                   </p>
                 </div>
 
-                <div className="rounded-[8px] border-l-3 border-[var(--accent)] bg-[var(--accent-soft)] p-4">
+                <div className="border-t border-[var(--border-hairline)] pt-4">
                   <div className="font-mono-num text-[10.5px] tracking-[0.08em] text-[var(--accent-bright)] uppercase">
-                    {lang === "ka" ? "იცოდი თუ არა?" : "FUN FACT"}
+                    {lang === "ka" ? "იცოდი თუ არა?" : "DID YOU KNOW?"}
                   </div>
-                  <p className="mt-1 text-[14px] leading-[1.6] text-[var(--text-primary)]">
+                  <p className="mt-1 text-[14px] leading-[1.65] text-[var(--text-primary)]">
                     {activeStory[lang].funFact}
                   </p>
                 </div>

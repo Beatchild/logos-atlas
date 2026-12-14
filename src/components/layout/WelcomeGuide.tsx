@@ -185,40 +185,34 @@ export function WelcomeGuide() {
       </header>
 
       {/* Centered Cinema Editorial Portal Block */}
-      <div className="relative z-10 mx-auto flex w-full max-w-[820px] flex-col items-center px-6 pb-10 text-center md:pb-14">
-        <div className="anim-cover-1 font-mono-num text-[11px] tracking-[0.16em] text-[#F0B96B] uppercase">
-          {lang === "ka"
-            ? "3,500 წლის აზროვნების ინტერაქტიული ატლასი"
-            : "INTERACTIVE ATLAS OF 3,500 YEARS"}
-        </div>
-
+      <div className="relative z-10 mx-auto flex w-full max-w-[740px] flex-col items-center px-6 pb-12 text-center md:pb-16">
         <h1
           id="cover-title"
-          className="anim-cover-1 mt-3 text-[36px] leading-[1.08] font-medium tracking-[-0.035em] text-[#FAFAFA] sm:text-[46px] md:text-[52px]"
+          className="anim-cover-1 text-[38px] leading-[1.06] font-medium tracking-[-0.035em] text-[#FAFAFA] sm:text-[48px] md:text-[54px]"
         >
           {lang === "ka" ? "ლოგოსის ატლასი" : "Logos Atlas"}
         </h1>
 
-        <p className="anim-cover-2 mt-4 max-w-[54ch] text-[15px] leading-[1.68] text-[#D4D4D8]">
+        <p className="anim-cover-2 mt-4 max-w-[48ch] text-[15px] leading-[1.68] text-[#D4D4D8]">
           {lang === "ka"
-            ? "ძველი და ახალი აღთქმა, ანტიკური ფილოსოფია, წმინდა მამები და ქართული სკოლა ერთ ცოცხალ რუკაზე — დააკლიკე ნებისმიერ თემას და მარტივი ენით წაიკითხე მისი ახსნა."
-            : "Scripture, Greek philosophy, the Church Fathers, and the Georgian academies on one living map — click any theme to read its essence clearly."}
+            ? "ბიბლია, ანტიკური ფილოსოფია, წმინდა მამები და ქართული სკოლა ერთ ცოცხალ რუკაზე."
+            : "Scripture, Greek philosophy, the Church Fathers, and the Georgian academies on one living map."}
         </p>
 
-        <p className="anim-cover-2 font-serif-ed mt-4 max-w-[46ch] text-[13.5px] italic text-[#A1A1AA]">
+        <p className="anim-cover-2 font-serif-ed mt-3.5 max-w-[46ch] text-[13.5px] italic text-[#A1A1AA]">
           {lang === "ka"
             ? `„${activeArc.ka}“`
             : `“${activeArc.en}”`}
         </p>
 
-        {/* Solid White Primary Pill + Quiet Translucent Secondary Pill */}
+        {/* Two Clean Actions */}
         <div className="anim-cover-3 mt-7 flex flex-wrap items-center justify-center gap-3">
           <button
             type="button"
             onClick={handleEnterSimple}
             className="inline-flex h-[46px] cursor-pointer items-center gap-2 rounded-xl bg-[#FAFAFA] px-6 text-[13.5px] font-medium text-[#09090B] transition hover:bg-white active:scale-[0.975]"
           >
-            <span>{lang === "ka" ? "დაიწყე აქ · 12 თეზისი" : "Start Here · 12 Theses"}</span>
+            <span>{lang === "ka" ? "დაიწყე აქ" : "Start Here"}</span>
             <span>→</span>
           </button>
 
@@ -227,15 +221,9 @@ export function WelcomeGuide() {
             onClick={() => handleEnterAtlas("primary_cta")}
             className="inline-flex h-[46px] cursor-pointer items-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-5 text-[13.5px] font-medium text-[#FAFAFA] transition hover:border-white/30 hover:bg-white/[0.08] active:scale-[0.975]"
           >
-            <span>{lang === "ka" ? "გახსენი წრიული ატლასი" : "Open Circular Atlas"}</span>
+            <span>{lang === "ka" ? "ატლასი" : "Open Atlas"}</span>
           </button>
         </div>
-
-        <p className="mt-5 text-[11px] text-[#71717A]">
-          {lang === "ka"
-            ? "დააჭირე Enter-ს დასაწყებად · ESC წრიულ ატლასზე გადასასვლელად"
-            : "Press Enter to begin · ESC for Circular Atlas"}
-        </p>
       </div>
     </div>
   );

@@ -72,7 +72,7 @@ function LogosAtlasShell() {
   const mobileChapters = [
     {
       id: "beginner",
-      label: lang === "ka" ? "დამწყები" : "Start",
+      label: lang === "ka" ? "გზამკვლევი" : "Guide",
       active: simpleMode,
       onClick: () => setSimpleMode(true),
     },
@@ -86,21 +86,12 @@ function LogosAtlasShell() {
       },
     },
     {
-      id: "ideas",
-      label: lang === "ka" ? "იდეები" : "Ideas",
-      active: !simpleMode && (lens === "debates" || lens === "reading"),
+      id: "library",
+      label: lang === "ka" ? "ბიბლიოთეკა" : "Library",
+      active: !simpleMode && lens !== "atlas",
       onClick: () => {
         setSimpleMode(false);
-        setLens("debates");
-      },
-    },
-    {
-      id: "archive",
-      label: lang === "ka" ? "არქივი" : "Archive",
-      active: !simpleMode && (lens === "artifacts" || lens === "studio"),
-      onClick: () => {
-        setSimpleMode(false);
-        setLens("artifacts");
+        if (lens === "atlas") setLens("debates");
       },
     },
   ];
@@ -115,64 +106,35 @@ function LogosAtlasShell() {
         ) : (
           <>
             {lens === "atlas" && <AtlasWorkspace />}
-            {(lens === "debates" || lens === "reading") && (
+            {lens !== "atlas" && (
               <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
-                <div className="flex shrink-0 items-center gap-6 border-b border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-6 py-2.5 md:px-10">
-                  <button
-                    type="button"
-                    onClick={() => setLens("debates")}
-                    className={`cursor-pointer border-b-[1.5px] pb-0.5 text-[12.5px] transition ${
-                      lens === "debates"
-                        ? "border-[var(--accent)] font-semibold text-[var(--text-primary)]"
-                        : "border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-                    }`}
-                  >
-                    {lang === "ka" ? "იდეები, დებატები და ისტორია" : "Ideas, Debates & History"}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setLens("reading")}
-                    className={`cursor-pointer border-b-[1.5px] pb-0.5 text-[12.5px] transition ${
-                      lens === "reading"
-                        ? "border-[var(--accent)] font-semibold text-[var(--text-primary)]"
-                        : "border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-                    }`}
-                  >
-                    {lang === "ka" ? "ტექსტის პრიზმა და თარგმანები" : "Reading Prism & Translations"}
-                  </button>
+                <div className="no-scrollbar flex shrink-0 items-center gap-6 overflow-x-auto border-b border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-6 py-2.5 md:px-10">
+                  {(
+                    [
+                      ["debates", lang === "ka" ? "დებატები და ისტორია" : "Debates & History"],
+                      ["reading", lang === "ka" ? "ტექსტები" : "Texts"],
+                      ["artifacts", lang === "ka" ? "არქივი და რუკა" : "Archive & Map"],
+                      ["studio", lang === "ka" ? "აკუსტიკა და სიმბოლოები" : "Acoustics & Symbols"],
+                    ] as const
+                  ).map(([id, label]) => (
+                    <button
+                      key={id}
+                      type="button"
+                      onClick={() => setLens(id)}
+                      className={`shrink-0 cursor-pointer border-b-[1.5px] pb-0.5 text-[12.5px] whitespace-nowrap transition ${
+                        lens === id
+                          ? "border-[var(--accent)] font-semibold text-[var(--text-primary)]"
+                          : "border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                      }`}
+                    >
+                      {label}
+                    </button>
+                  ))}
                 </div>
-                {lens === "debates" ? <DebatesAndEssaysView /> : <ReadingPrismView />}
-              </div>
-            )}
-            {(lens === "artifacts" || lens === "studio") && (
-              <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
-                <div className="flex shrink-0 items-center gap-6 border-b border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-6 py-2.5 md:px-10">
-                  <button
-                    type="button"
-                    onClick={() => setLens("artifacts")}
-                    className={`cursor-pointer border-b-[1.5px] pb-0.5 text-[12.5px] transition ${
-                      lens === "artifacts"
-                        ? "border-[var(--accent)] font-semibold text-[var(--text-primary)]"
-                        : "border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-                    }`}
-                  >
-                    {lang === "ka" ? "არტეფაქტები, პალიმფსესტები და რუკა" : "Artifacts, Palimpsests & Map"}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setLens("studio")}
-                    className={`cursor-pointer border-b-[1.5px] pb-0.5 text-[12.5px] transition ${
-                      lens === "studio"
-                        ? "border-[var(--accent)] font-semibold text-[var(--text-primary)]"
-                        : "border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-                    }`}
-                  >
-                    {lang === "ka" ? "აკუსტიკა, ხატი და სიმბოლოები" : "Acoustics, Icons & Symbols"}
-                  </button>
-                </div>
-                {lens === "artifacts" ? (
-                  <ArtifactsView />
-                ) : (
+                {lens === "debates" && <DebatesAndEssaysView />}
+                {lens === "reading" && <ReadingPrismView />}
+                {lens === "artifacts" && <ArtifactsView />}
+                {lens === "studio" && (
                   <div className="h-full w-full flex-1 overflow-y-auto px-5 py-7 pb-24 md:px-10 md:py-9">
                     <div className="mx-auto max-w-[1040px] space-y-6">
                       <AcousticsStudio />

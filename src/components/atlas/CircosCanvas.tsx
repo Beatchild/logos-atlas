@@ -816,8 +816,8 @@ export function CircosCanvas({ svgRef }: CircosCanvasProps) {
                 letterSpacing="1.6"
               >
                 {lang === "ka"
-                  ? `${activeTimeCount} / ${visibleNodes.length} · ${canon} კანონი`
-                  : `${activeTimeCount} / ${visibleNodes.length} · ${canon} CANON`}
+                  ? "1400 ძვ.წ. — 2026"
+                  : "1400 BC — 2026"}
               </text>
               <text
                 x={CX}
