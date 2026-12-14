@@ -12,7 +12,9 @@ import {
   MISUNDERSTOOD_PHRASES,
   REFLECTION_PAIRS,
 } from "@/data/knowledge/gospel-living-guide";
-import { NODE_BY_ID } from "@/data/knowledge";
+import { NODE_STORY_PROFILES } from "@/data/knowledge/node-stories";
+import { resolveNodeStory } from "@/domain/nodeStoryGuide";
+import { KNOWLEDGE_GRAPH, NODE_BY_ID } from "@/data/knowledge";
 
 describe("Beginner Theses & Guide data integrity", () => {
   it("contains 12 complete bilingual theses with valid Atlas node references", () => {
@@ -85,5 +87,20 @@ describe("Beginner Theses & Guide data integrity", () => {
       expect(pair.ka.bridge.length).toBeGreaterThan(20);
       expect(pair.en.bridge.length).toBeGreaterThan(20);
     }
+  });
+
+  it("validates handcrafted kid-friendly story profiles and fallback coverage for all 90 nodes", () => {
+    for (const id of Object.keys(NODE_STORY_PROFILES)) {
+      expect(NODE_BY_ID[id], `Unknown story profile node: ${id}`).toBeDefined();
+    }
+    for (const node of KNOWLEDGE_GRAPH.nodes) {
+      const ka = resolveNodeStory(node, "ka", 2, 2);
+      const en = resolveNodeStory(node, "en", 2, 2);
+      expect(ka.whoStory.length).toBeGreaterThan(25);
+      expect(ka.bigIdea.length).toBeGreaterThan(20);
+      expect(en.whoStory.length).toBeGreaterThan(25);
+    }
+    expect(resolveNodeStory(NODE_BY_ID["pascal"], "ka", 4, 2).isHandcrafted).toBe(true);
+    expect(resolveNodeStory(NODE_BY_ID["tertullian"], "ka", 1, 2).isHandcrafted).toBe(true);
   });
 });

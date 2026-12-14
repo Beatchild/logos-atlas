@@ -4,6 +4,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import { KNOWLEDGE_GRAPH, NODE_BY_ID } from "@/data/knowledge";
 import { UI_STRINGS } from "@/data/ui-strings";
 import { resolveEdgeDossier } from "@/domain/edgeDossier";
+import { resolveNodeStory } from "@/domain/nodeStoryGuide";
 import { normalizeOsisRef } from "@/domain/versification";
 import { readNotebookEntries, toggleNotebookBookmark } from "@/components/layout/NotebookModal";
 import { useAtlas } from "@/state/AtlasContext";
@@ -86,15 +87,21 @@ export function InspectionDrawer() {
     return KNOWLEDGE_GRAPH.concepts.filter((c) => c.relatedNodes.includes(node.id));
   }, [node]);
 
+  const nodeStory = useMemo(() => {
+    if (!node) return null;
+    return resolveNodeStory(node, lang, connections.incoming.length, connections.outgoing.length);
+  }, [node, lang, connections.incoming.length, connections.outgoing.length]);
+
   const toggleSpeakNode = () => {
-    if (!node || typeof window === "undefined" || !("speechSynthesis" in window)) return;
+    if (!node || !nodeStory || typeof window === "undefined" || !("speechSynthesis" in window)) return;
     if (speaking) {
       stopSpeech();
       return;
     }
     window.speechSynthesis.cancel();
-    const loc = node[lang];
-    const utter = new SpeechSynthesisUtterance(`${loc.name}. ${loc.essence} ${loc.connections}`);
+    const utter = new SpeechSynthesisUtterance(
+      `${node[lang].name}. ${nodeStory.whoStory} ${nodeStory.bigIdea} ${nodeStory.whyToday}`
+    );
     utter.lang = lang === "ka" ? "ka-GE" : "en-US";
     utter.rate = 0.94;
     utter.onend = () => setSpeaking(false);
@@ -232,48 +239,66 @@ export function InspectionDrawer() {
             )}
           </div>
 
-          {/* 1. Unified Plain-Language Explanation (No hidden tabs!) */}
-          <div className="mb-5 shrink-0 space-y-3.5">
-            <p className="border-l-2 border-[var(--accent)] pl-3.5 text-[14.5px] leading-[1.7] font-medium text-[var(--text-primary)]">
-              {node[lang].essence}
-            </p>
-            <p className="text-[13.5px] leading-[1.74] text-[var(--text-secondary)]">
-              {node[lang].connections}
-            </p>
-          </div>
-
-          {/* 2. Two Clear Perspectives Side-by-Side (No hidden toggle!) */}
-          <div className="mb-5 shrink-0 space-y-3.5 border-t border-[var(--border-hairline)] pt-4">
-            <div>
-              <div className="text-[12px] font-semibold text-[var(--accent-bright)]">
-                {lang === "ka" ? "რწმენისა და ეკლესიის ხედვით" : "In Christian Tradition"}
-              </div>
-              <p className="mt-1 text-[13px] leading-[1.66] text-[var(--text-secondary)]">
-                {node[lang].tradition}
-              </p>
-            </div>
-            <div>
-              <div className="text-[12px] font-semibold text-[var(--text-primary)]">
-                {lang === "ka" ? "ისტორიისა და ფილოსოფიის ხედვით" : "Historical & Philosophical View"}
-              </div>
-              <p className="mt-1 text-[13px] leading-[1.66] text-[var(--text-secondary)]">
-                {node[lang].secular}
-              </p>
-            </div>
-          </div>
-
-          {/* 3. Key Term & Source Explained Clearly */}
-          {(node.original || node[lang].sources) && (
-            <div className="mb-5 shrink-0 rounded-[6px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-3.5">
-              {node.original && (
-                <div className="font-serif-ed text-[14.5px] italic text-[var(--accent-bright)]">
-                  „{node.original}“
+          {/* 1. Rich, Kid- & Beginner-Friendly Story Guide */}
+          {nodeStory && (
+            <div className="mb-5 shrink-0 space-y-4">
+              {/* Who was this? / What is this? */}
+              <div>
+                <div className="text-[12px] font-semibold text-[var(--accent-bright)]">
+                  {lang === "ka" ? "ვინ იყო / რა ამბავია?" : "Who Was This? / The Story"}
                 </div>
-              )}
-              {node[lang].sources && (
-                <p className="mt-1.5 text-[12.5px] leading-[1.66] text-[var(--text-secondary)]">
-                  {node[lang].sources}
+                <p className="mt-1.5 border-l-2 border-[var(--accent)] pl-3.5 text-[14px] leading-[1.72] text-[var(--text-primary)]">
+                  {nodeStory.whoStory}
                 </p>
+              </div>
+
+              {/* The Big Idea Simply */}
+              <div>
+                <div className="text-[12px] font-semibold text-[var(--text-primary)]">
+                  {lang === "ka" ? "მთავარი იდეა მარტივად" : "The Big Idea Simply"}
+                </div>
+                <p className="mt-1 text-[13.5px] leading-[1.72] text-[var(--text-secondary)]">
+                  {nodeStory.bigIdea}
+                </p>
+              </div>
+
+              {/* Why it matters today */}
+              <div>
+                <div className="text-[12px] font-semibold text-[var(--text-primary)]">
+                  {lang === "ka" ? "რატომ არის ეს დღესაც მნიშვნელოვანი?" : "Why Does It Matter Today?"}
+                </div>
+                <p className="mt-1 text-[13.5px] leading-[1.7] text-[var(--text-secondary)]">
+                  {nodeStory.whyToday}
+                </p>
+              </div>
+
+              {/* Memorable Fact */}
+              <div className="rounded-[6px] border border-[var(--accent-border)] bg-[var(--accent-soft)] p-3.5">
+                <div className="text-[11.5px] font-semibold text-[var(--accent-bright)]">
+                  {lang === "ka" ? "საინტერესო ფაქტი" : "Did You Know?"}
+                </div>
+                <p className="mt-1 text-[13px] leading-[1.66] text-[var(--text-primary)]">
+                  {nodeStory.funFact}
+                </p>
+              </div>
+
+              {/* Original Term + Plain Georgian Translation */}
+              {(node.original || nodeStory.termExplained) && (
+                <div className="rounded-[6px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-3.5">
+                  <div className="text-[11px] font-semibold text-[var(--text-muted)]">
+                    {lang === "ka" ? "ცნობილი სიტყვა და მისი ახსნა" : "Key Term Explained"}
+                  </div>
+                  {node.original && (
+                    <div className="font-serif-ed mt-1 text-[14.5px] italic text-[var(--accent-bright)]">
+                      „{node.original}“
+                    </div>
+                  )}
+                  {nodeStory.termExplained && (
+                    <p className="mt-1.5 text-[13px] leading-[1.66] text-[var(--text-secondary)]">
+                      {nodeStory.termExplained}
+                    </p>
+                  )}
+                </div>
               )}
             </div>
           )}
