@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import type { EraId } from "@/domain/types";
+import { NODE_ARTWORKS } from "@/data/knowledge/node-artworks";
 import { useAtlas } from "@/state/AtlasContext";
 import { BeginnerThesesSection } from "./BeginnerThesesSection";
 import { BeginnerRoadmapAndFaq } from "./BeginnerRoadmapAndFaq";
@@ -859,6 +860,26 @@ export function SimpleAtlasView() {
               key={activeStory.id}
               className="anim-drawer-reveal border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6 md:p-7"
             >
+              {NODE_ARTWORKS[activeStory.id] && (
+                <figure className="mb-5">
+                  <div className="overflow-hidden rounded-[6px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)]">
+                    <img
+                      src={NODE_ARTWORKS[activeStory.id].src}
+                      alt={lang === "ka" ? NODE_ARTWORKS[activeStory.id].titleKa : NODE_ARTWORKS[activeStory.id].titleEn}
+                      style={{ objectPosition: NODE_ARTWORKS[activeStory.id].objectPosition ?? "center 22%" }}
+                      className="aspect-[16/9] w-full object-cover"
+                    />
+                  </div>
+                  <figcaption className="mt-1.5 flex items-baseline justify-between gap-2 text-[11px] text-[var(--text-muted)]">
+                    <span>
+                      {lang === "ka" ? NODE_ARTWORKS[activeStory.id].titleKa : NODE_ARTWORKS[activeStory.id].titleEn}
+                    </span>
+                    <span className="shrink-0 font-mono-num text-[10px]">
+                      {lang === "ka" ? NODE_ARTWORKS[activeStory.id].creditKa : NODE_ARTWORKS[activeStory.id].creditEn}
+                    </span>
+                  </figcaption>
+                </figure>
+              )}
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2 font-mono-num text-[11px] text-[var(--text-muted)]">
                   <span

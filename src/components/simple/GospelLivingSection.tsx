@@ -11,6 +11,51 @@ import {
 import { NODE_BY_ID } from "@/data/knowledge";
 import { useAtlas } from "@/state/AtlasContext";
 
+const PARABLE_PLATES: Record<string, { src: string; pos: string; captionKa: string; captionEn: string }> = {
+  "prodigal-son": {
+    src: "/plates/rembrandt-prodigal.jpg",
+    pos: "center 26%",
+    captionKa: "რემბრანდტი — „უძღები შვილის დაბრუნება“ (1669)",
+    captionEn: "Rembrandt — Return of the Prodigal Son (1669)",
+  },
+  "good-samaritan": {
+    src: "/plates/sermon-mount.jpg",
+    pos: "center 28%",
+    captionKa: "კარლ ბლოხი — „მთაზე ქადაგება“ (1877)",
+    captionEn: "Carl Bloch — Sermon on the Mount (1877)",
+  },
+  sower: {
+    src: "/plates/sower-painting.jpg",
+    pos: "center 26%",
+    captionKa: "ჟან-ფრანსუა მილე — „მთესველი“ (1850)",
+    captionEn: "Jean-François Millet — The Sower (1850)",
+  },
+  "lost-sheep": {
+    src: "/plates/kintsvisi-archangel.jpg",
+    pos: "center 24%",
+    captionKa: "ყინწვისის მთავარანგელოზი (XIII ს.)",
+    captionEn: "Archangel of Kintsvisi (13th c.)",
+  },
+  "mustard-seed": {
+    src: "/plates/sower-painting.jpg",
+    pos: "center 38%",
+    captionKa: "ჟან-ფრანსუა მილე — „მთესველი“ (1850)",
+    captionEn: "Jean-François Millet — The Sower (1850)",
+  },
+  talents: {
+    src: "/plates/gelati-gospels.jpg",
+    pos: "center 30%",
+    captionKa: "გელათის ოთხთავის მინიატურა (XII ს.)",
+    captionEn: "Gelati Gospels Illuminated Leaf (12th c.)",
+  },
+  "pharisee-tax": {
+    src: "/plates/rublev-trinity.jpg",
+    pos: "center 26%",
+    captionKa: "ანდრეი რუბლიოვი — „წმინდა სამება“ (XV ს.)",
+    captionEn: "Andrei Rublev — The Holy Trinity (15th c.)",
+  },
+};
+
 export function GospelLivingExplorer() {
   const { lang, setSimpleMode, setLens, selectNode } = useAtlas();
   const [sub, setSub] = useState<"parables" | "phrases" | "prayer">("parables");
@@ -103,17 +148,20 @@ export function GospelLivingExplorer() {
             key={activeParable.id}
             className="anim-drawer-reveal space-y-5 rounded-[6px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6"
           >
-            {activeParable.id === "prodigal-son" && (
+            {PARABLE_PLATES[activeParable.id] && (
               <figure className="mb-1">
                 <div className="overflow-hidden rounded-[6px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)]">
                   <img
-                    src="/plates/rembrandt-prodigal.jpg"
-                    alt={lang === "ka" ? "რემბრანდტი — უძღები შვილის დაბრუნება (1669)" : "Rembrandt — Return of the Prodigal Son (1669)"}
-                    className="aspect-[16/9] w-full object-cover object-[center_26%]"
+                    src={PARABLE_PLATES[activeParable.id].src}
+                    alt={lang === "ka" ? PARABLE_PLATES[activeParable.id].captionKa : PARABLE_PLATES[activeParable.id].captionEn}
+                    style={{ objectPosition: PARABLE_PLATES[activeParable.id].pos }}
+                    className="aspect-[16/9] w-full object-cover"
                   />
                 </div>
                 <figcaption className="mt-1.5 flex items-baseline justify-between gap-2 text-[11px] text-[var(--text-muted)]">
-                  <span>{lang === "ka" ? "რემბრანდტი — „უძღები შვილის დაბრუნება“ (1669)" : "Rembrandt — Return of the Prodigal Son (1669)"}</span>
+                  <span>
+                    {lang === "ka" ? PARABLE_PLATES[activeParable.id].captionKa : PARABLE_PLATES[activeParable.id].captionEn}
+                  </span>
                   <span className="font-mono-num text-[10px]">Public Domain</span>
                 </figcaption>
               </figure>
@@ -249,9 +297,9 @@ export function GospelLivingExplorer() {
 const GEORGIAN_PLATES: Record<number, { src: string; pos: string }> = {
   0: { src: "/plates/svetitskhoveli.jpg", pos: "center 38%" },
   1: { src: "/plates/gelati-monastery.jpg", pos: "center 40%" },
-  2: { src: "/plates/georgian-palimpsest.jpg", pos: "center 35%" },
+  2: { src: "/plates/rustaveli-fresco.jpg", pos: "center 24%" },
   3: { src: "/plates/kintsvisi-archangel.jpg", pos: "center 24%" },
-  4: { src: "/plates/gelati-gospels.jpg", pos: "center 30%" },
+  4: { src: "/plates/st-nino-icon.jpg", pos: "center 22%" },
 };
 
 export function GeorgianMasterpiecesSection() {

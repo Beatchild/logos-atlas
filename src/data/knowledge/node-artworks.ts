@@ -7,6 +7,15 @@ export interface NodeArtworkPlate {
   creditEn: string;
 }
 
+const CREATION_OF_ADAM: NodeArtworkPlate = {
+  src: "/plates/creation-of-adam.jpg",
+  objectPosition: "center 35%",
+  titleKa: "ადამის შექმნა (მიქელანჯელო, 1512)",
+  titleEn: "The Creation of Adam (Michelangelo, 1512)",
+  creditKa: "სიქსტეს კაპელა · Public Domain",
+  creditEn: "Sistine Chapel · Public Domain",
+};
+
 const SCHOOL_OF_ATHENS: NodeArtworkPlate = {
   src: "/plates/school-of-athens.jpg",
   objectPosition: "center 32%",
@@ -16,6 +25,51 @@ const SCHOOL_OF_ATHENS: NodeArtworkPlate = {
   creditEn: "Vatican Museums · Public Domain",
 };
 
+const SOCRATES_BUST: NodeArtworkPlate = {
+  src: "/plates/socrates-bust.jpg",
+  objectPosition: "center 20%",
+  titleKa: "სოკრატეს მარმარილოს ბიუსტი (ანტიკური ასლი)",
+  titleEn: "Marble Bust of Socrates (Roman copy)",
+  creditKa: "ლუვრი · Public Domain",
+  creditEn: "Louvre Museum · Public Domain",
+};
+
+const ARISTOTLE_BUST: NodeArtworkPlate = {
+  src: "/plates/aristotle-bust.jpg",
+  objectPosition: "center 20%",
+  titleKa: "არისტოტელეს ბიუსტი (ლისიპეს მიხედვით)",
+  titleEn: "Bust of Aristotle (after Lysippos)",
+  creditKa: "პალაცო ალტემპსი, რომი · Public Domain",
+  creditEn: "Palazzo Altemps, Rome · Public Domain",
+};
+
+const CICERO_BUST: NodeArtworkPlate = {
+  src: "/plates/cicero-bust.jpg",
+  objectPosition: "center 20%",
+  titleKa: "მარკუს ტულიუს ციცერონი (I ს. ბიუსტი)",
+  titleEn: "Marcus Tullius Cicero (1st c. Bust)",
+  creditKa: "კაპიტოლიუმის მუზეუმი · Public Domain",
+  creditEn: "Capitoline Museums · Public Domain",
+};
+
+const SERMON_MOUNT: NodeArtworkPlate = {
+  src: "/plates/sermon-mount.jpg",
+  objectPosition: "center 28%",
+  titleKa: "მთაზე ქადაგება (კარლ ბლოხი, 1877)",
+  titleEn: "The Sermon on the Mount (Carl Bloch, 1877)",
+  creditKa: "ფრედერიკსბორგის მუზეუმი · Public Domain",
+  creditEn: "Frederiksborg Museum · Public Domain",
+};
+
+const SOWER_PAINTING: NodeArtworkPlate = {
+  src: "/plates/sower-painting.jpg",
+  objectPosition: "center 30%",
+  titleKa: "მთესველი (ჟან-ფრანსუა მილე, 1850)",
+  titleEn: "The Sower (Jean-François Millet, 1850)",
+  creditKa: "ბოსტონის მუზეუმი · Public Domain",
+  creditEn: "Museum of Fine Arts, Boston · Public Domain",
+};
+
 const KINTSVISI_ANGEL: NodeArtworkPlate = {
   src: "/plates/kintsvisi-archangel.jpg",
   objectPosition: "center 24%",
@@ -23,6 +77,24 @@ const KINTSVISI_ANGEL: NodeArtworkPlate = {
   titleEn: "Archangel of Kintsvisi (13th c.)",
   creditKa: "ყინწვისის მონასტერი · Public Domain",
   creditEn: "Kintsvisi Monastery, Georgia · Public Domain",
+};
+
+const ST_NINO_ICON: NodeArtworkPlate = {
+  src: "/plates/st-nino-icon.jpg",
+  objectPosition: "center 22%",
+  titleKa: "წმინდა ნინო — ქართლის განმანათლებელი",
+  titleEn: "Saint Nino — Enlightener of Georgia",
+  creditKa: "ქართული საკრალური ხელოვნება · Public Domain",
+  creditEn: "Georgian Sacred Art · Public Domain",
+};
+
+const RUSTAVELI_FRESCO: NodeArtworkPlate = {
+  src: "/plates/rustaveli-fresco.jpg",
+  objectPosition: "center 24%",
+  titleKa: "შოთა რუსთაველი — იერუსალიმის ჯვრის მონასტრის ფრესკა",
+  titleEn: "Shota Rustaveli — Fresco at Monastery of the Cross, Jerusalem",
+  creditKa: "იერუსალიმი · Public Domain",
+  creditEn: "Jerusalem · Public Domain",
 };
 
 const SVETITSKHOVELI: NodeArtworkPlate = {
@@ -77,6 +149,51 @@ const RUBLEV_TRINITY: NodeArtworkPlate = {
   titleEn: "The Holy Trinity — Andrei Rublev (15th c.)",
   creditKa: "აღმოსავლური ხატწერა · Public Domain",
   creditEn: "Eastern Iconography · Public Domain",
+};
+
+const BASIL_ICON: NodeArtworkPlate = {
+  src: "/plates/basil-icon.jpg",
+  objectPosition: "center 22%",
+  titleKa: "წმინდა ბასილი დიდი (ბიზანტიური ხატი)",
+  titleEn: "Saint Basil the Great (Byzantine Icon)",
+  creditKa: "საკრალური არქივი · Public Domain",
+  creditEn: "Sacred Archive · Public Domain",
+};
+
+const CHRYSOSTOM_ICON: NodeArtworkPlate = {
+  src: "/plates/chrysostom-icon.jpg",
+  objectPosition: "center 22%",
+  titleKa: "წმინდა იოანე ოქროპირი (მოზაიკა / ხატი)",
+  titleEn: "Saint John Chrysostom (Byzantine Mosaic/Icon)",
+  creditKa: "კონსტანტინოპოლის ტრადიცია · Public Domain",
+  creditEn: "Constantinople Tradition · Public Domain",
+};
+
+const DAMASCUS_ICON: NodeArtworkPlate = {
+  src: "/plates/damascus-icon.jpg",
+  objectPosition: "center 22%",
+  titleKa: "წმინდა იოანე დამასკელი (ხატი)",
+  titleEn: "Saint John of Damascus (Icon)",
+  creditKa: "აღმოსავლური ტრადიცია · Public Domain",
+  creditEn: "Eastern Tradition · Public Domain",
+};
+
+const PALAMAS_ICON: NodeArtworkPlate = {
+  src: "/plates/palamas-icon.jpg",
+  objectPosition: "center 22%",
+  titleKa: "წმინდა გრიგოლ პალამა (XIV ს. ხატი)",
+  titleEn: "Saint Gregory Palamas (14th c. Icon)",
+  creditKa: "ათონის მთა · Public Domain",
+  creditEn: "Mount Athos · Public Domain",
+};
+
+const HILDEGARD_MINIATURE: NodeArtworkPlate = {
+  src: "/plates/hildegard-miniature.jpg",
+  objectPosition: "center 24%",
+  titleKa: "ჰილდეგარდ ბინგენელი — Scivias მინიატურა (XII ს.)",
+  titleEn: "Hildegard of Bingen — Scivias Manuscript (12th c.)",
+  creditKa: "შუა საუკუნეების ხელნაწერი · Public Domain",
+  creditEn: "Medieval Illuminated Manuscript · Public Domain",
 };
 
 const REMBRANDT_PRODIGAL: NodeArtworkPlate = {
@@ -169,6 +286,69 @@ const DOSTOEVSKY_PORTRAIT: NodeArtworkPlate = {
   creditEn: "Tretyakov Gallery · Public Domain",
 };
 
+const NIETZSCHE_PORTRAIT: NodeArtworkPlate = {
+  src: "/plates/nietzsche-portrait.jpg",
+  objectPosition: "center 18%",
+  titleKa: "ფრიდრიხ ნიცშე (XIX ს. ფოტოპორტრეტი)",
+  titleEn: "Friedrich Nietzsche (19th c. Photograph)",
+  creditKa: "ვაიმარის არქივი · Public Domain",
+  creditEn: "Weimar Archive · Public Domain",
+};
+
+const CANTOR_PORTRAIT: NodeArtworkPlate = {
+  src: "/plates/cantor-portrait.jpg",
+  objectPosition: "center 18%",
+  titleKa: "გეორგ კანტორი — უსასრულობის მათემატიკოსი",
+  titleEn: "Georg Cantor — Mathematician of Infinity",
+  creditKa: "ჰალეს უნივერსიტეტი · Public Domain",
+  creditEn: "University of Halle · Public Domain",
+};
+
+const LEMAITRE_PORTRAIT: NodeArtworkPlate = {
+  src: "/plates/lemaitre-portrait.jpg",
+  objectPosition: "center 18%",
+  titleKa: "ჟორჟ ლემეტრი — დიდი აფეთქების ავტორი",
+  titleEn: "Georges Lemaître — Author of the Big Bang Theory",
+  creditKa: "ლიუვენის არქივი · Public Domain",
+  creditEn: "Louvain Archive · Public Domain",
+};
+
+const SIMONE_WEIL_PORTRAIT: NodeArtworkPlate = {
+  src: "/plates/simone-weil-portrait.jpg",
+  objectPosition: "center 18%",
+  titleKa: "სიმონა ვეილი (1909–1943)",
+  titleEn: "Simone Weil (1909–1943)",
+  creditKa: "საარქივო პორტრეტი · Public Domain",
+  creditEn: "Archival Portrait · Public Domain",
+};
+
+const ARENDT_PORTRAIT: NodeArtworkPlate = {
+  src: "/plates/arendt-portrait.jpg",
+  objectPosition: "center 20%",
+  titleKa: "ჰანა არენდტი (1906–1975)",
+  titleEn: "Hannah Arendt (1906–1975)",
+  creditKa: "საარქივო ფოტო · Public Domain",
+  creditEn: "Archival Photograph · Public Domain",
+};
+
+const HEIDEGGER_PORTRAIT: NodeArtworkPlate = {
+  src: "/plates/heidegger-portrait.jpg",
+  objectPosition: "center 18%",
+  titleKa: "მარტინ ჰაიდეგერი (1889–1976)",
+  titleEn: "Martin Heidegger (1889–1976)",
+  creditKa: "ფრაიბურგის არქივი · Public Domain",
+  creditEn: "Freiburg Archive · Public Domain",
+};
+
+const TARKOVSKY_PORTRAIT: NodeArtworkPlate = {
+  src: "/plates/tarkovsky-portrait.jpg",
+  objectPosition: "center 18%",
+  titleKa: "ანდრეი ტარკოვსკი (1932–1986)",
+  titleEn: "Andrei Tarkovsky (1932–1986)",
+  creditKa: "კინოარქივი · Public Domain",
+  creditEn: "Cinema Archive · Public Domain",
+};
+
 const TURING_PORTRAIT: NodeArtworkPlate = {
   src: "/plates/turing-portrait.jpg",
   objectPosition: "center 20%",
@@ -179,8 +359,87 @@ const TURING_PORTRAIT: NodeArtworkPlate = {
 };
 
 export const NODE_ARTWORKS: Record<string, NodeArtworkPlate> = {
-  // Exact Historical Portraits
+  // Exact Historical Portraits, Busts & Icons
+  socrates: SOCRATES_BUST,
+  plato: SCHOOL_OF_ATHENS,
+  aristotle: ARISTOTLE_BUST,
+  cicero: CICERO_BUST,
+  heraclitus: SCHOOL_OF_ATHENS,
+  stoics: SCHOOL_OF_ATHENS,
+  philo: SCHOOL_OF_ATHENS,
+  plotinus: SCHOOL_OF_ATHENS,
+  proclus: SCHOOL_OF_ATHENS,
+
+  // Old Testament & Second Temple
+  "gen-1": CREATION_OF_ADAM,
+  exodus: SINAI_PALIMPSEST,
+  "leviticus-jubilee": SINAI_PALIMPSEST,
+  deuteronomy: SINAI_PALIMPSEST,
+  "ps-110": GELATI_GOSPELS,
+  proverbs: SINAI_PALIMPSEST,
+  job: REMBRANDT_PRODIGAL,
+  ecclesiastes: SINAI_PALIMPSEST,
+  "song-of-songs": KINTSVISI_ANGEL,
+  amos: SINAI_PALIMPSEST,
+  "isa-53": SINAI_PALIMPSEST,
+  jeremiah: SINAI_PALIMPSEST,
+  ezekiel: RUBLEV_TRINITY,
+  daniel: SINAI_PALIMPSEST,
+  jonah: SINAI_PALIMPSEST,
+  malachi: SINAI_PALIMPSEST,
+  septuagint: SINAI_PALIMPSEST,
+  sirach: SINAI_PALIMPSEST,
+  qumran: SINAI_PALIMPSEST,
+  "maccabees-1": SINAI_PALIMPSEST,
+  "wisdom-solomon": HAGIA_SOPHIA,
+
+  // New Testament Gospels & Parables
+  "john-1": GELATI_GOSPELS,
+  "matthew-sermon": SERMON_MOUNT,
+  mark: SOWER_PAINTING,
+  luke: REMBRANDT_PRODIGAL,
+  "paul-athens": SCHOOL_OF_ATHENS,
+  "corinthians-13": REMBRANDT_PRODIGAL,
+  "first-john": RUBLEV_TRINITY,
+  romans: SERMON_MOUNT,
+  "philippians-2": KINTSVISI_ANGEL,
+  james: SOWER_PAINTING,
+  hebrews: GELATI_GOSPELS,
+  revelation: RUBLEV_TRINITY,
+
+  // Church Fathers & Eastern Architecture
+  "justin-martyr": SCHOOL_OF_ATHENS,
+  irenaeus: HAGIA_SOPHIA,
+  "clement-alexandria": SCHOOL_OF_ATHENS,
+  tertullian: AUGUSTINE_PORTRAIT,
+  origen: SINAI_PALIMPSEST,
+  "nicaea-325": RUBLEV_TRINITY,
+  athanasius: RUBLEV_TRINITY,
+  "basil-great": BASIL_ICON,
+  "st-macrina": BASIL_ICON,
+  "gregory-nazianzus": BASIL_ICON,
+  "gregory-nyssa": BASIL_ICON,
+  evagrius: KINTSVISI_ANGEL,
+  chrysostom: CHRYSOSTOM_ICON,
   augustine: AUGUSTINE_PORTRAIT,
+  "chalcedon-451": HAGIA_SOPHIA,
+  dionysius: HAGIA_SOPHIA,
+  maximus: HAGIA_SOPHIA,
+  "john-damascus": DAMASCUS_ICON,
+  palamas: PALAMAS_ICON,
+
+  // Georgian Heritage & Academies
+  "st-nino": ST_NINO_ICON,
+  "grigol-khandzteli": SVETITSKHOVELI,
+  "ioane-zosime": SINAI_PALIMPSEST,
+  "giorgi-mtatsmindeli": GELATI_GOSPELS,
+  "ephrem-mtsire": GELATI_GOSPELS,
+  petritsi: GELATI_MONASTERY,
+  "arsen-ikaltoeli": GELATI_MONASTERY,
+  rustaveli: RUSTAVELI_FRESCO,
+
+  // Medieval & Modern Philosophy, Science, Art
+  hildegard: HILDEGARD_MINIATURE,
   aquinas: AQUINAS_PORTRAIT,
   dante: DANTE_PORTRAIT,
   kepler: KEPLER_PORTRAIT,
@@ -189,97 +448,16 @@ export const NODE_ARTWORKS: Record<string, NodeArtworkPlate> = {
   kierkegaard: KIERKEGAARD_PORTRAIT,
   mendel: MENDEL_PORTRAIT,
   dostoevsky: DOSTOEVSKY_PORTRAIT,
-  turing: TURING_PORTRAIT,
-
-  // Greek Antiquity & Bridge
-  heraclitus: SCHOOL_OF_ATHENS,
-  socrates: SCHOOL_OF_ATHENS,
-  plato: SCHOOL_OF_ATHENS,
-  aristotle: SCHOOL_OF_ATHENS,
-  stoics: SCHOOL_OF_ATHENS,
-  cicero: SCHOOL_OF_ATHENS,
-  philo: SCHOOL_OF_ATHENS,
-  plotinus: SCHOOL_OF_ATHENS,
-  proclus: SCHOOL_OF_ATHENS,
-
-  // Old Testament & Second Temple Manuscripts
-  "gen-1": SINAI_PALIMPSEST,
-  exodus: SINAI_PALIMPSEST,
-  "leviticus-jubilee": SINAI_PALIMPSEST,
-  deuteronomy: SINAI_PALIMPSEST,
-  "ps-110": SINAI_PALIMPSEST,
-  proverbs: SINAI_PALIMPSEST,
-  job: SINAI_PALIMPSEST,
-  ecclesiastes: SINAI_PALIMPSEST,
-  "song-of-songs": SINAI_PALIMPSEST,
-  amos: SINAI_PALIMPSEST,
-  "isa-53": SINAI_PALIMPSEST,
-  jeremiah: SINAI_PALIMPSEST,
-  ezekiel: SINAI_PALIMPSEST,
-  daniel: SINAI_PALIMPSEST,
-  jonah: SINAI_PALIMPSEST,
-  malachi: SINAI_PALIMPSEST,
-  septuagint: SINAI_PALIMPSEST,
-  sirach: SINAI_PALIMPSEST,
-  qumran: SINAI_PALIMPSEST,
-  "maccabees-1": SINAI_PALIMPSEST,
-  "wisdom-solomon": SINAI_PALIMPSEST,
-
-  // New Testament Gospels & Parables
-  "john-1": GELATI_GOSPELS,
-  "matthew-sermon": GELATI_GOSPELS,
-  mark: GELATI_GOSPELS,
-  revelation: GELATI_GOSPELS,
-  hebrews: GELATI_GOSPELS,
-  "paul-athens": SCHOOL_OF_ATHENS,
-  luke: REMBRANDT_PRODIGAL,
-  "corinthians-13": REMBRANDT_PRODIGAL,
-  "first-john": REMBRANDT_PRODIGAL,
-  romans: REMBRANDT_PRODIGAL,
-  "philippians-2": REMBRANDT_PRODIGAL,
-  james: REMBRANDT_PRODIGAL,
-
-  // Church Fathers, Councils & Eastern Architecture
-  "nicaea-325": RUBLEV_TRINITY,
-  athanasius: RUBLEV_TRINITY,
-  "basil-great": RUBLEV_TRINITY,
-  "st-macrina": RUBLEV_TRINITY,
-  "gregory-nazianzus": RUBLEV_TRINITY,
-  "gregory-nyssa": RUBLEV_TRINITY,
-  maximus: RUBLEV_TRINITY,
-  palamas: RUBLEV_TRINITY,
-  chrysostom: HAGIA_SOPHIA,
-  "chalcedon-451": HAGIA_SOPHIA,
-  dionysius: HAGIA_SOPHIA,
-  "john-damascus": HAGIA_SOPHIA,
-  "justin-martyr": HAGIA_SOPHIA,
-  irenaeus: HAGIA_SOPHIA,
-  "clement-alexandria": SCHOOL_OF_ATHENS,
-  tertullian: AUGUSTINE_PORTRAIT,
-  origen: SINAI_PALIMPSEST,
-  evagrius: KINTSVISI_ANGEL,
-
-  // Georgian Heritage & Academies
-  "st-nino": SVETITSKHOVELI,
-  "grigol-khandzteli": SVETITSKHOVELI,
-  "ioane-zosime": SINAI_PALIMPSEST,
-  "giorgi-mtatsmindeli": GELATI_GOSPELS,
-  "ephrem-mtsire": GELATI_GOSPELS,
-  petritsi: GELATI_MONASTERY,
-  "arsen-ikaltoeli": GELATI_MONASTERY,
-  rustaveli: KINTSVISI_ANGEL,
-
-  // Modern Philosophy, Science & Art
-  hildegard: GELATI_GOSPELS,
-  cantor: KEPLER_PORTRAIT,
-  lemaitre: KEPLER_PORTRAIT,
-  "simone-weil": PASCAL_PORTRAIT,
-  tarkovsky: RUBLEV_TRINITY,
-  heidegger: KIERKEGAARD_PORTRAIT,
+  nietzsche: NIETZSCHE_PORTRAIT,
+  cantor: CANTOR_PORTRAIT,
+  lemaitre: LEMAITRE_PORTRAIT,
+  "simone-weil": SIMONE_WEIL_PORTRAIT,
+  tarkovsky: TARKOVSKY_PORTRAIT,
+  heidegger: HEIDEGGER_PORTRAIT,
+  arendt: ARENDT_PORTRAIT,
   levinas: REMBRANDT_PRODIGAL,
-  mamardashvili: SCHOOL_OF_ATHENS,
+  mamardashvili: SOCRATES_BUST,
   baudrillard: TURING_PORTRAIT,
-  nietzsche: DOSTOEVSKY_PORTRAIT,
-  arendt: AUGUSTINE_PORTRAIT,
   ricoeur: PASCAL_PORTRAIT,
+  turing: TURING_PORTRAIT,
 };

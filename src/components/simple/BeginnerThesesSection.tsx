@@ -8,6 +8,7 @@ import {
   type ThesisCategory,
 } from "@/data/knowledge/christianity-theses";
 import { NODE_BY_ID } from "@/data/knowledge";
+import { NODE_ARTWORKS } from "@/data/knowledge/node-artworks";
 import { useAtlas } from "@/state/AtlasContext";
 
 export function BeginnerThesesSection({
@@ -75,6 +76,8 @@ export function BeginnerThesesSection({
   };
 
   const loc = active[lang];
+  const thesisArtwork =
+    active.relatedNodes.map((id) => NODE_ARTWORKS[id]).find(Boolean) ?? null;
 
   return (
     <section
@@ -194,6 +197,26 @@ export function BeginnerThesesSection({
           className="anim-drawer-reveal flex flex-col justify-between border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6 md:p-7"
         >
           <div>
+            {thesisArtwork && (
+              <figure className="mb-5">
+                <div className="overflow-hidden rounded-[6px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)]">
+                  <img
+                    src={thesisArtwork.src}
+                    alt={lang === "ka" ? thesisArtwork.titleKa : thesisArtwork.titleEn}
+                    style={{ objectPosition: thesisArtwork.objectPosition ?? "center 24%" }}
+                    className="aspect-[16/9] w-full object-cover"
+                  />
+                </div>
+                <figcaption className="mt-1.5 flex items-baseline justify-between gap-2 text-[11px] text-[var(--text-muted)]">
+                  <span>
+                    {lang === "ka" ? thesisArtwork.titleKa : thesisArtwork.titleEn}
+                  </span>
+                  <span className="shrink-0 font-mono-num text-[10px]">
+                    {lang === "ka" ? thesisArtwork.creditKa : thesisArtwork.creditEn}
+                  </span>
+                </figcaption>
+              </figure>
+            )}
             {/* Top Meta + Read Aloud */}
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2 font-mono-num text-[11px] text-[var(--text-muted)]">
