@@ -126,10 +126,12 @@ export function Header() {
         <button
           type="button"
           onClick={() => setCmdOpen(true)}
-          className="inline-flex cursor-pointer items-center gap-1.5 text-[var(--text-secondary)] transition hover:text-[var(--text-primary)]"
+          className="inline-flex cursor-pointer items-center gap-2 text-[var(--text-secondary)] transition hover:text-[var(--text-primary)]"
         >
-          <span>{ui.searchShort}</span>
-          <kbd className="font-mono-num hidden text-[10px] text-[var(--text-muted)] sm:inline">⌘K</kbd>
+          <span>{lang === "ka" ? "ძიება" : "Search"}</span>
+          <kbd className="font-mono-num hidden rounded-[4px] border border-[var(--border-hairline)] bg-[var(--bg-elevated)] px-1.5 py-0.5 text-[10px] text-[var(--text-muted)] sm:inline">
+            ⌘K
+          </kbd>
         </button>
 
         <button

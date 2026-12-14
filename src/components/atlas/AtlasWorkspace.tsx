@@ -66,6 +66,8 @@ export function AtlasWorkspace() {
     timePlaying,
     visibleNodes,
     eraColors,
+    selectedNodeId,
+    selectedLinkId,
     knockedOutId,
     knockoutImpact,
     shortestPath,
@@ -336,8 +338,8 @@ export function AtlasWorkspace() {
         {/* Quiet Bottom 5-Era Key & Compact Chronology Bar */}
         {!presentationMode && !guideOpen && (
           <div className="z-20 flex h-[44px] shrink-0 items-center justify-between gap-4 border-t border-[var(--border-hairline)] bg-[var(--bg-surface)] px-5">
-            {/* 5-Era Mineral Ink Key */}
-            <div className="flex items-center gap-1 overflow-x-auto">
+            {/* 5-Era Mineral Ink Key (zero horizontal scrollbar) */}
+            <div className="no-scrollbar flex min-w-0 items-center gap-1 overflow-x-auto">
               {ERA_ORDER.map((era) => {
                 const active = eraFilter === era;
                 const dimmed = Boolean(eraFilter && eraFilter !== era);
@@ -365,8 +367,9 @@ export function AtlasWorkspace() {
             <div className="flex shrink-0 items-center gap-3">
               {engine !== "bible66" && (
                 <div className="flex items-center gap-3">
-                  {/* Frank Gehry / Monet 100-Style Compact Chronological Year Ruler */}
-                  <div className="hidden items-center gap-1 border-r border-[var(--border-hairline)] pr-3 xl:flex">
+                  {/* Frank Gehry / Monet 100-Style Compact Chronological Year Ruler (hides cleanly when right drawer is open) */}
+                  {!selectedNodeId && !selectedLinkId && (
+                  <div className="hidden items-center gap-1 border-r border-[var(--border-hairline)] pr-3 2xl:flex">
                     {(
                       [
                         [-1400, lang === "ka" ? "1400 ძვ.წ." : "1400 BC"],
@@ -394,8 +397,9 @@ export function AtlasWorkspace() {
                       );
                     })}
                   </div>
+                  )}
 
-                  <div className="flex w-[220px] items-center gap-2 lg:w-[260px]">
+                  <div className="flex w-[200px] items-center gap-2 lg:w-[240px]">
                     <button
                       type="button"
                       onClick={() => {

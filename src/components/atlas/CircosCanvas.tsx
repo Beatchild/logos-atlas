@@ -716,8 +716,9 @@ export function CircosCanvas({ svgRef }: CircosCanvasProps) {
           })}
         </g>
 
-        {/* Center Editorial Medallion */}
+        {/* Center Editorial Medallion with Unified Contrast Scrim */}
         <g pointerEvents="none">
+          <circle cx={CX} cy={CY + 2} r={90} fill="var(--bg-canvas)" fillOpacity="0.86" />
           {activeNode ? (
             <>
               <text
@@ -805,8 +806,6 @@ export function CircosCanvas({ svgRef }: CircosCanvasProps) {
             </>
           ) : (
             <>
-              {/* Subtle obsidian/gallery halo so center typography reads effortlessly over chords */}
-              <circle cx={CX} cy={CY + 4} r={92} fill="var(--bg-canvas)" fillOpacity="0.88" />
               <text
                 x={CX}
                 y={CY - 18}

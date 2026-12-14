@@ -598,10 +598,10 @@ export function SimpleAtlasView() {
   };
 
   const CHAPTER_TABS = [
-    { id: "theses", ka: "01 · 12 თეზისი", en: "01 · 12 Theses" },
-    { id: "stories", ka: "02 · 16 ამბავი", en: "02 · 16 Stories" },
-    { id: "roadmap", ka: "03 · საიდან დავიწყო", en: "03 · Where to Start" },
-    { id: "faq", ka: "04 · 6 კითხვა", en: "04 · 6 Questions" },
+    { id: "theses", ka: "12 თეზისი", en: "12 Theses" },
+    { id: "stories", ka: "16 ამბავი", en: "16 Stories" },
+    { id: "roadmap", ka: "საიდან დავიწყო", en: "Where to Start" },
+    { id: "faq", ka: "6 კითხვა", en: "6 Questions" },
   ] as const;
 
   return (

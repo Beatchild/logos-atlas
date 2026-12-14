@@ -4,19 +4,20 @@
 
 :root,
 [data-theme="dark"] {
+  color-scheme: dark;
   --bg-canvas: #09090B;
   --bg-surface: #111113;
   --bg-elevated: #18181B;
   --bg-glass: rgba(9, 9, 11, 0.94);
   --bg-subtle: rgba(255, 255, 255, 0.03);
 
-  --border-hairline: rgba(255, 255, 255, 0.08);
-  --border-hover: rgba(255, 255, 255, 0.18);
-  --border-strong: rgba(255, 255, 255, 0.42);
+  --border-hairline: rgba(255, 255, 255, 0.09);
+  --border-hover: rgba(255, 255, 255, 0.22);
+  --border-strong: rgba(255, 255, 255, 0.48);
 
   --text-primary: #FAFAFA;
-  --text-secondary: #A1A1AA;
-  --text-muted: #71717A;
+  --text-secondary: #B4B4BC;
+  --text-muted: #8E8E98;
 
   --chrome-active-bg: #FAFAFA;
   --chrome-active-ink: #09090B;
@@ -52,6 +53,7 @@
 
 /* Crisp Gallery Monochrome Light Mode Override (Zero Beige AI-Slop) */
 [data-theme="light"] {
+  color-scheme: light;
   --bg-canvas: #FFFFFF;
   --bg-surface: #FAFAFA;
   --bg-elevated: #F4F4F5;
@@ -160,9 +162,25 @@ button:active:not(:disabled) {
   background: var(--bg-elevated);
 }
 
-button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible, g[role="button"]:focus-visible {
+button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible {
   outline: 1.5px solid var(--accent);
   outline-offset: 2px;
+}
+
+g[role="button"]:focus {
+  outline: none;
+}
+
+/* Sleek dark/light scrollbars (zero bright native Windows scrollbar clash) */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-hover) transparent;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 .font-display {
