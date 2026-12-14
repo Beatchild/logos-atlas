@@ -231,6 +231,14 @@ export function GospelLivingExplorer() {
   );
 }
 
+const GEORGIAN_PLATES: Record<number, { src: string; pos: string }> = {
+  0: { src: "/plates/kintsvisi-archangel.jpg", pos: "center 24%" },
+  1: { src: "/plates/gelati-gospels.jpg", pos: "center 30%" },
+  2: { src: "/plates/georgian-palimpsest.jpg", pos: "center 35%" },
+  3: { src: "/plates/gelati-gospels.jpg", pos: "center 48%" },
+  4: { src: "/plates/kintsvisi-archangel.jpg", pos: "center 20%" },
+};
+
 export function GeorgianMasterpiecesSection() {
   const { lang, setSimpleMode, setLens, selectNode } = useAtlas();
 
@@ -256,8 +264,19 @@ export function GeorgianMasterpiecesSection() {
       <div className="divide-y divide-[var(--border-hairline)] border-t border-b border-[var(--border-hairline)] bg-[var(--bg-surface)]">
         {GEORGIAN_MASTERPIECES.map((m, idx) => {
           const loc = m[lang];
+          const plate = GEORGIAN_PLATES[idx];
           return (
-            <article key={m.id} className="grid gap-4 p-5 md:grid-cols-[0.34fr_0.66fr]">
+            <article key={m.id} className="grid gap-5 p-5 md:grid-cols-[120px_0.34fr_0.66fr] md:items-start">
+              {plate && (
+                <div className="overflow-hidden rounded-[6px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)]">
+                  <img
+                    src={plate.src}
+                    alt={loc.title}
+                    style={{ objectPosition: plate.pos }}
+                    className="aspect-[4/3] w-full object-cover md:aspect-[4/5]"
+                  />
+                </div>
+              )}
               <div>
                 <div className="font-mono-num text-[10.5px] text-[var(--accent-bright)]">
                   0{idx + 1} · {m.century}

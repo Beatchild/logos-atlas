@@ -99,6 +99,15 @@ export function WelcomeGuide() {
       aria-modal="true"
       aria-labelledby="cover-title"
     >
+      {/* Real Museum Fresco Background (Raphael, School of Athens, 1509–1511) */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+        <img
+          src="/plates/school-of-athens.jpg"
+          alt=""
+          className="h-full w-full scale-[1.03] object-cover object-[center_26%] opacity-[0.28] contrast-[1.08] saturate-[0.72]"
+        />
+      </div>
+
       {/* Centered Concentric Gold Astrolabe Background Focal Plate */}
       <div
         aria-hidden="true"
@@ -106,7 +115,7 @@ export function WelcomeGuide() {
       >
         <svg
           viewBox="0 0 560 560"
-          className="anim-cover-plate -mt-28 h-[min(74vh,640px)] w-[min(74vh,640px)] opacity-80"
+          className="anim-cover-plate -mt-28 h-[min(74vh,640px)] w-[min(74vh,640px)] opacity-75"
         >
           <circle cx={CX} cy={CY} r={R + 24} pathLength={1} fill="none" stroke="#E5A95C" strokeOpacity="0.14" strokeWidth="0.7" className="anim-ring-draw" />
           <circle cx={CX} cy={CY} r={R + 10} pathLength={1} fill="none" stroke="#E5A95C" strokeOpacity="0.22" strokeWidth="0.85" className="anim-ring-draw" style={{ animationDelay: "90ms" }} />
@@ -136,13 +145,13 @@ export function WelcomeGuide() {
         </svg>
       </div>
 
-      {/* Cinema Bottom Vignette for Effortless Readability */}
+      {/* Cinema Radial + Bottom Vignette for Effortless Readability */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "linear-gradient(to bottom, rgba(9,9,11,0.18) 0%, rgba(9,9,11,0.08) 38%, rgba(9,9,11,0.88) 72%, rgba(9,9,11,0.98) 100%)",
+            "radial-gradient(ellipse 68% 58% at 50% 34%, rgba(9,9,11,0.16) 0%, rgba(9,9,11,0.72) 70%, rgba(9,9,11,0.95) 100%), linear-gradient(to bottom, rgba(9,9,11,0.38) 0%, rgba(9,9,11,0.14) 36%, rgba(9,9,11,0.88) 70%, rgba(9,9,11,0.98) 100%)",
         }}
       />
 

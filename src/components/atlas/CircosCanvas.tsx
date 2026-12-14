@@ -217,28 +217,28 @@ export function CircosCanvas({ svgRef }: CircosCanvasProps) {
           active = true;
         } else if (hasFilter) {
           if (shortestPath) {
-            opacity = 0.08;
+            opacity = 0.045;
           } else if (focusNodeId || selectedLinkId) {
-            opacity = 0.07;
+            opacity = 0.04;
           } else if (matchesEra && matchesTheme) {
-            opacity = 0.52;
-            width = edge.strength === 3 ? 1.85 : 1.3;
+            opacity = 0.46;
+            width = edge.strength === 3 ? 1.8 : 1.25;
           } else {
-            opacity = 0.06;
+            opacity = 0.035;
           }
         } else {
           opacity =
             theme === "light"
               ? edge.strength === 3
-                ? 0.44
+                ? 0.24
                 : edge.strength === 2
-                  ? 0.3
-                  : 0.19
+                  ? 0.075
+                  : 0.035
               : edge.strength === 3
-                ? 0.36
+                ? 0.2
                 : edge.strength === 2
-                  ? 0.24
-                  : 0.14;
+                  ? 0.06
+                  : 0.03;
         }
 
         const stroke = onPath

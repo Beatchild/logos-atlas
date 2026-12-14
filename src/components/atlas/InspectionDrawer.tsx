@@ -2,21 +2,13 @@
 
 import React, { useEffect, useMemo, useState } from "react";
 import { KNOWLEDGE_GRAPH, NODE_BY_ID } from "@/data/knowledge";
+import { NODE_ARTWORKS } from "@/data/knowledge/node-artworks";
 import { UI_STRINGS } from "@/data/ui-strings";
 import { resolveEdgeDossier } from "@/domain/edgeDossier";
 import { resolveNodeStory } from "@/domain/nodeStoryGuide";
 import { normalizeOsisRef } from "@/domain/versification";
 import { readNotebookEntries, toggleNotebookBookmark } from "@/components/layout/NotebookModal";
 import { useAtlas } from "@/state/AtlasContext";
-
-const LANDMARK_PINS = [
-  { label: "Rome", x: 26, y: 38 },
-  { label: "Athens", x: 46, y: 50 },
-  { label: "Constantinople", x: 56, y: 39 },
-  { label: "Jerusalem", x: 66, y: 69 },
-  { label: "Gelati", x: 78, y: 33 },
-  { label: "Alexandria", x: 54, y: 74 },
-];
 
 export function InspectionDrawer() {
   const {
@@ -71,6 +63,7 @@ export function InspectionDrawer() {
   };
 
   const node = selectedNodeId ? NODE_BY_ID[selectedNodeId] ?? null : null;
+  const artwork = node ? NODE_ARTWORKS[node.id] ?? null : null;
   const link = selectedLinkId ? visibleEdges.find((e) => e.id === selectedLinkId) ?? null : null;
   const isOpen = Boolean(node || link);
 
@@ -239,7 +232,29 @@ export function InspectionDrawer() {
             )}
           </div>
 
-          {/* 1. Rich, Kid- & Beginner-Friendly Story Guide */}
+          {/* Real Museum Artwork / Portrait Plate (when available) */}
+          {artwork && (
+            <figure className="mb-5 shrink-0">
+              <div className="overflow-hidden rounded-[6px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)]">
+                <img
+                  src={artwork.src}
+                  alt={lang === "ka" ? artwork.titleKa : artwork.titleEn}
+                  style={{ objectPosition: artwork.objectPosition ?? "center 25%" }}
+                  className="aspect-[16/10] w-full object-cover"
+                />
+              </div>
+              <figcaption className="mt-1.5 flex items-baseline justify-between gap-2 text-[11px] text-[var(--text-muted)]">
+                <span className="font-medium text-[var(--text-secondary)]">
+                  {lang === "ka" ? artwork.titleKa : artwork.titleEn}
+                </span>
+                <span className="shrink-0 font-mono-num text-[10px]">
+                  {lang === "ka" ? artwork.creditKa : artwork.creditEn}
+                </span>
+              </figcaption>
+            </figure>
+          )}
+
+          {/* 1. Rich, Kid- & Beginner-Friendly Story Guide — Continuous Editorial Sheet */}
           {nodeStory && (
             <div className="mb-5 shrink-0 space-y-4">
               {/* Who was this? / What is this? */}
@@ -272,29 +287,29 @@ export function InspectionDrawer() {
                 </p>
               </div>
 
-              {/* Memorable Fact */}
-              <div className="rounded-[6px] border border-[var(--accent-border)] bg-[var(--accent-soft)] p-3.5">
+              {/* Memorable Fact — Editorial Inset (no heavy box-in-box) */}
+              <div className="border-t border-[var(--border-hairline)] pt-3.5">
                 <div className="text-[11.5px] font-semibold text-[var(--accent-bright)]">
                   {lang === "ka" ? "საინტერესო ფაქტი" : "Did You Know?"}
                 </div>
-                <p className="mt-1 text-[13px] leading-[1.66] text-[var(--text-primary)]">
+                <p className="mt-1 text-[13px] leading-[1.68] text-[var(--text-primary)]">
                   {nodeStory.funFact}
                 </p>
               </div>
 
               {/* Original Term + Plain Georgian Translation */}
               {(node.original || nodeStory.termExplained) && (
-                <div className="rounded-[6px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-3.5">
+                <div className="border-t border-[var(--border-hairline)] pt-3.5">
                   <div className="text-[11px] font-semibold text-[var(--text-muted)]">
                     {lang === "ka" ? "ცნობილი სიტყვა და მისი ახსნა" : "Key Term Explained"}
                   </div>
                   {node.original && (
-                    <div className="font-serif-ed mt-1 text-[14.5px] italic text-[var(--accent-bright)]">
+                    <div className="font-serif-ed mt-1 text-[15px] italic text-[var(--accent-bright)]">
                       „{node.original}“
                     </div>
                   )}
                   {nodeStory.termExplained && (
-                    <p className="mt-1.5 text-[13px] leading-[1.66] text-[var(--text-secondary)]">
+                    <p className="mt-1.5 text-[13px] leading-[1.68] text-[var(--text-secondary)]">
                       {nodeStory.termExplained}
                     </p>
                   )}
@@ -303,65 +318,14 @@ export function InspectionDrawer() {
             </div>
           )}
 
-          {/* 4. Engraved Geo Mini-Map */}
-          <div className="mb-5 shrink-0 overflow-hidden rounded-[6px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)]">
-            <div className="relative h-[82px] w-full">
-              <svg
-                viewBox="0 0 100 100"
-                preserveAspectRatio="none"
-                className="h-full w-full"
-                aria-hidden="true"
-              >
-                <g stroke="var(--ring-guide)" strokeWidth="0.4">
-                  <line x1="20" y1="0" x2="20" y2="100" />
-                  <line x1="40" y1="0" x2="40" y2="100" />
-                  <line x1="60" y1="0" x2="60" y2="100" />
-                  <line x1="80" y1="0" x2="80" y2="100" />
-                  <line x1="0" y1="33" x2="100" y2="33" />
-                  <line x1="0" y1="66" x2="100" y2="66" />
-                </g>
-                <path
-                  d="M 0 16 L 14 22 L 24 34 L 31 44 L 37 37 L 45 48 L 53 45 L 55 37 L 64 36 L 74 30 L 86 35 L 100 32 L 100 0 L 0 0 Z"
-                  fill="var(--bg-subtle)"
-                  stroke="var(--border-hairline)"
-                  strokeWidth="0.55"
-                />
-                <path
-                  d="M 55 43 L 66 44 L 74 52 L 69 68 L 65 77 L 54 78 L 42 74 L 28 73 L 16 70 L 0 74 L 0 100 L 100 100 L 100 42 L 82 40 L 72 41 Z"
-                  fill="var(--bg-subtle)"
-                  stroke="var(--border-hairline)"
-                  strokeWidth="0.55"
-                />
-                {LANDMARK_PINS.map((pin) => (
-                  <circle
-                    key={pin.label}
-                    cx={pin.x}
-                    cy={pin.y}
-                    r="1.15"
-                    fill="var(--text-muted)"
-                    opacity="0.55"
-                  />
-                ))}
-                <circle
-                  cx={node.geo.mx}
-                  cy={node.geo.my}
-                  r="5.5"
-                  fill="none"
-                  stroke={eraColors[node.era]}
-                  strokeWidth="0.9"
-                  opacity="0.55"
-                />
-                <circle cx={node.geo.mx} cy={node.geo.my} r="2.4" fill={eraColors[node.era]} />
-              </svg>
-              <div className="pointer-events-none absolute right-2.5 bottom-2 left-2.5 flex items-center justify-between gap-2 text-[10.5px]">
-                <span className="truncate rounded bg-[var(--bg-glass)] px-1.5 py-0.5 font-medium text-[var(--text-primary)] backdrop-blur-sm">
-                  {node.geo[lang]}
-                </span>
-                <span className="shrink-0 rounded bg-[var(--bg-glass)] px-1.5 py-0.5 font-mono-num text-[var(--text-muted)] backdrop-blur-sm">
-                  {node.geo.coords}
-                </span>
-              </div>
-            </div>
+          {/* 4. Quiet Archival Location Line (replaces synthetic geometric SVG box) */}
+          <div className="mb-5 flex shrink-0 items-center justify-between gap-2 border-y border-[var(--border-hairline)] py-2.5 text-[11.5px]">
+            <span className="truncate font-medium text-[var(--text-secondary)]">
+              {node.geo[lang]}
+            </span>
+            <span className="shrink-0 font-mono-num text-[10.5px] text-[var(--text-muted)]">
+              {node.geo.coords}
+            </span>
           </div>
 
           {/* 5. Full Uncut Connections (Zero line-clamp truncation!) */}
@@ -372,14 +336,14 @@ export function InspectionDrawer() {
                   <div className="mb-2 text-[12px] font-semibold text-[var(--text-primary)]">
                     {lang === "ka" ? "საიდან მოდის (ფესვები)" : "Roots & Influences"} ({connections.incoming.length})
                   </div>
-                  <div className="space-y-2">
+                  <div className="divide-y divide-[var(--border-hairline)] border-t border-[var(--border-hairline)]">
                     {connections.incoming.map((e) => {
                       const src = NODE_BY_ID[e.source];
                       if (!src) return null;
                       return (
                         <div
                           key={e.id}
-                          className="rounded-[6px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-3 transition hover:border-[var(--border-hover)]"
+                          className="py-3"
                         >
                           <div className="flex items-center justify-between gap-2">
                             <button
@@ -424,14 +388,14 @@ export function InspectionDrawer() {
                   <div className="mb-2 text-[12px] font-semibold text-[var(--text-primary)]">
                     {lang === "ka" ? "ვისზე მოახდინა გავლენა" : "Who They Influenced"} ({connections.outgoing.length})
                   </div>
-                  <div className="space-y-2">
+                  <div className="divide-y divide-[var(--border-hairline)] border-t border-[var(--border-hairline)]">
                     {connections.outgoing.map((e) => {
                       const tgt = NODE_BY_ID[e.target];
                       if (!tgt) return null;
                       return (
                         <div
                           key={e.id}
-                          className="rounded-[6px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-3 transition hover:border-[var(--border-hover)]"
+                          className="py-3"
                         >
                           <div className="flex items-center justify-between gap-2">
                             <button
