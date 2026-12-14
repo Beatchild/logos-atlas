@@ -10,7 +10,7 @@ import { CosmologyEvolution } from "./CosmologyEvolution";
 import { DeepDossiersIndex } from "./DeepDossiersIndex";
 import { ScrollytellingView } from "./ScrollytellingView";
 
-type SubTab = "debates" | "dossiers" | "scrolly" | "river" | "psychology" | "cosmology" | "concepts" | "essays";
+type SubTab = "debates" | "stories" | "concepts" | "essays";
 
 export function DebatesAndEssaysView() {
   const { lang, eraColors, setLens, selectNode } = useAtlas();
@@ -24,24 +24,20 @@ export function DebatesAndEssaysView() {
   };
 
   return (
-    <div className="h-full w-full flex-1 overflow-y-auto px-5 py-7 pb-24 md:px-10 md:py-9">
+    <div className="h-full w-full flex-1 overflow-y-auto px-5 py-6 pb-24 md:px-10 md:py-7">
       <div className="mx-auto max-w-[1060px]">
-        {/* Editorial Header */}
-        <div className="mb-7 space-y-4 border-b border-[var(--border-hairline)] pb-4">
-          <h1 className="font-display text-[34px] leading-[1.1] font-semibold tracking-[-0.02em] text-[var(--text-primary)] md:text-[40px]">
+        {/* Clean Single-Row Editorial Header + 4 Grouped Tabs (down from 8 tabs) */}
+        <div className="mb-6 flex flex-col justify-between gap-3 border-b border-[var(--border-hairline)] pb-4 lg:flex-row lg:items-end">
+          <h1 className="font-display text-[28px] leading-[1.1] font-semibold tracking-[-0.02em] text-[var(--text-primary)] md:text-[32px]">
             {t.lenses.debates}
           </h1>
 
-          <div className="flex flex-wrap gap-x-5 gap-y-2 border-t border-[var(--border-hairline)] pt-3">
+          <div className="inline-flex flex-wrap gap-1 rounded-[7px] bg-[var(--bg-elevated)] p-1">
             {(
               [
-                ["debates", lang === "ka" ? `დებატები (${KNOWLEDGE_GRAPH.debates.length})` : `Debates (${KNOWLEDGE_GRAPH.debates.length})`],
-                ["dossiers", lang === "ka" ? "კავშირების დოსიეები" : "Connection Dossiers"],
-                ["scrolly", lang === "ka" ? "ვიზუალური თხრობა" : "Visual Stories"],
-                ["river", lang === "ka" ? "2000 წლის მდინარე" : "2,000-Year River"],
-                ["psychology", lang === "ka" ? "უდაბნო ↔ ფსიქოლოგია" : "Desert ↔ Psych"],
-                ["cosmology", lang === "ka" ? "კოსმოლოგია" : "Cosmology"],
-                ["concepts", lang === "ka" ? "ცნებები" : "Concepts"],
+                ["debates", lang === "ka" ? "დებატები და დოსიეები" : "Debates & Dossiers"],
+                ["stories", lang === "ka" ? "ისტორია და თხრობა" : "History & Stories"],
+                ["concepts", lang === "ka" ? "ცნებები და ფსიქოლოგია" : "Concepts & Psych"],
                 ["essays", lang === "ka" ? "ესეები" : "Essays"],
               ] as const
             ).map(([key, label]) => (
@@ -49,12 +45,11 @@ export function DebatesAndEssaysView() {
                 key={key}
                 type="button"
                 onClick={() => setSubTab(key)}
-                className={[
-                  "cursor-pointer whitespace-nowrap border-b-2 pb-1 text-[12.5px] transition",
+                className={`cursor-pointer whitespace-nowrap rounded-[5px] px-3 py-1.5 text-[12px] transition ${
                   subTab === key
-                    ? "border-[var(--border-strong)] font-semibold text-[var(--text-primary)]"
-                    : "border-transparent font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]",
-                ].join(" ")}
+                    ? "bg-[var(--bg-surface)] font-semibold text-[var(--text-primary)] shadow-[0_1px_2px_rgba(20,19,17,0.08)]"
+                    : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                }`}
               >
                 {label}
               </button>
@@ -62,14 +57,17 @@ export function DebatesAndEssaysView() {
           </div>
         </div>
 
-        {/* Curated Deep Connection Dossiers Library */}
-        {subTab === "dossiers" && <DeepDossiersIndex />}
+        {/* Visual Storytelling + 2,000-Year River */}
+        {subTab === "stories" && (
+          <div className="space-y-8">
+            <ScrollytellingView />
+            <ChurchRiverTree />
+          </div>
+        )}
 
-        {/* The Pudding-Inspired Interactive Visual Scrollytelling */}
-        {subTab === "scrolly" && <ScrollytellingView />}
-
-        {/* 13 Great Historical & Contemporary Debates */}
+        {/* 13 Great Historical & Contemporary Debates + Deep Connection Dossiers */}
         {subTab === "debates" && (
+          <div className="space-y-8">
           <div className="space-y-5">
             {KNOWLEDGE_GRAPH.debates.map((d) => {
               const loc = d[lang];
@@ -146,26 +144,20 @@ export function DebatesAndEssaysView() {
               );
             })}
           </div>
+          <DeepDossiersIndex />
+          </div>
         )}
 
-        {/* 2,000-Year Ecumenical Councils & Denominations Tree */}
-        {subTab === "river" && <ChurchRiverTree />}
-
-        {/* Desert Fathers <-> Modern Psychology Mirror */}
-        {subTab === "psychology" && <DesertPsychologyBridge />}
-
-        {/* Science & Evolution of Cosmologies */}
-        {subTab === "cosmology" && <CosmologyEvolution />}
-
-        {/* 6 Concept Biographies */}
+        {/* Concepts, Desert Psychology & Cosmology */}
         {subTab === "concepts" && (
+          <div className="space-y-8">
           <div className="grid gap-5 md:grid-cols-2">
             {KNOWLEDGE_GRAPH.concepts.map((c) => {
               const loc = c[lang];
               return (
                 <article
                   key={c.id}
-                  className="flex flex-col rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5"
+                  className="flex flex-col rounded-[6px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5"
                 >
                   <div className="mb-3 flex items-baseline justify-between gap-2 border-b border-[var(--border-hairline)] pb-3">
                     <h2 className="font-display text-[24px] font-semibold text-[var(--text-primary)]">
@@ -199,10 +191,10 @@ export function DebatesAndEssaysView() {
                           key={nid}
                           type="button"
                           onClick={() => jumpToNode(nid)}
-                          className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2.5 py-1 text-[11px] text-[var(--text-secondary)] transition hover:border-[var(--border-hover)] hover:text-[var(--text-primary)]"
+                          className="btn-outline h-[26px] gap-1.5 bg-[var(--bg-canvas)] px-2.5 text-[11px]"
                         >
                           <span
-                            className="h-1.5 w-1.5 rounded-full"
+                            className="h-1.5 w-1.5 rounded-[1px]"
                             style={{ background: eraColors[node.era] }}
                           />
                           {node[lang].shortName} →
@@ -213,6 +205,9 @@ export function DebatesAndEssaysView() {
                 </article>
               );
             })}
+          </div>
+          <DesertPsychologyBridge />
+          <CosmologyEvolution />
           </div>
         )}
 

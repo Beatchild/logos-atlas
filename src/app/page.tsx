@@ -3,8 +3,6 @@
 import React from "react";
 import dynamic from "next/dynamic";
 import { AtlasProvider, useAtlas } from "@/state/AtlasContext";
-import { UI_STRINGS } from "@/data/ui-strings";
-import type { LensId } from "@/domain/types";
 import { Header } from "@/components/layout/Header";
 import { WelcomeGuide } from "@/components/layout/WelcomeGuide";
 import { AtlasWorkspace } from "@/components/atlas/AtlasWorkspace";
@@ -68,11 +66,44 @@ const SymbolsFieldGuide = dynamic(
   { ssr: false }
 );
 
-const MOBILE_LENSES: LensId[] = ["atlas", "debates", "reading", "artifacts", "studio"];
-
 function LogosAtlasShell() {
-  const { lang, simpleMode, lens, setLens, cmdOpen, compassOpen, challengeOpen, askOpen, trailOpen } = useAtlas();
-  const t = UI_STRINGS[lang];
+  const { lang, simpleMode, lens, setSimpleMode, setLens, cmdOpen, compassOpen, challengeOpen, askOpen, trailOpen } = useAtlas();
+
+  const mobileChapters = [
+    {
+      id: "beginner",
+      label: lang === "ka" ? "დამწყები" : "Start",
+      active: simpleMode,
+      onClick: () => setSimpleMode(true),
+    },
+    {
+      id: "atlas",
+      label: lang === "ka" ? "ატლასი" : "Atlas",
+      active: !simpleMode && lens === "atlas",
+      onClick: () => {
+        setSimpleMode(false);
+        setLens("atlas");
+      },
+    },
+    {
+      id: "ideas",
+      label: lang === "ka" ? "იდეები" : "Ideas",
+      active: !simpleMode && (lens === "debates" || lens === "reading"),
+      onClick: () => {
+        setSimpleMode(false);
+        setLens("debates");
+      },
+    },
+    {
+      id: "archive",
+      label: lang === "ka" ? "არქივი" : "Archive",
+      active: !simpleMode && (lens === "artifacts" || lens === "studio"),
+      onClick: () => {
+        setSimpleMode(false);
+        setLens("artifacts");
+      },
+    },
+  ];
 
   return (
     <div className="flex h-dvh w-screen flex-col overflow-hidden bg-[var(--bg-canvas)] text-[var(--text-primary)]">
@@ -159,33 +190,28 @@ function LogosAtlasShell() {
         )}
       </main>
 
-      {/* Mobile Bottom Navigation Bar (<768px) with iOS safe-area support (hidden in Simple Mode) */}
-      {!simpleMode && (
+      {/* Unified 4-Chapter Mobile Bottom Navigation Bar (<768px) — Always Available */}
       <nav
         aria-label={lang === "ka" ? "მობილური ნავიგაცია" : "Mobile navigation"}
         style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
-        className="fixed right-0 bottom-0 left-0 z-20 flex min-h-14 items-center justify-around gap-1 border-t border-[var(--border-hairline)] bg-[var(--bg-surface)] px-1.5 py-1 md:hidden"
+        className="fixed right-0 bottom-0 left-0 z-30 flex min-h-14 items-center justify-around gap-1 border-t border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2 py-1.5 md:hidden"
       >
-        {MOBILE_LENSES.map((id) => {
-          const active = lens === id;
-          return (
-            <button
-              key={id}
-              type="button"
-              onClick={() => setLens(id)}
-              className={[
-                "flex-1 truncate rounded-[6px] px-1 py-2 text-center text-[10.5px] font-medium transition",
-                active
-                  ? "bg-[var(--chrome-active-bg)] text-[var(--chrome-active-ink)]"
-                  : "text-[var(--text-secondary)]",
-              ].join(" ")}
-            >
-              {t.lenses[id]}
-            </button>
-          );
-        })}
+        {mobileChapters.map((ch) => (
+          <button
+            key={ch.id}
+            type="button"
+            onClick={ch.onClick}
+            className={[
+              "flex-1 cursor-pointer truncate rounded-[6px] px-2 py-2 text-center text-[11.5px] font-medium transition",
+              ch.active
+                ? "bg-[var(--chrome-active-bg)] text-[var(--chrome-active-ink)]"
+                : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]",
+            ].join(" ")}
+          >
+            {ch.label}
+          </button>
+        ))}
       </nav>
-      )}
 
       {/* Overlays & Conditionally Loaded Modals */}
       <WelcomeGuide />

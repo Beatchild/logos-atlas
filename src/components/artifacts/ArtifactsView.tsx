@@ -13,63 +13,75 @@ import { ForgottenWorldsAndMonastery } from "./ForgottenWorldsAndMonastery";
 import { ManuscriptRoutesLab } from "./ManuscriptRoutesLab";
 import { ArchivalPlateZoom } from "./ArchivalPlateZoom";
 
-type ArtifactTab = "all" | "routes" | "platezoom" | "geomap" | "palimpsest" | "cathedral" | "liturgy" | "alphabets" | "preserved" | "archaeology" | "worlds";
+type ArtifactGroup = "map" | "manuscripts" | "cathedral" | "archaeology";
 
 export function ArtifactsView() {
   const { lang } = useAtlas();
-  const [tab, setTab] = useState<ArtifactTab>("all");
+  const [group, setGroup] = useState<ArtifactGroup>("map");
+
+  const groups: Array<{ id: ArtifactGroup; ka: string; en: string }> = [
+    { id: "map", ka: "გეორუკა და გზები", en: "Geo-Map & Routes" },
+    { id: "manuscripts", ka: "ხელნაწერები და ქართული", en: "Manuscripts & Georgia" },
+    { id: "cathedral", ka: "ტაძარი და ლიტურგია", en: "Cathedral & Liturgy" },
+    { id: "archaeology", ka: "არქეოლოგია და სამყაროები", en: "Archaeology & Worlds" },
+  ];
 
   return (
-    <div className="h-full w-full flex-1 overflow-y-auto px-5 py-7 pb-24 md:px-10 md:py-9">
-      <div className="mx-auto max-w-[1120px] space-y-6">
-        <div className="space-y-4 border-b border-[var(--border-hairline)] pb-4">
-          <h1 className="font-display text-[34px] leading-[1.1] font-semibold tracking-[-0.02em] text-[var(--text-primary)]">
+    <div className="h-full w-full flex-1 overflow-y-auto px-5 py-6 pb-24 md:px-10 md:py-7">
+      <div className="mx-auto max-w-[1060px] space-y-6">
+        {/* Clean Single-Row Group Switcher (4 groups instead of 11 tabs) */}
+        <div className="flex flex-col justify-between gap-3 border-b border-[var(--border-hairline)] pb-4 lg:flex-row lg:items-end">
+          <h1 className="font-display text-[28px] leading-[1.1] font-semibold tracking-[-0.02em] text-[var(--text-primary)] md:text-[32px]">
             {lang === "ka" ? "არტეფაქტები და გეო-დროის რუკა" : "Artifacts & Geo-Chronological Atlas"}
           </h1>
 
-          <div className="flex flex-wrap gap-x-5 gap-y-2 border-t border-[var(--border-hairline)] pt-3">
-            {(
-              [
-                ["all", lang === "ka" ? "ყველა" : "All"],
-                ["routes", lang === "ka" ? "ხელნაწერთა გზები" : "Manuscript Routes"],
-                ["platezoom", lang === "ka" ? "პალეოგრაფია" : "Palaeography"],
-                ["geomap", lang === "ka" ? "გეორუკა" : "Geo-Map"],
-                ["palimpsest", lang === "ka" ? "პალიმფსესტი" : "Palimpsest"],
-                ["cathedral", lang === "ka" ? "ტაძრის რენტგენი" : "Cathedral X-Ray"],
-                ["liturgy", lang === "ka" ? "დროის წრე" : "Liturgical Year"],
-                ["alphabets", lang === "ka" ? "ანბანები" : "Alphabets"],
-                ["preserved", lang === "ka" ? "მხოლოდ ქართულში" : "Only in Georgian"],
-                ["archaeology", lang === "ka" ? "არქეოლოგია" : "Archaeology"],
-                ["worlds", lang === "ka" ? "სამყაროები" : "Worlds"],
-              ] as const
-            ).map(([k, label]) => (
+          <div className="inline-flex flex-wrap gap-1 rounded-[7px] bg-[var(--bg-elevated)] p-1">
+            {groups.map((g) => (
               <button
-                key={k}
+                key={g.id}
                 type="button"
-                onClick={() => setTab(k)}
-                className={[
-                  "cursor-pointer border-b-2 pb-1 text-[12.5px] transition",
-                  tab === k
-                    ? "border-[var(--border-strong)] font-semibold text-[var(--text-primary)]"
-                    : "border-transparent font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]",
-                ].join(" ")}
+                onClick={() => setGroup(g.id)}
+                className={`cursor-pointer whitespace-nowrap rounded-[5px] px-3 py-1.5 text-[12px] transition ${
+                  group === g.id
+                    ? "bg-[var(--bg-surface)] font-semibold text-[var(--text-primary)] shadow-[0_1px_2px_rgba(20,19,17,0.08)]"
+                    : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                }`}
               >
-                {label}
+                {g[lang]}
               </button>
             ))}
           </div>
         </div>
 
-        {(tab === "all" || tab === "routes") && <ManuscriptRoutesLab />}
-        {(tab === "all" || tab === "platezoom") && <ArchivalPlateZoom />}
-        {(tab === "all" || tab === "geomap") && <GeoTimeMap />}
-        {(tab === "all" || tab === "palimpsest") && <PalimpsestLab />}
-        {(tab === "all" || tab === "cathedral") && <CathedralXRay />}
-        {(tab === "all" || tab === "liturgy") && <LiturgicalWheel />}
-        {(tab === "all" || tab === "alphabets") && <AlphabetsLab />}
-        {(tab === "all" || tab === "preserved") && <PreservedInGeorgian />}
-        {(tab === "all" || tab === "archaeology") && <ArchaeologyAndFresco />}
-        {(tab === "all" || tab === "worlds") && <ForgottenWorldsAndMonastery />}
+        {group === "map" && (
+          <div className="space-y-6">
+            <GeoTimeMap />
+            <ManuscriptRoutesLab />
+          </div>
+        )}
+
+        {group === "manuscripts" && (
+          <div className="space-y-6">
+            <ArchivalPlateZoom />
+            <PalimpsestLab />
+            <AlphabetsLab />
+            <PreservedInGeorgian />
+          </div>
+        )}
+
+        {group === "cathedral" && (
+          <div className="space-y-6">
+            <CathedralXRay />
+            <LiturgicalWheel />
+          </div>
+        )}
+
+        {group === "archaeology" && (
+          <div className="space-y-6">
+            <ArchaeologyAndFresco />
+            <ForgottenWorldsAndMonastery />
+          </div>
+        )}
       </div>
     </div>
   );
