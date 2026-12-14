@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import type { EraId } from "@/domain/types";
 import { useAtlas } from "@/state/AtlasContext";
 import { BeginnerThesesSection } from "./BeginnerThesesSection";
@@ -595,21 +595,69 @@ export function SimpleAtlasView() {
     selectNode(id);
   };
 
+  const scrollContainerRef = useRef<HTMLDivElement | null>(null);
+  const [activeDockSection, setActiveDockSection] = useState<string>("simple-bridge");
+
+  const DOCK_SECTIONS = [
+    { id: "simple-bridge", ka: "ხიდი", en: "Bridge" },
+    { id: "christianity-theses", ka: "12 თეზისი", en: "12 Theses" },
+    { id: "simple-eras", ka: "5 ეპოქა", en: "5 Eras" },
+    { id: "simple-stories", ka: "ამბები", en: "Stories" },
+    { id: "simple-roadmap", ka: "მარშრუტი", en: "Roadmap" },
+    { id: "simple-faq", ka: "6 კითხვა", en: "FAQ" },
+  ] as const;
+
+  useEffect(() => {
+    const container = scrollContainerRef.current;
+    if (!container) return;
+    const onScroll = () => {
+      const topOffset = container.getBoundingClientRect().top + 140;
+      let current = "simple-bridge";
+      for (const s of DOCK_SECTIONS) {
+        const el = document.getElementById(s.id);
+        if (el && el.getBoundingClientRect().top <= topOffset) {
+          current = s.id;
+        }
+      }
+      setActiveDockSection(current);
+    };
+    container.addEventListener("scroll", onScroll, { passive: true });
+    return () => container.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const scrollToSection = (id: string) => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+      setActiveDockSection(id);
+    }
+  };
+
   return (
-    <div className="h-full w-full flex-1 overflow-y-auto bg-[var(--bg-canvas)] px-5 py-7 pb-24 md:px-10 md:py-9">
-      <div className="mx-auto max-w-[1060px] space-y-8">
-        {/* Calm Editorial Book Opening */}
-        <section className="flex flex-col justify-between gap-4 border-b border-[var(--border-hairline)] pb-6 md:flex-row md:items-end">
+    <div
+      ref={scrollContainerRef}
+      className="relative h-full w-full flex-1 overflow-y-auto bg-[var(--bg-canvas)] px-5 py-8 pb-32 md:px-10 md:py-11"
+    >
+      <div className="mx-auto max-w-[1060px] space-y-11">
+        {/* Awwwards-Inspired Editorial Book Opening with Hairline Archival Stamp */}
+        <section className="flex flex-col justify-between gap-5 border-b border-[var(--border-hairline)] pb-7 md:flex-row md:items-end">
           <div>
-            <h1 className="font-display text-[34px] leading-[1.1] font-semibold tracking-[-0.02em] text-[var(--text-primary)] md:text-[42px]">
+            <div className="mb-3 inline-flex flex-wrap items-center gap-2 font-mono-num text-[11px] text-[var(--text-secondary)]">
+              <span>{lang === "ka" ? "დამწყების გზამკვლევი" : "Beginner Guide"}</span>
+              <span className="rounded-[3px] border border-[var(--border-hover)] bg-[var(--bg-surface)] px-2 py-0.5 text-[10.5px] font-medium text-[var(--text-primary)]">
+                {lang === "ka" ? "12 თეზისი · 5 ეპოქა" : "12 Theses · 5 Eras"}
+              </span>
+              <span>1400 BC — 2026</span>
+            </div>
+            <h1 className="font-display text-[38px] leading-[1.06] font-semibold tracking-[-0.025em] text-[var(--text-primary)] md:text-[50px]">
               {lang === "ka"
                 ? "როგორ უკავშირდება დიდი იდეები ერთმანეთს?"
                 : "How Do Big Ideas Connect Across Time?"}
             </h1>
-            <p className="mt-2.5 max-w-[58ch] text-[15px] leading-relaxed text-[var(--text-secondary)]">
+            <p className="mt-3 max-w-[58ch] text-[15.5px] leading-relaxed text-[var(--text-secondary)]">
               {lang === "ka"
-                ? "აირჩიე კავშირი, ეპოქა ან ამბავი — მარტივი, გასაგები ენით."
-                : "Pick a bridge, an era, or a story — told in clear, everyday language."}
+                ? "ქრისტიანობის მთავარი თეზისები, 5 ეპოქა და 16 ამბავი — მარტივი, გასაგები ენით."
+                : "Core Christian theses, 5 eras, and 16 stories — told in clear, everyday language."}
             </p>
           </div>
 
@@ -620,7 +668,7 @@ export function SimpleAtlasView() {
             <button
               type="button"
               onClick={() => setSimpleMode(false)}
-              className="cursor-pointer border-b border-[var(--border-strong)] pb-0.5 text-[13px] font-medium text-[var(--text-primary)] hover:text-[var(--accent-bright)] hover:border-[var(--accent-bright)]"
+              className="btn-outline h-[34px] px-3.5 text-[12.5px]"
             >
               {lang === "ka" ? "სრული ატლასი (90) →" : "Full Atlas (90) →"}
             </button>
@@ -628,7 +676,7 @@ export function SimpleAtlasView() {
         </section>
 
         {/* Interactive Opening Plate (No drop shadows, no pulsing radar rings) */}
-        <section className="border-b border-[var(--border-hairline)] pb-8">
+        <section id="simple-bridge" className="scroll-mt-8 border-b border-[var(--border-hairline)] pb-9">
           <div className="mb-4 flex flex-wrap items-baseline justify-between gap-3">
             <h2 className="font-display text-[22px] font-semibold text-[var(--text-primary)]">
               {lang === "ka"
@@ -717,7 +765,7 @@ export function SimpleAtlasView() {
         <BeginnerThesesSection />
 
         {/* Clean Numbered Horizontal Era Index (replaces 5-column boxed card grid) */}
-        <section className="border-b border-[var(--border-hairline)] pb-6">
+        <section id="simple-eras" className="scroll-mt-8 border-b border-[var(--border-hairline)] pb-6">
           <div className="mb-3 flex items-center justify-between">
             <h2 className="font-display text-[20px] font-semibold text-[var(--text-primary)]">
               {lang === "ka" ? "ხუთი ეპოქა" : "Five Eras"}
@@ -763,14 +811,17 @@ export function SimpleAtlasView() {
           </div>
         </section>
 
-        {/* Step 2: Story Cards + Big Reading Spotlight */}
-        <section className="grid gap-6 lg:grid-cols-[0.95fr_1.05fr]">
-          {/* Left: Clean Clickable Story List */}
+        {/* Step 2: Zero-Chrome Hairline Story Index + Editorial Reading Sheet */}
+        <section id="simple-stories" className="scroll-mt-8 grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
+          {/* Left: Zero-Chrome Hairline Story List (Awwwards-style hover arrow reveal) */}
           <div>
-            <h2 className="font-display mb-3 text-[20px] font-semibold text-[var(--text-primary)]">
-              {lang === "ka" ? "ნაბიჯი 2 · აირჩიე ამბავი" : "Step 2 · Pick a Story"} ({filteredStories.length})
+            <h2 className="font-display mb-3 text-[22px] font-semibold text-[var(--text-primary)]">
+              {lang === "ka" ? "ამბები და მოაზროვნეები" : "Stories & Thinkers"}{" "}
+              <span className="font-mono-num text-[13px] font-normal text-[var(--text-muted)]">
+                ({filteredStories.length})
+              </span>
             </h2>
-            <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-1">
+            <div className="divide-y divide-[var(--border-hairline)] border-t border-b border-[var(--border-hairline)] bg-[var(--bg-surface)]">
               {filteredStories.map((st) => {
                 const active = st.id === activeStory.id;
                 return (
@@ -779,24 +830,41 @@ export function SimpleAtlasView() {
                     type="button"
                     onClick={() => pickStory(st.id)}
                     className={[
-                      "flex w-full cursor-pointer items-start gap-3 rounded-[8px] border p-3.5 text-left transition",
+                      "group flex w-full cursor-pointer items-center justify-between gap-3 px-4 py-3 text-left transition",
                       active
-                        ? "border-[var(--accent)] bg-[var(--bg-surface)] shadow-[0_4px_14px_rgba(20,19,17,0.06)]"
-                        : "border-[var(--border-hairline)] bg-[var(--bg-surface)] hover:border-[var(--border-hover)]",
+                        ? "bg-[var(--bg-canvas)]"
+                        : "hover:bg-[var(--bg-canvas)]/60",
                     ].join(" ")}
                   >
-                    <span
-                      className="is-dot mt-1.5 h-3 w-3 shrink-0"
-                      style={{ background: eraColors[st.era] }}
-                    />
-                    <div className="min-w-0">
-                      <div className="font-mono-num text-[10.5px] text-[var(--text-muted)]">
-                        {st.year} · {st[lang].role}
-                      </div>
-                      <div className="mt-0.5 text-[15px] font-semibold text-[var(--text-primary)]">
-                        {st[lang].name}
+                    <div className="flex min-w-0 items-start gap-3">
+                      <span
+                        className="mt-1.5 h-2 w-2 shrink-0 rounded-[1px]"
+                        style={{ background: eraColors[st.era] }}
+                      />
+                      <div className="min-w-0">
+                        <div className="font-mono-num text-[10.5px] text-[var(--text-muted)]">
+                          {st.year} · {st[lang].role}
+                        </div>
+                        <div
+                          className={`mt-0.5 text-[14.5px] leading-snug ${
+                            active
+                              ? "font-semibold text-[var(--text-primary)]"
+                              : "font-medium text-[var(--text-secondary)] group-hover:text-[var(--text-primary)]"
+                          }`}
+                        >
+                          {st[lang].name}
+                        </div>
                       </div>
                     </div>
+                    <span
+                      className={`font-mono-num shrink-0 text-[12px] transition-opacity ${
+                        active
+                          ? "text-[var(--accent-bright)] opacity-100"
+                          : "text-[var(--text-muted)] opacity-0 group-hover:opacity-100"
+                      }`}
+                    >
+                      →
+                    </span>
                   </button>
                 );
               })}
@@ -971,6 +1039,42 @@ export function SimpleAtlasView() {
         {/* Step 4: Practical Reading Roadmap, 3 Traditions, & 6 Honest Beginner Questions */}
         <BeginnerRoadmapAndFaq />
       </div>
+
+      {/* Awwwards-Style Floating Contextual Bottom Dock */}
+      <nav
+        aria-label={lang === "ka" ? "სექციების ნავიგაცია" : "Section navigation"}
+        className="fixed bottom-4 left-1/2 z-30 hidden max-w-[calc(100vw-24px)] -translate-x-1/2 items-center gap-1 rounded-[5px] border border-white/10 bg-[#141311]/95 p-1.5 text-[#F4F1EA] backdrop-blur-sm md:flex"
+      >
+        <span className="font-display px-2.5 text-[13px] font-semibold tracking-[0.04em] text-[#F4F1EA]/90">
+          L.
+        </span>
+        <div className="flex items-center gap-0.5">
+          {DOCK_SECTIONS.map((s) => {
+            const active = activeDockSection === s.id;
+            return (
+              <button
+                key={s.id}
+                type="button"
+                onClick={() => scrollToSection(s.id)}
+                className={`cursor-pointer whitespace-nowrap rounded-[3px] px-2.5 py-1.5 text-[11.5px] transition ${
+                  active
+                    ? "bg-white/14 font-semibold text-white"
+                    : "text-[#F4F1EA]/70 hover:bg-white/8 hover:text-white"
+                }`}
+              >
+                {s[lang]}
+              </button>
+            );
+          })}
+        </div>
+        <button
+          type="button"
+          onClick={() => setSimpleMode(false)}
+          className="ml-1 cursor-pointer whitespace-nowrap rounded-[3px] bg-[#F4F1EA] px-3 py-1.5 text-[11.5px] font-semibold text-[#141311] transition hover:bg-white"
+        >
+          {lang === "ka" ? "სრული ატლასი →" : "Full Atlas →"}
+        </button>
+      </nav>
     </div>
   );
 }

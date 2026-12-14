@@ -182,14 +182,16 @@ export function Header() {
           </button>
         </div>
 
-        {/* Direct 1-Click Beginner Theses & Core Ideas Trigger */}
-        <button
-          type="button"
-          onClick={() => setGlossaryOpen(true)}
-          className="btn-outline hidden h-[32px] border-[var(--accent-border)] bg-[var(--accent-soft)] px-2.5 text-[12px] text-[var(--accent-bright)] hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-[var(--chrome-active-ink)] sm:inline-flex"
-        >
-          {lang === "ka" ? "თეზისები · 12" : "Theses · 12"}
-        </button>
+        {/* Direct 1-Click Beginner Theses & Core Ideas Trigger (only needed in Full Mode; Simple Mode has theses inline + dock) */}
+        {!simpleMode && (
+          <button
+            type="button"
+            onClick={() => setGlossaryOpen(true)}
+            className="btn-outline hidden h-[32px] border-[var(--accent-border)] bg-[var(--accent-soft)] px-2.5 text-[12px] text-[var(--accent-bright)] hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-[var(--chrome-active-ink)] sm:inline-flex"
+          >
+            {lang === "ka" ? "თეზისები · 12" : "Theses · 12"}
+          </button>
+        )}
 
         {/* Search Trigger */}
         <button
@@ -201,14 +203,16 @@ export function Header() {
           <kbd className="font-mono-num text-[10px] text-[var(--text-muted)]">⌘K</kbd>
         </button>
 
-        {/* Quiet Researcher Query Button */}
-        <button
-          type="button"
-          onClick={() => setAskOpen(true)}
-          className="btn-primary h-[32px] px-3 text-[12px]"
-        >
-          <span>{lang === "ka" ? "კვლევა" : "Ask"}</span>
-        </button>
+        {/* Quiet Researcher Query Button (hidden in ultra-minimal Simple Mode) */}
+        {!simpleMode && (
+          <button
+            type="button"
+            onClick={() => setAskOpen(true)}
+            className="btn-primary h-[32px] px-3 text-[12px]"
+          >
+            <span>{lang === "ka" ? "კვლევა" : "Ask"}</span>
+          </button>
+        )}
 
         {/* Language Toggle */}
         <button
@@ -220,7 +224,8 @@ export function Header() {
           {lang === "ka" ? "EN" : "KA"}
         </button>
 
-        {/* Clear "Menu" Dropdown */}
+        {/* Clear "Menu" Dropdown (hidden in ultra-minimal Simple Mode) */}
+        {!simpleMode && (
         <div ref={menuRef} className="relative">
           <button
             type="button"
@@ -372,6 +377,7 @@ export function Header() {
             </div>
           )}
         </div>
+        )}
       </div>
       {compareOpen && <ComparatorModal onClose={() => setCompareOpen(false)} />}
       {notebookOpen && <NotebookModal onClose={() => setNotebookOpen(false)} />}

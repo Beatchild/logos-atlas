@@ -108,11 +108,20 @@ export function WelcomeGuide() {
 
       {/* Main Asymmetric Art-Book Cover Spread (40%+ open paper breathing room) */}
       <div className="mx-auto grid w-full max-w-[1400px] flex-1 grid-cols-1 items-center gap-10 px-7 py-10 md:px-14 lg:grid-cols-[1.08fr_0.92fr] lg:gap-16">
-        {/* Left: Pure Typography + ONE Singular Action */}
-        <div className="max-w-[600px]">
+        {/* Left: Extreme Typographic Scale + Archival Hairline Stamp */}
+        <div className="max-w-[620px]">
+          {/* Awwwards-Style Hairline Archival Metadata Stamp */}
+          <div className="anim-cover-1 mb-6 inline-flex flex-wrap items-center gap-2 font-mono-num text-[11px] text-[var(--text-secondary)]">
+            <span>{lang === "ka" ? "ცოცხალი ატლასი" : "Living Atlas"}</span>
+            <span className="rounded-[3px] border border-[var(--border-hover)] bg-[var(--bg-surface)] px-2 py-0.5 text-[10.5px] font-medium text-[var(--text-primary)]">
+              1400 BC — 2026
+            </span>
+            <span>{lang === "ka" ? "12 თეზისი · 90 კვანძი" : "12 Theses · 90 Nodes"}</span>
+          </div>
+
           <h1
             id="cover-title"
-            className="anim-cover-1 font-display text-[44px] leading-[1.08] font-medium text-[var(--text-primary)] sm:text-[58px] lg:text-[68px]"
+            className="anim-cover-1 font-display text-[48px] leading-[1.04] font-medium tracking-[-0.025em] text-[var(--text-primary)] sm:text-[62px] lg:text-[74px]"
           >
             {lang === "ka" ? (
               <>

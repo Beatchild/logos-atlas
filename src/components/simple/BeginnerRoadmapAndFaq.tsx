@@ -22,7 +22,7 @@ export function BeginnerRoadmapAndFaq() {
   return (
     <div className="space-y-12">
       {/* 1. Where to Start Reading? (5-Step Practical Roadmap) */}
-      <section className="border-b border-[var(--border-hairline)] pb-10">
+      <section id="simple-roadmap" className="scroll-mt-8 border-b border-[var(--border-hairline)] pb-10">
         <div className="mb-5">
           <div className="font-mono-num text-[10.5px] tracking-[0.1em] text-[var(--accent-bright)] uppercase">
             {lang === "ka" ? "პრაქტიკული მარშრუტი · 5 ნაბიჯი" : "PRACTICAL ROADMAP · 5 STEPS"}
@@ -141,7 +141,7 @@ export function BeginnerRoadmapAndFaq() {
       </section>
 
       {/* 3. Six Honest Questions for Beginners & Skeptics */}
-      <section>
+      <section id="simple-faq" className="scroll-mt-8">
         <div className="mb-5">
           <div className="font-mono-num text-[10.5px] tracking-[0.1em] text-[var(--accent-bright)] uppercase">
             {lang === "ka" ? "გულწრფელი კითხვები · ტაბუს გარეშე" : "HONEST QUESTIONS · NO TABOOS"}
