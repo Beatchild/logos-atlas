@@ -666,4 +666,446 @@ export const NODE_STORY_PROFILES: Record<string, NodeStoryProfile> = {
         "'Turing Test' — a famous thought experiment testing whether a machine can converse indistinguishably from a human.",
     },
   },
+  exodus: {
+    ka: {
+      whoStory:
+        "გამოსვლის წიგნი მოგვითხრობს ადამიანთა ჯგუფზე, რომლებიც ეგვიპტეში მონობაში ცხოვრობდნენ და უდაბნოს გავლით თავისუფლებისკენ გამოვიდნენ.",
+      bigIdea:
+        "თავისუფლება მხოლოდ ჯაჭვების მოხსნა არ არის — ნამდვილი თავისუფლება იწყება მაშინ, როცა სხვას არ ჩაგრავ და სუსტს იცავ.",
+      whyToday:
+        "მსოფლიოში თავისუფლებისთვის ბრძოლის თითქმის ყველა დიდი მოძრაობა (მათ შორის მარტინ ლუთერ კინგი) სწორედ გამოსვლის წიგნის ენით საუბრობდა.",
+      funFact:
+        "აქ ჩნდება ცნობილი ფრაზა „მე ვარ, რომელი ვარ“ — რომელიც მერე ქრისტეს ყველა ხატის შარავანდედში ჩაიწერა (Ὁ ὬΝ)!",
+      termExplained:
+        "„Exodus“ (ბერძნულად „გამოსვლა“) — გზა მონობიდან თავისუფლებისკენ.",
+    },
+    en: {
+      whoStory:
+        "Exodus tells the story of an enslaved people in Egypt who walked out across the desert toward freedom.",
+      bigIdea:
+        "Freedom is not merely escaping chains — real freedom begins when you refuse to oppress others and protect the vulnerable.",
+      whyToday:
+        "Nearly every major human-rights movement in history, including Martin Luther King Jr., drew its voice from Exodus.",
+      funFact:
+        "The Burning Bush phrase 'I AM WHO I AM' (Ὁ ὬΝ) is later inscribed inside Christ's halo on every Orthodox icon!",
+      termExplained:
+        "'Exodus' (Greek for 'departure') — the journey from bondage to responsibility.",
+    },
+  },
+  "ps-110": {
+    ka: {
+      whoStory:
+        "ფსალმუნები 150 უძველესი ლექსი და სიმღერაა, რომლებიც სამი ათასი წლის წინ ჩაიწერა — აქ არის სიხარულიც, შიშიც, ცრემლიც და მადლიერებაც.",
+      bigIdea:
+        "ადამიანს არ სჭირდება გრძნობების დამალვა — პოეზია და მუსიკა ყველაზე გულწრფელი ენაა, რომლითაც გული სამყაროს ელაპარაკება.",
+      whyToday:
+        "დღემდე ყველაზე ხშირად გალობადი წიგნია მსოფლიოში — ბერძნულ, ქართულ, ლათინურ და თანამედროვე მუსიკაში.",
+      funFact:
+        "ძველ საქართველოში ბავშვები წერა-კითხვას სწორედ „დავითნით“ (ფსალმუნებით) სწავლობდნენ!",
+      termExplained:
+        "„ფსალმუნი“ (Psalmos) — სიმებიან საკრავზე შესრულებული სიმღერა.",
+    },
+    en: {
+      whoStory:
+        "The Psalms are 150 ancient poems and songs written 3,000 years ago — holding every human emotion from joy to grief and wonder.",
+      bigIdea:
+        "You never have to hide honest feelings — poetry and music are the truest language of the human heart.",
+      whyToday:
+        "Still the most sung book on Earth, from Georgian polyphony to classical symphonies.",
+      funFact:
+        "In medieval Georgia, children learned to read and write using the Book of Psalms ('Davitni') as their very first textbook!",
+      termExplained:
+        "'Psalmos' (Greek) — a song sung to the plucking of strings.",
+    },
+  },
+  "isa-53": {
+    ka: {
+      whoStory:
+        "ესაია ძველი აღთქმის ერთ-ერთი უდიდესი პოეტი და წინასწარმეტყველი იყო, რომელიც იერუსალიმში ძვ.წ. VIII საუკუნეში ცხოვრობდა.",
+      bigIdea:
+        "ესაიას 53-ე თავი აღწერს გმირს, რომელიც ძალადობითა და მახვილით კი არა, სიყვარულითა და სხვების ტკივილის გაზიარებით იმარჯვებს.",
+      whyToday:
+        "ეს ტექსტი დღესაც გვახსენებს, რომ ნამდვილი ძალა სხვების დამცირებაში კი არა, თანაგრძნობაშია.",
+      funFact:
+        "1947 წელს მკვდარი ზღვის გამოქვაბულში იპოვეს ესაიას 2,100 წლის ხელნაწერი — და მისი ტექსტი თითქმის სიტყვასიტყვით ემთხვევა დღევანდელს!",
+      termExplained:
+        "„ტანჯული მსახური“ — პოეტური სახე ადამიანისა, ვინც სიკეთით ამარცხებს ბოროტებას.",
+    },
+    en: {
+      whoStory:
+        "Isaiah was one of the greatest poets and prophets of ancient Jerusalem in the 8th century BC.",
+      bigIdea:
+        "Chapter 53 flips the ancient idea of a hero: victory comes not through conquering others by force, but through self-giving compassion.",
+      whyToday:
+        "Reminds us that true strength is measured by empathy, not domination.",
+      funFact:
+        "In 1947, shepherds found a 2,100-year-old scroll of Isaiah in the Dead Sea caves — almost word-for-word identical to today's text!",
+      termExplained:
+        "'Suffering Servant' — a poetic vision of healing the world through love rather than violence.",
+    },
+  },
+  aristotle: {
+    ka: {
+      whoStory:
+        "არისტოტელე პლატონის მოსწავლე და ალექსანდრე მაკედონელის მასწავლებელი იყო. მან მთელი ცხოვრება ბუნების, ლოგიკისა და ადამიანის ბედნიერების შესწავლას მიუძღვნა.",
+      bigIdea:
+        "არისტოტელე ამბობდა, რომ სიკეთე ერთჯერადი სიტყვა კი არა, ყოველდღიური ჩვევაა — და ნამდვილი მეგობრობა ბედნიერების უმთავრესი საიდუმლოა.",
+      whyToday:
+        "ლოგიკა, ბიოლოგია, პოლიტიკური მეცნიერება და კინოს სცენარების სტრუქტურაც კი არისტოტელეს წიგნებიდან იწყება.",
+      funFact:
+        "არისტოტელე ლექციებს სეირნობისას კითხულობდა — ამიტომ მის სკოლას „პერიპატეტიკოსები“ (მოსეირნეები) შეარქვეს!",
+      termExplained:
+        "„ევდაიმონია“ (Eudaimonia) — ღრმა ადამიანური სისავსე და კეთილად ცხოვრება, არა უბრალოდ წუთიერი გართობა.",
+    },
+    en: {
+      whoStory:
+        "Aristotle was Plato's brilliant student and tutor to Alexander the Great, writing foundational books on nature, logic, friendship, and art.",
+      bigIdea:
+        "Goodness isn't a one-time speech — it is a daily habit, and true friendship is one of the highest keys to a meaningful life.",
+      whyToday:
+        "Formal logic, biology, ethics, and even modern movie storytelling still use Aristotle's concepts.",
+      funFact:
+        "Aristotle taught while walking through covered courtyards — earning his students the nickname 'Peripatetics' (the walkers)!",
+      termExplained:
+        "'Eudaimonia' — deep human flourishing through virtue and purpose, beyond fleeting pleasure.",
+    },
+  },
+  heraclitus: {
+    ka: {
+      whoStory:
+        "ჰერაკლიტე ეფესოელი ძველი ბერძენი მოაზროვნე იყო, რომელმაც სამყაროს ცვლილებაზე ფიქრით ფილოსოფიაში ახალი ეპოქა გახსნა.",
+      bigIdea:
+        "„ერთსა და იმავე მდინარეში ორჯერ ვერ შეხვალ“ — სამყარო მუდმივად იცვლება, მაგრამ ამ ცვლილების მიღმა ერთიანი წესრიგი, ანუ „ლოგოსი“ დგას.",
+      whyToday:
+        "500 წლის შემდეგ ზუსტად ეს სიტყვა — „ლოგოსი“ — აიღო იოანე მოციქულმა თავისი სახარების პირველ ფრაზაში!",
+      funFact:
+        "ჰერაკლიტეს იმდენად მოკლე და გამოცანასავით ფრაზები ჰქონდა, რომ ძველ საბერძნეთში „ბნელ ფილოსოფოსს“ ეძახდნენ.",
+      termExplained:
+        "„Panta Rhei“ (Πάντα ῥεῖ) — „ყველაფერი მიედინება“; სამყარო ცოცხალი მოძრაობაა.",
+    },
+    en: {
+      whoStory:
+        "Heraclitus of Ephesus was an ancient Greek philosopher who noticed that everything in nature is constantly changing.",
+      bigIdea:
+        "'You cannot step into the same river twice' — yet beneath all change runs a hidden harmony he called the Logos.",
+      whyToday:
+        "500 years later, the Gospel of John borrowed that exact word — Logos — for its famous opening line!",
+      funFact:
+        "Heraclitus wrote in such poetic riddles that ancient Greeks nicknamed him 'the Obscure'.",
+      termExplained:
+        "'Panta Rhei' — 'Everything flows'; reality is alive and in motion.",
+    },
+  },
+  "matthew-sermon": {
+    ka: {
+      whoStory:
+        "მთაზე ქადაგება (მათე 5–7) არის იესოს ყველაზე ცნობილი სიტყვა, რომელიც მან გალილეის ბორცვზე უბრალო ადამიანების წინაშე წარმოთქვა.",
+      bigIdea:
+        "აქ შემოტრიალებულია სამყაროს წესები: ბედნიერები არიან არა ყველაზე მდიდრები ან ძლიერები, არამედ მშვიდობისმყოფელები, გულწრფელები და მოწყალეები.",
+      whyToday:
+        "სწორედ ამ ტექსტშია „მამაო ჩვენო“ და „ოქროს წესი“: მოექეცი სხვას ისე, როგორც გინდა შენ მოგექცნენ.",
+      funFact:
+        "მაჰათმა განდი და ლევ ტოლსტოი ამბობდნენ, რომ მთაზე ქადაგება მთელი კაცობრიობის ყველაზე ძლიერი მორალური ტექსტია.",
+      termExplained:
+        "„ნეტარებანი“ (Beatitudes) — 9 მოკლე ფრაზა იმის შესახებ, თუ რა ქმნის ნამდვილ შინაგან სიხარულს.",
+    },
+    en: {
+      whoStory:
+        "The Sermon on the Mount (Matthew 5–7) is Jesus' most famous speech, delivered on a Galilean hillside to ordinary crowds.",
+      bigIdea:
+        "It turns worldly power upside down: true blessing belongs to peacemakers, the humble, and the merciful.",
+      whyToday:
+        "It gave humanity both the Lord's Prayer and the Golden Rule: treat others as you wish to be treated.",
+      funFact:
+        "Mahatma Gandhi and Leo Tolstoy both called the Sermon on the Mount the greatest moral teaching ever spoken.",
+      termExplained:
+        "'Beatitudes' — nine poetic statements revealing what real inner joy looks like.",
+    },
+  },
+  luke: {
+    ka: {
+      whoStory:
+        "ლუკა ექიმი და ისტორიკოსი იყო, რომელმაც სახარება ისე დაწერა, როგორც თბილი ადამიანური ქრონიკა — განსაკუთრებით ღარიბებზე, ქალებსა და გარიყულებზე.",
+      bigIdea:
+        "მხოლოდ ლუკას სახარებაშია შემონახული მსოფლიოს ორი ყველაზე ცნობილი იგავი: „კეთილი სამარიელი“ და „უძღები შვილი“.",
+      whyToday:
+        "სიტყვა „კეთილი სამარიელი“ დღეს მთელ მსოფლიოში საერთაშორისო სიკეთის სიმბოლოდ და კანონების სახელწოდებადაც კი იქცა.",
+      funFact:
+        "რემბრანდტის უკანასკნელი და ყველაზე ცნობილი ტილო „უძღები შვილის დაბრუნება“ ზუსტად ლუკას მე-15 თავის მიხედვითაა დახატული!",
+      termExplained:
+        "„უძღები შვილი“ — ამბავი იმაზე, რომ მამის სახლის კარი ყოველთვის ღიაა, რაც უნდა შორს წახვიდე.",
+    },
+    en: {
+      whoStory:
+        "Luke was a physician and careful historian who wrote his Gospel with special attention to the poor, women, and outsiders.",
+      bigIdea:
+        "Luke alone preserved the world's two most beloved parables: the Good Samaritan and the Prodigal Son.",
+      whyToday:
+        "The phrase 'Good Samaritan' is now a global symbol of helping strangers in need.",
+      funFact:
+        "Rembrandt's final masterpiece, 'Return of the Prodigal Son', paints Luke chapter 15 in unforgettable light and shadow!",
+      termExplained:
+        "'Prodigal' — recklessly generous; pointing both to the son's waste and the father's boundless welcome.",
+    },
+  },
+  "paul-athens": {
+    ka: {
+      whoStory:
+        "დაახლოებით 50 წელს პავლე მოციქული ათენში ჩავიდა და არეოპაგის ბორცვზე ბერძენ ფილოსოფოსებს (სტოიკოსებსა და ეპიკურელებს) შეხვდა.",
+      bigIdea:
+        "პავლემ ბერძნებს კი არ ეჩხუბა, არამედ მათივე პოეტები და „უცნობი ღმერთის“ სამსხვერპლო გაახსენა — ასე დაიწყო ბიბლიისა და ფილოსოფიის 2,000-წლიანი დიალოგი.",
+      whyToday:
+        "საუკეთესო მაგალითია იმისა, როგორ უნდა ესაუბრო განსხვავებული კულტურის ადამიანებს პატივისცემითა და საერთო ენით.",
+      funFact:
+        "ათენში, აკროპოლისის გვერდით, არეოპაგის კლდეზე დღემდეა ამოკვეთილი პავლეს ამ სიტყვის ტექსტი ბრინჯაოს დაფაზე!",
+      termExplained:
+        "„არეოპაგი“ — ათენის უძველესი ღია მოედანი, სადაც ფილოსოფოსები და მოქალაქეები იდეებზე კამათობდნენ.",
+    },
+    en: {
+      whoStory:
+        "Around 50 AD, the Apostle Paul stood on the Areopagus hill in Athens to converse with Greek Stoic and Epicurean philosophers.",
+      bigIdea:
+        "Instead of attacking Greek culture, Paul quoted their own poets and pointed to their altar 'To an Unknown God' — launching a 2,000-year dialogue.",
+      whyToday:
+        "A timeless model for respectful dialogue between different worldviews.",
+      funFact:
+        "You can still climb the Areopagus rock beside the Acropolis in Athens today and read Paul's speech cast in bronze!",
+      termExplained:
+        "'Areopagus' — Athens' ancient open-air forum of ideas and debate.",
+    },
+  },
+  "corinthians-13": {
+    ka: {
+      whoStory:
+        "1 კორინთელთა 13-ე თავი არის პავლე მოციქულის წერილიდან ამოღებული „სიყვარულის ჰიმნი“, რომელიც 2,000 წელია მსოფლიო ლიტერატურის ერთ-ერთ უმშვენიერეს ტექსტად ითვლება.",
+      bigIdea:
+        "ნიჭი, ცოდნა და სიმდიდრეც კი ცარიელი ხმაურია, თუ მათ უკან სიყვარული, მოთმინება და სიკეთე არ დგას.",
+      whyToday:
+        "ეს ტექსტი ქორწილებში, წიგნებსა და ფილმებში დღესაც ჟღერს, რადგან სიყვარულს გრძნობად კი არა, ქმედებად აღწერს.",
+      funFact:
+        "ბერძნულ ორიგინალში აქ გამოყენებულია სიტყვა „აგაპე“ (Agape) — უანგარო სიყვარული, რომელიც სხვის სიკეთეს ეძებს.",
+      termExplained:
+        "„Agape“ (Ἀγάπη) — თავისუფალი, მზრუნველი სიყვარული, რომელიც შურსა და სიამაყეს არ იცნობს.",
+    },
+    en: {
+      whoStory:
+        "1 Corinthians 13 is the Apostle Paul's 'Hymn to Love', cherished for 2,000 years as one of the finest passages in world literature.",
+      bigIdea:
+        "Even brilliance, eloquence, and great achievements ring hollow without patience, kindness, and genuine love.",
+      whyToday:
+        "Still read at weddings and gatherings worldwide because it defines love as everyday action, not just emotion.",
+      funFact:
+        "In the original Greek, Paul chose the rare word 'Agape' — selfless love that seeks the good of the other.",
+      termExplained:
+        "'Agape' — steadfast, generous love free of envy or pride.",
+    },
+  },
+  "nicaea-325": {
+    ka: {
+      whoStory:
+        "325 წელს ქალაქ ნიკეაში (დღევანდელი თურქეთი) მსოფლიოს ყველა კუთხიდან შეიკრიბა 318 ეპისკოპოსი — ეს იყო პირველი მსოფლიო კრება.",
+      bigIdea:
+        "კრებამ შეადგინა „მრწამსი“ — მოკლე შეჯამება იმისა, თუ რა სწამთ ქრისტიანებს, რათა სხვადასხვა ქვეყნის ადამიანებს ერთიანი ენა ჰქონოდათ.",
+      whyToday:
+        "ნიკეის კრებაზევე შეთანხმდნენ აღდგომის თარიღის გამოთვლის წესზე და ჩამოაყალიბეს მსოფლიო ეკლესიის ერთობა.",
+      funFact:
+        "ნიკეის კრებას ესწრებოდა ბიჭვინთის (პიტიუნტის) ეპისკოპოსი სტრატოფილეც — დღევანდელი საქართველოს ტერიტორიიდან!",
+      termExplained:
+        "„Homoousios“ (ერთარსი) — ნიკეის მთავარი სიტყვა, რომელიც ნიშნავს, რომ ძე და მამა ერთი და იმავე ღვთაებრივი ბუნებისაა.",
+    },
+    en: {
+      whoStory:
+        "In 325 AD, bishops from across the Mediterranean and Caucasus gathered in Nicaea for the First Ecumenical Council.",
+      bigIdea:
+        "They drafted the Nicene Creed — a concise shared statement of Christian faith still recited across traditions today.",
+      whyToday:
+        "It shaped Christian unity, calendar astronomy, and how faith speaks in philosophical language.",
+      funFact:
+        "Bishop Stratophilus of Pityus (modern Bichvinta in Georgia) signed the acts of Nicaea in 325 AD!",
+      termExplained:
+        "'Homoousios' ('of one essence') — the key Greek word affirmed at Nicaea.",
+    },
+  },
+  chrysostom: {
+    ka: {
+      whoStory:
+        "იოანე ოქროპირი IV საუკუნის კონსტანტინოპოლის პატრიარქი და ისეთი ბრწყინვალე ორატორი იყო, რომ ხალხმა მას „ოქროს პირი“ შეარქვა.",
+      bigIdea:
+        "ოქროპირი უშიშრად ამბობდა: „თუ ტაძარს ოქროთი რთავ, მაგრამ კარებთან მშიერ ადამიანს ვერ ამჩნევ, ეს ნამდვილი რწმენა არ არის.“",
+      whyToday:
+        "მისი სიტყვები სოციალურ სამართლიანობაზე და თანადგომაზე 1,600 წლის შემდეგაც ზუსტად თანამედროვედ ჟღერს.",
+      funFact:
+        "ოქროპირმა გადასახლება სწორედ კავკასიაში, კომანაში (აფხაზეთი) გაატარა და იქვე აღესრულა 407 წელს!",
+      termExplained:
+        "„Chrysostomos“ — ბერძნულად „ოქროპირი“, მჭევრმეტყველებისა და სიმამაცის სიმბოლო.",
+    },
+    en: {
+      whoStory:
+        "John Chrysostom was the 4th-century Archbishop of Constantinople, so gifted a speaker that people nicknamed him 'Golden-Mouthed'.",
+      bigIdea:
+        "He fearlessly told the wealthy: decorating churches with gold means nothing if you ignore the hungry person outside the door.",
+      whyToday:
+        "His sermons on social justice and human dignity still read like a modern manifesto.",
+      funFact:
+        "Chrysostom spent his final exile in Comana (in modern western Georgia), where he died in 407 AD!",
+      termExplained:
+        "'Chrysostomos' — Greek for 'golden-mouthed', honoring fearless eloquence.",
+    },
+  },
+  dionysius: {
+    ka: {
+      whoStory:
+        "ფსევდო-დიონისე არეოპაგელი V–VI საუკუნეების იდუმალი მოაზროვნეა, რომლის წიგნებმა მთელი შუა საუკუნეების ფილოსოფია, გოთიკური არქიტექტურა და ქართული კულტურა შეცვალა.",
+      bigIdea:
+        "დიონისე გვასწავლის „აპოფატიკას“ — რომ ღმერთი და სამყაროს უდიდესი საიდუმლო იმაზე ბევრად დიდია, ვიდრე ჩვენი სიტყვები და ფორმულები.",
+      whyToday:
+        "გოთიკური ტაძრების ფერადი ვიტრაჟები და რუსთაველის „ვეფხისტყაოსანი“ პირდაპირ დიონისეს სინათლის ფილოსოფიიდან მოდის.",
+      funFact:
+        "შოთა რუსთაველი „ვეფხისტყაოსანში“ პირდაპირ ასახელებს მას: „ამ საქმესა დაფარულსა ბრძენი დივნოს გააცხადებს“!",
+      termExplained:
+        "„აპოფატიკა“ — მოკრძალებული სიბრძნე, როცა აღიარებ, რომ საიდუმლო ჩვენს წარმოდგენაზე დიდია.",
+    },
+    en: {
+      whoStory:
+        "Pseudo-Dionysius the Areopagite was a mysterious 5th–6th century thinker whose writings transformed medieval philosophy, Gothic cathedrals, and Georgian literature.",
+      bigIdea:
+        "He championed 'apophatic' wisdom: ultimate reality is far greater than any human label or box we try to put around it.",
+      whyToday:
+        "Stained-glass light in cathedrals and Georgia's national epic by Rustaveli both draw directly from his philosophy of light.",
+      funFact:
+        "Shota Rustaveli explicitly cites 'wise Divnos' (Dionysius) in The Knight in the Panther's Skin!",
+      termExplained:
+        "'Apophatic' — approaching mystery with humility, knowing words can only point toward it.",
+    },
+  },
+  "grigol-khandzteli": {
+    ka: {
+      whoStory:
+        "გრიგოლ ხანძთელი VIII–IX საუკუნეების ქართველი მოღვაწე იყო, რომელმაც ტაო-კლარჯეთის მიუვალ კლდეებში მონასტრებისა და სკოლების მთელი ქსელი ააშენა.",
+      bigIdea:
+        "გრიგოლის სკოლებში დაიბადა უკვდავი ფორმულა: „ქართლად ფრიადი ქვეყანაი აღირაცხების, რომელსაცა შინა ქართულითა ენითა ჟამი შეიწირვის“ — ანუ სამშობლო ენა და კულტურაა.",
+      whyToday:
+        "გვასწავლის, რომ განათლება, წიგნი და კულტურა ყველაზე რთულ დროშიც აცოცხლებს ქვეყანას.",
+      funFact:
+        "ხანძთისა და შატბერდის სკრიპტორიუმებში გადაწერილი უძველესი ქართული ხელნაწერები 1,100 წლის შემდეგაც შემონახულია!",
+      termExplained:
+        "„ტაო-კლარჯეთის უდაბნო“ — შუა საუკუნეების ქართული განათლებისა და წიგნიერების მთავარი კერა.",
+    },
+    en: {
+      whoStory:
+        "Grigol of Khandzta (8th–9th c.) built a thriving network of monasteries, schools, and scriptoria across the rugged canyons of Tao-Klarjeti.",
+      bigIdea:
+        "His circle coined the immortal principle that Georgia lives wherever the Georgian language, books, and culture flourish.",
+      whyToday:
+        "Shows how education and cultural devotion can rebuild a nation even in difficult times.",
+      funFact:
+        "Beautiful Georgian manuscripts copied in his workshops still survive more than 1,100 years later!",
+      termExplained:
+        "'Scriptorium' — a monastic workshop where books were hand-copied, translated, and illuminated.",
+    },
+  },
+  palamas: {
+    ka: {
+      whoStory:
+        "გრიგოლ პალამა XIV საუკუნის ათონელი ბერი და მოაზროვნე იყო, რომელიც სულიერი სიჩუმისა და შინაგანი გამოცდილების დამცველი გახდა.",
+      bigIdea:
+        "პალამამ ახსნა, რომ ადამიანი სამყაროს მხოლოდ ცივი ლოგიკით კი არა, მთელი თავისი არსებით — გულით, ყურადღებით და სიმშვიდით შეიცნობს.",
+      whyToday:
+        "ხმაურიანი ეპოქისთვის პალამას „ისიქაზმი“ (შინაგანი სიჩუმე) გვახსენებს, რომ სიმშვიდე სისუსტე კი არა, სიღრმის პირობაა.",
+      funFact:
+        "პალამას იდეებმა პირდაპირ შთააგონა XV საუკუნის ხატწერა, მათ შორის ანდრეი რუბლიოვის „წმინდა სამება“!",
+      termExplained:
+        "„ისიქაზმი“ (Hesychia) — შინაგანი სიმშვიდე და სუფთა ყურადღება.",
+    },
+    en: {
+      whoStory:
+        "Gregory Palamas was a 14th-century Mount Athos monk and thinker who defended inner stillness and lived spiritual experience.",
+      bigIdea:
+        "Humans don't know reality through abstract logic alone — we encounter truth with our whole being, heart, and quiet attention.",
+      whyToday:
+        "In an age of constant noise, his teaching on stillness ('hesychia') speaks directly to modern burnout.",
+      funFact:
+        "Palamas' theology of uncreated light inspired the luminous colors of Andrei Rublev's Trinity icon!",
+      termExplained:
+        "'Hesychia' — deep inner stillness and wakeful presence.",
+    },
+  },
+  mendel: {
+    ka: {
+      whoStory:
+        "გრეგორ მენდელი XIX საუკუნის ავგუსტინელი ბერი და მეცნიერი იყო, რომელმაც ბრნოს მონასტრის ბაღში თანამედროვე გენეტიკა აღმოაჩინა.",
+      bigIdea:
+        "8 წლის განმავლობაში მან 28,000 ბარდის მცენარე გაზარდა, მოთმინებით დათვალა მათი ფერები და აღმოაჩინა მემკვიდრეობითობის ზუსტი კანონები.",
+      whyToday:
+        "მენდელის გარეშე დღეს არც დნმ-ის მეცნიერება იარსებებდა და არც თანამედროვე მედიცინა.",
+      funFact:
+        "მენდელი საუკეთესო მტკიცებულებაა, რომ რწმენა და მეცნიერება მტრები არ არიან — ორივეს სამყაროს სიყვარული ამოძრავებს!",
+      termExplained:
+        "„მენდელის კანონები“ — წესები, თუ როგორ გადაეცემა თვისებები მშობლებიდან შვილებს.",
+    },
+    en: {
+      whoStory:
+        "Gregor Mendel was a 19th-century Augustinian monk and scientist who founded modern genetics in his monastery garden.",
+      bigIdea:
+        "Over eight patient years, he grew 28,000 pea plants and uncovered the mathematical laws of heredity.",
+      whyToday:
+        "Modern medicine, biology, and DNA research all stand on Mendel's garden notebooks.",
+      funFact:
+        "Mendel proves that faith and science aren't enemies — both begin with patient wonder at nature!",
+      termExplained:
+        "'Mendelian Inheritance' — the core laws of how traits pass from one generation to the next.",
+    },
+  },
+  "simone-weil": {
+    ka: {
+      whoStory:
+        "სიმონა ვეილი XX საუკუნის გამორჩეული ფრანგი ფილოსოფოსი იყო, რომელმაც ქარხანაში უბრალო მუშადაც იმუშავა, რომ ადამიანთა რეალური შრომა და ტკივილი საკუთარ თავზე ეგრძნო.",
+      bigIdea:
+        "ვეილი ამბობდა, რომ „სუფთა ყურადღება სიკეთის უიშვიათესი და უწმინდესი ფორმაა“ — როცა სხვა ადამიანს მართლა უსმენ და ამჩნევ.",
+      whyToday:
+        "სმარტფონებისა და გაფანტული ყურადღების ეპოქაში სიმონა ვეილის სიტყვები ყურადღებაზე განსაკუთრებით ფასეულია.",
+      funFact:
+        "მისმა ნაშრომებმა ძალიან დიდი გავლენა მოახდინა ალბერ კამიუზე და თანამედროვე ეთიკაზე.",
+      termExplained:
+        "„Attention“ (სუფთა ყურადღება) — სრული, გულწრფელი თანდასწრება სხვა ადამიანის წინაშე.",
+    },
+    en: {
+      whoStory:
+        "Simone Weil was a remarkable 20th-century French philosopher who even worked in factories so she could understand ordinary human hardship firsthand.",
+      bigIdea:
+        "She taught that 'attention is the rarest and purest form of generosity' — truly seeing and listening to another person.",
+      whyToday:
+        "In an era of fractured digital attention, her philosophy feels prophetic.",
+      funFact:
+        "Albert Camus called her 'the only great spirit of our time' and helped publish her notebooks.",
+      termExplained:
+        "'Attention' — open, unselfish presence toward truth and other people.",
+    },
+  },
+  tarkovsky: {
+    ka: {
+      whoStory:
+        "ანდრეი ტარკოვსკი XX საუკუნის ერთ-ერთი უდიდესი კინორეჟისორია, რომელმაც კინო პოეზიად და „დროში ქანდაკებად“ აქცია.",
+      bigIdea:
+        "მისი ფილმი „ანდრეი რუბლიოვი“ გვიჩვენებს, რომ სილამაზე და ხელოვნება ყველაზე ბნელ ეპოქაშიც კი ადამიანს იმედს უბრუნებს.",
+      whyToday:
+        "ტარკოვსკის კადრები, წვიმა, სანთელი და ბახის მუსიკა დღემდე შთააგონებს მსოფლიოს საუკეთესო რეჟისორებს.",
+      funFact:
+        "ტარკოვსკიმ ფილმ „ანდრეი რუბლიოვის“ ფინალში შავ-თეთრი კინო მოულოდნელად ფერადში გადაიყვანა — ზუსტად რუბლიოვის „სამების“ ხატის გამოჩენისას!",
+      termExplained:
+        "„დროში ქანდაკება“ — ტარკოვსკის ფორმულა კინოს, როგორც ცოცხალი მეხსიერების შესახებ.",
+    },
+    en: {
+      whoStory:
+        "Andrei Tarkovsky was one of the greatest filmmakers of the 20th century, calling cinema 'sculpting in time'.",
+      bigIdea:
+        "His masterpiece 'Andrei Rublev' shows how art and beauty keep human hope alive even in the darkest centuries.",
+      whyToday:
+        "His slow, luminous frames and use of Bach's music continue to inspire filmmakers worldwide.",
+      funFact:
+        "At the very end of the black-and-white film 'Andrei Rublev', the screen suddenly bursts into color to reveal Rublev's Trinity icon!",
+      termExplained:
+        "'Sculpting in Time' — Tarkovsky's famous book on cinema as living poetry.",
+    },
+  },
 };

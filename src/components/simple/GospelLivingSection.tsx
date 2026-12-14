@@ -103,6 +103,21 @@ export function GospelLivingExplorer() {
             key={activeParable.id}
             className="anim-drawer-reveal space-y-5 rounded-[6px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6"
           >
+            {activeParable.id === "prodigal-son" && (
+              <figure className="mb-1">
+                <div className="overflow-hidden rounded-[6px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)]">
+                  <img
+                    src="/plates/rembrandt-prodigal.jpg"
+                    alt={lang === "ka" ? "რემბრანდტი — უძღები შვილის დაბრუნება (1669)" : "Rembrandt — Return of the Prodigal Son (1669)"}
+                    className="aspect-[16/9] w-full object-cover object-[center_26%]"
+                  />
+                </div>
+                <figcaption className="mt-1.5 flex items-baseline justify-between gap-2 text-[11px] text-[var(--text-muted)]">
+                  <span>{lang === "ka" ? "რემბრანდტი — „უძღები შვილის დაბრუნება“ (1669)" : "Rembrandt — Return of the Prodigal Son (1669)"}</span>
+                  <span className="font-mono-num text-[10px]">Public Domain</span>
+                </figcaption>
+              </figure>
+            )}
             <div className="flex items-center justify-between gap-2 font-mono-num text-[11px] text-[var(--text-muted)]">
               <span className="font-semibold text-[var(--accent-bright)]">
                 {lang === "ka" ? `იგავი ${activeParable.number} / 07` : `PARABLE ${activeParable.number} / 07`}
@@ -232,11 +247,11 @@ export function GospelLivingExplorer() {
 }
 
 const GEORGIAN_PLATES: Record<number, { src: string; pos: string }> = {
-  0: { src: "/plates/kintsvisi-archangel.jpg", pos: "center 24%" },
-  1: { src: "/plates/gelati-gospels.jpg", pos: "center 30%" },
+  0: { src: "/plates/svetitskhoveli.jpg", pos: "center 38%" },
+  1: { src: "/plates/gelati-monastery.jpg", pos: "center 40%" },
   2: { src: "/plates/georgian-palimpsest.jpg", pos: "center 35%" },
-  3: { src: "/plates/gelati-gospels.jpg", pos: "center 48%" },
-  4: { src: "/plates/kintsvisi-archangel.jpg", pos: "center 20%" },
+  3: { src: "/plates/kintsvisi-archangel.jpg", pos: "center 24%" },
+  4: { src: "/plates/gelati-gospels.jpg", pos: "center 30%" },
 };
 
 export function GeorgianMasterpiecesSection() {

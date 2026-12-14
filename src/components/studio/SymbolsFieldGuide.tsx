@@ -145,14 +145,168 @@ const SYMBOLS: SacredSymbol[] = [
   },
 ];
 
+interface XRayHotspot {
+  id: string;
+  x: number; // percent
+  y: number; // percent
+  ka: { label: string; root: string; text: string };
+  en: { label: string; root: string; text: string };
+}
+
+const KINTSVISI_HOTSPOTS: XRayHotspot[] = [
+  {
+    id: "halo",
+    x: 44,
+    y: 34,
+    ka: {
+      label: "შარავანდედი — სინათლის გვირგვინი",
+      root: "იოანე 1:5 · „ნათელი ბნელში ანათებს“",
+      text: "ხატზე შარავანდედი ძალაუფლების გვირგვინი კი არ არის, არამედ შინაგანი სინათლის ნიშანია, რომელიც ჩრდილს არ ტოვებს.",
+    },
+    en: {
+      label: "Halo — Crown of Uncreated Light",
+      root: "John 1:5 · 'The light shines in the darkness'",
+      text: "In iconography, the halo is not a royal crown of power, but inner radiance that casts no shadow.",
+    },
+  },
+  {
+    id: "lapis",
+    x: 18,
+    y: 26,
+    ka: {
+      label: "ლაზურიტის ლურჯი ფონი",
+      root: "გამოსვლა 24:10 · „საფირონის ქვის ფილაქანი“",
+      text: "ყინწვისის ფრესკის მთავარი საოცრება: ბუნებრივი ლაზურიტის ქვისგან დამზადებული ლურჯი, რომელიც 800 წელია არ გახუნებულა.",
+    },
+    en: {
+      label: "Lapis Lazuli Deep Blue",
+      root: "Exodus 24:10 · 'Pavement of sapphire stone'",
+      text: "The miracle of Kintsvisi: crushed natural lapis lazuli pigment symbolizing heavenly depth, still vivid after 800 years.",
+    },
+  },
+  {
+    id: "wings",
+    x: 68,
+    y: 24,
+    ka: {
+      label: "აღმართული ფრთები",
+      root: "ესაია 6 · „მაცნე“ (Angelos)",
+      text: "სიტყვა „ანგელოზი“ ბერძნულად „მაცნეს“ ნიშნავს. ფრთები სისწრაფისა და მსუბუქი სიხარულის სიმბოლოა.",
+    },
+    en: {
+      label: "Upraised Wings",
+      root: "Isaiah 6 · 'Messenger' (Angelos)",
+      text: "The Greek word 'angelos' means messenger; the sweeping wings express swiftness and weightless joy.",
+    },
+  },
+  {
+    id: "gesture",
+    x: 78,
+    y: 56,
+    ka: {
+      label: "მიმანიშნებელი ხელის ჟესტი",
+      root: "მათე 28:6 · „აღდგა, აქ არ არის“",
+      text: "მთავარანგელოზი ცარიელი საფლავისკენ მიუთითებს — მთელი კომპოზიცია მშვიდი სიხარულისა და იმედის ამბავს ყვება.",
+    },
+    en: {
+      label: "Pointing Hand Gesture",
+      root: "Matthew 28:6 · 'He is not here; he has risen'",
+      text: "The archangel points calmly toward the empty tomb, turning the whole fresco into a quiet message of hope.",
+    },
+  },
+];
+
 export function SymbolsFieldGuide() {
   const { lang } = useAtlas();
   const [cat, setCat] = useState<SymbolCategory>("all");
+  const [activePinId, setActivePinId] = useState<string>(KINTSVISI_HOTSPOTS[0].id);
 
   const visible = cat === "all" ? SYMBOLS : SYMBOLS.filter((s) => s.category === cat);
+  const activePin =
+    KINTSVISI_HOTSPOTS.find((h) => h.id === activePinId) ?? KINTSVISI_HOTSPOTS[0];
 
   return (
     <section className="rounded-[6px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6">
+      {/* Interactive Real Fresco X-Ray (Click directly on the 13th-century Kintsvisi Archangel) */}
+      <div className="mb-8 border-b border-[var(--border-hairline)] pb-7">
+        <div className="mb-4">
+          <div className="font-mono-num text-[10.5px] tracking-[0.1em] text-[var(--accent-bright)] uppercase">
+            {lang === "ka"
+              ? "ფრესკის ინტერაქტიული „რენტგენი“ · XIII საუკუნე"
+              : "INTERACTIVE FRESCO X-RAY · 13TH CENTURY"}
+          </div>
+          <h2 className="font-display mt-1 text-[24px] font-semibold text-[var(--text-primary)]">
+            {lang === "ka"
+              ? "ყინწვისის მთავარანგელოზი — დააკლიკე წერტილებს ფრესკაზე"
+              : "Archangel of Kintsvisi — Click Any Point on the Fresco"}
+          </h2>
+        </div>
+
+        <div className="grid gap-6 md:grid-cols-[260px_1fr] md:items-start">
+          <div className="relative overflow-hidden rounded-[6px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)]">
+            <img
+              src="/plates/kintsvisi-archangel.jpg"
+              alt={lang === "ka" ? "ყინწვისის მთავარანგელოზი" : "Archangel of Kintsvisi"}
+              className="aspect-[3/4] w-full object-cover object-top"
+            />
+            {KINTSVISI_HOTSPOTS.map((pin, i) => {
+              const selected = pin.id === activePin.id;
+              return (
+                <button
+                  key={pin.id}
+                  type="button"
+                  onClick={() => setActivePinId(pin.id)}
+                  style={{ left: `${pin.x}%`, top: `${pin.y}%` }}
+                  aria-label={pin[lang].label}
+                  className={`absolute -translate-x-1/2 -translate-y-1/2 flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border font-mono-num text-[11px] font-semibold shadow-md transition ${
+                    selected
+                      ? "scale-110 border-white bg-[var(--accent)] text-[#09090B]"
+                      : "border-white/75 bg-[#09090B]/75 text-white hover:scale-105 hover:bg-[var(--accent)] hover:text-[#09090B]"
+                  }`}
+                >
+                  {i + 1}
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="space-y-4">
+            <div className="flex flex-wrap gap-1.5">
+              {KINTSVISI_HOTSPOTS.map((pin, i) => {
+                const selected = pin.id === activePin.id;
+                return (
+                  <button
+                    key={pin.id}
+                    type="button"
+                    onClick={() => setActivePinId(pin.id)}
+                    className={`cursor-pointer rounded-[6px] border px-2.5 py-1 text-[12px] transition ${
+                      selected
+                        ? "border-[var(--border-strong)] bg-[var(--chrome-active-bg)] font-medium text-[var(--chrome-active-ink)]"
+                        : "border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                    }`}
+                  >
+                    <span className="font-mono-num mr-1 text-[10.5px] opacity-75">0{i + 1}</span>
+                    {pin[lang].label.split("—")[0].trim()}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div key={activePin.id} className="anim-drawer-reveal space-y-2.5 pt-1">
+              <div className="font-mono-num text-[11px] font-medium text-[var(--accent-bright)]">
+                {activePin[lang].root}
+              </div>
+              <h3 className="font-display text-[22px] font-semibold text-[var(--text-primary)]">
+                {activePin[lang].label}
+              </h3>
+              <p className="max-w-[56ch] text-[14.5px] leading-[1.72] text-[var(--text-secondary)]">
+                {activePin[lang].text}
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <div className="mb-4 flex flex-col justify-between gap-3 border-b border-[var(--border-hairline)] pb-4 md:flex-row md:items-end">
         <div>
           <div className="font-mono-num text-[10.5px] tracking-[0.1em] text-[var(--accent-bright)] uppercase">

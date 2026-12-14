@@ -106,6 +106,7 @@ export function AtlasWorkspace() {
     setPathBarOpen,
     runShortestPath,
     clearShortestPath,
+    startTour,
     goTourStep,
     stopTour,
   } = useAtlas();
@@ -414,6 +415,19 @@ export function AtlasWorkspace() {
               )}
 
               <span className="h-4 w-px bg-[var(--border-hairline)]" aria-hidden="true" />
+
+              {!tourActive && (
+                <>
+                  <button
+                    type="button"
+                    onClick={startTour}
+                    className="inline-flex h-7 cursor-pointer items-center gap-1 whitespace-nowrap rounded-lg px-2 text-[11.5px] font-medium text-[var(--accent-bright)] transition hover:bg-[var(--bg-elevated)] active:scale-[0.975]"
+                  >
+                    <span>{lang === "ka" ? "3-წუთიანი ტური" : "3-Min Tour"}</span>
+                  </button>
+                  <span className="h-4 w-px bg-[var(--border-hairline)]" aria-hidden="true" />
+                </>
+              )}
 
               {/* Consolidated Upward View & Filters Popover */}
               <div ref={filtersRef} className="relative">
