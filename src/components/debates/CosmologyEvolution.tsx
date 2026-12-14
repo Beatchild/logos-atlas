@@ -64,7 +64,7 @@ export function CosmologyEvolution() {
 
   return (
     <section className="space-y-4">
-      <div className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5 md:p-6">
+      <div className="rounded-[6px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5 md:p-6">
         <div className="font-mono-num text-[10.5px] tracking-[0.1em] text-[var(--accent-bright)] uppercase">
           {lang === "ka"
             ? "რწმენა და მეცნიერება · ლოგოსიდან დიდ აფეთქებამდე"
@@ -81,7 +81,7 @@ export function CosmologyEvolution() {
         {COSMOLOGY_STAGES.map((st) => (
           <article
             key={st.id}
-            className="flex flex-col rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5"
+            className="flex flex-col rounded-[6px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5"
           >
             <span className="font-mono-num text-[11px] text-[var(--accent-bright)]">{st.year}</span>
             <h3 className="font-display mt-1 text-[21px] font-semibold text-[var(--text-primary)]">

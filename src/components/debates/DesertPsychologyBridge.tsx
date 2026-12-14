@@ -108,7 +108,7 @@ export function DesertPsychologyBridge() {
 
   return (
     <section className="space-y-4">
-      <div className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5 md:p-6">
+      <div className="rounded-[6px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5 md:p-6">
         <div className="font-mono-num text-[10.5px] tracking-[0.1em] text-[var(--era-antiquity)] uppercase">
           {lang === "ka"
             ? "IV–VII სს. უდაბნოს მამები ↔ XXI ს. ფსიქოლოგია"
@@ -132,7 +132,7 @@ export function DesertPsychologyBridge() {
           return (
             <article
               key={m.id}
-              className="flex flex-col rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5"
+              className="flex flex-col rounded-[6px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5"
             >
               <div className="mb-3 flex items-center justify-between border-b border-[var(--border-hairline)] pb-2.5">
                 <span className="font-serif-ed text-[18px] font-medium text-[var(--accent-bright)]">

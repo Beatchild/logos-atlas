@@ -117,6 +117,9 @@ export function InspectionDrawer() {
                 />
                 {t.eras[node.era]}
               </span>
+              <span className="text-[var(--text-muted)]">
+                {lang === "ka" ? "ატლასი ›" : "Atlas ›"}
+              </span>
               <span className="text-[var(--border-hover)]">·</span>
               <span className="font-mono-num text-[11px] text-[var(--text-muted)]">
                 {node.osisRef

@@ -104,7 +104,7 @@ export function ChallengeModal() {
       }}
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
     >
-      <div className="animate-modal flex max-h-[88vh] w-full max-w-[680px] flex-col overflow-hidden rounded-2xl border border-[var(--border-hover)] bg-[var(--bg-surface)]">
+      <div className="animate-modal flex max-h-[88vh] w-full max-w-[680px] flex-col overflow-hidden rounded-[6px] border border-[var(--border-hover)] bg-[var(--bg-surface)]">
         {/* Top Modal Bar */}
         <div className="flex items-center justify-between border-b border-[var(--border-hairline)] px-5 py-3.5">
           <div className="flex items-center gap-2">

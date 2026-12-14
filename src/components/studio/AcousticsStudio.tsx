@@ -112,7 +112,7 @@ export function AcousticsStudio() {
   };
 
   return (
-    <section className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6">
+    <section className="rounded-[6px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6">
       <div className="mb-1 font-mono-num text-[10.5px] tracking-[0.1em] text-[var(--accent-bright)] uppercase">
         {lang === "ka" ? "ერთი ლოცვა · 3 აკუსტიკური ტრადიცია" : "ONE PRAYER · 3 ACOUSTIC TRADITIONS"}
       </div>

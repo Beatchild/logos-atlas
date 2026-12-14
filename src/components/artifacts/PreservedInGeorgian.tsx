@@ -66,7 +66,7 @@ export function PreservedInGeorgian() {
   const { lang } = useAtlas();
 
   return (
-    <section className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6">
+    <section className="rounded-[6px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6">
       <div className="mb-4 border-b border-[var(--border-hairline)] pb-4">
         <div className="font-mono-num text-[10.5px] tracking-[0.1em] text-[var(--accent-bright)] uppercase">
           {lang === "ka"

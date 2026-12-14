@@ -110,7 +110,7 @@ export function CommandPalette() {
         if (e.target === e.currentTarget) close();
       }}
     >
-      <div className="animate-modal w-full max-w-[580px] overflow-hidden rounded-2xl border border-[var(--border-hover)] bg-[var(--bg-surface)]">
+      <div className="animate-modal w-full max-w-[580px] overflow-hidden rounded-[6px] border border-[var(--border-hover)] bg-[var(--bg-surface)]">
         <div className="flex items-center gap-3 border-b border-[var(--border-hairline)] px-4 py-3.5">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="text-[var(--text-muted)]">
             <circle cx="11" cy="11" r="7" />

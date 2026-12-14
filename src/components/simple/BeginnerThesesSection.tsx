@@ -233,15 +233,10 @@ export function BeginnerThesesSection({
               {loc.thesis}
             </blockquote>
 
-            {/* Plain-Language 30-Second Explanation */}
-            <div className="mt-5">
-              <div className="font-mono-num text-[10px] tracking-[0.09em] text-[var(--text-muted)] uppercase">
-                {lang === "ka" ? "მარტივი ახსნა (30 წამში)" : "PLAIN EXPLANATION (30 SECONDS)"}
-              </div>
-              <p className="mt-1.5 text-[14.5px] leading-[1.72] text-[var(--text-secondary)]">
-                {loc.explanation}
-              </p>
-            </div>
+            {/* Plain-Language Explanation (clean book prose, zero redundant uppercase label) */}
+            <p className="mt-5 text-[14.5px] leading-[1.76] text-[var(--text-secondary)]">
+              {loc.explanation}
+            </p>
 
             {/* Dictionary of Free Speech-Style Frameless Hairline Myth vs. Reality */}
             <div className="mt-6 grid gap-5 border-t border-[var(--border-hairline)] pt-5 sm:grid-cols-2 sm:gap-6">
@@ -263,15 +258,10 @@ export function BeginnerThesesSection({
               </div>
             </div>
 
-            {/* Practical Daily Takeaway */}
-            <div className="mt-4 border-t border-[var(--border-hairline)] pt-4">
-              <span className="font-mono-num text-[10px] tracking-[0.08em] text-[var(--text-muted)] uppercase">
-                {lang === "ka" ? "მთავარი დასკვნა დღეისთვის · " : "KEY TAKEAWAY · "}
-              </span>
-              <span className="text-[13.5px] font-medium text-[var(--text-primary)]">
-                {loc.dailyTakeaway}
-              </span>
-            </div>
+            {/* Practical Daily Takeaway (quiet book colophon line) */}
+            <p className="mt-5 border-t border-[var(--border-hairline)] pt-4 text-[13.5px] font-medium text-[var(--text-primary)]">
+              {loc.dailyTakeaway}
+            </p>
           </div>
 
           {/* Footer: Related Atlas Nodes + Prev/Next Thesis Navigation */}

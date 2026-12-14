@@ -226,7 +226,7 @@ export function ReadingPrismView() {
 
         {/* Silence / Focus Mode: Pure High-Typography Reading Space (#80) */}
         {silenceMode ? (
-          <article className="mx-auto max-w-[680px] space-y-6 rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-8 py-10">
+          <article className="mx-auto max-w-[680px] space-y-6 rounded-[6px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-8 py-10">
             <div className="font-mono-num text-center text-[11px] tracking-[0.14em] text-[var(--text-muted)] uppercase">
               {passage.code} · {lang === "ka" ? "სიჩუმის საკითხავი სივრცე" : "FOCUS READING SPACE"}
             </div>
@@ -273,7 +273,7 @@ export function ReadingPrismView() {
           ).map(([colTitle, verses], colIdx) => (
             <section
               key={colIdx}
-              className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5"
+              className="rounded-[6px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5"
             >
               <div className="mb-3 border-b border-[var(--border-hairline)] pb-2 font-mono-num text-[10.5px] tracking-[0.06em] text-[var(--text-muted)] uppercase">
                 {colTitle}
@@ -325,7 +325,7 @@ export function ReadingPrismView() {
 
         {/* Chiasm Mirror & 4-Fold Quadriga Prism */}
         <div className="grid gap-5 lg:grid-cols-2">
-          <section className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5">
+          <section className="rounded-[6px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5">
             <div className="mb-1 font-mono-num text-[10.5px] tracking-[0.08em] text-[var(--text-muted)] uppercase">
               {lang === "ka" ? "ლიტერატურული სარკე" : "LITERARY SYMMETRY"}
             </div>
@@ -353,7 +353,7 @@ export function ReadingPrismView() {
             </div>
           </section>
 
-          <section className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5">
+          <section className="rounded-[6px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5">
             <div className="mb-1 font-mono-num text-[10.5px] tracking-[0.08em] text-[var(--text-muted)] uppercase">
               {lang === "ka" ? "კითხვის 4-შრიანი პრიზმა (QUADRIGA)" : "4-FOLD READING PRISM (QUADRIGA)"}
             </div>
@@ -494,7 +494,7 @@ export function ReadingPrismView() {
         </section>
 
         {/* Centuries of Commentators Strip (#28) */}
-        <section className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5">
+        <section className="rounded-[6px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5">
           <div className="mb-3 font-mono-num text-[10.5px] tracking-[0.08em] text-[var(--accent-bright)] uppercase">
             {lang === "ka"
               ? "საუკუნეების კომენტატორების ზოლი (IV–XVII სს.)"

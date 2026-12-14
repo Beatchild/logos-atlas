@@ -250,7 +250,7 @@ export function DebatesAndEssaysView() {
                 KNOWLEDGE_GRAPH.essays[0];
               if (!essay) return null;
               return (
-                <article className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6 md:p-8">
+                <article className="rounded-[6px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6 md:p-8">
                   <div className="mb-2 flex items-center gap-2 font-mono-num text-[11px]">
                     <span style={{ color: eraColors[essay.era] }}>{t.eras[essay.era]}</span>
                     <span className="text-[var(--text-muted)]">· {essay.readTime}</span>

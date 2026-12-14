@@ -335,11 +335,11 @@ export function AtlasWorkspace() {
 
         </div>
 
-        {/* Quiet Bottom 5-Era Key & Compact Chronology Bar */}
+        {/* Spatial Floating Glass-Dock Bottom Islands (Full-Bleed Astrolabe Canvas) */}
         {!presentationMode && !guideOpen && (
-          <div className="z-20 flex h-[44px] shrink-0 items-center justify-between gap-4 border-t border-[var(--border-hairline)] bg-[var(--bg-surface)] px-5">
-            {/* 5-Era Mineral Ink Key (zero horizontal scrollbar) */}
-            <div className="no-scrollbar flex min-w-0 items-center gap-1 overflow-x-auto">
+          <div className="pointer-events-none absolute right-4 bottom-4 left-4 z-20 flex items-center justify-between gap-3">
+            {/* Left Floating Island: 5-Era Key */}
+            <div className="glass-dock pointer-events-auto no-scrollbar flex h-10 min-w-0 items-center gap-0.5 overflow-x-auto rounded-xl px-2">
               {ERA_ORDER.map((era) => {
                 const active = eraFilter === era;
                 const dimmed = Boolean(eraFilter && eraFilter !== era);
@@ -349,27 +349,26 @@ export function AtlasWorkspace() {
                     type="button"
                     onClick={() => toggleEraFilter(era)}
                     className={[
-                      "inline-flex shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[3px] px-2 py-1 text-[11.5px] transition",
+                      "inline-flex shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg px-2 py-1 text-[11.5px] transition active:scale-[0.975]",
                       active
-                        ? "border border-[var(--border-strong)] bg-[var(--bg-elevated)] font-semibold text-[var(--text-primary)]"
+                        ? "bg-[var(--bg-elevated)] font-semibold text-[var(--text-primary)]"
                         : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]",
                       dimmed ? "opacity-35" : "opacity-100",
                     ].join(" ")}
                   >
-                    <span className="h-2 w-2 shrink-0 rounded-[1px]" style={{ background: eraColors[era] }} />
+                    <span className="h-2 w-2 shrink-0 rounded-full" style={{ background: eraColors[era] }} />
                     {t.eras[era]}
                   </button>
                 );
               })}
             </div>
 
-            {/* Compact Chronological Time-Scrubber + Quiet View/Filter Popover */}
-            <div className="flex shrink-0 items-center gap-3">
+            {/* Right Floating Island: Chronology Scrubber + View/Filter Popover */}
+            <div className="glass-dock pointer-events-auto flex h-10 shrink-0 items-center gap-2.5 rounded-xl px-2.5">
               {engine !== "bible66" && (
-                <div className="flex items-center gap-3">
-                  {/* Frank Gehry / Monet 100-Style Compact Chronological Year Ruler (hides cleanly when right drawer is open) */}
+                <div className="flex items-center gap-2.5">
                   {!selectedNodeId && !selectedLinkId && (
-                  <div className="hidden items-center gap-1 border-r border-[var(--border-hairline)] pr-3 2xl:flex">
+                  <div className="hidden items-center gap-0.5 border-r border-[var(--border-hairline)] pr-2.5 2xl:flex">
                     {(
                       [
                         [-1400, lang === "ka" ? "1400 ძვ.წ." : "1400 BC"],
@@ -386,7 +385,7 @@ export function AtlasWorkspace() {
                           key={yr}
                           type="button"
                           onClick={() => setTimeCutoff(yr)}
-                          className={`font-mono-num cursor-pointer rounded-[4px] px-1.5 py-0.5 text-[10.5px] transition ${
+                          className={`font-mono-num cursor-pointer rounded-md px-1.5 py-0.5 text-[10.5px] transition ${
                             near
                               ? "bg-[var(--bg-elevated)] font-semibold text-[var(--accent-bright)]"
                               : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
@@ -399,7 +398,7 @@ export function AtlasWorkspace() {
                   </div>
                   )}
 
-                  <div className="flex w-[200px] items-center gap-2 lg:w-[240px]">
+                  <div className="flex w-[195px] items-center gap-2 lg:w-[230px]">
                     <button
                       type="button"
                       onClick={() => {
@@ -409,11 +408,11 @@ export function AtlasWorkspace() {
                         toggleTimePlay();
                       }}
                       aria-label={timePlaying ? "Pause timeline" : "Play timeline"}
-                      className="btn-primary h-6 w-6 shrink-0 p-0 text-[9px]"
+                      className="btn-primary h-6 w-6 shrink-0 rounded-md p-0 text-[9px]"
                     >
                       {timePlaying ? "❚❚" : "▶"}
                     </button>
-                    <span className="font-mono-num w-[72px] shrink-0 whitespace-nowrap text-[11px] font-semibold text-[var(--accent-bright)]">
+                    <span className="font-mono-num w-[68px] shrink-0 whitespace-nowrap text-[11px] font-semibold text-[var(--accent-bright)]">
                       {formatYear(timeCutoff, lang)}
                     </span>
                     <input
@@ -424,11 +423,13 @@ export function AtlasWorkspace() {
                       step={20}
                       value={timeCutoff}
                       onChange={(e) => setTimeCutoff(Number(e.target.value))}
-                      className="h-1 min-w-[70px] flex-1 cursor-pointer accent-[var(--accent)]"
+                      className="h-1 min-w-[65px] flex-1 cursor-pointer accent-[var(--accent)]"
                     />
                   </div>
                 </div>
               )}
+
+              <span className="h-4 w-px bg-[var(--border-hairline)]" aria-hidden="true" />
 
               {/* Consolidated Upward View & Filters Popover */}
               <div ref={filtersRef} className="relative">
@@ -436,15 +437,15 @@ export function AtlasWorkspace() {
                   type="button"
                   onClick={() => setFiltersOpen((v) => !v)}
                   aria-expanded={filtersOpen}
-                  className={`btn-outline h-[28px] gap-1.5 px-2.5 text-[11.5px] ${
+                  className={`inline-flex h-7 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg px-2 text-[11.5px] font-medium transition ${
                     filtersOpen || activeFilterCount > 0
-                      ? "border-[var(--border-strong)] bg-[var(--bg-elevated)] text-[var(--text-primary)]"
-                      : ""
+                      ? "bg-[var(--bg-elevated)] text-[var(--text-primary)]"
+                      : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                   }`}
                 >
                   <span>{lang === "ka" ? "ხედი და ფილტრი" : "View & Filter"}</span>
                   {activeFilterCount > 0 && (
-                    <span className="font-mono-num inline-flex h-4 min-w-[16px] items-center justify-center rounded-[3px] bg-[var(--accent)] px-1 text-[10px] font-semibold text-[var(--chrome-active-ink)]">
+                    <span className="font-mono-num inline-flex h-4 min-w-[16px] items-center justify-center rounded-[4px] bg-[var(--accent)] px-1 text-[10px] font-semibold text-[#09090B]">
                       {activeFilterCount}
                     </span>
                   )}

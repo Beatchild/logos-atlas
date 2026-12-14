@@ -38,7 +38,7 @@ export function CompassModal() {
         if (e.target === e.currentTarget) resetAndClose();
       }}
     >
-      <div className="animate-modal w-full max-w-[560px] rounded-2xl border border-[var(--border-hover)] bg-[var(--bg-surface)] p-6">
+      <div className="animate-modal w-full max-w-[560px] rounded-[6px] border border-[var(--border-hover)] bg-[var(--bg-surface)] p-6">
         {step < COMPASS_QUESTIONS.length ? (
           <div className="flex flex-col gap-4">
             <div className="flex items-center justify-between">
