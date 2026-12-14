@@ -9,7 +9,11 @@ import {
 import { NODE_BY_ID } from "@/data/knowledge";
 import { useAtlas } from "@/state/AtlasContext";
 
-export function BeginnerRoadmapAndFaq() {
+export function BeginnerRoadmapAndFaq({
+  section = "all",
+}: {
+  section?: "all" | "roadmap" | "faq";
+}) {
   const { lang, setSimpleMode, setLens, selectNode } = useAtlas();
   const [openFaqId, setOpenFaqId] = useState<string>(BEGINNER_FAQS[0].id);
 
@@ -22,6 +26,8 @@ export function BeginnerRoadmapAndFaq() {
   return (
     <div className="space-y-12">
       {/* 1. Where to Start Reading? (5-Step Practical Roadmap) */}
+      {(section === "all" || section === "roadmap") && (
+      <>
       <section id="simple-roadmap" className="scroll-mt-8 border-b border-[var(--border-hairline)] pb-10">
         <div className="mb-5">
           <div className="font-mono-num text-[10.5px] tracking-[0.1em] text-[var(--accent-bright)] uppercase">
@@ -139,8 +145,11 @@ export function BeginnerRoadmapAndFaq() {
           })}
         </div>
       </section>
+      </>
+      )}
 
       {/* 3. Six Honest Questions for Beginners & Skeptics */}
+      {(section === "all" || section === "faq") && (
       <section id="simple-faq" className="scroll-mt-8">
         <div className="mb-5">
           <div className="font-mono-num text-[10.5px] tracking-[0.1em] text-[var(--accent-bright)] uppercase">
@@ -202,6 +211,7 @@ export function BeginnerRoadmapAndFaq() {
           })}
         </div>
       </section>
+      )}
     </div>
   );
 }

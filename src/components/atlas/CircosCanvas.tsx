@@ -400,8 +400,8 @@ export function CircosCanvas({ svgRef }: CircosCanvasProps) {
       {...handlers}
       className="relative flex h-full w-full items-center justify-center overflow-hidden select-none"
     >
-      {/* Architectural Zoom & Reset Control */}
-      {!guideOpen && (
+      {/* Architectural Zoom & Reset Control (only appears once user zooms/pans — zero resting clutter) */}
+      {!guideOpen && !isDefault && (
       <div
         onPointerDown={(e) => e.stopPropagation()}
         className="absolute top-3 right-4 z-20 flex items-center border border-[var(--border-hairline)] bg-[var(--bg-surface)]"

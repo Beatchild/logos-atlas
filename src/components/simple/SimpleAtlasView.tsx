@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useState } from "react";
 import type { EraId } from "@/domain/types";
 import { useAtlas } from "@/state/AtlasContext";
 import { BeginnerThesesSection } from "./BeginnerThesesSection";
@@ -589,94 +589,69 @@ export function SimpleAtlasView() {
 
   const activeBridge = OPENING_BRIDGES[bridgeIdx] ?? OPENING_BRIDGES[0];
 
+  const [chapter, setChapter] = useState<"theses" | "stories" | "roadmap" | "faq">("theses");
+
   const openInFullAtlas = (id: string) => {
     setSimpleMode(false);
     setLens("atlas");
     selectNode(id);
   };
 
-  const scrollContainerRef = useRef<HTMLDivElement | null>(null);
-  const [activeDockSection, setActiveDockSection] = useState<string>("simple-bridge");
-
-  const DOCK_SECTIONS = [
-    { id: "simple-bridge", ka: "ხიდი", en: "Bridge" },
-    { id: "christianity-theses", ka: "12 თეზისი", en: "12 Theses" },
-    { id: "simple-eras", ka: "5 ეპოქა", en: "5 Eras" },
-    { id: "simple-stories", ka: "ამბები", en: "Stories" },
-    { id: "simple-roadmap", ka: "მარშრუტი", en: "Roadmap" },
-    { id: "simple-faq", ka: "6 კითხვა", en: "FAQ" },
+  const CHAPTER_TABS = [
+    { id: "theses", ka: "01 · 12 თეზისი", en: "01 · 12 Theses" },
+    { id: "stories", ka: "02 · 16 ამბავი", en: "02 · 16 Stories" },
+    { id: "roadmap", ka: "03 · საიდან დავიწყო", en: "03 · Where to Start" },
+    { id: "faq", ka: "04 · 6 კითხვა", en: "04 · 6 Questions" },
   ] as const;
 
-  useEffect(() => {
-    const container = scrollContainerRef.current;
-    if (!container) return;
-    const onScroll = () => {
-      const topOffset = container.getBoundingClientRect().top + 140;
-      let current = "simple-bridge";
-      for (const s of DOCK_SECTIONS) {
-        const el = document.getElementById(s.id);
-        if (el && el.getBoundingClientRect().top <= topOffset) {
-          current = s.id;
-        }
-      }
-      setActiveDockSection(current);
-    };
-    container.addEventListener("scroll", onScroll, { passive: true });
-    return () => container.removeEventListener("scroll", onScroll);
-  }, []);
-
-  const scrollToSection = (id: string) => {
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
-      setActiveDockSection(id);
-    }
-  };
-
   return (
-    <div
-      ref={scrollContainerRef}
-      className="relative h-full w-full flex-1 overflow-y-auto bg-[var(--bg-canvas)] px-5 py-8 pb-32 md:px-10 md:py-11"
-    >
-      <div className="mx-auto max-w-[1060px] space-y-11">
-        {/* Awwwards-Inspired Editorial Book Opening with Hairline Archival Stamp */}
-        <section className="flex flex-col justify-between gap-5 border-b border-[var(--border-hairline)] pb-7 md:flex-row md:items-end">
+    <div className="h-full w-full flex-1 overflow-y-auto bg-[var(--bg-canvas)] px-5 py-8 pb-20 md:px-10 md:py-10">
+      <div className="mx-auto max-w-[1040px] space-y-8">
+        {/* Quiet Editorial Book Header + 4 Clean Chapter Tabs (Zero Floating Dock, Zero Button Soup) */}
+        <section className="space-y-5 border-b border-[var(--border-hairline)] pb-4">
           <div>
-            <div className="mb-3 inline-flex flex-wrap items-center gap-2 font-mono-num text-[11px] text-[var(--text-secondary)]">
+            <div className="mb-2.5 inline-flex flex-wrap items-center gap-2 font-mono-num text-[11px] text-[var(--text-secondary)]">
               <span>{lang === "ka" ? "დამწყების გზამკვლევი" : "Beginner Guide"}</span>
               <span className="rounded-[3px] border border-[var(--border-hover)] bg-[var(--bg-surface)] px-2 py-0.5 text-[10.5px] font-medium text-[var(--text-primary)]">
-                {lang === "ka" ? "12 თეზისი · 5 ეპოქა" : "12 Theses · 5 Eras"}
+                1400 BC — 2026
               </span>
-              <span>1400 BC — 2026</span>
             </div>
-            <h1 className="font-display text-[38px] leading-[1.06] font-semibold tracking-[-0.025em] text-[var(--text-primary)] md:text-[50px]">
+            <h1 className="font-display text-[34px] leading-[1.08] font-semibold tracking-[-0.02em] text-[var(--text-primary)] md:text-[44px]">
               {lang === "ka"
-                ? "როგორ უკავშირდება დიდი იდეები ერთმანეთს?"
-                : "How Do Big Ideas Connect Across Time?"}
+                ? "ქრისტიანობისა და აზროვნების მთავარი იდეები"
+                : "Core Ideas of Christianity & Thought"}
             </h1>
-            <p className="mt-3 max-w-[58ch] text-[15.5px] leading-relaxed text-[var(--text-secondary)]">
-              {lang === "ka"
-                ? "ქრისტიანობის მთავარი თეზისები, 5 ეპოქა და 16 ამბავი — მარტივი, გასაგები ენით."
-                : "Core Christian theses, 5 eras, and 16 stories — told in clear, everyday language."}
-            </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="font-mono-num text-[11.5px] text-[var(--text-muted)]">
-              {readIds.length} / {SIMPLE_STORIES.length}
-            </span>
-            <button
-              type="button"
-              onClick={() => setSimpleMode(false)}
-              className="btn-outline h-[34px] px-3.5 text-[12.5px]"
-            >
-              {lang === "ka" ? "სრული ატლასი (90) →" : "Full Atlas (90) →"}
-            </button>
+          <div className="flex flex-wrap gap-x-6 gap-y-2 border-t border-[var(--border-hairline)] pt-3">
+            {CHAPTER_TABS.map((t) => {
+              const active = chapter === t.id;
+              return (
+                <button
+                  key={t.id}
+                  type="button"
+                  onClick={() => setChapter(t.id)}
+                  className={`cursor-pointer whitespace-nowrap border-b-[1.5px] pb-1 text-[13px] transition ${
+                    active
+                      ? "border-[var(--accent)] font-semibold text-[var(--text-primary)]"
+                      : "border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                  }`}
+                >
+                  {t[lang]}
+                </button>
+              );
+            })}
           </div>
         </section>
 
-        {/* Interactive Opening Plate (No drop shadows, no pulsing radar rings) */}
-        <section id="simple-bridge" className="scroll-mt-8 border-b border-[var(--border-hairline)] pb-9">
+        {/* Chapter 1: 12 Core Theses of Christianity */}
+        {chapter === "theses" && <BeginnerThesesSection compact />}
+
+        {/* Chapter 2: 5 Eras + 16 Stories + Opening Bridge */}
+        {chapter === "stories" && (
+          <div className="space-y-9">
+            {/* Interactive Opening Plate */}
+            <section id="simple-bridge" className="border-b border-[var(--border-hairline)] pb-8">
           <div className="mb-4 flex flex-wrap items-baseline justify-between gap-3">
             <h2 className="font-display text-[22px] font-semibold text-[var(--text-primary)]">
               {lang === "ka"
@@ -761,10 +736,7 @@ export function SimpleAtlasView() {
           </div>
         </section>
 
-        {/* Core Beginner Guide: 12 Theses of Christianity */}
-        <BeginnerThesesSection />
-
-        {/* Clean Numbered Horizontal Era Index (replaces 5-column boxed card grid) */}
+        {/* Clean Numbered Horizontal Era Index */}
         <section id="simple-eras" className="scroll-mt-8 border-b border-[var(--border-hairline)] pb-6">
           <div className="mb-3 flex items-center justify-between">
             <h2 className="font-display text-[20px] font-semibold text-[var(--text-primary)]">
@@ -978,9 +950,18 @@ export function SimpleAtlasView() {
             </article>
           </div>
         </section>
+          </div>
+        )}
 
-        {/* Step 3: One Eternal Question — 5 Answers Across 3,500 Years */}
-        <section className="rounded-[10px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6">
+        {/* Chapter 3: Reading Roadmap & 3 Christian Traditions */}
+        {chapter === "roadmap" && <BeginnerRoadmapAndFaq section="roadmap" />}
+
+        {/* Chapter 4: 6 Honest Beginner Questions + One Eternal Question */}
+        {chapter === "faq" && (
+          <div className="space-y-10">
+            <BeginnerRoadmapAndFaq section="faq" />
+
+            <section className="rounded-[4px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6">
           <div className="mb-4 flex flex-col justify-between gap-3 border-b border-[var(--border-hairline)] pb-4 md:flex-row md:items-end">
             <div>
               <div className="font-mono-num text-[10.5px] tracking-[0.1em] text-[var(--accent-bright)] uppercase">
@@ -1035,46 +1016,9 @@ export function SimpleAtlasView() {
             ))}
           </div>
         </section>
-
-        {/* Step 4: Practical Reading Roadmap, 3 Traditions, & 6 Honest Beginner Questions */}
-        <BeginnerRoadmapAndFaq />
+          </div>
+        )}
       </div>
-
-      {/* Awwwards-Style Floating Contextual Bottom Dock */}
-      <nav
-        aria-label={lang === "ka" ? "სექციების ნავიგაცია" : "Section navigation"}
-        className="fixed bottom-4 left-1/2 z-30 hidden max-w-[calc(100vw-24px)] -translate-x-1/2 items-center gap-1 rounded-[5px] border border-white/10 bg-[#141311]/95 p-1.5 text-[#F4F1EA] backdrop-blur-sm md:flex"
-      >
-        <span className="font-display px-2.5 text-[13px] font-semibold tracking-[0.04em] text-[#F4F1EA]/90">
-          L.
-        </span>
-        <div className="flex items-center gap-0.5">
-          {DOCK_SECTIONS.map((s) => {
-            const active = activeDockSection === s.id;
-            return (
-              <button
-                key={s.id}
-                type="button"
-                onClick={() => scrollToSection(s.id)}
-                className={`cursor-pointer whitespace-nowrap rounded-[3px] px-2.5 py-1.5 text-[11.5px] transition ${
-                  active
-                    ? "bg-white/14 font-semibold text-white"
-                    : "text-[#F4F1EA]/70 hover:bg-white/8 hover:text-white"
-                }`}
-              >
-                {s[lang]}
-              </button>
-            );
-          })}
-        </div>
-        <button
-          type="button"
-          onClick={() => setSimpleMode(false)}
-          className="ml-1 cursor-pointer whitespace-nowrap rounded-[3px] bg-[#F4F1EA] px-3 py-1.5 text-[11.5px] font-semibold text-[#141311] transition hover:bg-white"
-        >
-          {lang === "ka" ? "სრული ატლასი →" : "Full Atlas →"}
-        </button>
-      </nav>
     </div>
   );
 }

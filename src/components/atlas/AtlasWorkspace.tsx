@@ -149,7 +149,7 @@ export function AtlasWorkspace() {
           </button>
         )}
 
-        {/* Top Architectural Strip: Either Curator Tour OR Clean Full-Width Instrument Bar */}
+        {/* Top Strip ONLY when Tour / Shortest Path / Knockout is explicitly active (Zero resting secondary toolbar!) */}
         {!presentationMode && !guideOpen && (
           tourActive && activeTour ? (
             <div className="z-20 flex shrink-0 items-center justify-between gap-4 border-b border-[var(--accent)] bg-[var(--bg-surface)] px-6 py-2.5">
@@ -169,7 +169,7 @@ export function AtlasWorkspace() {
                   type="button"
                   disabled={tourStep === 0}
                   onClick={() => goTourStep(tourStep - 1)}
-                  className="border border-[var(--border-hairline)] px-2.5 py-1 text-[12px] text-[var(--text-secondary)] hover:border-[var(--border-strong)] disabled:opacity-35"
+                  className="btn-outline h-[28px] px-2.5 text-[12px] disabled:opacity-35"
                 >
                   ←
                 </button>
@@ -177,7 +177,7 @@ export function AtlasWorkspace() {
                   <button
                     type="button"
                     onClick={() => goTourStep(tourStep + 1)}
-                    className="border border-[var(--border-strong)] bg-[var(--chrome-active-bg)] px-3 py-1 text-[12px] font-medium text-[var(--chrome-active-ink)]"
+                    className="btn-primary h-[28px] px-3 text-[12px]"
                   >
                     {lang === "ka" ? "შემდეგი →" : "Next →"}
                   </button>
@@ -186,7 +186,7 @@ export function AtlasWorkspace() {
                     <button
                       type="button"
                       onClick={shareTourTrail}
-                      className="rounded-[6px] border border-[var(--accent-border)] bg-[var(--accent-soft)] px-3 py-1 text-[12px] font-medium text-[var(--accent-bright)]"
+                      className="btn-outline h-[28px] border-[var(--accent-border)] bg-[var(--accent-soft)] px-3 text-[12px] text-[var(--accent-bright)]"
                     >
                       {tourCopied
                         ? lang === "ka"
@@ -199,7 +199,7 @@ export function AtlasWorkspace() {
                     <button
                       type="button"
                       onClick={stopTour}
-                      className="rounded-[6px] border border-[var(--border-strong)] bg-[var(--chrome-active-bg)] px-3 py-1 text-[12px] font-medium text-[var(--chrome-active-ink)]"
+                      className="btn-primary h-[28px] px-3 text-[12px]"
                     >
                       {lang === "ka" ? "დასრულება" : "Finish"}
                     </button>
@@ -209,200 +209,17 @@ export function AtlasWorkspace() {
                   type="button"
                   onClick={stopTour}
                   aria-label="Close tour"
-                  className="ml-1 flex h-7 w-7 items-center justify-center border border-[var(--border-hairline)] text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                  className="btn-outline ml-1 h-7 w-7 p-0"
                 >
                   ×
                 </button>
               </div>
             </div>
-          ) : (
+          ) : ((pathBarOpen || shortestPath || knockedNode) && engine !== "bible66") ? (
             <div className="z-20 flex shrink-0 flex-col border-b border-[var(--border-hairline)] bg-[var(--bg-surface)]">
-              {/* Calm 46px Architectural Instrument Bar — Zero Clutter */}
-              <div className="flex h-[46px] items-center justify-between gap-4 px-5">
-                {/* Left: Clean Editorial 3-View Underline Switcher */}
-                <div className="flex h-full items-stretch gap-5">
-                  {(
-                    [
-                      ["circos", lang === "ka" ? "ატლასი · 90" : "Atlas · 90"],
-                      ["bible66", lang === "ka" ? "ბიბლია · 66" : "Bible · 66"],
-                      ["cosmos", lang === "ka" ? "გალაქტიკა" : "Galaxy"],
-                    ] as const
-                  ).map(([id, label]) => (
-                    <button
-                      key={id}
-                      type="button"
-                      onClick={() => setEngine(id)}
-                      className={[
-                        "inline-flex cursor-pointer items-center whitespace-nowrap border-b-[1.5px] text-[12.5px] transition",
-                        engine === id
-                          ? "border-[var(--accent)] font-semibold text-[var(--text-primary)]"
-                          : "border-transparent font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]",
-                      ].join(" ")}
-                    >
-                      {label}
-                    </button>
-                  ))}
-                </div>
-
-                {/* Right: History Unfold + Consolidated Filters Popover */}
-                <div className="flex shrink-0 items-center gap-2">
-                  {engine !== "bible66" && (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        if (!timePlaying && timeCutoff >= 1960) {
-                          setTimeCutoff(-1400);
-                        }
-                        toggleTimePlay();
-                      }}
-                      className={
-                        timePlaying
-                          ? "btn-primary h-[30px] px-3 text-[12px]"
-                          : "btn-outline h-[30px] border-[var(--accent-border)] bg-[var(--accent-soft)] px-3 text-[12px] text-[var(--accent-bright)] hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-[var(--chrome-active-ink)]"
-                      }
-                    >
-                      {timePlaying
-                        ? lang === "ka"
-                          ? "❚❚ პაუზა"
-                          : "❚❚ Pause"
-                        : lang === "ka"
-                          ? "▶ ისტორიის გაშლა"
-                          : "▶ Unfold History"}
-                    </button>
-                  )}
-
-                  {/* Consolidated Filters & Tools Popover */}
-                  <div ref={filtersRef} className="relative">
-                    <button
-                      type="button"
-                      onClick={() => setFiltersOpen((v) => !v)}
-                      aria-expanded={filtersOpen}
-                      className={`btn-outline h-[30px] gap-1.5 px-3 text-[12px] ${
-                        filtersOpen || activeFilterCount > 0
-                          ? "border-[var(--border-strong)] bg-[var(--bg-elevated)] text-[var(--text-primary)]"
-                          : ""
-                      }`}
-                    >
-                      <span>{lang === "ka" ? "ფილტრები" : "Filters"}</span>
-                      {activeFilterCount > 0 && (
-                        <span className="font-mono-num inline-flex h-4 min-w-[16px] items-center justify-center rounded-[3px] bg-[var(--accent)] px-1 text-[10px] font-semibold text-[var(--chrome-active-ink)]">
-                          {activeFilterCount}
-                        </span>
-                      )}
-                      <span className="text-[10px] text-[var(--text-muted)]">▾</span>
-                    </button>
-
-                    {filtersOpen && (
-                      <div className="animate-modal absolute top-[38px] right-0 z-50 w-[304px] rounded-[4px] border border-[var(--border-strong)] bg-[var(--bg-surface)] p-4">
-                        <div className="mb-3 flex items-center justify-between">
-                          <span className="font-mono-num text-[10px] tracking-[0.1em] text-[var(--text-muted)] uppercase">
-                            {lang === "ka" ? "ფილტრები და ინსტრუმენტები" : "FILTERS & TOOLS"}
-                          </span>
-                          {activeFilterCount > 0 && (
-                            <button
-                              type="button"
-                              onClick={resetAllFilters}
-                              className="cursor-pointer font-mono-num text-[10.5px] text-[var(--accent-bright)] hover:underline"
-                            >
-                              {lang === "ka" ? "გასუფთავება" : "Reset"}
-                            </button>
-                          )}
-                        </div>
-
-                        {engine !== "bible66" && (
-                          <div className="space-y-3">
-                            <div>
-                              <label className="mb-1 block text-[11px] font-medium text-[var(--text-secondary)]">
-                                {lang === "ka" ? "კავშირის ტიპი" : "Connection Type"}
-                              </label>
-                              <select
-                                aria-label={lang === "ka" ? "კავშირის ფილტრი" : "Connection filter"}
-                                value={arcFilter}
-                                onChange={(e) => setArcFilter(e.target.value as EdgeRelationType | "all")}
-                                className="h-[32px] w-full cursor-pointer rounded-[3px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2.5 text-[12px] text-[var(--text-primary)]"
-                              >
-                                {(Object.keys(t.arcFilters) as Array<EdgeRelationType | "all">).map((key) => (
-                                  <option key={key} value={key}>
-                                    {t.arcFilters[key]}
-                                  </option>
-                                ))}
-                              </select>
-                            </div>
-
-                            <div>
-                              <label className="mb-1 block text-[11px] font-medium text-[var(--text-secondary)]">
-                                {lang === "ka" ? "ადამიანური თემა" : "Human Life Theme"}
-                              </label>
-                              <select
-                                aria-label={lang === "ka" ? "ადამიანური თემა" : "Human Life Theme"}
-                                value={lifeTheme}
-                                onChange={(e) => setLifeTheme(e.target.value)}
-                                className="h-[32px] w-full cursor-pointer rounded-[3px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2.5 text-[12px] text-[var(--text-primary)]"
-                              >
-                                {KNOWLEDGE_GRAPH.lifeThemes.map((lt) => (
-                                  <option key={lt.id} value={lt.id}>
-                                    {lt[lang]}
-                                  </option>
-                                ))}
-                              </select>
-                            </div>
-
-                            <div className="grid grid-cols-2 gap-2 pt-1">
-                              <button
-                                type="button"
-                                onClick={() => {
-                                  setPathBarOpen(!pathBarOpen);
-                                  setFiltersOpen(false);
-                                }}
-                                className={`btn-outline h-[32px] text-[11.5px] ${
-                                  pathBarOpen || shortestPath
-                                    ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent-bright)]"
-                                    : ""
-                                }`}
-                              >
-                                {t.toolbar.shortestPath}
-                              </button>
-                              <button
-                                type="button"
-                                onClick={() => {
-                                  toggleKnockout("plato");
-                                  setFiltersOpen(false);
-                                }}
-                                className={`btn-outline h-[32px] text-[11.5px] ${
-                                  knockedOutId === "plato"
-                                    ? "border-[var(--danger)] bg-[var(--danger-soft)] text-[var(--danger)]"
-                                    : ""
-                                }`}
-                              >
-                                {knockedOutId === "plato" ? t.toolbar.restore : t.toolbar.removePlato}
-                              </button>
-                            </div>
-                          </div>
-                        )}
-
-                        <div className="my-3.5 h-px bg-[var(--border-hairline)]" />
-
-                        <div className="flex items-center justify-between gap-2">
-                          <PosterExportButton svgRef={svgRef} />
-                          <button
-                            type="button"
-                            onClick={() => {
-                              setPresentationMode(true);
-                              setFiltersOpen(false);
-                            }}
-                            className="btn-outline h-[32px] flex-1 text-[11.5px]"
-                          >
-                            {lang === "ka" ? "პრეზენტაცია" : "Present"}
-                          </button>
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                </div>
-              </div>
 
               {/* Conditional Sub-Strip: Shortest Path */}
-              {(pathBarOpen || shortestPath) && engine !== "bible66" && (
+              {(pathBarOpen || shortestPath) && (
                 <div className="flex flex-wrap items-center gap-2 border-t border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-5 py-1.5 text-[12px]">
                   <span className="font-mono-num text-[10px] text-[var(--text-muted)] uppercase">
                     {t.toolbar.from}
@@ -456,7 +273,7 @@ export function AtlasWorkspace() {
               )}
 
               {/* Conditional Sub-Strip: Knock-Out Telemetry */}
-              {knockedNode && engine !== "bible66" && (
+              {knockedNode && (
                 <div className="flex items-center justify-between gap-3 border-t border-[var(--danger)] bg-[var(--danger-soft)] px-5 py-1.5 text-[12px]">
                   <div className="flex items-center gap-3">
                     <span className="font-medium text-[var(--danger)]">
@@ -477,7 +294,7 @@ export function AtlasWorkspace() {
                 </div>
               )}
             </div>
-          )
+          ) : null
         )}
 
         {/* Pure Unobstructed Cartographic Canvas Stage */}
@@ -560,41 +377,191 @@ export function AtlasWorkspace() {
               })}
             </div>
 
-            {/* Compact Chronological Time-Scrubber */}
-            {engine !== "bible66" && (
-              <div className="flex min-w-[200px] max-w-[340px] flex-1 items-center gap-2.5">
-                <button
-                  type="button"
-                  onClick={toggleTimePlay}
-                  aria-label={timePlaying ? "Pause timeline" : "Play timeline"}
-                  className="btn-primary h-6 w-6 shrink-0 p-0 text-[9px]"
-                >
-                  {timePlaying ? "❚❚" : "▶"}
-                </button>
-                <span className="font-mono-num w-[76px] shrink-0 whitespace-nowrap text-[11px] font-semibold text-[var(--accent-bright)]">
-                  {formatYear(timeCutoff, lang)}
-                </span>
-                <input
-                  type="range"
-                  aria-label="Chronological timeline"
-                  min={-1400}
-                  max={2000}
-                  step={20}
-                  value={timeCutoff}
-                  onChange={(e) => setTimeCutoff(Number(e.target.value))}
-                  className="h-1 min-w-[80px] flex-1 cursor-pointer accent-[var(--accent)]"
-                />
-                {timeCutoff < 2000 && (
+            {/* Compact Chronological Time-Scrubber + Quiet View/Filter Popover */}
+            <div className="flex shrink-0 items-center gap-3">
+              {engine !== "bible66" && (
+                <div className="flex w-[240px] items-center gap-2 lg:w-[290px]">
                   <button
                     type="button"
-                    onClick={() => setTimeCutoff(2000)}
-                    className="font-mono-num shrink-0 cursor-pointer text-[10.5px] text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                    onClick={() => {
+                      if (!timePlaying && timeCutoff >= 1960) {
+                        setTimeCutoff(-1400);
+                      }
+                      toggleTimePlay();
+                    }}
+                    aria-label={timePlaying ? "Pause timeline" : "Play timeline"}
+                    className="btn-primary h-6 w-6 shrink-0 p-0 text-[9px]"
                   >
-                    2026
+                    {timePlaying ? "❚❚" : "▶"}
                   </button>
+                  <span className="font-mono-num w-[72px] shrink-0 whitespace-nowrap text-[11px] font-semibold text-[var(--accent-bright)]">
+                    {formatYear(timeCutoff, lang)}
+                  </span>
+                  <input
+                    type="range"
+                    aria-label="Chronological timeline"
+                    min={-1400}
+                    max={2000}
+                    step={20}
+                    value={timeCutoff}
+                    onChange={(e) => setTimeCutoff(Number(e.target.value))}
+                    className="h-1 min-w-[70px] flex-1 cursor-pointer accent-[var(--accent)]"
+                  />
+                </div>
+              )}
+
+              {/* Consolidated Upward View & Filters Popover */}
+              <div ref={filtersRef} className="relative">
+                <button
+                  type="button"
+                  onClick={() => setFiltersOpen((v) => !v)}
+                  aria-expanded={filtersOpen}
+                  className={`btn-outline h-[28px] gap-1.5 px-2.5 text-[11.5px] ${
+                    filtersOpen || activeFilterCount > 0
+                      ? "border-[var(--border-strong)] bg-[var(--bg-elevated)] text-[var(--text-primary)]"
+                      : ""
+                  }`}
+                >
+                  <span>{lang === "ka" ? "ხედი და ფილტრი" : "View & Filter"}</span>
+                  {activeFilterCount > 0 && (
+                    <span className="font-mono-num inline-flex h-4 min-w-[16px] items-center justify-center rounded-[3px] bg-[var(--accent)] px-1 text-[10px] font-semibold text-[var(--chrome-active-ink)]">
+                      {activeFilterCount}
+                    </span>
+                  )}
+                  <span className="text-[9px] text-[var(--text-muted)]">▴</span>
+                </button>
+
+                {filtersOpen && (
+                  <div className="animate-modal absolute right-0 bottom-[38px] z-50 w-[304px] rounded-[4px] border border-[var(--border-strong)] bg-[var(--bg-surface)] p-4">
+                    <div className="mb-3 flex items-center justify-between">
+                      <span className="font-mono-num text-[10px] tracking-[0.1em] text-[var(--text-muted)] uppercase">
+                        {lang === "ka" ? "ხედი და ფილტრები" : "VIEW & FILTERS"}
+                      </span>
+                      {activeFilterCount > 0 && (
+                        <button
+                          type="button"
+                          onClick={resetAllFilters}
+                          className="cursor-pointer font-mono-num text-[10.5px] text-[var(--accent-bright)] hover:underline"
+                        >
+                          {lang === "ka" ? "გასუფთავება" : "Reset"}
+                        </button>
+                      )}
+                    </div>
+
+                    {/* 3-View Switcher inside Popover */}
+                    <div className="mb-3.5 grid grid-cols-3 gap-1">
+                      {(
+                        [
+                          ["circos", lang === "ka" ? "ატლასი · 90" : "Atlas · 90"],
+                          ["bible66", lang === "ka" ? "ბიბლია · 66" : "Bible · 66"],
+                          ["cosmos", lang === "ka" ? "გალაქტიკა" : "Galaxy"],
+                        ] as const
+                      ).map(([id, label]) => (
+                        <button
+                          key={id}
+                          type="button"
+                          onClick={() => setEngine(id)}
+                          className={`cursor-pointer rounded-[3px] border py-1.5 text-[11px] font-medium transition ${
+                            engine === id
+                              ? "border-[var(--border-strong)] bg-[var(--chrome-active-bg)] text-[var(--chrome-active-ink)]"
+                              : "border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                          }`}
+                        >
+                          {label}
+                        </button>
+                      ))}
+                    </div>
+
+                    {engine !== "bible66" && (
+                      <div className="space-y-3">
+                        <div>
+                          <label className="mb-1 block text-[11px] font-medium text-[var(--text-secondary)]">
+                            {lang === "ka" ? "კავშირის ტიპი" : "Connection Type"}
+                          </label>
+                          <select
+                            aria-label={lang === "ka" ? "კავშირის ფილტრი" : "Connection filter"}
+                            value={arcFilter}
+                            onChange={(e) => setArcFilter(e.target.value as EdgeRelationType | "all")}
+                            className="h-[32px] w-full cursor-pointer rounded-[3px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2.5 text-[12px] text-[var(--text-primary)]"
+                          >
+                            {(Object.keys(t.arcFilters) as Array<EdgeRelationType | "all">).map((key) => (
+                              <option key={key} value={key}>
+                                {t.arcFilters[key]}
+                              </option>
+                            ))}
+                          </select>
+                        </div>
+
+                        <div>
+                          <label className="mb-1 block text-[11px] font-medium text-[var(--text-secondary)]">
+                            {lang === "ka" ? "ადამიანური თემა" : "Human Life Theme"}
+                          </label>
+                          <select
+                            aria-label={lang === "ka" ? "ადამიანური თემა" : "Human Life Theme"}
+                            value={lifeTheme}
+                            onChange={(e) => setLifeTheme(e.target.value)}
+                            className="h-[32px] w-full cursor-pointer rounded-[3px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2.5 text-[12px] text-[var(--text-primary)]"
+                          >
+                            {KNOWLEDGE_GRAPH.lifeThemes.map((lt) => (
+                              <option key={lt.id} value={lt.id}>
+                                {lt[lang]}
+                              </option>
+                            ))}
+                          </select>
+                        </div>
+
+                        <div className="grid grid-cols-2 gap-2 pt-1">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setPathBarOpen(!pathBarOpen);
+                              setFiltersOpen(false);
+                            }}
+                            className={`btn-outline h-[30px] text-[11.5px] ${
+                              pathBarOpen || shortestPath
+                                ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent-bright)]"
+                                : ""
+                            }`}
+                          >
+                            {t.toolbar.shortestPath}
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              toggleKnockout("plato");
+                              setFiltersOpen(false);
+                            }}
+                            className={`btn-outline h-[30px] text-[11.5px] ${
+                              knockedOutId === "plato"
+                                ? "border-[var(--danger)] bg-[var(--danger-soft)] text-[var(--danger)]"
+                                : ""
+                            }`}
+                          >
+                            {knockedOutId === "plato" ? t.toolbar.restore : t.toolbar.removePlato}
+                          </button>
+                        </div>
+                      </div>
+                    )}
+
+                    <div className="my-3 h-px bg-[var(--border-hairline)]" />
+
+                    <div className="flex items-center justify-between gap-2">
+                      <PosterExportButton svgRef={svgRef} />
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setPresentationMode(true);
+                          setFiltersOpen(false);
+                        }}
+                        className="btn-outline h-[30px] flex-1 text-[11.5px]"
+                      >
+                        {lang === "ka" ? "პრეზენტაცია" : "Present"}
+                      </button>
+                    </div>
+                  </div>
                 )}
               </div>
-            )}
+            </div>
           </div>
         )}
       </div>

@@ -84,16 +84,72 @@ function LogosAtlasShell() {
         ) : (
           <>
             {lens === "atlas" && <AtlasWorkspace />}
-            {lens === "debates" && <DebatesAndEssaysView />}
-            {lens === "reading" && <ReadingPrismView />}
-            {lens === "artifacts" && <ArtifactsView />}
-            {lens === "studio" && (
-              <div className="h-full w-full flex-1 overflow-y-auto px-5 py-7 pb-24 md:px-10 md:py-9">
-                <div className="mx-auto max-w-[1040px] space-y-6">
-                  <AcousticsStudio />
-                  <ReversePerspective />
-                  <SymbolsFieldGuide />
+            {(lens === "debates" || lens === "reading") && (
+              <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
+                <div className="flex shrink-0 items-center gap-6 border-b border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-6 py-2.5 md:px-10">
+                  <button
+                    type="button"
+                    onClick={() => setLens("debates")}
+                    className={`cursor-pointer border-b-[1.5px] pb-0.5 text-[12.5px] transition ${
+                      lens === "debates"
+                        ? "border-[var(--accent)] font-semibold text-[var(--text-primary)]"
+                        : "border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                    }`}
+                  >
+                    {lang === "ka" ? "იდეები, დებატები და ისტორია" : "Ideas, Debates & History"}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setLens("reading")}
+                    className={`cursor-pointer border-b-[1.5px] pb-0.5 text-[12.5px] transition ${
+                      lens === "reading"
+                        ? "border-[var(--accent)] font-semibold text-[var(--text-primary)]"
+                        : "border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                    }`}
+                  >
+                    {lang === "ka" ? "ტექსტის პრიზმა და თარგმანები" : "Reading Prism & Translations"}
+                  </button>
                 </div>
+                {lens === "debates" ? <DebatesAndEssaysView /> : <ReadingPrismView />}
+              </div>
+            )}
+            {(lens === "artifacts" || lens === "studio") && (
+              <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
+                <div className="flex shrink-0 items-center gap-6 border-b border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-6 py-2.5 md:px-10">
+                  <button
+                    type="button"
+                    onClick={() => setLens("artifacts")}
+                    className={`cursor-pointer border-b-[1.5px] pb-0.5 text-[12.5px] transition ${
+                      lens === "artifacts"
+                        ? "border-[var(--accent)] font-semibold text-[var(--text-primary)]"
+                        : "border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                    }`}
+                  >
+                    {lang === "ka" ? "არტეფაქტები, პალიმფსესტები და რუკა" : "Artifacts, Palimpsests & Map"}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setLens("studio")}
+                    className={`cursor-pointer border-b-[1.5px] pb-0.5 text-[12.5px] transition ${
+                      lens === "studio"
+                        ? "border-[var(--accent)] font-semibold text-[var(--text-primary)]"
+                        : "border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                    }`}
+                  >
+                    {lang === "ka" ? "აკუსტიკა, ხატი და სიმბოლოები" : "Acoustics, Icons & Symbols"}
+                  </button>
+                </div>
+                {lens === "artifacts" ? (
+                  <ArtifactsView />
+                ) : (
+                  <div className="h-full w-full flex-1 overflow-y-auto px-5 py-7 pb-24 md:px-10 md:py-9">
+                    <div className="mx-auto max-w-[1040px] space-y-6">
+                      <AcousticsStudio />
+                      <ReversePerspective />
+                      <SymbolsFieldGuide />
+                    </div>
+                  </div>
+                )}
               </div>
             )}
 

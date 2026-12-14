@@ -49,7 +49,7 @@ function chordPath(degA: number, degB: number): string {
 }
 
 export function WelcomeGuide() {
-  const { lang, toggleLang, guideOpen, setGuideOpen, setSimpleMode, startTour, clearShortestPath } = useAtlas();
+  const { lang, toggleLang, guideOpen, setGuideOpen, setSimpleMode, clearShortestPath } = useAtlas();
   const [arcIdx, setArcIdx] = useState(0);
 
   useEffect(() => {
@@ -78,11 +78,6 @@ export function WelcomeGuide() {
     setSimpleMode(true);
     clearShortestPath();
     setGuideOpen(false);
-  };
-
-  const handleStartTour = () => {
-    trackEvent("cover_enter", { method: "tour" });
-    startTour();
   };
 
   return (
@@ -138,67 +133,28 @@ export function WelcomeGuide() {
             )}
           </h1>
 
-          <p className="anim-cover-2 mt-6 max-w-[46ch] text-[16px] leading-[1.7] text-[var(--text-secondary)]">
+          <p className="anim-cover-2 mt-6 max-w-[44ch] text-[16.5px] leading-[1.7] text-[var(--text-secondary)]">
             {lang === "ka"
               ? "ძველი და ახალი აღთქმა, ანტიკური ფილოსოფია, წმინდა მამები და ქართული სკოლა — ერთ უწყვეტ წრიულ რუკაზე."
               : "Scripture, Greek philosophy, the Church Fathers, and the Georgian academies — mapped on one unbroken circle."}
           </p>
 
-          {/* 3-Step Visual Beginner Guide (Instant clarity in 5 seconds) */}
-          <ol className="anim-cover-2 mt-7 space-y-2.5 border-l border-[var(--border-hover)] pl-4 text-[13.5px] text-[var(--text-secondary)]">
-            <li className="flex items-baseline gap-2.5">
-              <span className="font-mono-num text-[11px] font-semibold text-[var(--accent-bright)]">01</span>
-              <span>
-                <strong className="font-semibold text-[var(--text-primary)]">
-                  {lang === "ka" ? "დააჭირე სახელს" : "Click any name"}
-                </strong>{" "}
-                — {lang === "ka" ? "გაიხსნება მოკლე ახსნა, წყარო და ფუნდამენტური იდეები." : "opens a concise summary, source, and core ideas."}
-              </span>
-            </li>
-            <li className="flex items-baseline gap-2.5">
-              <span className="font-mono-num text-[11px] font-semibold text-[var(--accent-bright)]">02</span>
-              <span>
-                <strong className="font-semibold text-[var(--text-primary)]">
-                  {lang === "ka" ? "დააჭირე რკალს" : "Click any arc"}
-                </strong>{" "}
-                — {lang === "ka" ? "ნახავ, როგორ უპასუხა ერთმა ეპოქამ მეორეს." : "reveals how one era answered another."}
-              </span>
-            </li>
-            <li className="flex items-baseline gap-2.5">
-              <span className="font-mono-num text-[11px] font-semibold text-[var(--accent-bright)]">03</span>
-              <span>
-                <strong className="font-semibold text-[var(--text-primary)]">
-                  {lang === "ka" ? "გაშალე დრო" : "Unfold history"}
-                </strong>{" "}
-                — {lang === "ka" ? "ატლასი თანდათან გაჩვენებს 3,500 წელს, ან დაიწყე მარტივი რეჟიმით." : "watch 3,500 years unfold live, or begin in Simple Mode."}
-              </span>
-            </li>
-          </ol>
-
-          {/* Clear Dual Entry: Simple / Kids Mode vs Full Researcher Atlas */}
-          <div className="anim-cover-3 mt-9 flex flex-wrap items-center gap-3">
+          {/* ONLY 2 Clear Editorial Actions — Zero Clutter */}
+          <div className="anim-cover-3 mt-10 flex flex-wrap items-center gap-3.5">
             <button
               type="button"
               onClick={handleEnterSimple}
-              className="btn-primary h-[46px] px-6 text-[14px]"
+              className="btn-primary h-[48px] px-6 text-[14px]"
             >
-              {lang === "ka" ? "დაიწყე მარტივად · დამწყებთათვის" : "Start Simply · Beginner Mode"}
+              {lang === "ka" ? "დაიწყე აქ · 12 თეზისი" : "Start Here · 12 Theses"}
             </button>
 
             <button
               type="button"
               onClick={() => handleEnter("primary_cta")}
-              className="btn-outline h-[46px] border-[var(--border-strong)] px-6 text-[14px]"
+              className="btn-outline h-[48px] border-[var(--border-strong)] px-6 text-[14px]"
             >
-              {lang === "ka" ? "სრული ატლასი" : "Full Atlas"}
-            </button>
-
-            <button
-              type="button"
-              onClick={handleStartTour}
-              className="ml-1 cursor-pointer border-b border-[var(--border-hover)] pb-0.5 text-[13px] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
-            >
-              {lang === "ka" ? "ან 1-წუთიანი ტური" : "or 1-minute tour"}
+              {lang === "ka" ? "გახსენი წრიული ატლასი" : "Open Circular Atlas"}
             </button>
           </div>
         </div>
@@ -274,33 +230,13 @@ export function WelcomeGuide() {
             </text>
           </svg>
 
-          {/* Interactive 3-Trail Selector Beneath the Engraving */}
-          <div className="mt-2 flex flex-col items-center gap-2">
-            <p
-              key={arcIdx}
-              className="anim-drawer-reveal text-center text-[13px] font-medium text-[var(--text-primary)]"
-            >
-              {activeArc[lang]}
-            </p>
-            <div className="flex items-center gap-2">
-              {COVER_ARCS.map((arc, idx) => (
-                <button
-                  key={idx}
-                  type="button"
-                  onClick={() => setArcIdx(idx)}
-                  aria-label={arc[lang]}
-                  className={[
-                    "cursor-pointer rounded-[4px] border px-2 py-0.5 font-mono-num text-[10.5px] transition",
-                    arcIdx === idx
-                      ? "border-[var(--accent)] bg-[var(--accent-soft)] font-semibold text-[var(--accent-bright)]"
-                      : "border-[var(--border-hairline)] text-[var(--text-muted)] hover:border-[var(--border-hover)] hover:text-[var(--text-primary)]",
-                  ].join(" ")}
-                >
-                  0{idx + 1}
-                </button>
-              ))}
-            </div>
-          </div>
+          {/* Quiet Caption Beneath the Engraving (zero extra button row) */}
+          <p
+            key={arcIdx}
+            className="anim-drawer-reveal mt-2 text-center text-[12.5px] text-[var(--text-secondary)]"
+          >
+            {activeArc[lang]}
+          </p>
         </div>
       </div>
 

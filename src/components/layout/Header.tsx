@@ -4,7 +4,6 @@ import React, { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { useAtlas } from "@/state/AtlasContext";
 import { UI_STRINGS } from "@/data/ui-strings";
-import type { LensId } from "@/domain/types";
 
 const ComparatorModal = dynamic(
   () => import("./ComparatorModal").then((m) => m.ComparatorModal),
@@ -18,53 +17,6 @@ const ConceptsGlossaryModal = dynamic(
   () => import("./ConceptsGlossaryModal").then((m) => m.ConceptsGlossaryModal),
   { ssr: false }
 );
-
-const NAV_ITEMS: Array<{ id: LensId; icon: React.ReactNode }> = [
-  {
-    id: "atlas",
-    icon: (
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75">
-        <circle cx="12" cy="12" r="9" />
-        <circle cx="12" cy="12" r="3" />
-      </svg>
-    ),
-  },
-  {
-    id: "debates",
-    icon: (
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75">
-        <path d="M4 6h16M4 12h10M4 18h14" />
-      </svg>
-    ),
-  },
-  {
-    id: "reading",
-    icon: (
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75">
-        <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v17H6.5A2.5 2.5 0 0 0 4 22.5V5.5Z" />
-        <path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H12v17h5.5a2.5 2.5 0 0 1 2.5 2.5V5.5Z" />
-      </svg>
-    ),
-  },
-  {
-    id: "artifacts",
-    icon: (
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75">
-        <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2" />
-      </svg>
-    ),
-  },
-  {
-    id: "studio",
-    icon: (
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75">
-        <path d="M9 18V5l12-2v13" />
-        <circle cx="6" cy="18" r="3" />
-        <circle cx="18" cy="16" r="3" />
-      </svg>
-    ),
-  },
-];
 
 export function Header() {
   const {
@@ -80,10 +32,7 @@ export function Header() {
     toggleLang,
     setCmdOpen,
     setGuideOpen,
-    setCompassOpen,
-    setChallengeOpen,
     setAskOpen,
-    setTrailOpen,
   } = useAtlas();
 
   const [menuOpen, setMenuOpen] = useState(false);
@@ -103,159 +52,133 @@ export function Header() {
     return () => document.removeEventListener("mousedown", onDocClick);
   }, []);
 
+  const chapters = [
+    {
+      id: "beginner",
+      label: lang === "ka" ? "დამწყებისთვის" : "Beginners",
+      active: simpleMode,
+      onClick: () => setSimpleMode(true),
+    },
+    {
+      id: "atlas",
+      label: lang === "ka" ? "ატლასი" : "Atlas",
+      active: !simpleMode && lens === "atlas",
+      onClick: () => {
+        setSimpleMode(false);
+        setLens("atlas");
+      },
+    },
+    {
+      id: "ideas",
+      label: lang === "ka" ? "იდეები და ტექსტი" : "Ideas & Text",
+      active: !simpleMode && (lens === "debates" || lens === "reading"),
+      onClick: () => {
+        setSimpleMode(false);
+        setLens("debates");
+      },
+    },
+    {
+      id: "archive",
+      label: lang === "ka" ? "არქივი" : "Archive",
+      active: !simpleMode && (lens === "artifacts" || lens === "studio"),
+      onClick: () => {
+        setSimpleMode(false);
+        setLens("artifacts");
+      },
+    },
+  ];
+
   return (
     <header
-      className="z-40 flex h-[60px] shrink-0 items-center justify-between gap-4 border-b border-[var(--border-hairline)] bg-[var(--bg-surface)] px-4 md:px-6"
+      className="z-40 flex h-[56px] shrink-0 items-center justify-between gap-4 border-b border-[var(--border-hairline)] bg-[var(--bg-surface)] px-5 md:px-7"
       role="banner"
     >
-      {/* Left: Brand Identity */}
-      <div className="flex min-w-0 items-center gap-6">
+      {/* Left: Pure Wordmark + 4 Clear Chapters */}
+      <div className="flex min-w-0 items-center gap-8">
         <button
           type="button"
-          onClick={() => setLens("atlas")}
-          className="flex shrink-0 cursor-pointer items-center gap-2.5 text-left"
+          onClick={() => setGuideOpen(true)}
+          className="shrink-0 cursor-pointer font-display text-[18px] font-semibold tracking-[0.02em] text-[var(--text-primary)] hover:opacity-75"
         >
-          <span
-            aria-hidden="true"
-            className="flex h-6 w-6 items-center justify-center rounded-[3px] bg-[var(--chrome-active-bg)] text-[var(--chrome-active-ink)]"
-          >
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <circle cx="12" cy="12" r="8" />
-              <circle cx="12" cy="12" r="2.2" fill="currentColor" />
-            </svg>
-          </span>
-          <span className="font-display text-[17px] font-semibold tracking-[0.02em] text-[var(--text-primary)]">
-            {ui.brand}
-          </span>
+          {ui.brand}
         </button>
 
-        {/* Center: Clean Editorial Underline Navigation (zero pill-box clutter) */}
-        {!simpleMode && (
-          <nav className="hidden h-[60px] items-stretch gap-5 md:flex" aria-label="Primary Navigation">
-            {NAV_ITEMS.map(({ id }) => {
-              const active = lens === id;
-              return (
-                <button
-                  key={id}
-                  type="button"
-                  onClick={() => setLens(id)}
-                  className={`relative inline-flex cursor-pointer items-center whitespace-nowrap border-b-2 text-[13px] transition ${
-                    active
-                      ? "border-[var(--border-strong)] font-semibold text-[var(--text-primary)]"
-                      : "border-transparent font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-                  }`}
-                >
-                  <span>{ui.lenses[id]}</span>
-                </button>
-              );
-            })}
-          </nav>
-        )}
+        <nav className="hidden h-[56px] items-stretch gap-6 md:flex" aria-label="Primary Navigation">
+          {chapters.map((ch) => (
+            <button
+              key={ch.id}
+              type="button"
+              onClick={ch.onClick}
+              className={`inline-flex cursor-pointer items-center whitespace-nowrap border-b-[1.5px] text-[13px] transition ${
+                ch.active
+                  ? "border-[var(--accent)] font-semibold text-[var(--text-primary)]"
+                  : "border-transparent font-normal text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+              }`}
+            >
+              {ch.label}
+            </button>
+          ))}
+        </nav>
       </div>
 
-      {/* Right: Quiet Editorial Controls (unified h-[32px] editorial buttons) */}
-      <div className="flex shrink-0 items-center gap-2">
-        {/* Quiet Simple vs Full Text Toggle */}
-        <div className="inline-flex shrink-0 items-center border-r border-[var(--border-hairline)] pr-2.5 text-[12px]">
-          <button
-            type="button"
-            onClick={() => setSimpleMode(true)}
-            className={`cursor-pointer whitespace-nowrap px-1.5 py-1 transition ${
-              simpleMode
-                ? "font-semibold text-[var(--accent-bright)] underline decoration-[1.5px] underline-offset-4"
-                : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
-            }`}
-          >
-            {lang === "ka" ? "მარტივი" : "Simple"}
-          </button>
-          <span className="text-[var(--border-hover)]">/</span>
-          <button
-            type="button"
-            onClick={() => setSimpleMode(false)}
-            className={`cursor-pointer whitespace-nowrap px-1.5 py-1 transition ${
-              !simpleMode
-                ? "font-semibold text-[var(--text-primary)] underline decoration-[1.5px] underline-offset-4"
-                : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
-            }`}
-          >
-            {lang === "ka" ? "სრული" : "Full"}
-          </button>
-        </div>
-
-        {/* Direct 1-Click Beginner Theses & Core Ideas Trigger (only needed in Full Mode; Simple Mode has theses inline + dock) */}
-        {!simpleMode && (
-          <button
-            type="button"
-            onClick={() => setGlossaryOpen(true)}
-            className="btn-outline hidden h-[32px] border-[var(--accent-border)] bg-[var(--accent-soft)] px-2.5 text-[12px] text-[var(--accent-bright)] hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-[var(--chrome-active-ink)] sm:inline-flex"
-          >
-            {lang === "ka" ? "თეზისები · 12" : "Theses · 12"}
-          </button>
-        )}
-
-        {/* Search Trigger */}
+      {/* Right: Quiet Search, Language, and Overflow (Zero Button Soup) */}
+      <div className="flex shrink-0 items-center gap-4 text-[12.5px]">
         <button
           type="button"
           onClick={() => setCmdOpen(true)}
-          className="btn-outline h-[32px] gap-2 bg-[var(--bg-canvas)] px-2.5 text-[12px] text-[var(--text-secondary)]"
+          className="inline-flex cursor-pointer items-center gap-1.5 text-[var(--text-secondary)] transition hover:text-[var(--text-primary)]"
         >
-          <span className="hidden sm:inline">{ui.searchShort}</span>
-          <kbd className="font-mono-num text-[10px] text-[var(--text-muted)]">⌘K</kbd>
+          <span>{ui.searchShort}</span>
+          <kbd className="font-mono-num hidden text-[10px] text-[var(--text-muted)] sm:inline">⌘K</kbd>
         </button>
 
-        {/* Quiet Researcher Query Button (hidden in ultra-minimal Simple Mode) */}
-        {!simpleMode && (
-          <button
-            type="button"
-            onClick={() => setAskOpen(true)}
-            className="btn-primary h-[32px] px-3 text-[12px]"
-          >
-            <span>{lang === "ka" ? "კვლევა" : "Ask"}</span>
-          </button>
-        )}
-
-        {/* Language Toggle */}
         <button
           type="button"
           onClick={toggleLang}
           title={lang === "ka" ? "Switch to English" : "ქართულზე გადართვა"}
-          className="btn-outline font-mono-num h-[32px] px-2.5 text-[11px] text-[var(--text-secondary)]"
+          className="font-mono-num cursor-pointer text-[11.5px] text-[var(--text-secondary)] transition hover:text-[var(--text-primary)]"
         >
           {lang === "ka" ? "EN" : "KA"}
         </button>
 
-        {/* Clear "Menu" Dropdown (hidden in ultra-minimal Simple Mode) */}
-        {!simpleMode && (
         <div ref={menuRef} className="relative">
           <button
             type="button"
             onClick={() => setMenuOpen((v) => !v)}
             aria-expanded={menuOpen}
-            className={`btn-outline h-[32px] gap-1.5 px-3 text-[12px] ${
-              menuOpen ? "border-[var(--border-strong)] bg-[var(--bg-elevated)]" : ""
-            }`}
+            aria-label={lang === "ka" ? "დამატებითი პარამეტრები" : "More options"}
+            className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-[3px] text-[var(--text-secondary)] transition hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)]"
           >
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-              <path d="M4 7h16M4 12h16M4 17h16" />
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+              <circle cx="5" cy="12" r="1.8" />
+              <circle cx="12" cy="12" r="1.8" />
+              <circle cx="19" cy="12" r="1.8" />
             </svg>
-            <span className="hidden sm:inline">{lang === "ka" ? "მენიუ" : "Menu"}</span>
           </button>
 
           {menuOpen && (
-            <div className="animate-modal absolute top-[40px] right-0 z-50 w-[276px] rounded-[4px] border border-[var(--border-strong)] bg-[var(--bg-surface)] p-1.5">
-              <div className="px-2.5 py-1.5 font-mono-num text-[10px] tracking-[0.08em] text-[var(--text-muted)] uppercase">
-                {lang === "ka" ? "ინტერაქტიული ინსტრუმენტები" : "EXPLORE & TOOLS"}
-              </div>
-
+            <div className="animate-modal absolute top-[36px] right-0 z-50 w-[256px] rounded-[4px] border border-[var(--border-strong)] bg-[var(--bg-surface)] p-1.5">
               <button
                 type="button"
                 onClick={() => {
                   setGlossaryOpen(true);
                   setMenuOpen(false);
                 }}
-                className="flex w-full items-center justify-between rounded-[3px] px-2.5 py-2 text-left text-[13px] font-medium text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]"
+                className="flex w-full cursor-pointer items-center justify-between rounded-[3px] px-2.5 py-2 text-left text-[13px] text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]"
               >
-                <span>{lang === "ka" ? "იდეებისა და ტერმინების განმარტება" : "Glossary of Core Ideas (16)"}</span>
+                <span>{lang === "ka" ? "12 თეზისი და 16 ცნება" : "12 Theses & 16 Concepts"}</span>
+                <span className="text-[11px] text-[var(--text-muted)]">→</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setAskOpen(true);
+                  setMenuOpen(false);
+                }}
+                className="flex w-full cursor-pointer items-center justify-between rounded-[3px] px-2.5 py-2 text-left text-[13px] text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]"
+              >
+                <span>{lang === "ka" ? "კითხვის დასმა ატლასისთვის" : "Ask the Atlas"}</span>
                 <span className="text-[11px] text-[var(--text-muted)]">→</span>
               </button>
 
@@ -265,10 +188,10 @@ export function Header() {
                   setCompareOpen(true);
                   setMenuOpen(false);
                 }}
-                className="flex w-full items-center justify-between rounded-[6px] px-2.5 py-2 text-left text-[13px] font-medium text-[var(--accent-bright)] hover:bg-[var(--bg-elevated)]"
+                className="flex w-full cursor-pointer items-center justify-between rounded-[3px] px-2.5 py-2 text-left text-[13px] text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]"
               >
-                <span>{lang === "ka" ? "შედარების მაგიდა · 4 მარშრუტი" : "Compare · 4 Curated Journeys"}</span>
-                <span className="text-[11px]">→</span>
+                <span>{lang === "ka" ? "შედარების მაგიდა" : "Compare Thinkers"}</span>
+                <span className="text-[11px] text-[var(--text-muted)]">→</span>
               </button>
 
               <button
@@ -277,65 +200,13 @@ export function Header() {
                   setNotebookOpen(true);
                   setMenuOpen(false);
                 }}
-                className="flex w-full items-center justify-between rounded-[6px] px-2.5 py-2 text-left text-[13px] text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]"
+                className="flex w-full cursor-pointer items-center justify-between rounded-[3px] px-2.5 py-2 text-left text-[13px] text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]"
               >
-                <span>{lang === "ka" ? "მკვლევრის რვეული (PDF)" : "Researcher Notebook (PDF)"}</span>
-                <span className="text-[11px] text-[var(--text-muted)]">→</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => {
-                  setTrailOpen(true);
-                  setMenuOpen(false);
-                }}
-                className="flex w-full items-center justify-between rounded-[6px] px-2.5 py-2 text-left text-[13px] text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]"
-              >
-                <span>{lang === "ka" ? "შექმენი შენი ბილიკი" : "Build Custom Trail"}</span>
-                <span className="text-[11px] text-[var(--text-muted)]">→</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => {
-                  setChallengeOpen(true);
-                  setMenuOpen(false);
-                }}
-                className="flex w-full items-center justify-between rounded-[6px] px-2.5 py-2 text-left text-[13px] text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]"
-              >
-                <span>{lang === "ka" ? "თავსატეხი · კურსები · კრება" : "Puzzles · Courses · Council"}</span>
-                <span className="text-[11px] text-[var(--text-muted)]">→</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => {
-                  setCompassOpen(true);
-                  setMenuOpen(false);
-                }}
-                className="flex w-full items-center justify-between rounded-[6px] px-2.5 py-2 text-left text-[13px] text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]"
-              >
-                <span>{lang === "ka" ? "ფილოსოფიური კომპასი" : "Philosophical Compass"}</span>
-                <span className="text-[11px] text-[var(--text-muted)]">→</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => {
-                  setGuideOpen(true);
-                  setMenuOpen(false);
-                }}
-                className="flex w-full items-center justify-between rounded-[6px] px-2.5 py-2 text-left text-[13px] text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]"
-              >
-                <span>{lang === "ka" ? "საწყისი გვერდი და გაიდი" : "Opening Cover & Guide"}</span>
+                <span>{lang === "ka" ? "მკვლევრის რვეული (PDF)" : "Researcher Notebook"}</span>
                 <span className="text-[11px] text-[var(--text-muted)]">→</span>
               </button>
 
               <div className="my-1.5 h-px bg-[var(--border-hairline)]" />
-
-              <div className="px-2.5 py-1 font-mono-num text-[10px] tracking-[0.08em] text-[var(--text-muted)] uppercase">
-                {lang === "ka" ? "პარამეტრები" : "PREFERENCES"}
-              </div>
 
               <button
                 type="button"
@@ -343,10 +214,10 @@ export function Header() {
                   toggleCanon();
                   setMenuOpen(false);
                 }}
-                className="flex w-full items-center justify-between rounded-[6px] px-2.5 py-2 text-left text-[13px] text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]"
+                className="flex w-full cursor-pointer items-center justify-between rounded-[3px] px-2.5 py-2 text-left text-[12.5px] text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)]"
               >
-                <span>{lang === "ka" ? "ბიბლიური კანონი" : "Biblical Canon"}</span>
-                <span className="font-mono-num rounded bg-[var(--accent-soft)] px-1.5 py-0.5 text-[11px] font-medium text-[var(--accent-bright)]">
+                <span>{lang === "ka" ? "ბიბლიური კანონი" : "Canon"}</span>
+                <span className="font-mono-num text-[11px] text-[var(--accent-bright)]">
                   {canon === 77 ? ui.canon77 : ui.canon66}
                 </span>
               </button>
@@ -357,28 +228,18 @@ export function Header() {
                   toggleTheme();
                   setMenuOpen(false);
                 }}
-                className="flex w-full items-center justify-between rounded-[6px] px-2.5 py-2 text-left text-[13px] text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]"
+                className="flex w-full cursor-pointer items-center justify-between rounded-[3px] px-2.5 py-2 text-left text-[12.5px] text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)]"
               >
                 <span>{lang === "ka" ? "ეკრანის თემა" : "Appearance"}</span>
-                <span className="font-mono-num text-[11px] text-[var(--text-secondary)]">
-                  {theme === "light" ? (lang === "ka" ? "ქაღალდი" : "Paper") : (lang === "ka" ? "მუქი ბაზალტი" : "Dark Basalt")}
+                <span className="font-mono-num text-[11px]">
+                  {theme === "light" ? (lang === "ka" ? "ქაღალდი" : "Paper") : (lang === "ka" ? "მუქი" : "Dark")}
                 </span>
               </button>
-
-              <a
-                href="/api/archive"
-                download="logos-atlas-open-archive.json"
-                onClick={() => setMenuOpen(false)}
-                className="flex w-full items-center justify-between rounded-[6px] px-2.5 py-2 text-left text-[12.5px] text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)]"
-              >
-                <span>{lang === "ka" ? "ღია არქივის ჩამოტვირთვა" : "Download Open Archive"}</span>
-                <span className="font-mono-num text-[10.5px]">.JSON</span>
-              </a>
             </div>
           )}
         </div>
-        )}
       </div>
+
       {compareOpen && <ComparatorModal onClose={() => setCompareOpen(false)} />}
       {notebookOpen && <NotebookModal onClose={() => setNotebookOpen(false)} />}
       {glossaryOpen && <ConceptsGlossaryModal onClose={() => setGlossaryOpen(false)} />}
