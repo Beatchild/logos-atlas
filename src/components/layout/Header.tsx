@@ -55,7 +55,7 @@ export function Header() {
   const chapters = [
     {
       id: "beginner",
-      label: lang === "ka" ? "დამწყებისთვის" : "Beginners",
+      label: lang === "ka" ? "დამწყები" : "Start",
       active: simpleMode,
       onClick: () => setSimpleMode(true),
     },
@@ -70,7 +70,7 @@ export function Header() {
     },
     {
       id: "ideas",
-      label: lang === "ka" ? "იდეები და ტექსტი" : "Ideas & Text",
+      label: lang === "ka" ? "იდეები" : "Ideas",
       active: !simpleMode && (lens === "debates" || lens === "reading"),
       onClick: () => {
         setSimpleMode(false);
@@ -90,29 +90,32 @@ export function Header() {
 
   return (
     <header
-      className="z-40 flex h-[56px] shrink-0 items-center justify-between gap-4 border-b border-[var(--border-hairline)] bg-[var(--bg-surface)] px-5 md:px-7"
+      className="z-40 flex h-[62px] shrink-0 items-center justify-between gap-3 bg-[var(--bg-canvas)] px-4 md:px-6"
       role="banner"
     >
-      {/* Left: Pure Wordmark + 4 Clear Chapters */}
-      <div className="flex min-w-0 items-center gap-8">
+      {/* Left Floating Glass-Dock Island: Status Dot + Wordmark | 4 Chapters */}
+      <div className="glass-dock flex h-10 min-w-0 items-center gap-2 rounded-xl px-3">
         <button
           type="button"
           onClick={() => setGuideOpen(true)}
-          className="shrink-0 cursor-pointer font-display text-[18px] font-semibold tracking-[0.02em] text-[var(--text-primary)] hover:opacity-75"
+          className="inline-flex shrink-0 cursor-pointer items-center gap-2 text-[13.5px] font-semibold tracking-[-0.02em] text-[var(--text-primary)] transition hover:opacity-80"
         >
-          {ui.brand}
+          <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" aria-hidden="true" />
+          <span>{ui.brand}</span>
         </button>
 
-        <nav className="hidden h-[56px] items-stretch gap-6 md:flex" aria-label="Primary Navigation">
+        <span className="mx-1 hidden h-3.5 w-px bg-[var(--border-hairline)] md:block" aria-hidden="true" />
+
+        <nav className="hidden items-center gap-0.5 md:flex" aria-label="Primary Navigation">
           {chapters.map((ch) => (
             <button
               key={ch.id}
               type="button"
               onClick={ch.onClick}
-              className={`inline-flex cursor-pointer items-center whitespace-nowrap border-b-[1.5px] text-[13px] transition ${
+              className={`cursor-pointer whitespace-nowrap rounded-lg px-2.5 py-1 text-[12.5px] transition active:scale-[0.975] ${
                 ch.active
-                  ? "border-[var(--accent)] font-semibold text-[var(--text-primary)]"
-                  : "border-transparent font-normal text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                  ? "bg-[var(--bg-elevated)] font-medium text-[var(--text-primary)]"
+                  : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
               }`}
             >
               {ch.label}
@@ -121,24 +124,39 @@ export function Header() {
         </nav>
       </div>
 
-      {/* Right: Quiet Search, Language, and Overflow (Zero Button Soup) */}
-      <div className="flex shrink-0 items-center gap-4 text-[12.5px]">
+      {/* Right Floating Glass-Dock Utilities: Search + Paper/Night + Language + Overflow */}
+      <div className="flex shrink-0 items-center gap-2">
         <button
           type="button"
           onClick={() => setCmdOpen(true)}
-          className="inline-flex cursor-pointer items-center gap-2 text-[var(--text-secondary)] transition hover:text-[var(--text-primary)]"
+          className="glass-dock inline-flex h-10 cursor-pointer items-center gap-2 rounded-xl px-3 text-[12.5px] text-[var(--text-secondary)] transition hover:text-[var(--text-primary)] active:scale-[0.975]"
         >
-          <span>{lang === "ka" ? "ძიება" : "Search"}</span>
-          <kbd className="font-mono-num hidden rounded-[4px] border border-[var(--border-hairline)] bg-[var(--bg-elevated)] px-1.5 py-0.5 text-[10px] text-[var(--text-muted)] sm:inline">
-            ⌘K
-          </kbd>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.5-3.5" />
+          </svg>
+          <span className="hidden sm:inline">{lang === "ka" ? "ძიება" : "Search"}</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={toggleTheme}
+          title={theme === "dark" ? (lang === "ka" ? "ქაღალდის რეჟიმი" : "Paper theme") : (lang === "ka" ? "ღამის რეჟიმი" : "Night theme")}
+          className="glass-dock inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-xl px-3 text-[12.5px] text-[var(--text-secondary)] transition hover:text-[var(--text-primary)] active:scale-[0.975]"
+        >
+          <span className="text-[12px]" aria-hidden="true">
+            {theme === "dark" ? "◐" : "☾"}
+          </span>
+          <span className="hidden sm:inline">
+            {theme === "dark" ? (lang === "ka" ? "ქაღალდი" : "Paper") : (lang === "ka" ? "ღამე" : "Night")}
+          </span>
         </button>
 
         <button
           type="button"
           onClick={toggleLang}
           title={lang === "ka" ? "Switch to English" : "ქართულზე გადართვა"}
-          className="font-mono-num cursor-pointer text-[11.5px] text-[var(--text-secondary)] transition hover:text-[var(--text-primary)]"
+          className="glass-dock font-mono-num inline-flex h-10 cursor-pointer items-center rounded-xl px-3 text-[11.5px] font-medium text-[var(--text-secondary)] transition hover:text-[var(--text-primary)] active:scale-[0.975]"
         >
           {lang === "ka" ? "EN" : "KA"}
         </button>
@@ -148,25 +166,25 @@ export function Header() {
             type="button"
             onClick={() => setMenuOpen((v) => !v)}
             aria-expanded={menuOpen}
-            aria-label={lang === "ka" ? "დამატებითი პარამეტრები" : "More options"}
-            className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-[3px] text-[var(--text-secondary)] transition hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)]"
+            aria-label={lang === "ka" ? "დამატებითი ინსტრუმენტები" : "More tools"}
+            className="glass-dock flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl text-[var(--text-secondary)] transition hover:text-[var(--text-primary)] active:scale-[0.975]"
           >
             <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
-              <circle cx="5" cy="12" r="1.8" />
-              <circle cx="12" cy="12" r="1.8" />
-              <circle cx="19" cy="12" r="1.8" />
+              <circle cx="5" cy="12" r="1.7" />
+              <circle cx="12" cy="12" r="1.7" />
+              <circle cx="19" cy="12" r="1.7" />
             </svg>
           </button>
 
           {menuOpen && (
-            <div className="animate-modal absolute top-[36px] right-0 z-50 w-[256px] rounded-[4px] border border-[var(--border-strong)] bg-[var(--bg-surface)] p-1.5">
+            <div className="glass-dock animate-modal absolute top-[48px] right-0 z-50 w-[248px] rounded-xl p-1.5">
               <button
                 type="button"
                 onClick={() => {
                   setGlossaryOpen(true);
                   setMenuOpen(false);
                 }}
-                className="flex w-full cursor-pointer items-center justify-between rounded-[3px] px-2.5 py-2 text-left text-[13px] text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]"
+                className="flex w-full cursor-pointer items-center justify-between rounded-lg px-2.5 py-2 text-left text-[12.5px] text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]"
               >
                 <span>{lang === "ka" ? "12 თეზისი და 16 ცნება" : "12 Theses & 16 Concepts"}</span>
                 <span className="text-[11px] text-[var(--text-muted)]">→</span>
@@ -178,9 +196,9 @@ export function Header() {
                   setAskOpen(true);
                   setMenuOpen(false);
                 }}
-                className="flex w-full cursor-pointer items-center justify-between rounded-[3px] px-2.5 py-2 text-left text-[13px] text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]"
+                className="flex w-full cursor-pointer items-center justify-between rounded-lg px-2.5 py-2 text-left text-[12.5px] text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]"
               >
-                <span>{lang === "ka" ? "კითხვის დასმა ატლასისთვის" : "Ask the Atlas"}</span>
+                <span>{lang === "ka" ? "ჰკითხე ატლასს" : "Ask the Atlas"}</span>
                 <span className="text-[11px] text-[var(--text-muted)]">→</span>
               </button>
 
@@ -190,7 +208,7 @@ export function Header() {
                   setCompareOpen(true);
                   setMenuOpen(false);
                 }}
-                className="flex w-full cursor-pointer items-center justify-between rounded-[3px] px-2.5 py-2 text-left text-[13px] text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]"
+                className="flex w-full cursor-pointer items-center justify-between rounded-lg px-2.5 py-2 text-left text-[12.5px] text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]"
               >
                 <span>{lang === "ka" ? "შედარების მაგიდა" : "Compare Thinkers"}</span>
                 <span className="text-[11px] text-[var(--text-muted)]">→</span>
@@ -202,9 +220,9 @@ export function Header() {
                   setNotebookOpen(true);
                   setMenuOpen(false);
                 }}
-                className="flex w-full cursor-pointer items-center justify-between rounded-[3px] px-2.5 py-2 text-left text-[13px] text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]"
+                className="flex w-full cursor-pointer items-center justify-between rounded-lg px-2.5 py-2 text-left text-[12.5px] text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]"
               >
-                <span>{lang === "ka" ? "მკვლევრის რვეული (PDF)" : "Researcher Notebook"}</span>
+                <span>{lang === "ka" ? "მკვლევრის რვეული" : "Researcher Notebook"}</span>
                 <span className="text-[11px] text-[var(--text-muted)]">→</span>
               </button>
 
@@ -216,25 +234,11 @@ export function Header() {
                   toggleCanon();
                   setMenuOpen(false);
                 }}
-                className="flex w-full cursor-pointer items-center justify-between rounded-[3px] px-2.5 py-2 text-left text-[12.5px] text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)]"
+                className="flex w-full cursor-pointer items-center justify-between rounded-lg px-2.5 py-2 text-left text-[12px] text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)]"
               >
                 <span>{lang === "ka" ? "ბიბლიური კანონი" : "Canon"}</span>
                 <span className="font-mono-num text-[11px] text-[var(--accent-bright)]">
                   {canon === 77 ? ui.canon77 : ui.canon66}
-                </span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => {
-                  toggleTheme();
-                  setMenuOpen(false);
-                }}
-                className="flex w-full cursor-pointer items-center justify-between rounded-[3px] px-2.5 py-2 text-left text-[12.5px] text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)]"
-              >
-                <span>{lang === "ka" ? "ეკრანის თემა" : "Appearance"}</span>
-                <span className="font-mono-num text-[11px]">
-                  {theme === "dark" ? (lang === "ka" ? "მუქი" : "Obsidian") : (lang === "ka" ? "თეთრი" : "White")}
                 </span>
               </button>
             </div>
