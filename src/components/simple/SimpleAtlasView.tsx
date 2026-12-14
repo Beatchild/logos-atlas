@@ -5,6 +5,11 @@ import type { EraId } from "@/domain/types";
 import { useAtlas } from "@/state/AtlasContext";
 import { BeginnerThesesSection } from "./BeginnerThesesSection";
 import { BeginnerRoadmapAndFaq } from "./BeginnerRoadmapAndFaq";
+import {
+  DailyReflectionStrip,
+  GeorgianMasterpiecesSection,
+  GospelLivingExplorer,
+} from "./GospelLivingSection";
 
 interface SimpleStory {
   id: string;
@@ -589,7 +594,7 @@ export function SimpleAtlasView() {
 
   const activeBridge = OPENING_BRIDGES[bridgeIdx] ?? OPENING_BRIDGES[0];
 
-  const [chapter, setChapter] = useState<"theses" | "stories" | "roadmap" | "faq">("theses");
+  const [chapter, setChapter] = useState<"theses" | "gospel" | "stories" | "roadmap">("theses");
 
   const openInFullAtlas = (id: string) => {
     setSimpleMode(false);
@@ -599,9 +604,9 @@ export function SimpleAtlasView() {
 
   const CHAPTER_TABS = [
     { id: "theses", ka: "12 თეზისი", en: "12 Theses" },
-    { id: "stories", ka: "16 ამბავი", en: "16 Stories" },
-    { id: "roadmap", ka: "საიდან დავიწყო", en: "Where to Start" },
-    { id: "faq", ka: "6 კითხვა", en: "6 Questions" },
+    { id: "gospel", ka: "იგავები და ფრაზები", en: "Parables & Phrases" },
+    { id: "stories", ka: "ამბები და საქართველო", en: "Stories & Georgia" },
+    { id: "roadmap", ka: "მარშრუტი და FAQ", en: "Roadmap & FAQ" },
   ] as const;
 
   return (
@@ -641,10 +646,18 @@ export function SimpleAtlasView() {
           </div>
         </section>
 
-        {/* Chapter 1: 12 Core Theses of Christianity */}
-        {chapter === "theses" && <BeginnerThesesSection compact />}
+        {/* Chapter 1: 12 Core Theses of Christianity + 2-Minute Reflection Pairs */}
+        {chapter === "theses" && (
+          <div>
+            <BeginnerThesesSection compact />
+            <DailyReflectionStrip />
+          </div>
+        )}
 
-        {/* Chapter 2: 5 Eras + 16 Stories + Opening Bridge */}
+        {/* Chapter 2: 7 Gospel Parables, 10 Phrases in Context, & Lord's Prayer 7 Lines */}
+        {chapter === "gospel" && <GospelLivingExplorer />}
+
+        {/* Chapter 3: 5 Eras + 16 Stories + 5 Georgian Heritage Masterpieces */}
         {chapter === "stories" && (
           <div className="space-y-9">
             {/* Interactive Opening Plate */}
@@ -947,18 +960,16 @@ export function SimpleAtlasView() {
             </article>
           </div>
         </section>
+            <GeorgianMasterpiecesSection />
           </div>
         )}
 
-        {/* Chapter 3: Reading Roadmap & 3 Christian Traditions */}
-        {chapter === "roadmap" && <BeginnerRoadmapAndFaq section="roadmap" />}
-
-        {/* Chapter 4: 6 Honest Beginner Questions + One Eternal Question */}
-        {chapter === "faq" && (
+        {/* Chapter 4: 5-Step Reading Roadmap, 3 Traditions, 6 FAQs, & One Eternal Question */}
+        {chapter === "roadmap" && (
           <div className="space-y-10">
-            <BeginnerRoadmapAndFaq section="faq" />
+            <BeginnerRoadmapAndFaq section="all" />
 
-            <section className="rounded-[4px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6">
+            <section className="rounded-[6px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6">
           <div className="mb-4 flex flex-col justify-between gap-3 border-b border-[var(--border-hairline)] pb-4 md:flex-row md:items-end">
             <div>
               <div className="font-mono-num text-[10.5px] tracking-[0.1em] text-[var(--accent-bright)] uppercase">

@@ -5,6 +5,13 @@ import {
   BEGINNER_READING_ROADMAP,
   CHRISTIAN_TRADITIONS,
 } from "@/data/knowledge/beginner-guide";
+import {
+  GEORGIAN_MASTERPIECES,
+  GOSPEL_PARABLES,
+  LORDS_PRAYER_LINES,
+  MISUNDERSTOOD_PHRASES,
+  REFLECTION_PAIRS,
+} from "@/data/knowledge/gospel-living-guide";
 import { NODE_BY_ID } from "@/data/knowledge";
 
 describe("Beginner Theses & Guide data integrity", () => {
@@ -44,6 +51,39 @@ describe("Beginner Theses & Guide data integrity", () => {
       expect(NODE_BY_ID[faq.relatedNodeId], `Missing FAQ node: ${faq.relatedNodeId}`).toBeDefined();
       expect(faq.ka.shortAnswer.length).toBeGreaterThan(10);
       expect(faq.en.shortAnswer.length).toBeGreaterThan(10);
+    }
+  });
+
+  it("validates 7 parables, 10 phrases in context, 7 prayer lines, 5 Georgian masterpieces, and 8 reflection pairs", () => {
+    expect(GOSPEL_PARABLES).toHaveLength(7);
+    for (const p of GOSPEL_PARABLES) {
+      expect(NODE_BY_ID[p.relatedNodeId], `Missing parable node: ${p.relatedNodeId}`).toBeDefined();
+      expect(p.ka.shock.length).toBeGreaterThan(20);
+      expect(p.en.shock.length).toBeGreaterThan(20);
+    }
+
+    expect(MISUNDERSTOOD_PHRASES).toHaveLength(10);
+    for (const ph of MISUNDERSTOOD_PHRASES) {
+      expect(ph.ka.context.length).toBeGreaterThan(20);
+      expect(ph.en.context.length).toBeGreaterThan(20);
+    }
+
+    expect(LORDS_PRAYER_LINES).toHaveLength(7);
+    for (const line of LORDS_PRAYER_LINES) {
+      expect(line.ka.meaning.length).toBeGreaterThan(20);
+      expect(line.en.meaning.length).toBeGreaterThan(20);
+    }
+
+    expect(GEORGIAN_MASTERPIECES).toHaveLength(5);
+    for (const m of GEORGIAN_MASTERPIECES) {
+      expect(NODE_BY_ID[m.relatedNodeId], `Missing Georgian node: ${m.relatedNodeId}`).toBeDefined();
+      expect(m.ka.coreIdea.length).toBeGreaterThan(20);
+    }
+
+    expect(REFLECTION_PAIRS).toHaveLength(8);
+    for (const pair of REFLECTION_PAIRS) {
+      expect(pair.ka.bridge.length).toBeGreaterThan(20);
+      expect(pair.en.bridge.length).toBeGreaterThan(20);
     }
   });
 });
