@@ -5,7 +5,7 @@
 :root,
 [data-theme="light"] {
   --bg-canvas: #F4F1EA;
-  --bg-surface: #FAF8F3;
+  --bg-surface: #FCFBF8;
   --bg-elevated: #EAE5D9;
   --bg-glass: rgba(244, 241, 234, 0.96);
   --bg-subtle: rgba(20, 19, 17, 0.032);

@@ -815,7 +815,7 @@ export function SimpleAtlasView() {
                           {st.year} · {st[lang].role}
                         </div>
                         <div
-                          className={`mt-0.5 text-[14.5px] leading-snug ${
+                          className={`mt-0.5 text-[14.5px] leading-snug transition-transform duration-200 group-hover:translate-x-1 ${
                             active
                               ? "font-semibold text-[var(--text-primary)]"
                               : "font-medium text-[var(--text-secondary)] group-hover:text-[var(--text-primary)]"

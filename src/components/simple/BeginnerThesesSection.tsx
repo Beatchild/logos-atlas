@@ -163,20 +163,24 @@ export function BeginnerThesesSection({
                 key={item.id}
                 type="button"
                 onClick={() => selectThesis(item.id)}
-                className={`flex w-full cursor-pointer items-baseline gap-3 px-4 py-3 text-left transition ${
+                className={`group flex w-full cursor-pointer items-baseline gap-3 px-4 py-3 text-left transition ${
                   isSelected
                     ? "bg-[var(--bg-canvas)] text-[var(--text-primary)]"
                     : "text-[var(--text-secondary)] hover:bg-[var(--bg-canvas)]/60 hover:text-[var(--text-primary)]"
                 }`}
               >
                 <span
-                  className={`font-mono-num shrink-0 text-[11px] font-semibold ${
-                    isSelected ? "text-[var(--accent-bright)]" : "text-[var(--text-muted)]"
+                  className={`font-mono-num shrink-0 text-[11px] font-semibold transition-transform duration-200 group-hover:translate-x-0.5 ${
+                    isSelected ? "text-[var(--accent-bright)]" : "text-[var(--text-muted)] group-hover:text-[var(--accent-bright)]"
                   }`}
                 >
                   {item.number}
                 </span>
-                <span className={`text-[13.5px] leading-snug ${isSelected ? "font-semibold" : "font-normal"}`}>
+                <span
+                  className={`text-[13.5px] leading-snug transition-transform duration-200 group-hover:translate-x-1 ${
+                    isSelected ? "font-semibold" : "font-normal"
+                  }`}
+                >
                   {item[lang].shortTitle}
                 </span>
               </button>
@@ -239,21 +243,21 @@ export function BeginnerThesesSection({
               </p>
             </div>
 
-            {/* Myth vs. Reality Side-by-Side */}
-            <div className="mt-5 grid gap-3 border-t border-[var(--border-hairline)] pt-5 sm:grid-cols-2">
-              <div className="border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-3.5">
+            {/* Dictionary of Free Speech-Style Frameless Hairline Myth vs. Reality */}
+            <div className="mt-6 grid gap-5 border-t border-[var(--border-hairline)] pt-5 sm:grid-cols-2 sm:gap-6">
+              <div className="border-l border-[var(--border-hover)] pl-3.5">
                 <div className="font-mono-num text-[10px] tracking-[0.08em] text-[var(--text-muted)] uppercase">
                   {lang === "ka" ? "ხშირი მითი" : "COMMON MYTH"}
                 </div>
-                <p className="mt-1 text-[13px] leading-[1.58] text-[var(--text-secondary)]">
+                <p className="mt-1.5 text-[13.5px] leading-[1.62] text-[var(--text-secondary)]">
                   {loc.myth}
                 </p>
               </div>
-              <div className="border border-[var(--accent-border)] bg-[var(--accent-soft)] p-3.5">
+              <div className="border-l-2 border-[var(--accent)] pl-3.5">
                 <div className="font-mono-num text-[10px] tracking-[0.08em] text-[var(--accent-bright)] uppercase">
                   {lang === "ka" ? "რეალური აზრი" : "REAL MEANING"}
                 </div>
-                <p className="mt-1 text-[13px] leading-[1.58] text-[var(--text-primary)]">
+                <p className="mt-1.5 text-[13.5px] leading-[1.62] text-[var(--text-primary)]">
                   {loc.reality}
                 </p>
               </div>

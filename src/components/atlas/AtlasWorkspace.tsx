@@ -364,33 +364,65 @@ export function AtlasWorkspace() {
             {/* Compact Chronological Time-Scrubber + Quiet View/Filter Popover */}
             <div className="flex shrink-0 items-center gap-3">
               {engine !== "bible66" && (
-                <div className="flex w-[240px] items-center gap-2 lg:w-[290px]">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      if (!timePlaying && timeCutoff >= 1960) {
-                        setTimeCutoff(-1400);
-                      }
-                      toggleTimePlay();
-                    }}
-                    aria-label={timePlaying ? "Pause timeline" : "Play timeline"}
-                    className="btn-primary h-6 w-6 shrink-0 p-0 text-[9px]"
-                  >
-                    {timePlaying ? "❚❚" : "▶"}
-                  </button>
-                  <span className="font-mono-num w-[72px] shrink-0 whitespace-nowrap text-[11px] font-semibold text-[var(--accent-bright)]">
-                    {formatYear(timeCutoff, lang)}
-                  </span>
-                  <input
-                    type="range"
-                    aria-label="Chronological timeline"
-                    min={-1400}
-                    max={2000}
-                    step={20}
-                    value={timeCutoff}
-                    onChange={(e) => setTimeCutoff(Number(e.target.value))}
-                    className="h-1 min-w-[70px] flex-1 cursor-pointer accent-[var(--accent)]"
-                  />
+                <div className="flex items-center gap-3">
+                  {/* Frank Gehry / Monet 100-Style Compact Chronological Year Ruler */}
+                  <div className="hidden items-center gap-1 border-r border-[var(--border-hairline)] pr-3 xl:flex">
+                    {(
+                      [
+                        [-1400, lang === "ka" ? "1400 ძვ.წ." : "1400 BC"],
+                        [-380, lang === "ka" ? "400 ძვ.წ." : "400 BC"],
+                        [33, "33"],
+                        [381, "381"],
+                        [1106, "1106"],
+                        [2000, "2026"],
+                      ] as const
+                    ).map(([yr, label]) => {
+                      const near = Math.abs(timeCutoff - yr) <= 60;
+                      return (
+                        <button
+                          key={yr}
+                          type="button"
+                          onClick={() => setTimeCutoff(yr)}
+                          className={`font-mono-num cursor-pointer rounded-[4px] px-1.5 py-0.5 text-[10.5px] transition ${
+                            near
+                              ? "bg-[var(--bg-elevated)] font-semibold text-[var(--accent-bright)]"
+                              : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                          }`}
+                        >
+                          {label}
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  <div className="flex w-[220px] items-center gap-2 lg:w-[260px]">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (!timePlaying && timeCutoff >= 1960) {
+                          setTimeCutoff(-1400);
+                        }
+                        toggleTimePlay();
+                      }}
+                      aria-label={timePlaying ? "Pause timeline" : "Play timeline"}
+                      className="btn-primary h-6 w-6 shrink-0 p-0 text-[9px]"
+                    >
+                      {timePlaying ? "❚❚" : "▶"}
+                    </button>
+                    <span className="font-mono-num w-[72px] shrink-0 whitespace-nowrap text-[11px] font-semibold text-[var(--accent-bright)]">
+                      {formatYear(timeCutoff, lang)}
+                    </span>
+                    <input
+                      type="range"
+                      aria-label="Chronological timeline"
+                      min={-1400}
+                      max={2000}
+                      step={20}
+                      value={timeCutoff}
+                      onChange={(e) => setTimeCutoff(Number(e.target.value))}
+                      className="h-1 min-w-[70px] flex-1 cursor-pointer accent-[var(--accent)]"
+                    />
+                  </div>
                 </div>
               )}
 
