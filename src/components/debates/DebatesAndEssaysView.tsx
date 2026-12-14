@@ -76,7 +76,7 @@ export function DebatesAndEssaysView() {
               return (
                 <article
                   key={d.id}
-                  className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5 transition hover:border-[var(--border-hover)] md:p-6"
+                  className="rounded-[4px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5 transition hover:border-[var(--border-hover)] md:p-6"
                 >
                   <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                     <div>
@@ -97,10 +97,10 @@ export function DebatesAndEssaysView() {
                             key={pid}
                             type="button"
                             onClick={() => jumpToNode(pid)}
-                            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2.5 py-1 text-[11.5px] text-[var(--text-secondary)] transition hover:border-[var(--border-hover)] hover:text-[var(--text-primary)]"
+                            className="btn-outline h-[28px] gap-1.5 bg-[var(--bg-canvas)] px-2.5 text-[11.5px]"
                           >
                             <span
-                              className="h-1.5 w-1.5 rounded-full"
+                              className="h-1.5 w-1.5 rounded-[1px]"
                               style={{ background: eraColors[node.era] }}
                             />
                             {node[lang].shortName} →
@@ -111,7 +111,7 @@ export function DebatesAndEssaysView() {
                   </div>
 
                   <div className="grid gap-3 md:grid-cols-2">
-                    <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-4">
+                    <div className="rounded-[4px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-4">
                       <div className="font-mono-num text-[10.5px] tracking-[0.06em] text-[var(--era-patristic)] uppercase">
                         {loc.sideA.name}
                       </div>

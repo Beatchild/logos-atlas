@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import type { EraId } from "@/domain/types";
 import { useAtlas } from "@/state/AtlasContext";
 import { BeginnerThesesSection } from "./BeginnerThesesSection";
+import { BeginnerRoadmapAndFaq } from "./BeginnerRoadmapAndFaq";
 
 interface SimpleStory {
   id: string;
@@ -966,6 +967,9 @@ export function SimpleAtlasView() {
             ))}
           </div>
         </section>
+
+        {/* Step 4: Practical Reading Roadmap, 3 Traditions, & 6 Honest Beginner Questions */}
+        <BeginnerRoadmapAndFaq />
       </div>
     </div>
   );
