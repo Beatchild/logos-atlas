@@ -8,9 +8,6 @@ import { normalizeOsisRef } from "@/domain/versification";
 import { readNotebookEntries, toggleNotebookBookmark } from "@/components/layout/NotebookModal";
 import { useAtlas } from "@/state/AtlasContext";
 
-type DepthTab = "essence" | "connections" | "sources";
-type DualLensTab = "tradition" | "secular";
-
 const LANDMARK_PINS = [
   { label: "Rome", x: 26, y: 38 },
   { label: "Athens", x: 46, y: 50 },
@@ -38,13 +35,20 @@ export function InspectionDrawer() {
   } = useAtlas();
 
   const t = UI_STRINGS[lang];
-  const [depth, setDepth] = useState<DepthTab>("essence");
-  const [dualLens, setDualLens] = useState<DualLensTab>("tradition");
   const [copiedMode, setCopiedMode] = useState<"link" | "embed" | null>(null);
   const [bookmarked, setBookmarked] = useState<boolean>(false);
   const [openConceptId, setOpenConceptId] = useState<string | null>(null);
+  const [speaking, setSpeaking] = useState<boolean>(false);
+
+  const stopSpeech = () => {
+    if (typeof window !== "undefined" && "speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+    }
+    setSpeaking(false);
+  };
 
   useEffect(() => {
+    stopSpeech();
     setOpenConceptId(null);
     if (!selectedNodeId) {
       setBookmarked(false);
@@ -82,13 +86,22 @@ export function InspectionDrawer() {
     return KNOWLEDGE_GRAPH.concepts.filter((c) => c.relatedNodes.includes(node.id));
   }, [node]);
 
-  const depthText = node
-    ? depth === "essence"
-      ? node[lang].essence
-      : depth === "connections"
-        ? node[lang].connections
-        : node[lang].sources
-    : "";
+  const toggleSpeakNode = () => {
+    if (!node || typeof window === "undefined" || !("speechSynthesis" in window)) return;
+    if (speaking) {
+      stopSpeech();
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const loc = node[lang];
+    const utter = new SpeechSynthesisUtterance(`${loc.name}. ${loc.essence} ${loc.connections}`);
+    utter.lang = lang === "ka" ? "ka-GE" : "en-US";
+    utter.rate = 0.94;
+    utter.onend = () => setSpeaking(false);
+    utter.onerror = () => setSpeaking(false);
+    setSpeaking(true);
+    window.speechSynthesis.speak(utter);
+  };
 
   const isKnocked = Boolean(node && knockedOutId === node.id);
 
@@ -103,64 +116,69 @@ export function InspectionDrawer() {
       ].join(" ")}
     >
       {node && (
-        <div key={node.id} className="anim-drawer-reveal flex h-full min-h-0 flex-col overflow-y-auto px-5 py-4">
-          {/* Header Row */}
-          <div className="mb-3 flex shrink-0 items-center justify-between gap-2 border-b border-[var(--border-hairline)] pb-3">
-            <div className="flex flex-wrap items-center gap-2">
-              <span
-                className="inline-flex items-center gap-1.5 font-mono-num text-[11px] font-semibold"
-                style={{ color: eraColors[node.era] }}
-              >
+        <div key={node.id} className="anim-drawer-reveal flex h-full min-h-0 flex-col overflow-y-auto px-5 pb-6">
+          {/* Sticky Clear Header — Always know WHO you are reading about */}
+          <div className="sticky top-0 z-10 mb-4 shrink-0 border-b border-[var(--border-hairline)] bg-[var(--bg-surface)] pt-4 pb-3">
+            <div className="mb-2 flex items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center gap-1.5 font-mono-num text-[11px]">
                 <span
-                  className="is-dot h-2 w-2"
-                  style={{ background: eraColors[node.era] }}
-                />
-                {t.eras[node.era]}
-              </span>
-              <span className="text-[var(--text-muted)]">
-                {lang === "ka" ? "ატლასი ›" : "Atlas ›"}
-              </span>
-              <span className="text-[var(--border-hover)]">·</span>
-              <span className="font-mono-num text-[11px] text-[var(--text-muted)]">
-                {node.osisRef
-                  ? canon === 77
-                    ? normalizeOsisRef(node.osisRef, 77).lxxRef
-                    : normalizeOsisRef(node.osisRef, 66).mtRef
-                  : node.code}{" "}
-                · {node.year}
-              </span>
-              {node.isDeuterocanonical && (
-                <span className="rounded bg-[var(--accent-soft)] px-1.5 py-0.5 font-mono-num text-[10px] font-medium text-[var(--accent-bright)]">
-                  {t.drawer.deuterocanonBadge}
+                  className="inline-flex items-center gap-1.5 font-semibold"
+                  style={{ color: eraColors[node.era] }}
+                >
+                  <span className="h-2 w-2 rounded-full" style={{ background: eraColors[node.era] }} />
+                  {t.eras[node.era]}
                 </span>
-              )}
+                <span className="text-[var(--text-muted)]">·</span>
+                <span className="text-[var(--text-muted)]">
+                  {node.year} · {node.geo[lang]}
+                </span>
+              </div>
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={toggleSpeakNode}
+                  title={lang === "ka" ? "წამიკითხე ხმამაღლა" : "Read aloud"}
+                  className={`h-7 cursor-pointer rounded-[6px] border px-2 font-mono-num text-[10.5px] transition ${
+                    speaking
+                      ? "border-[var(--accent)] bg-[var(--accent)] text-[#09090B]"
+                      : "border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:border-[var(--border-hover)] hover:text-[var(--text-primary)]"
+                  }`}
+                >
+                  {speaking ? "■" : "▶"}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    stopSpeech();
+                    closeDrawer();
+                  }}
+                  aria-label={lang === "ka" ? "დახურვა" : "Close"}
+                  className="flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-[6px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:border-[var(--border-hover)] hover:text-[var(--text-primary)]"
+                >
+                  ×
+                </button>
+              </div>
             </div>
-            <button
-              type="button"
-              onClick={closeDrawer}
-              aria-label={lang === "ka" ? "დახურვა" : "Close"}
-              className="flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-[6px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:border-[var(--border-hover)] hover:text-[var(--text-primary)]"
-            >
-              ×
-            </button>
-          </div>
 
-          {/* Title & Subtitle */}
-          <div className="mb-3.5 shrink-0">
-            <h2 className="font-display text-[26px] leading-[1.15] font-semibold tracking-[-0.02em] text-[var(--text-primary)]">
+            <h2 className="font-display text-[24px] leading-[1.16] font-semibold tracking-[-0.025em] text-[var(--text-primary)]">
               {node[lang].name}
             </h2>
-            <p className="mt-1 text-[12.5px] leading-snug text-[var(--text-secondary)]">
+            <p className="mt-1 text-[13px] leading-snug text-[var(--text-secondary)]">
               {node[lang].subtitle}
             </p>
+            {node.osisRef && (
+              <div className="font-mono-num mt-1.5 text-[10.5px] text-[var(--text-muted)]">
+                {canon === 77
+                  ? normalizeOsisRef(node.osisRef, 77).lxxRef
+                  : normalizeOsisRef(node.osisRef, 66).mtRef}
+                {node.isDeuterocanonical ? ` · ${t.drawer.deuterocanonBadge}` : ""}
+              </div>
+            )}
 
             {/* Inline Clickable Core Idea Explainers */}
             {relatedConcepts.length > 0 && (
-              <div className="mt-3">
+              <div className="mt-2.5">
                 <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="font-mono-num mr-1 text-[10px] text-[var(--text-muted)] uppercase">
-                    {lang === "ka" ? "იდეები:" : "IDEAS:"}
-                  </span>
                   {relatedConcepts.map((c) => {
                     const expanded = openConceptId === c.id;
                     return (
@@ -183,7 +201,7 @@ export function InspectionDrawer() {
                   const c = relatedConcepts.find((item) => item.id === openConceptId);
                   if (!c) return null;
                   return (
-                    <div className="anim-drawer-reveal mt-2.5 border border-[var(--border-hairline)] border-l-2 border-l-[var(--accent)] bg-[var(--bg-canvas)] p-3">
+                    <div className="anim-drawer-reveal mt-2.5 rounded-[6px] border border-[var(--border-hairline)] border-l-2 border-l-[var(--accent)] bg-[var(--bg-canvas)] p-3">
                       <div className="flex items-start justify-between gap-2">
                         <div className="text-[12.5px] font-semibold text-[var(--text-primary)]">
                           {c[lang].title}
@@ -214,16 +232,61 @@ export function InspectionDrawer() {
             )}
           </div>
 
-          {/* Engraved Mediterranean–Caucasus Geo Mini-Map (shrink-0 prevents 0px collapse!) */}
-          <div className="mb-4 shrink-0 overflow-hidden rounded-[6px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)]">
-            <div className="relative h-[88px] w-full">
+          {/* 1. Unified Plain-Language Explanation (No hidden tabs!) */}
+          <div className="mb-5 shrink-0 space-y-3.5">
+            <p className="border-l-2 border-[var(--accent)] pl-3.5 text-[14.5px] leading-[1.7] font-medium text-[var(--text-primary)]">
+              {node[lang].essence}
+            </p>
+            <p className="text-[13.5px] leading-[1.74] text-[var(--text-secondary)]">
+              {node[lang].connections}
+            </p>
+          </div>
+
+          {/* 2. Two Clear Perspectives Side-by-Side (No hidden toggle!) */}
+          <div className="mb-5 shrink-0 space-y-3.5 border-t border-[var(--border-hairline)] pt-4">
+            <div>
+              <div className="text-[12px] font-semibold text-[var(--accent-bright)]">
+                {lang === "ka" ? "რწმენისა და ეკლესიის ხედვით" : "In Christian Tradition"}
+              </div>
+              <p className="mt-1 text-[13px] leading-[1.66] text-[var(--text-secondary)]">
+                {node[lang].tradition}
+              </p>
+            </div>
+            <div>
+              <div className="text-[12px] font-semibold text-[var(--text-primary)]">
+                {lang === "ka" ? "ისტორიისა და ფილოსოფიის ხედვით" : "Historical & Philosophical View"}
+              </div>
+              <p className="mt-1 text-[13px] leading-[1.66] text-[var(--text-secondary)]">
+                {node[lang].secular}
+              </p>
+            </div>
+          </div>
+
+          {/* 3. Key Term & Source Explained Clearly */}
+          {(node.original || node[lang].sources) && (
+            <div className="mb-5 shrink-0 rounded-[6px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-3.5">
+              {node.original && (
+                <div className="font-serif-ed text-[14.5px] italic text-[var(--accent-bright)]">
+                  „{node.original}“
+                </div>
+              )}
+              {node[lang].sources && (
+                <p className="mt-1.5 text-[12.5px] leading-[1.66] text-[var(--text-secondary)]">
+                  {node[lang].sources}
+                </p>
+              )}
+            </div>
+          )}
+
+          {/* 4. Engraved Geo Mini-Map */}
+          <div className="mb-5 shrink-0 overflow-hidden rounded-[6px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)]">
+            <div className="relative h-[82px] w-full">
               <svg
                 viewBox="0 0 100 100"
                 preserveAspectRatio="none"
                 className="h-full w-full"
                 aria-hidden="true"
               >
-                {/* Engraved coordinate grid */}
                 <g stroke="var(--ring-guide)" strokeWidth="0.4">
                   <line x1="20" y1="0" x2="20" y2="100" />
                   <line x1="40" y1="0" x2="40" y2="100" />
@@ -232,7 +295,6 @@ export function InspectionDrawer() {
                   <line x1="0" y1="33" x2="100" y2="33" />
                   <line x1="0" y1="66" x2="100" y2="66" />
                 </g>
-                {/* Stylized Mediterranean, Black Sea & Caucasus silhouette */}
                 <path
                   d="M 0 16 L 14 22 L 24 34 L 31 44 L 37 37 L 45 48 L 53 45 L 55 37 L 64 36 L 74 30 L 86 35 L 100 32 L 100 0 L 0 0 Z"
                   fill="var(--bg-subtle)"
@@ -245,7 +307,6 @@ export function InspectionDrawer() {
                   stroke="var(--border-hairline)"
                   strokeWidth="0.55"
                 />
-                {/* Reference cultural centers */}
                 {LANDMARK_PINS.map((pin) => (
                   <circle
                     key={pin.label}
@@ -256,7 +317,6 @@ export function InspectionDrawer() {
                     opacity="0.55"
                   />
                 ))}
-                {/* Active node location */}
                 <circle
                   cx={node.geo.mx}
                   cy={node.geo.my}
@@ -279,104 +339,31 @@ export function InspectionDrawer() {
             </div>
           </div>
 
-          {/* Refined Segmented 3-Level Depth Switcher */}
-          <div className="mb-3.5 grid shrink-0 grid-cols-3 gap-1 rounded-[7px] bg-[var(--bg-elevated)] p-0.5">
-            {(
-              [
-                ["essence", t.drawer.depth30],
-                ["connections", t.drawer.depth3m],
-                ["sources", t.drawer.depthSource],
-              ] as const
-            ).map(([key, label]) => (
-              <button
-                key={key}
-                type="button"
-                onClick={() => setDepth(key)}
-                className={[
-                  "cursor-pointer rounded-[5px] px-2 py-1.5 text-[11.5px] font-medium transition",
-                  depth === key
-                    ? "bg-[var(--bg-surface)] font-semibold text-[var(--text-primary)] shadow-[0_1px_2px_rgba(20,19,17,0.10)]"
-                    : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]",
-                ].join(" ")}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
-
-          {/* Main Depth Content */}
-          <div className="mb-4 shrink-0 text-[13.5px] leading-[1.65] text-[var(--text-primary)]">
-            <p>{depthText}</p>
-            {node.original && (
-              <div className="mt-3 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3 py-2">
-                <div className="font-mono-num text-[10px] tracking-[0.08em] text-[var(--text-muted)] uppercase">
-                  {t.drawer.originalTerm}
-                </div>
-                <div className="font-serif-ed mt-0.5 text-[13.5px] text-[var(--accent-bright)]">
-                  {node.original}
-                </div>
-              </div>
-            )}
-          </div>
-
-          {/* Dual Lens: Ecclesial Tradition vs Historical-Philosophical */}
-          <div className="mb-4 shrink-0 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-3">
-            <div className="mb-2 flex gap-1.5 border-b border-[var(--border-hairline)] pb-2">
-              <button
-                type="button"
-                onClick={() => setDualLens("tradition")}
-                className={[
-                  "rounded-md px-2.5 py-1 text-[11.5px] font-medium transition",
-                  dualLens === "tradition"
-                    ? "bg-[var(--bg-elevated)] text-[var(--text-primary)]"
-                    : "text-[var(--text-muted)] hover:text-[var(--text-secondary)]",
-                ].join(" ")}
-              >
-                {t.drawer.lensTradition}
-              </button>
-              <button
-                type="button"
-                onClick={() => setDualLens("secular")}
-                className={[
-                  "rounded-md px-2.5 py-1 text-[11.5px] font-medium transition",
-                  dualLens === "secular"
-                    ? "bg-[var(--bg-elevated)] text-[var(--text-primary)]"
-                    : "text-[var(--text-muted)] hover:text-[var(--text-secondary)]",
-                ].join(" ")}
-              >
-                {t.drawer.lensSecular}
-              </button>
-            </div>
-            <p className="text-[12.5px] leading-relaxed text-[var(--text-secondary)]">
-              {dualLens === "tradition" ? node[lang].tradition : node[lang].secular}
-            </p>
-          </div>
-
-          {/* Library Desk: On Their Desk / Shaped & Influenced — with direct Deep Connection Analysis */}
+          {/* 5. Full Uncut Connections (Zero line-clamp truncation!) */}
           {(connections.incoming.length > 0 || connections.outgoing.length > 0) && (
-            <div className="mb-4 shrink-0 space-y-3.5">
+            <div className="mb-5 shrink-0 space-y-4">
               {connections.incoming.length > 0 && (
                 <div>
-                  <div className="mb-2 font-mono-num text-[10.5px] tracking-[0.06em] text-[var(--text-muted)] uppercase">
-                    {t.drawer.deskRead} ({connections.incoming.length})
+                  <div className="mb-2 text-[12px] font-semibold text-[var(--text-primary)]">
+                    {lang === "ka" ? "საიდან მოდის (ფესვები)" : "Roots & Influences"} ({connections.incoming.length})
                   </div>
-                  <div className="space-y-1.5">
+                  <div className="space-y-2">
                     {connections.incoming.map((e) => {
                       const src = NODE_BY_ID[e.source];
                       if (!src) return null;
                       return (
                         <div
                           key={e.id}
-                          className="rounded-[8px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-2.5 transition hover:border-[var(--border-hover)]"
+                          className="rounded-[6px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-3 transition hover:border-[var(--border-hover)]"
                         >
                           <div className="flex items-center justify-between gap-2">
                             <button
                               type="button"
                               onClick={() => selectNode(src.id)}
-                              className="inline-flex min-w-0 cursor-pointer items-center gap-1.5 text-left text-[12px] font-semibold text-[var(--text-primary)] hover:text-[var(--accent-bright)]"
+                              className="inline-flex min-w-0 cursor-pointer items-center gap-1.5 text-left text-[12.5px] font-semibold text-[var(--text-primary)] hover:text-[var(--accent-bright)]"
                             >
                               <span
-                                className="is-dot h-2 w-2 shrink-0"
+                                className="h-2 w-2 shrink-0 rounded-full"
                                 style={{ background: eraColors[src.era] }}
                               />
                               <span className="truncate">{src[lang].shortName}</span>
@@ -390,14 +377,14 @@ export function InspectionDrawer() {
                               className={[
                                 "shrink-0 cursor-pointer rounded-[5px] border px-2 py-0.5 font-mono-num text-[10px] font-medium transition",
                                 e.dossier
-                                  ? "border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent-bright)] hover:bg-[var(--accent)] hover:text-[var(--chrome-active-ink)]"
+                                  ? "border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent-bright)] hover:bg-[var(--accent)] hover:text-[#09090B]"
                                   : "border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[var(--border-hover)] hover:text-[var(--text-primary)]",
                               ].join(" ")}
                             >
-                              {lang === "ka" ? "ანალიზი →" : "Analysis →"}
+                              {lang === "ka" ? "ვრცლად →" : "Deep Dive →"}
                             </button>
                           </div>
-                          <p className="mt-1 line-clamp-2 text-[11.5px] leading-snug text-[var(--text-secondary)]">
+                          <p className="mt-1.5 text-[12.5px] leading-[1.6] text-[var(--text-secondary)]">
                             {e[lang]}
                           </p>
                         </div>
@@ -409,26 +396,26 @@ export function InspectionDrawer() {
 
               {connections.outgoing.length > 0 && (
                 <div>
-                  <div className="mb-2 font-mono-num text-[10.5px] tracking-[0.06em] text-[var(--text-muted)] uppercase">
-                    {t.drawer.deskInfluenced} ({connections.outgoing.length})
+                  <div className="mb-2 text-[12px] font-semibold text-[var(--text-primary)]">
+                    {lang === "ka" ? "ვისზე მოახდინა გავლენა" : "Who They Influenced"} ({connections.outgoing.length})
                   </div>
-                  <div className="space-y-1.5">
+                  <div className="space-y-2">
                     {connections.outgoing.map((e) => {
                       const tgt = NODE_BY_ID[e.target];
                       if (!tgt) return null;
                       return (
                         <div
                           key={e.id}
-                          className="rounded-[8px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-2.5 transition hover:border-[var(--border-hover)]"
+                          className="rounded-[6px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-3 transition hover:border-[var(--border-hover)]"
                         >
                           <div className="flex items-center justify-between gap-2">
                             <button
                               type="button"
                               onClick={() => selectNode(tgt.id)}
-                              className="inline-flex min-w-0 cursor-pointer items-center gap-1.5 text-left text-[12px] font-semibold text-[var(--text-primary)] hover:text-[var(--accent-bright)]"
+                              className="inline-flex min-w-0 cursor-pointer items-center gap-1.5 text-left text-[12.5px] font-semibold text-[var(--text-primary)] hover:text-[var(--accent-bright)]"
                             >
                               <span
-                                className="is-dot h-2 w-2 shrink-0"
+                                className="h-2 w-2 shrink-0 rounded-full"
                                 style={{ background: eraColors[tgt.era] }}
                               />
                               <span className="truncate">{tgt[lang].shortName}</span>
@@ -442,14 +429,14 @@ export function InspectionDrawer() {
                               className={[
                                 "shrink-0 cursor-pointer rounded-[5px] border px-2 py-0.5 font-mono-num text-[10px] font-medium transition",
                                 e.dossier
-                                  ? "border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent-bright)] hover:bg-[var(--accent)] hover:text-[var(--chrome-active-ink)]"
+                                  ? "border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent-bright)] hover:bg-[var(--accent)] hover:text-[#09090B]"
                                   : "border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[var(--border-hover)] hover:text-[var(--text-primary)]",
                               ].join(" ")}
                             >
-                              {lang === "ka" ? "ანალიზი →" : "Analysis →"}
+                              {lang === "ka" ? "ვრცლად →" : "Deep Dive →"}
                             </button>
                           </div>
-                          <p className="mt-1 line-clamp-2 text-[11.5px] leading-snug text-[var(--text-secondary)]">
+                          <p className="mt-1.5 text-[12.5px] leading-[1.6] text-[var(--text-secondary)]">
                             {e[lang]}
                           </p>
                         </div>
@@ -461,106 +448,91 @@ export function InspectionDrawer() {
             </div>
           )}
 
-          {/* Verifiable External Primary Source Citations */}
-          {node.citations.length > 0 && (
-            <div className="mb-4 shrink-0">
-              <div className="mb-1.5 font-mono-num text-[10.5px] tracking-[0.06em] text-[var(--text-muted)] uppercase">
-                {t.drawer.citationsTitle}
-              </div>
-              <div className="flex flex-col gap-1.5">
-                {node.citations.map((cit, idx) => (
-                  <a
-                    key={idx}
-                    href={cit.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center justify-between gap-2 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3 py-2 text-[12px] text-[var(--text-secondary)] transition hover:border-[var(--border-hover)] hover:text-[var(--text-primary)]"
-                  >
-                    <span className="truncate font-medium text-[var(--text-primary)]">
-                      {cit.label}
-                    </span>
-                    <span className="shrink-0 font-mono-num text-[10.5px] text-[var(--text-muted)]">
-                      {cit.archive} ↗
-                    </span>
-                  </a>
-                ))}
-              </div>
-            </div>
-          )}
+          {/* 6. Quiet Collapsible Researcher Tools & Primary Citations */}
+          <details className="mt-auto shrink-0 rounded-[6px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-3">
+            <summary className="cursor-pointer list-none font-mono-num text-[11px] font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]">
+              {lang === "ka" ? "პირველწყაროები და ინსტრუმენტები ▾" : "Primary Sources & Tools ▾"}
+            </summary>
+            <div className="mt-3 space-y-3 border-t border-[var(--border-hairline)] pt-3">
+              {node.citations.length > 0 && (
+                <div className="flex flex-col gap-1.5">
+                  {node.citations.map((cit, idx) => (
+                    <a
+                      key={idx}
+                      href={cit.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center justify-between gap-2 rounded-[5px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-1.5 text-[12px] text-[var(--text-secondary)] transition hover:border-[var(--border-hover)] hover:text-[var(--text-primary)]"
+                    >
+                      <span className="truncate font-medium text-[var(--text-primary)]">
+                        {cit.label}
+                      </span>
+                      <span className="shrink-0 font-mono-num text-[10px] text-[var(--text-muted)]">
+                        {cit.archive} ↗
+                      </span>
+                    </a>
+                  ))}
+                </div>
+              )}
 
-          {/* Action Footer */}
-          <div className="mt-auto flex shrink-0 flex-col gap-2 border-t border-[var(--border-hairline)] pt-3">
-            <div className="flex flex-wrap gap-2">
-              {node.readingAnchor && (
+              <div className="flex flex-wrap gap-2">
+                {node.readingAnchor && (
+                  <button
+                    type="button"
+                    onClick={() => openReadingPassage(node.readingAnchor!)}
+                    className="btn-primary h-[32px] flex-1 px-3 text-[11.5px]"
+                  >
+                    {t.drawer.openReading}
+                  </button>
+                )}
                 <button
                   type="button"
-                  onClick={() => openReadingPassage(node.readingAnchor!)}
-                  className="flex-1 rounded-lg bg-[var(--chrome-active-bg)] px-3 py-2 text-[12px] font-medium text-[var(--chrome-active-ink)] transition hover:opacity-90"
+                  onClick={() => toggleKnockout(node.id)}
+                  className={`btn-outline h-[32px] flex-1 px-3 text-[11.5px] ${
+                    isKnocked ? "border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent-bright)]" : ""
+                  }`}
                 >
-                  {t.drawer.openReading}
+                  {isKnocked ? t.drawer.restoreThis : t.drawer.knockoutThis}
                 </button>
-              )}
-              <button
-                type="button"
-                onClick={() => toggleKnockout(node.id)}
-                className={[
-                  "flex-1 rounded-lg border px-3 py-2 text-[12px] font-medium transition",
-                  isKnocked
-                    ? "border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent-bright)]"
-                    : "border-[var(--border-hairline)] bg-transparent text-[var(--text-secondary)] hover:border-[var(--danger)] hover:text-[var(--danger)]",
-                ].join(" ")}
-              >
-                {isKnocked ? t.drawer.restoreThis : t.drawer.knockoutThis}
-              </button>
-            </div>
+              </div>
 
-            <div className="flex gap-2">
-              <button
-                type="button"
-                onClick={() => setBookmarked(toggleNotebookBookmark(node.id))}
-                className={[
-                  "flex-1 cursor-pointer rounded-lg border px-2.5 py-1.5 font-mono-num text-[11px] transition",
-                  bookmarked
-                    ? "border-[var(--accent-border)] bg-[var(--accent-soft)] font-medium text-[var(--accent-bright)]"
-                    : "border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:border-[var(--border-hover)] hover:text-[var(--text-primary)]",
-                ].join(" ")}
-              >
-                {bookmarked
-                  ? lang === "ka"
-                    ? "რვეულშია ✓"
-                    : "Saved ✓"
-                  : lang === "ka"
-                    ? "რვეულში შენახვა"
-                    : "Save to Notebook"}
-              </button>
-              <button
-                type="button"
-                onClick={() => handleCopyShare("link")}
-                className="flex-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2.5 py-1.5 font-mono-num text-[11px] text-[var(--text-secondary)] transition hover:border-[var(--border-hover)] hover:text-[var(--text-primary)]"
-              >
-                {copiedMode === "link"
-                  ? lang === "ka"
-                    ? "ბმული დაკოპირდა"
-                    : "Link Copied"
-                  : lang === "ka"
-                    ? "გაზიარების ბმული"
-                    : "Copy Deep Link"}
-              </button>
-              <button
-                type="button"
-                onClick={() => handleCopyShare("embed")}
-                className="flex-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2.5 py-1.5 font-mono-num text-[11px] text-[var(--text-secondary)] transition hover:border-[var(--border-hover)] hover:text-[var(--text-primary)]"
-              >
-                {copiedMode === "embed"
-                  ? lang === "ka"
-                    ? "Embed დაკოპირდა"
-                    : "Embed Copied"
-                  : lang === "ka"
-                    ? "Embed ვიჯეტი <>"
-                    : "Copy Embed <>"}
-              </button>
+              <div className="flex gap-2">
+                <button
+                  type="button"
+                  onClick={() => setBookmarked(toggleNotebookBookmark(node.id))}
+                  className="btn-outline h-[30px] flex-1 font-mono-num text-[11px]"
+                >
+                  {bookmarked
+                    ? lang === "ka"
+                      ? "რვეულშია ✓"
+                      : "Saved ✓"
+                    : lang === "ka"
+                      ? "რვეულში"
+                      : "Save"}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleCopyShare("link")}
+                  className="btn-outline h-[30px] flex-1 font-mono-num text-[11px]"
+                >
+                  {copiedMode === "link"
+                    ? lang === "ka"
+                      ? "დაკოპირდა ✓"
+                      : "Copied ✓"
+                    : lang === "ka"
+                      ? "ბმული"
+                      : "Share"}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleCopyShare("embed")}
+                  className="btn-outline h-[30px] flex-1 font-mono-num text-[11px]"
+                >
+                  {copiedMode === "embed" ? "✓" : "Embed <>"}
+                </button>
+              </div>
             </div>
-          </div>
+          </details>
         </div>
       )}
 
@@ -597,14 +569,10 @@ export function InspectionDrawer() {
               {t.drawer.connectionTitle}
             </h2>
 
-            {/* Bridge Term & Shared Ideas */}
             {dossier && (
               <div className="mb-3.5 shrink-0">
                 <div className="rounded-[6px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3 py-2">
-                  <div className="font-mono-num text-[9.5px] tracking-[0.08em] text-[var(--text-muted)] uppercase">
-                    {lang === "ka" ? "დამაკავშირებელი ტერმინი / ხიდი" : "Conceptual Bridge Term"}
-                  </div>
-                  <div className="font-serif-ed mt-0.5 text-[13.5px] font-medium text-[var(--accent-bright)]">
+                  <div className="font-serif-ed text-[13.5px] font-medium text-[var(--accent-bright)]">
                     {dossier.bridgeTerm}
                   </div>
                 </div>
@@ -622,7 +590,6 @@ export function InspectionDrawer() {
               </div>
             )}
 
-            {/* Source -> Target Endpoint Cards */}
             <div className="mb-4 flex shrink-0 flex-col gap-2">
               {[srcNode, tgtNode].map((endNode, idx) =>
                 endNode ? (
@@ -630,7 +597,7 @@ export function InspectionDrawer() {
                     key={endNode.id}
                     type="button"
                     onClick={() => selectNode(endNode.id)}
-                    className="flex cursor-pointer items-center justify-between rounded-[8px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3.5 py-2.5 text-left transition hover:border-[var(--border-hover)]"
+                    className="flex cursor-pointer items-center justify-between rounded-[6px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3.5 py-2.5 text-left transition hover:border-[var(--border-hover)]"
                   >
                     <div className="min-w-0">
                       <div className="font-mono-num text-[10px] text-[var(--text-muted)]">
@@ -642,7 +609,7 @@ export function InspectionDrawer() {
                       </div>
                     </div>
                     <span
-                      className="is-dot h-2.5 w-2.5 shrink-0"
+                      className="h-2.5 w-2.5 shrink-0 rounded-full"
                       style={{ background: eraColors[endNode.era] }}
                     />
                   </button>
@@ -650,20 +617,15 @@ export function InspectionDrawer() {
               )}
             </div>
 
-            {/* Side-by-Side Primary Texts & Quotes */}
             {dossier && (
               <div className="mb-4 shrink-0 space-y-2.5">
-                <div className="font-mono-num text-[10px] tracking-[0.08em] text-[var(--text-muted)] uppercase">
-                  {lang === "ka" ? "პირველწყაროები და ციტატები" : "Primary Texts & Quotes"}
-                </div>
-
                 {[
                   { q: dossier.sourceQuote, era: srcNode?.era },
                   { q: dossier.targetQuote, era: tgtNode?.era },
                 ].map(({ q, era }, idx) => (
                   <blockquote
                     key={idx}
-                    className="rounded-[8px] border border-[var(--border-hairline)] border-l-2 bg-[var(--bg-canvas)] p-3"
+                    className="rounded-[6px] border border-[var(--border-hairline)] border-l-2 bg-[var(--bg-canvas)] p-3"
                     style={{ borderLeftColor: era ? eraColors[era] : "var(--accent)" }}
                   >
                     <div className="font-mono-num text-[10px] font-medium text-[var(--text-muted)]">
@@ -682,23 +644,15 @@ export function InspectionDrawer() {
               </div>
             )}
 
-            {/* Deep Analytical Commentary */}
             <div className="mb-4 shrink-0">
-              <div className="mb-1.5 font-mono-num text-[10px] tracking-[0.08em] text-[var(--text-muted)] uppercase">
-                {lang === "ka" ? "ღრმა ანალიზი და ტრანსფორმაცია" : "Analytical Commentary"}
-              </div>
-              <p className="text-[13.5px] leading-[1.7] text-[var(--text-primary)]">
+              <p className="text-[13.5px] leading-[1.72] text-[var(--text-primary)]">
                 {dossier ? dossier.analysis[lang] : link[lang]}
               </p>
             </div>
 
-            {/* Textual Witness & Footer Actions */}
             {dossier && (
-              <div className="mb-4 shrink-0 rounded-[8px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3 py-2.5">
-                <div className="font-mono-num text-[9.5px] tracking-[0.08em] text-[var(--text-muted)] uppercase">
-                  {lang === "ka" ? "ტექსტობრივი მოწმობა" : "Textual Witness"}
-                </div>
-                <p className="mt-1 text-[11.5px] leading-snug text-[var(--text-secondary)]">
+              <div className="mb-4 shrink-0 rounded-[6px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3 py-2.5">
+                <p className="text-[12px] leading-snug text-[var(--text-secondary)]">
                   {dossier.textualWitness[lang]}
                 </p>
               </div>
@@ -706,14 +660,14 @@ export function InspectionDrawer() {
 
             <div className="mt-auto flex shrink-0 items-center justify-between gap-2 border-t border-[var(--border-hairline)] pt-3">
               <div className="font-mono-num text-[11px] text-[var(--text-muted)]">
-                {lang === "ka" ? "სიმძლავრე:" : "Weight:"}{" "}
+                {lang === "ka" ? "კავშირის ძალა:" : "Weight:"}{" "}
                 {"●".repeat(link.strength)}
                 {"○".repeat(3 - link.strength)}
               </div>
               <button
                 type="button"
                 onClick={() => runShortestPath(link.source, link.target)}
-                className="cursor-pointer rounded-[6px] border border-[var(--border-strong)] bg-[var(--chrome-active-bg)] px-3 py-1.5 text-[11.5px] font-medium text-[var(--chrome-active-ink)] hover:opacity-90"
+                className="btn-primary h-[30px] px-3 text-[11.5px]"
               >
                 {lang === "ka" ? "მონიშნე რუკაზე →" : "Trace on Map →"}
               </button>
