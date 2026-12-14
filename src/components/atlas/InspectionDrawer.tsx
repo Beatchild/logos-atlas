@@ -153,9 +153,9 @@ export function InspectionDrawer() {
 
             {/* Inline Clickable Core Idea Explainers */}
             {relatedConcepts.length > 0 && (
-              <div className="mt-2.5">
-                <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                  <span className="font-mono-num text-[10px] text-[var(--text-muted)] uppercase">
+              <div className="mt-3">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="font-mono-num mr-1 text-[10px] text-[var(--text-muted)] uppercase">
                     {lang === "ka" ? "იდეები:" : "IDEAS:"}
                   </span>
                   {relatedConcepts.map((c) => {
@@ -165,10 +165,10 @@ export function InspectionDrawer() {
                         key={c.id}
                         type="button"
                         onClick={() => setOpenConceptId(expanded ? null : c.id)}
-                        className={`cursor-pointer border-b text-[11.5px] transition ${
+                        className={`cursor-pointer rounded-[5px] border px-2 py-0.5 text-[11px] font-medium transition ${
                           expanded
-                            ? "border-[var(--accent)] font-semibold text-[var(--accent-bright)]"
-                            : "border-[var(--border-hairline)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+                            ? "border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent-bright)]"
+                            : "border-[var(--border-hairline)] bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:border-[var(--border-hover)] hover:text-[var(--text-primary)]"
                         }`}
                       >
                         {c.term}
@@ -212,7 +212,7 @@ export function InspectionDrawer() {
           </div>
 
           {/* Engraved Mediterranean–Caucasus Geo Mini-Map (shrink-0 prevents 0px collapse!) */}
-          <div className="mb-4 shrink-0 overflow-hidden rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)]">
+          <div className="mb-4 shrink-0 overflow-hidden rounded-[6px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)]">
             <div className="relative h-[88px] w-full">
               <svg
                 viewBox="0 0 100 100"

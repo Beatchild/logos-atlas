@@ -171,17 +171,17 @@ export function ReadingPrismView() {
   };
 
   return (
-    <div className="h-full w-full flex-1 overflow-y-auto px-5 py-7 pb-24 md:px-10 md:py-9">
-      <div className="mx-auto max-w-[1120px] space-y-6">
+    <div className="h-full w-full flex-1 overflow-y-auto px-5 py-6 pb-24 md:px-10 md:py-7">
+      <div className="mx-auto max-w-[1060px] space-y-6">
         {/* Top Passage Switcher */}
-        <div className="flex flex-col justify-between gap-4 border-b border-[var(--border-hairline)] pb-5 md:flex-row md:items-end">
+        <div className="flex flex-col justify-between gap-4 border-b border-[var(--border-hairline)] pb-4 md:flex-row md:items-end">
           <div>
-            <div className="font-mono-num text-[11px] tracking-[0.12em] text-[var(--accent-bright)] uppercase">
+            <div className="font-mono-num text-[10.5px] tracking-[0.08em] text-[var(--accent-bright)] uppercase">
               {lang === "ka"
-                ? `თარგმანების შედარება · ხიაზმი · 4-შრიანი პრიზმა · ${canon} კანონი`
-                : `TRANSLATION DIFF · CHIASM · 4-FOLD QUADRIGA · ${canon} CANON`}
+                ? `თარგმანები · ხიაზმი · 4-შრიანი პრიზმა · ${canon} კანონი`
+                : `TRANSLATIONS · CHIASM · 4-FOLD PRISM · ${canon} CANON`}
             </div>
-            <h1 className="font-display mt-1 text-[32px] leading-[1.15] font-semibold text-[var(--text-primary)]">
+            <h1 className="font-display mt-1 text-[28px] leading-[1.15] font-semibold text-[var(--text-primary)] md:text-[32px]">
               {loc.title}
             </h1>
           </div>
@@ -190,20 +190,19 @@ export function ReadingPrismView() {
             <button
               type="button"
               onClick={() => setSilenceMode((v) => !v)}
-              className={[
-                "rounded-full border px-3 py-1.5 font-mono-num text-[11px] transition",
+              className={`btn-outline h-[30px] px-2.5 font-mono-num text-[11px] ${
                 silenceMode
                   ? "border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent-bright)]"
-                  : "border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]",
-              ].join(" ")}
+                  : "text-[var(--text-secondary)]"
+              }`}
             >
               {silenceMode
                 ? lang === "ka"
                   ? "გამოდი სიჩუმიდან"
-                  : "Exit Focus Mode"
+                  : "Exit Focus"
                 : lang === "ka"
                   ? "სიჩუმის რეჟიმი"
-                  : "Silence Mode"}
+                  : "Focus Mode"}
             </button>
             {KNOWLEDGE_GRAPH.passages.map((p) => (
               <button
@@ -213,12 +212,11 @@ export function ReadingPrismView() {
                   openReadingPassage(p.id);
                   setSelectedNoteKey(null);
                 }}
-                className={[
-                  "rounded-full border px-3 py-1.5 font-mono-num text-[11.5px] transition",
+                className={`h-[30px] cursor-pointer rounded-[6px] border px-2.5 font-mono-num text-[11px] font-medium transition ${
                   p.id === passage.id
                     ? "border-[var(--chrome-active-bg)] bg-[var(--chrome-active-bg)] text-[var(--chrome-active-ink)]"
-                    : "border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[var(--border-hover)] hover:text-[var(--text-primary)]",
-                ].join(" ")}
+                    : "border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[var(--border-hover)] hover:text-[var(--text-primary)]"
+                }`}
               >
                 {p.code}
               </button>
