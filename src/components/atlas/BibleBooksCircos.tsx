@@ -524,7 +524,7 @@ export function BibleBooksCircos({ svgRef }: BibleBooksCircosProps) {
                 fontFamily="var(--font-mono)"
                 letterSpacing="1.8"
               >
-                OPENBIBLE.INFO · CC-BY 4.0
+                {lang === "ka" ? "ბიბლიური პარალელები" : "BIBLICAL CROSS-REFERENCES"}
               </text>
               <text
                 x={CX}

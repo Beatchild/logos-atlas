@@ -105,11 +105,9 @@ export function WelcomeGuide() {
       <div className="mx-auto grid w-full max-w-[1400px] flex-1 grid-cols-1 items-center gap-10 px-7 py-10 md:px-14 lg:grid-cols-[1.08fr_0.92fr] lg:gap-16">
         {/* Left: Extreme Typographic Scale + Archival Hairline Stamp */}
         <div className="max-w-[620px]">
-          {/* Quiet Localized Archival Date Eyebrow (Zero boxed badge confusion) */}
+          {/* Quiet Localized Date */}
           <div className="anim-cover-1 mb-5 font-mono-num text-[11.5px] tracking-[0.06em] text-[var(--text-muted)]">
-            {lang === "ka"
-              ? "1400 ძვ.წ. — 2026  ·  12 თეზისი  ·  90 მოაზროვნე"
-              : "1400 BC — 2026  ·  12 THESES  ·  90 THINKERS"}
+            {lang === "ka" ? "1400 ძვ.წ. — 2026" : "1400 BC — 2026"}
           </div>
 
           <h1
@@ -238,13 +236,8 @@ export function WelcomeGuide() {
         </div>
       </div>
 
-      {/* Minimal Bottom Hairline Colophon (Provenance + Quiet ESC) */}
-      <footer className="mx-auto flex w-full max-w-[1400px] flex-wrap items-center justify-between gap-2 px-7 pb-6 text-[12px] text-[var(--text-muted)] md:px-14">
-        <span>
-          {lang === "ka"
-            ? "338,733 ბიბლიური პარალელი · 90 მოაზროვნე · OpenBible CC-BY 4.0 · TITUS · Sinai Palimpsests"
-            : "338,733 biblical cross-references · 90 thinkers · OpenBible CC-BY 4.0 · TITUS · Sinai Palimpsests"}
-        </span>
+      {/* Quiet Bottom Margin */}
+      <footer className="mx-auto flex w-full max-w-[1400px] items-center justify-end px-7 pb-6 text-[12px] text-[var(--text-muted)] md:px-14">
         <button
           type="button"
           onClick={() => handleEnter("esc")}

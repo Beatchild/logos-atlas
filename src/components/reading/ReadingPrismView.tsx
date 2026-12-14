@@ -387,22 +387,17 @@ export function ReadingPrismView() {
           </section>
         </div>
 
-        {/* Live Full OpenBible.info 338,733-Cross-Reference Explorer */}
-        <section className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5 md:p-6">
+        {/* Biblical Cross-References Explorer */}
+        <section className="rounded-[6px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5 md:p-6">
           <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[var(--border-hairline)] pb-4">
             <div>
-              <div className="font-mono-num text-[10.5px] tracking-[0.08em] text-[var(--accent-bright)] uppercase">
-                {crossRefData?.dataset
-                  ? `${crossRefData.dataset.source} · ${crossRefData.dataset.crossReferences.toLocaleString()} ${lang === "ka" ? "რეალური კავშირი" : "REAL CROSS-REFS"} · ${crossRefData.dataset.verses.toLocaleString()} ${lang === "ka" ? "მუხლი" : "VERSES"}`
-                  : "OPENBIBLE.INFO FULL DATASET"}
-              </div>
-              <h2 className="font-display mt-0.5 text-[24px] font-semibold text-[var(--text-primary)]">
+              <h2 className="font-display text-[24px] font-semibold text-[var(--text-primary)]">
                 {lang === "ka"
-                  ? "ბიბლიის 338,733 რეალური პარალელის ცოცხალი ძიება"
-                  : "Live 338,733 Biblical Cross-References Explorer"}
+                  ? "ბიბლიური მუხლების კავშირები"
+                  : "Biblical Cross-References"}
               </h2>
             </div>
-            <span className="font-mono-num rounded-full border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3 py-1 text-[11px] text-[var(--text-secondary)]">
+            <span className="font-mono-num rounded-[4px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2.5 py-1 text-[11px] text-[var(--text-secondary)]">
               LXX: {mappedRef.lxxRef} · MT: {mappedRef.mtRef}
             </span>
           </div>

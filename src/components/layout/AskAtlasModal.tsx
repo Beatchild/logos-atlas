@@ -57,14 +57,11 @@ export function AskAtlasModal() {
       }}
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
     >
-      <div className="animate-modal flex max-h-[86vh] w-full max-w-[700px] flex-col overflow-hidden rounded-2xl border border-[var(--border-hover)] bg-[var(--bg-surface)]">
+      <div className="animate-modal flex max-h-[86vh] w-full max-w-[700px] flex-col overflow-hidden rounded-[6px] border border-[var(--border-strong)] bg-[var(--bg-surface)]">
         <div className="flex items-center justify-between border-b border-[var(--border-hairline)] px-5 py-3.5">
           <div>
-            <div className="font-mono-num text-[10px] tracking-[0.12em] text-[var(--accent-bright)] uppercase">
-              CITATION-LOCKED RESEARCHER · 82 NODES + 338,733 CROSS-REFS
-            </div>
             <h2 className="font-display text-[21px] font-semibold text-[var(--text-primary)]">
-              {lang === "ka" ? "ჰკითხე ატლასს (მხოლოდ ვერიფიცირებული წყაროებით)" : "Ask the Atlas (Citation-Locked)"}
+              {lang === "ka" ? "ჰკითხე ატლასს" : "Ask the Atlas"}
             </h2>
           </div>
           <button

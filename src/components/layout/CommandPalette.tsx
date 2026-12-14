@@ -39,8 +39,8 @@ export function CommandPalette() {
       },
       {
         id: "bible-66",
-        title: isKa ? "გახსენი ბიბლიის 66 წიგნის 338,733 რეალური კავშირი" : "Open 66-Book 338,733 Real Biblical Cross-Refs",
-        sub: isKa ? "OpenBible.info წიგნთაშორისი ქორდების რუკა" : "OpenBible.info inter-book radial matrix",
+        title: isKa ? "ბიბლიის 66 წიგნის კავშირების რუკა" : "66-Book Biblical Cross-References Map",
+        sub: isKa ? "წიგნთაშორისი პარალელების წრე" : "Inter-book radial map",
         code: "338K",
         run: () => {
           setLens("atlas");
