@@ -182,17 +182,17 @@ export interface LifeTheme {
 export const ERA_ORDER: EraId[] = ["ot", "antiquity", "nt", "patristic", "modern"];
 
 export const ERA_COLORS_DARK: Record<EraId, string> = {
-  ot: "#D4A44B",
-  antiquity: "#4EB8AC",
-  nt: "#D95B43",
-  patristic: "#659AD6",
-  modern: "#C97D60",
+  ot: "#D4AF6A",
+  antiquity: "#6BA89E",
+  nt: "#E5E5E5",
+  patristic: "#7EA2C9",
+  modern: "#C48B73",
 };
 
 export const ERA_COLORS_LIGHT: Record<EraId, string> = {
-  ot: "#9B6B14",
-  antiquity: "#166960",
-  nt: "#B83B28",
-  patristic: "#1E4E8C",
-  modern: "#8F4830",
+  ot: "#9A7228",
+  antiquity: "#2A6F68",
+  nt: "#18181B",
+  patristic: "#2D5A8C",
+  modern: "#8E543E",
 };

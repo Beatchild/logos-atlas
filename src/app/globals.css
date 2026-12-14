@@ -1,90 +1,90 @@
 @import "tailwindcss";
 
-/* LOGOS ATLAS — Swiss Archival Print & Museum Monograph System (Light-First Cotton Paper + Letterpress Ink + Georgian Cinnabar) */
+/* LOGOS ATLAS — Dark Tech / Precision Monograph System (Obsidian #09090B + Crisp Hairlines + Architectural Brass) */
 
 :root,
-[data-theme="light"] {
-  --bg-canvas: #F4F1EA;
-  --bg-surface: #FCFBF8;
-  --bg-elevated: #EAE5D9;
-  --bg-glass: rgba(244, 241, 234, 0.96);
-  --bg-subtle: rgba(20, 19, 17, 0.032);
+[data-theme="dark"] {
+  --bg-canvas: #09090B;
+  --bg-surface: #111113;
+  --bg-elevated: #18181B;
+  --bg-glass: rgba(9, 9, 11, 0.94);
+  --bg-subtle: rgba(255, 255, 255, 0.03);
 
-  --border-hairline: rgba(20, 19, 17, 0.14);
-  --border-hover: rgba(20, 19, 17, 0.36);
-  --border-strong: #141311;
+  --border-hairline: rgba(255, 255, 255, 0.08);
+  --border-hover: rgba(255, 255, 255, 0.18);
+  --border-strong: rgba(255, 255, 255, 0.42);
 
-  --text-primary: #141311;
-  --text-secondary: #4E4A42;
-  --text-muted: #5F5A50;
+  --text-primary: #FAFAFA;
+  --text-secondary: #A1A1AA;
+  --text-muted: #71717A;
 
-  --chrome-active-bg: #141311;
-  --chrome-active-ink: #F4F1EA;
-  --chrome-pill-hover: rgba(20, 19, 17, 0.06);
+  --chrome-active-bg: #FAFAFA;
+  --chrome-active-ink: #09090B;
+  --chrome-pill-hover: rgba(255, 255, 255, 0.06);
 
-  /* 5 Mineral Archival Print Pigments (Strictly for Data Art) */
-  --era-ot: #9B6B14;
-  --era-antiquity: #166960;
-  --era-nt: #B83B28;
-  --era-patristic: #1E4E8C;
-  --era-modern: #8F4830;
+  /* 5 Restrained Architectural Astrolabe Tones (Zero Neon, Zero Purple) */
+  --era-ot: #D4AF6A;
+  --era-antiquity: #6BA89E;
+  --era-nt: #E5E5E5;
+  --era-patristic: #7EA2C9;
+  --era-modern: #C48B73;
 
-  /* Single Primary Editorial Accent: Georgian Cinnabar / Singuri */
-  --accent: #B83B28;
-  --accent-bright: #982D1D;
-  --accent-soft: rgba(184, 59, 40, 0.085);
-  --accent-border: rgba(184, 59, 40, 0.42);
+  /* Single Intentional Accent: Architectural Brass */
+  --accent: #D4AF6A;
+  --accent-bright: #E5C88B;
+  --accent-soft: rgba(212, 175, 106, 0.10);
+  --accent-border: rgba(212, 175, 106, 0.36);
 
-  --danger: #B83B28;
-  --danger-soft: rgba(184, 59, 40, 0.10);
+  --danger: #E06C65;
+  --danger-soft: rgba(224, 108, 101, 0.12);
 
-  --ring-guide: rgba(20, 19, 17, 0.12);
+  --ring-guide: rgba(255, 255, 255, 0.10);
 
-  --font-sans: "IBM Plex Sans", "Noto Sans Georgian", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-display: "Fraunces", "Noto Serif Georgian", Georgia, serif;
-  --font-serif: "Fraunces", "Noto Serif Georgian", Georgia, serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Georgian", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Noto Sans Georgian", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: "Noto Serif Georgian", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --topbar-h: 56px;
   --drawer-w: 420px;
 }
 
-/* Warm Museum Basalt Dark Mode Override (Optional — zero cold blue-slate) */
-[data-theme="dark"] {
-  --bg-canvas: #121110;
-  --bg-surface: #181614;
-  --bg-elevated: #211E1B;
-  --bg-glass: rgba(18, 17, 16, 0.94);
-  --bg-subtle: rgba(236, 231, 220, 0.035);
+/* Crisp Gallery Monochrome Light Mode Override (Zero Beige AI-Slop) */
+[data-theme="light"] {
+  --bg-canvas: #FFFFFF;
+  --bg-surface: #FAFAFA;
+  --bg-elevated: #F4F4F5;
+  --bg-glass: rgba(255, 255, 255, 0.96);
+  --bg-subtle: rgba(9, 9, 11, 0.025);
 
-  --border-hairline: rgba(236, 231, 220, 0.12);
-  --border-hover: rgba(236, 231, 220, 0.30);
-  --border-strong: #ECE7DC;
+  --border-hairline: #E4E4E7;
+  --border-hover: #A1A1AA;
+  --border-strong: #09090B;
 
-  --text-primary: #ECE7DC;
-  --text-secondary: #A8A194;
-  --text-muted: #8C857A;
+  --text-primary: #09090B;
+  --text-secondary: #52525B;
+  --text-muted: #71717A;
 
-  --chrome-active-bg: #ECE7DC;
-  --chrome-active-ink: #121110;
-  --chrome-pill-hover: rgba(236, 231, 220, 0.07);
+  --chrome-active-bg: #09090B;
+  --chrome-active-ink: #FFFFFF;
+  --chrome-pill-hover: rgba(9, 9, 11, 0.05);
 
-  --era-ot: #D4A44B;
-  --era-antiquity: #4EB8AC;
-  --era-nt: #D95B43;
-  --era-patristic: #659AD6;
-  --era-modern: #C97D60;
+  --era-ot: #9A7228;
+  --era-antiquity: #2A6F68;
+  --era-nt: #18181B;
+  --era-patristic: #2D5A8C;
+  --era-modern: #8E543E;
 
-  --accent: #D95B43;
-  --accent-bright: #E5745E;
-  --accent-soft: rgba(217, 91, 67, 0.12);
-  --accent-border: rgba(217, 91, 67, 0.45);
+  --accent: #9A7228;
+  --accent-bright: #7C5A1C;
+  --accent-soft: rgba(154, 114, 40, 0.08);
+  --accent-border: rgba(154, 114, 40, 0.35);
 
-  --danger: #D95B43;
-  --danger-soft: rgba(217, 91, 67, 0.14);
+  --danger: #DC2626;
+  --danger-soft: rgba(220, 38, 38, 0.08);
 
-  --ring-guide: rgba(236, 231, 220, 0.10);
+  --ring-guide: rgba(9, 9, 11, 0.10);
 }
 
 *, *::before, *::after {
@@ -167,7 +167,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
 
 .font-display {
   font-family: var(--font-display);
-  font-variation-settings: "SOFT" 25, "WONK" 0;
+  letter-spacing: -0.03em;
 }
 .font-serif-ed { font-family: var(--font-serif); }
 .font-mono-num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }

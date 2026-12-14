@@ -232,7 +232,7 @@ export function Header() {
               >
                 <span>{lang === "ka" ? "ეკრანის თემა" : "Appearance"}</span>
                 <span className="font-mono-num text-[11px]">
-                  {theme === "light" ? (lang === "ka" ? "ქაღალდი" : "Paper") : (lang === "ka" ? "მუქი" : "Dark")}
+                  {theme === "dark" ? (lang === "ka" ? "მუქი" : "Obsidian") : (lang === "ka" ? "თეთრი" : "White")}
                 </span>
               </button>
             </div>

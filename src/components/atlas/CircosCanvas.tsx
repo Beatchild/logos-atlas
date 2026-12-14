@@ -805,8 +805,8 @@ export function CircosCanvas({ svgRef }: CircosCanvasProps) {
             </>
           ) : (
             <>
-              {/* Subtle warm cotton-paper halo so center typography reads effortlessly over chords */}
-              <circle cx={CX} cy={CY + 4} r={92} fill="var(--bg-canvas)" fillOpacity="0.82" />
+              {/* Subtle obsidian/gallery halo so center typography reads effortlessly over chords */}
+              <circle cx={CX} cy={CY + 4} r={92} fill="var(--bg-canvas)" fillOpacity="0.88" />
               <text
                 x={CX}
                 y={CY - 18}
