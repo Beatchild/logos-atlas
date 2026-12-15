@@ -384,7 +384,7 @@ export function AtlasWorkspace() {
             {/* Right Floating Island: Compact Chronology Scrubber + Filter Popover */}
             <div className="glass-dock pointer-events-auto flex h-10 shrink-0 items-center gap-2 rounded-xl px-2.5">
               {engine !== "bible66" && (
-                <div className="flex w-[180px] items-center gap-2 lg:w-[210px]">
+                <div className={`flex items-center gap-2 ${selectedNodeId || selectedLinkId ? "w-[150px]" : "w-[180px] lg:w-[210px]"}`}>
                   <button
                     type="button"
                     onClick={() => {
@@ -416,7 +416,7 @@ export function AtlasWorkspace() {
 
               <span className="h-4 w-px bg-[var(--border-hairline)]" aria-hidden="true" />
 
-              {!tourActive && (
+              {!tourActive && !selectedNodeId && !selectedLinkId && (
                 <>
                   <button
                     type="button"

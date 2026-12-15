@@ -108,13 +108,13 @@ function LogosAtlasShell() {
             {lens === "atlas" && <AtlasWorkspace />}
             {lens !== "atlas" && (
               <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
-                <div className="no-scrollbar flex shrink-0 items-center gap-6 overflow-x-auto border-b border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-6 py-2.5 md:px-10">
+                <div className="no-scrollbar flex shrink-0 items-center gap-5 overflow-x-auto border-b border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-5 py-2.5 md:px-10">
                   {(
                     [
-                      ["debates", lang === "ka" ? "დებატები და ისტორია" : "Debates & History"],
+                      ["debates", lang === "ka" ? "დებატები" : "Debates"],
                       ["reading", lang === "ka" ? "ტექსტები" : "Texts"],
-                      ["artifacts", lang === "ka" ? "არქივი და რუკა" : "Archive & Map"],
-                      ["studio", lang === "ka" ? "აკუსტიკა და სიმბოლოები" : "Acoustics & Symbols"],
+                      ["artifacts", lang === "ka" ? "არქივი" : "Archive"],
+                      ["studio", lang === "ka" ? "აკუსტიკა" : "Acoustics"],
                     ] as const
                   ).map(([id, label]) => (
                     <button

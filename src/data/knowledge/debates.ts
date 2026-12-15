@@ -389,7 +389,7 @@ export const DEBATES: Debate[] = [
   {
     id: "dostoevsky-nietzsche-freedom",
     year: "1880–1888 AD",
-    participants: ["dostoevsky", "nietzsche", "kierkegaard"],
+    participants: ["nietzsche", "dostoevsky", "kierkegaard"],
     ka: {
       title: "თანაგრძნობა თუ ძალაუფლების ნება?",
       subtitle: "დოსტოევსკი vs ნიცშე — პასუხი ნიჰილიზმის უფსკრულზე",

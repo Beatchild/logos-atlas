@@ -27,7 +27,7 @@ const SCHOOL_OF_ATHENS: NodeArtworkPlate = {
 
 const SOCRATES_BUST: NodeArtworkPlate = {
   src: "/plates/socrates-bust.jpg",
-  objectPosition: "center 20%",
+  objectPosition: "center 34%",
   titleKa: "სოკრატეს მარმარილოს ბიუსტი (ანტიკური ასლი)",
   titleEn: "Marble Bust of Socrates (Roman copy)",
   creditKa: "ლუვრი · Public Domain",

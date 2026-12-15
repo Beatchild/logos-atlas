@@ -9,6 +9,7 @@ import {
   REFLECTION_PAIRS,
 } from "@/data/knowledge/gospel-living-guide";
 import { NODE_BY_ID } from "@/data/knowledge";
+import { NODE_ARTWORKS } from "@/data/knowledge/node-artworks";
 import { useAtlas } from "@/state/AtlasContext";
 
 const PARABLE_PLATES: Record<string, { src: string; pos: string; captionKa: string; captionEn: string }> = {
@@ -294,14 +295,6 @@ export function GospelLivingExplorer() {
   );
 }
 
-const GEORGIAN_PLATES: Record<number, { src: string; pos: string }> = {
-  0: { src: "/plates/svetitskhoveli.jpg", pos: "center 38%" },
-  1: { src: "/plates/gelati-monastery.jpg", pos: "center 40%" },
-  2: { src: "/plates/rustaveli-fresco.jpg", pos: "center 24%" },
-  3: { src: "/plates/kintsvisi-archangel.jpg", pos: "center 24%" },
-  4: { src: "/plates/st-nino-icon.jpg", pos: "center 22%" },
-};
-
 export function GeorgianMasterpiecesSection() {
   const { lang, setSimpleMode, setLens, selectNode } = useAtlas();
 
@@ -327,7 +320,7 @@ export function GeorgianMasterpiecesSection() {
       <div className="divide-y divide-[var(--border-hairline)] border-t border-b border-[var(--border-hairline)] bg-[var(--bg-surface)]">
         {GEORGIAN_MASTERPIECES.map((m, idx) => {
           const loc = m[lang];
-          const plate = GEORGIAN_PLATES[idx];
+          const plate = NODE_ARTWORKS[m.relatedNodeId];
           return (
             <article key={m.id} className="grid gap-5 p-5 md:grid-cols-[120px_0.34fr_0.66fr] md:items-start">
               {plate && (
@@ -335,7 +328,7 @@ export function GeorgianMasterpiecesSection() {
                   <img
                     src={plate.src}
                     alt={loc.title}
-                    style={{ objectPosition: plate.pos }}
+                    style={{ objectPosition: plate.objectPosition ?? "center 25%" }}
                     className="aspect-[4/3] w-full object-cover md:aspect-[4/5]"
                   />
                 </div>
