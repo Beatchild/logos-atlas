@@ -1576,4 +1576,784 @@ export const NODE_STORY_PROFILES: Record<string, NodeStoryProfile> = {
         "'Simulacrum' — a hyper-real image that replaces the living reality it once represented.",
     },
   },
+  sirach: {
+    ka: {
+      whoStory:
+        "იესო ზირაქის ძე ძვ.წ. II საუკუნის იერუსალიმელი მასწავლებელი იყო, რომელმაც ახალგაზრდებისთვის სიბრძნის, მეგობრობისა და თავაზიანობის წიგნი დაწერა.",
+      bigIdea:
+        "ნამდვილი მეგობარი „ძლიერი თავშესაფარია“ — ხოლო სიბრძნე სწავლით, შრომითა და უფროსების პატივისცემით მოდის.",
+      whyToday:
+        "მართლმადიდებლური 77-წიგნიანი ბიბლიის ერთ-ერთი ყველაზე თბილი და პრაქტიკული წიგნია.",
+      funFact:
+        "ზირაქის წიგნი ებრაულად დაიწერა, მერე მისმა შვილიშვილმა ეგვიპტეში ბერძნულად თარგმნა — და 1,000 წლის მერე ქართულადაც ითარგმნა!",
+      termExplained:
+        "„დეიტეროკანონიკური“ — წიგნები, რომლებიც სეპტუაგინტის (77-წიგნიან) მართლმადიდებლურ კანონში შედის.",
+    },
+    en: {
+      whoStory:
+        "Ben Sira was a 2nd-century BC teacher in Jerusalem who wrote a practical guide on friendship, honesty, and everyday wisdom.",
+      bigIdea:
+        "A faithful friend is 'a sturdy shelter' — and wisdom grows through patience, curiosity, and kindness.",
+      whyToday:
+        "One of the warmest books of the 77-book Septuagint and Orthodox biblical canon.",
+      funFact:
+        "Written in Hebrew in Jerusalem, it was translated into Greek by the author's own grandson in Alexandria!",
+      termExplained:
+        "'Deuterocanonical' — ancient Jewish books preserved in the 77-book Orthodox and Catholic canon.",
+    },
+  },
+  "maccabees-1": {
+    ka: {
+      whoStory:
+        "მაკაბელთა პირველი წიგნი მოგვითხრობს ძვ.წ. II საუკუნის ბრძოლაზე, როცა პატარა ერმა საკუთარი კულტურის, ტაძრისა და თავისუფლების დაცვა გაბედა.",
+      bigIdea:
+        "თავისუფლება და სინდისი იმაზე ძვირფასია, ვიდრე იმპერიის შიში — სწორედ ამ მოვლენებმა მოამზადა ახალი აღთქმის ეპოქა.",
+      whyToday:
+        "გვეხმარება გავიგოთ „ხიდის ეპოქა“ — რა ხდებოდა ისტორიაში ძველ და ახალ აღთქმას შორის.",
+      funFact:
+        "იერუსალიმის ტაძრის გაწმენდის ეს ისტორია საფუძვლად დაედო ხანუქას დღესასწაულს, რომელიც იოანეს სახარებაშიცაა ნახსენები!",
+      termExplained:
+        "„მაკაბელი“ — ებრაულად „ურო“, სიმამაცისა და შეუპოვრობის მეტსახელი.",
+    },
+    en: {
+      whoStory:
+        "1 Maccabees chronicles a 2nd-century BC struggle for cultural and religious freedom against a mighty empire.",
+      bigIdea:
+        "Conscience and dignity are worth defending even when the odds seem impossible.",
+      whyToday:
+        "Bridges the crucial 400-year historical gap between the Old and New Testaments.",
+      funFact:
+        "The rededication of the Jerusalem Temple in 1 Maccabees is the origin of Hanukkah — also mentioned in the Gospel of John!",
+      termExplained:
+        "'Maccabee' — nicknamed 'The Hammer' for fearless courage.",
+    },
+  },
+  "wisdom-solomon": {
+    ka: {
+      whoStory:
+        "სიბრძნე სოლომონისა ალექსანდრიაში, ძვ.წ. I საუკუნეში ბერძნულად დაწერილი წიგნია, სადაც ბიბლიური რწმენა და ბერძნული ფილოსოფია პირველად საუბრობენ ერთ ენაზე.",
+      bigIdea:
+        "სამყარო „ზომით, რიცხვითა და წონით“ არის შექმნილი — ანუ ბუნებაში სილამაზე და მათემატიკური ჰარმონია ერთად ცხოვრობს.",
+      whyToday:
+        "შუა საუკუნეების ასტრონომებმა და მათემატიკოსებმა (კეპლერი, ნიუტონი) სამყაროს კანონების ძიება სწორედ ამ ფრაზით შთაგონებულებმა დაიწყეს.",
+      funFact:
+        "იოანეს სახარების „ლოგოსის“ წინამორბედი სწორედ სიბრძნე სოლომონისას პოეტური სახეებია!",
+      termExplained:
+        "„ზომა, რიცხვი და წონა“ — ძველი ფორმულა სამყაროს მათემატიკური წესრიგის შესახებ.",
+    },
+    en: {
+      whoStory:
+        "The Wisdom of Solomon was written in Greek in 1st-century BC Alexandria, where biblical faith first spoke fluently with Greek philosophy.",
+      bigIdea:
+        "The cosmos is arranged 'by measure, number, and weight' — uniting wonder with mathematical order.",
+      whyToday:
+        "Inspired early scientists like Kepler and Newton to search for nature's mathematical harmonies.",
+      funFact:
+        "Its poetic portraits of divine Wisdom directly paved the way for John's opening Logos hymn!",
+      termExplained:
+        "'Measure, Number, Weight' — ancient vision of an intelligible, orderly universe.",
+    },
+  },
+  cicero: {
+    ka: {
+      whoStory:
+        "მარკუს ტულიუს ციცერონი ძველი რომის უდიდესი ორატორი, იურისტი და ფილოსოფოსი იყო, რომელმაც ბერძნული ფილოსოფია ლათინურ ენაზე „აალაპარაკა“.",
+      bigIdea:
+        "არსებობს უნივერსალური „ბუნებითი სამართალი“ და ადამიანური სინდისი, რომელიც ყველა მეფის ბრძანებაზე მაღლა დგას.",
+      whyToday:
+        "ციცერონის წიგნმა „ჰორტენზიუსმა“ ახალგაზრდა წმინდა ავგუსტინე სიმართლის ძიებაზე აანთო.",
+      funFact:
+        "დღევანდელი სიტყვა „ჰუმანიტარული“ (Humanitas — ადამიანურობა და განათლება) სწორედ ციცერონმა დაამკვიდრა!",
+      termExplained:
+        "„Humanitas“ — ციცერონის იდეალი: განათლებული გონება + კეთილი, თანამგრძნობი გული.",
+    },
+    en: {
+      whoStory:
+        "Cicero was ancient Rome's greatest orator, lawyer, and philosopher, translating Greek wisdom into Latin.",
+      bigIdea:
+        "Above every ruler's decree stands a universal law of justice and conscience shared by all humanity.",
+      whyToday:
+        "Reading Cicero sparked the young St. Augustine's lifelong passion for truth.",
+      funFact:
+        "Our modern word 'humanities' comes straight from Cicero's ideal of 'Humanitas'!",
+      termExplained:
+        "'Humanitas' — the union of clear learning, civic virtue, and kindness.",
+    },
+  },
+  philo: {
+    ka: {
+      whoStory:
+        "ფილონ ალექსანდრიელი I საუკუნის ებრაელი ფილოსოფოსი იყო, რომელიც იესოსა და პავლე მოციქულის თანამედროვედ ეგვიპტეში ცხოვრობდა.",
+      bigIdea:
+        "ფილონმა პირველმა შეაკავშირა მოსეს ხუთწიგნეული და პლატონის ფილოსოფია, ხოლო ღმერთსა და სამყაროს შორის ხიდს „ლოგოსი“ უწოდა.",
+      whyToday:
+        "გვაჩვენებს, რომ ბიბლიასა და ფილოსოფიას შორის მეგობრობა ჯერ კიდევ I საუკუნეში დაიწყო.",
+      funFact:
+        "ფილონის ნაშრომები იუდაურ ტრადიციაში დაიკარგა — ისინი მსოფლიოს სწორედ ქრისტიანმა ბიბლიოთეკარებმა შემოუნახეს!",
+      termExplained:
+        "„ალეგორია“ — ფილონის მეთოდი, რომლითაც უძველეს ამბებში ღრმა ფილოსოფიურ აზრს პოულობდა.",
+    },
+    en: {
+      whoStory:
+        "Philo of Alexandria was a 1st-century Jewish philosopher living in Egypt at the exact same time as Jesus and Paul.",
+      bigIdea:
+        "He wove Moses and Plato together, calling the bridge between God and creation the 'Logos'.",
+      whyToday:
+        "Shows that dialogue between Scripture and philosophy began in the very first century.",
+      funFact:
+        "Philo's books survived for 2,000 years only because early Christian scholars treasured and copied them!",
+      termExplained:
+        "'Allegory' — reading ancient narratives for their deeper philosophical and spiritual layers.",
+    },
+  },
+  plotinus: {
+    ka: {
+      whoStory:
+        "პლოტინი III საუკუნის მოაზროვნე იყო, რომელმაც პლატონის იდეები განაახლა და შექმნა „ნეოპლატონიზმი“ — სინათლისა და სილამაზის ფილოსოფია.",
+      bigIdea:
+        "მთელი სამყარო ერთი დიდი წყაროდან („ერთიდან“) იღვრება ისე, როგორც მზიდან სხივები — და სილამაზე ადამიანს ამ წყაროსკენ აბრუნებს.",
+      whyToday:
+        "პლოტინის წიგნებმა უდიდესი გავლენა მოახდინა წმინდა ავგუსტინეზე, კაპადოკიელ მამებზე და რენესანსის ხელოვნებაზე.",
+      funFact:
+        "პლოტინმა დაწერა 54 ტრაქტატი, რომლებიც მისმა მოწაფემ 6 ცხრეულად („ენეადებად“) დაალაგა — რადგან 6×9 = 54!",
+      termExplained:
+        "„ენეადები“ (ცხრეულები) — პლოტინის მთავარი ფილოსოფიური კრებული.",
+    },
+    en: {
+      whoStory:
+        "Plotinus (3rd c.) renewed Plato's thought into Neoplatonism — a luminous philosophy of unity and beauty.",
+      bigIdea:
+        "All reality radiates from 'The One' like sunlight from the sun, and beauty awakens our longing to return to the source.",
+      whyToday:
+        "Deeply shaped St. Augustine, the Cappadocian Fathers, and Renaissance art.",
+      funFact:
+        "His student arranged his 54 essays into six sets of nine — called the 'Enneads' (meaning 'Nines')!",
+      termExplained:
+        "'The One' (To Hen) — the ultimate source of harmony and beauty.",
+    },
+  },
+  proclus: {
+    ka: {
+      whoStory:
+        "პროკლე დიადოხოსი V საუკუნეში ათენის პლატონის აკადემიის ბოლო დიდი ხელმძღვანელი იყო.",
+      bigIdea:
+        "მან მთელი ანტიკური ფილოსოფია 211 ზუსტ, გეომეტრიული თეორემასავით დალაგებულ ნაბიჯად ჩამოაყალიბა.",
+      whyToday:
+        "პროკლე ქართული აზროვნებისთვის განსაკუთრებულია: XII საუკუნეში იოანე პეტრიწმა გელათში სწორედ პროკლეს წიგნი თარგმნა და განმარტა!",
+      funFact:
+        "პეტრიწის ქართული კომენტარი პროკლეზე მსოფლიოში ყველაზე ადრეული სრული შუა საუკუნეების კომენტარია ამ წიგნზე!",
+      termExplained:
+        "„კავშირნი ღვთისმეტყველებითნი“ — ასე უწოდა პეტრიწმა პროკლეს მთავარ წიგნს ძველ ქართულად.",
+    },
+    en: {
+      whoStory:
+        "Proclus (5th c.) was the last great head of Plato's Academy in Athens.",
+      bigIdea:
+        "He distilled ancient philosophy into 211 crystal-clear, geometry-like propositions.",
+      whyToday:
+        "Crucial for Georgian heritage: Ioane Petritsi translated and commented on Proclus at Gelati Academy in the 12th century!",
+      funFact:
+        "Petritsi's Georgian commentary is the earliest complete medieval commentary on Proclus anywhere in the world!",
+      termExplained:
+        "'Elements of Theology' — Proclus's masterwork of 211 logical propositions.",
+    },
+  },
+  cantor: {
+    ka: {
+      whoStory:
+        "გეორგ კანტორი XIX საუკუნის გერმანელი მათემატიკოსი იყო, რომელმაც გაბედა ის, რისაც მანამდე ყველა მეცნიერს ეშინოდა: უსასრულობის გამოთვლა!",
+      bigIdea:
+        "კანტორმა დაამტკიცა, რომ არსებობს სხვადასხვა ზომის უსასრულობები — და შექმნა სიმრავლეთა თეორია, რომელზეც მთელი თანამედროვე მათემატიკა და კომპიუტერები დგას.",
+      whyToday:
+        "ყოველი კომპიუტერული პროგრამა და მონაცემთა ბაზა კანტორის სიმრავლეთა თეორიას იყენებს.",
+      funFact:
+        "კანტორმა უსასრულობის აღსანიშნავად ებრაული ანბანის პირველი ასო — ალეფი (ℵ) აირჩია!",
+      termExplained:
+        "„ℵ₀“ (ალეფ-ნული) — კანტორის სიმბოლო პირველი, დათვლადი უსასრულობისთვის.",
+    },
+    en: {
+      whoStory:
+        "Georg Cantor was a 19th-century mathematician who dared to study what others feared: infinity itself.",
+      bigIdea:
+        "He proved that some infinities are larger than others and founded Set Theory, the bedrock of modern mathematics and computing.",
+      whyToday:
+        "Every computer language and database relies on Cantor's Set Theory.",
+      funFact:
+        "Cantor named his infinite numbers using the first letter of the Hebrew alphabet — Aleph (ℵ)!",
+      termExplained:
+        "'Set Theory' — the mathematical language of collections, logic, and infinity.",
+    },
+  },
+  heidegger: {
+    ka: {
+      whoStory:
+        "მარტინ ჰაიდეგერი XX საუკუნის გერმანელი ფილოსოფოსი იყო, რომელმაც ფილოსოფიას ყველაზე მარტივი და ღრმა კითხვა დაუბრუნა: „რას ნიშნავს, რომ რაღაც არსებობს?“",
+      bigIdea:
+        "ადამიანი უბრალო ნივთი არ არის — ის არის არსება, რომელიც საკუთარ დროს, არჩევანს და ყოფნას აცნობიერებს.",
+      whyToday:
+        "ჰაიდეგერი გაფრთხილებას გვაძლევს ტექნოლოგიაზე: არ მივცეთ უფლება ტექნიკას, ბუნება და ადამიანი უბრალო „რესურსად“ აქციოს.",
+      funFact:
+        "ჰაიდეგერი ახალგაზრდობაში თეოლოგიას სწავლობდა და მისი მთავარი წიგნი „ყოფნა და დრო“ პავლე მოციქულისა და ავგუსტინეს ლექციებიდან გაიზარდა!",
+      termExplained:
+        "„Dasein“ (აქ-ყოფნა) — ჰაიდეგერის სიტყვა ადამიანზე, რომელიც სამყაროში ღია და ფხიზელია.",
+    },
+    en: {
+      whoStory:
+        "Martin Heidegger was a 20th-century German philosopher who returned to the simplest, deepest question: 'What does it mean to Be?'",
+      bigIdea:
+        "Humans are not objects on a shelf — we are beings who care about time, meaning, and how we live.",
+      whyToday:
+        "His critique of technology warns against reducing nature and people to mere 'resources'.",
+      funFact:
+        "Before writing 'Being and Time', Heidegger lectured extensively on St. Paul and St. Augustine!",
+      termExplained:
+        "'Dasein' ('Being-there') — human existence as open, aware, and situated in time.",
+    },
+  },
+  ricoeur: {
+    ka: {
+      whoStory:
+        "პოლ რიკიორი XX საუკუნის ფრანგი ფილოსოფოსი იყო, რომელმაც მთელი ცხოვრება ამბების, სიმბოლოებისა და პატიების აზრის კვლევას მიუძღვნა.",
+      bigIdea:
+        "ადამიანი საკუთარ თავს ამბების (ნარატივის) მეშვეობით იცნობს — ხოლო პატიება არის ძალა, რომელიც წარსულის ტკივილს მომავლის დაკეტვის უფლებას არ აძლევს.",
+      whyToday:
+        "რიკიორი გვასწავლის „მეორე გულუბრყვილობას“ — როგორ წავიკითხოთ უძველესი ტექსტები თან კრიტიკული გონებით და თან ღია გულით.",
+      funFact:
+        "რიკიორის ცნობილი ფრაზაა: „სიმბოლო გვაძლევს საფიქრალს“!",
+      termExplained:
+        "„ჰერმენევტიკა“ — ტექსტების, სიმბოლოებისა და ადამიანური ამბების ღრმა გაგების ხელოვნება.",
+    },
+    en: {
+      whoStory:
+        "Paul Ricoeur was a 20th-century French philosopher who dedicated his life to understanding stories, symbols, memory, and forgiveness.",
+      bigIdea:
+        "We understand who we are through the stories we tell — and forgiveness frees the future from being trapped by the past.",
+      whyToday:
+        "Models how to read ancient texts with both sharp critical intelligence and deep wonder.",
+      funFact:
+        "Ricoeur's famous motto: 'The symbol gives rise to thought!'",
+      termExplained:
+        "'Hermeneutics' — the art and craft of deep interpretation.",
+    },
+  },
+  "philippians-2": {
+    ka: {
+      whoStory:
+        "ფილიპელთა 2:6–11 ქრისტიანობის უძველესი შემონახული საგალობელია, რომელიც პავლე მოციქულმა ციხიდან დაწერილ სიხარულით სავსე წერილში ჩართო.",
+      bigIdea:
+        "ნამდვილი სიდიადე ძალაუფლების ჩაჭიდებაში კი არა, თავმდაბლობასა და სხვისთვის საკუთარი თავის დათმობაშია („კენოზისი“).",
+      whyToday:
+        "მსოფლიოში პირველი ტექსტია, რომელმაც ძალაუფლების პირამიდა ამოატრიალა: დიდია ის, ვინც სხვას ემსახურება.",
+      funFact:
+        "მეცნიერების აზრით, ამ ლექსს ქრისტიანები სახარებების დაწერამდეც კი გალობდნენ — სულ რაღაც 15–20 წელიწადში აღდგომიდან!",
+      termExplained:
+        "„კენოზისი“ (Kenosis) — სიყვარულით გამოწვეული თავმდაბლობა და ეგოიზმისგან დაცლა.",
+    },
+    en: {
+      whoStory:
+        "Philippians 2:6–11 is the earliest surviving Christian hymn, quoted by Paul inside a joyful letter written from prison.",
+      bigIdea:
+        "True greatness is not grasping power, but voluntary humility and self-giving love ('Kenosis').",
+      whyToday:
+        "Inverts the ancient pyramid of status: the greatest leader is the one who serves.",
+      funFact:
+        "Scholars believe early communities sang this hymn even before the four Gospels were written down!",
+      termExplained:
+        "'Kenosis' — self-emptying love that chooses humility over domination.",
+    },
+  },
+  james: {
+    ka: {
+      whoStory:
+        "იაკობის ეპისტოლე ახალი აღთქმის ყველაზე პირდაპირი და პრაქტიკული წერილია — მას ხშირად „ახალი აღთქმის იგავებს“ ეძახიან.",
+      bigIdea:
+        "„რწმენა საქმის გარეშე მკვდარია“ — თუ ადამიანს სცივა და შია, მხოლოდ „კარგად იყავი“-ს თქმა საკმარისი არ არის; სიყვარული ქმედებით მტკიცდება.",
+      whyToday:
+        "იაკობისა და პავლეს ტექსტების შედარება გვაჩვენებს, რომ სულიერი რწმენა და ყოველდღიური სიკეთე ერთი მონეტის ორი მხარეა.",
+      funFact:
+        "იაკობი სიტყვის ძალას გემის პატარა საჭეს ადარებს — პატარა ენას შეუძლია მთელი ხომალდის მიმართულება შეცვალოს!",
+      termExplained:
+        "„ცოცხალი რწმენა“ — რწმენა, რომელიც ყოველდღიურ პატიოსნებასა და თანადგომაში ჩანს.",
+    },
+    en: {
+      whoStory:
+        "The Letter of James is the New Testament's most down-to-earth, practical book — often called 'the Proverbs of the New Testament'.",
+      bigIdea:
+        "'Faith without action is dead' — wishing a hungry neighbor well means nothing unless you actually help them.",
+      whyToday:
+        "Challenges every generation to turn fine words into concrete kindness.",
+      funFact:
+        "James compares human speech to a tiny rudder that steers an entire massive ship!",
+      termExplained:
+        "'Living Faith' — conviction proven by everyday integrity and generosity.",
+    },
+  },
+  mark: {
+    ka: {
+      whoStory:
+        "მარკოზის სახარება ოთხი სახარებიდან ყველაზე პირველი და ყველაზე მოკლეა — ის კინოსავით სწრაფად, ენერგიულად და ცოცხალი დეტალებით იკითხება.",
+      bigIdea:
+        "მარკოზი ყველაზე ხშირად იყენებს სიტყვას „მაშინვე“ (Euthys) — ის გვიჩვენებს იესოს მოქმედებაში, რომელიც უშიშრად მიდის ადამიანების დასახმარებლად.",
+      whyToday:
+        "თუ ვინმეს სახარების წაკითხვა პირველად უნდა და მხოლოდ 1 საათი აქვს, მარკოზი საუკეთესო დასაწყისია.",
+      funFact:
+        "მარკოზის სახარებაში ყველაზე მეტი ცოცხალი არამეული ფრაზაა შემონახული („ტალითა კუმი!“ — „გოგონა, ადექი!“).",
+      termExplained:
+        "„Euthys“ (მაშინვე) — მარკოზის საყვარელი სიტყვა, რომელიც 40-ზე მეტჯერ მეორდება.",
+    },
+    en: {
+      whoStory:
+        "The Gospel of Mark is the earliest and shortest of the four Gospels — fast-paced, vivid, and cinematic.",
+      bigIdea:
+        "Using the word 'immediately' over 40 times, Mark portrays a life of urgent compassion and fearless action.",
+      whyToday:
+        "The ideal first Gospel to read in a single hour from start to finish.",
+      funFact:
+        "Mark preserves actual Aramaic words spoken by Jesus, like 'Talitha koum!' ('Little girl, get up!').",
+      termExplained:
+        "'Euthys' ('Immediately') — Mark's signature word giving his Gospel its brisk rhythm.",
+    },
+  },
+  hebrews: {
+    ka: {
+      whoStory:
+        "ებრაელთა მიმართ ეპისტოლე არის ახალი აღთქმის ყველაზე პოეტური ხიდი ძველ და ახალ აღთქმას შორის.",
+      bigIdea:
+        "ის ხსნის, როგორ გადადის ძველი აღთქმის ტაძრის სიმბოლოები, მსხვერპლი და წინასწარმეტყველებები ახალ, ცოცხალ სივრცეში.",
+      whyToday:
+        "აქ არის რწმენის ყველაზე ცნობილი განმარტება: „რწმენა არის იმედი იმისა, რასაც ველით“ — და იმედის „სულის ღუზა“.",
+      funFact:
+        "ადრექრისტიანულ კატაკომბებში ღუზის სიმბოლო სწორედ ებრაელთა 6:19-დან გაჩნდა!",
+      termExplained:
+        "„სულის ღუზა“ — მტკიცე იმედი ცხოვრების ქარიშხალში.",
+    },
+    en: {
+      whoStory:
+        "The Letter to the Hebrews is the New Testament's most poetic bridge between Old Testament worship and the New Covenant.",
+      bigIdea:
+        "It shows how ancient temple symbols and psalms blossom into a living spiritual journey.",
+      whyToday:
+        "Gave us the famous image of hope as 'an anchor for the soul'.",
+      funFact:
+        "Early Christians carved anchors in the Roman catacombs directly inspired by Hebrews 6:19!",
+      termExplained:
+        "'Anchor of the Soul' — steady hope amid life's storms.",
+    },
+  },
+  "first-john": {
+    ka: {
+      whoStory:
+        "იოანეს პირველი ეპისტოლე მარტივი, მაგრამ უსაზღვროდ ღრმა წერილია სინათლეზე, სიმართლესა და სიყვარულზე.",
+      bigIdea:
+        "აქ წერია ბიბლიის ყველაზე მოკლე და ყველაზე დიდი ფორმულა: „ღმერთი სიყვარულია“ — და „ვინც ძმა არ უყვარს, რომელსაც ხედავს, როგორ შეიყვარებს ღმერთს, რომელსაც ვერ ხედავს?“",
+      whyToday:
+        "გვახსენებს, რომ ნამდვილი სულიერება აბსტრაქტულ სიტყვებში კი არა, ადამიანების მიმართ სიკეთეში იზომება.",
+      funFact:
+        "ამ წერილშივეა ფრაზა „სრულყოფილი სიყვარული განდევნის შიშს“ — სიმამაცის ყველაზე ლამაზი ახსნა!",
+      termExplained:
+        "„Deus Caritas Est“ — ლათინურად „ღმერთი სიყვარულია“ (1 იოანე 4:8).",
+    },
+    en: {
+      whoStory:
+        "1 John is a short, luminous letter written in simple words about light, honesty, and love.",
+      bigIdea:
+        "Contains the Bible's most famous three words — 'God is love' — paired with a practical test: you cannot love an unseen God while hating the neighbor right beside you.",
+      whyToday:
+        "Measures every worldview by concrete human kindness.",
+      funFact:
+        "Also coined the beloved line: 'Perfect love drives out fear!'",
+      termExplained:
+        "'Deus Caritas Est' — 'God is love' (1 John 4:8).",
+    },
+  },
+  "leviticus-jubilee": {
+    ka: {
+      whoStory:
+        "ლევიტელთა 25-ე თავი აღწერს ძველი სამყაროს ყველაზე გაბედულ სოციალურ იდეას — „იუბილეს წელს“, რომელიც ყოველ 50 წელიწადში ერთხელ დგებოდა.",
+      bigIdea:
+        "ყოველ 50-ე წელს ყველა ვალი პატიობდა, მიწა მფლობელებს უბრუნდებოდა, მონები თავისუფლდებოდნენ და თვით მიწასაც ასვენებდნენ, რომ სიღარიბე სამუდამო არ გამხდარიყო.",
+      whyToday:
+        "ამ ტექსტშივეა ფრაზა „გიყვარდეს მოყვასი შენი, ვითარცა თავი შენი“ — საიდანაც ადამიანის უფლებებისა და სოციალური სამართლიანობის იდეა იწყება.",
+      funFact:
+        "ფილადელფიის ცნობილ „თავისუფლების ზარზე“ (Liberty Bell) ზუსტად ლევიტელთა 25:10-ის სიტყვებია ამოკვეთილი: „გამოაცხადეთ თავისუფლება მთელ ქვეყანაში!“",
+      termExplained:
+        "„იუბილე“ (ებრ. Yovel — საყვირი) — ახალი დასაწყისისა და თავისუფლების წელი.",
+    },
+    en: {
+      whoStory:
+        "Leviticus 25 introduced antiquity's boldest social reset — the Year of Jubilee, celebrated every 50 years.",
+      bigIdea:
+        "Every fiftieth year debts were canceled, land restored, captives freed, and even the soil given rest so poverty could never become permanent.",
+      whyToday:
+        "Leviticus also gave the world 'Love your neighbor as yourself' — a cornerstone of social ethics.",
+      funFact:
+        "America's famous Liberty Bell in Philadelphia is literally inscribed with Leviticus 25:10: 'Proclaim liberty throughout all the land!'",
+      termExplained:
+        "'Jubilee' (Hebrew 'Yovel', ram's horn) — a trumpet blast announcing freedom and fresh starts.",
+    },
+  },
+  deuteronomy: {
+    ka: {
+      whoStory:
+        "მეორე რჯული მოსეს გამოსამშვიდობებელი სიტყვაა — წიგნი იმაზე, როგორ უნდა აშენდეს სამართლიანი საზოგადოება, სადაც მეხსიერება და მადლიერება ცოცხლობს.",
+      bigIdea:
+        "„არა მხოლოდ პურით ცოცხლობს ადამიანი“ — ცხოვრებას მარტო ნივთები არ ყოფნის; მას სჭირდება აზრი, სამართლიანობა და სიყვარული.",
+      whyToday:
+        "უცხოელზე, ობოლსა და ღარიბზე ზრუნვა აქ კანონის ცენტრშია დაყენებული.",
+      funFact:
+        "იესომ უდაბნოში გამოცდისას სამივეჯერ სწორედ მეორე რჯულის წიგნიდან უპასუხა!",
+      termExplained:
+        "„შემა“ (Shema — „ისმინე!“) — ძველი აღთქმის უმთავრესი ლოცვა სიყვარულისა და ყურადღების შესახებ.",
+    },
+    en: {
+      whoStory:
+        "Deuteronomy is Moses' farewell speech — a vision of a just community grounded in memory, gratitude, and care for strangers.",
+      bigIdea:
+        "'Humans do not live on bread alone' — life needs meaning, justice, and wholehearted love.",
+      whyToday:
+        "Places protecting the orphan, widow, and foreigner at the very heart of fair law.",
+      funFact:
+        "All three of Jesus' replies during the wilderness temptation quote directly from Deuteronomy!",
+      termExplained:
+        "'Shema' ('Listen!') — Israel's central prayer of love and attentiveness.",
+    },
+  },
+  "song-of-songs": {
+    ka: {
+      whoStory:
+        "ქებათა ქება ძველი აღთქმის ყველაზე პოეტური წიგნია — გაზაფხულის, ბაღების, სურნელისა და უსაზღვრო სიყვარულის სიმღერა.",
+      bigIdea:
+        "„ძლიერია სიყვარული, როგორც სიკვდილი“ — წმინდა მამები (გრიგოლ ნოსელი, ორიგენე) ამ პოემაში ხედავდნენ სულისა და ღვთის უსასრულო შეხვედრას.",
+      whyToday:
+        "გვახსენებს, რომ ბიბლია სილამაზის, პოეზიისა და ადამიანური სიყვარულის დღესასწაულია.",
+      funFact:
+        "ეს ბიბლიის ერთადერთი წიგნია, სადაც სიტყვა „ღმერთი“ პირდაპირ თითქმის არ წერია, მაგრამ სიყვარული მთავარ სასწაულადაა გამოცხადებული!",
+      termExplained:
+        "„ეპექტასისი“ — გრიგოლ ნოსელის იდეა (ქებათა ქებიდან), რომ სიყვარულსა და შემეცნებას ზღვარი არასოდეს აქვს.",
+    },
+    en: {
+      whoStory:
+        "The Song of Songs is the Bible's most lyrical love poem — overflowing with gardens, spring rain, music, and devotion.",
+      bigIdea:
+        "'Love is strong as death' — early thinkers like Gregory of Nyssa read it as the soul's endless, joyful journey toward the Beloved.",
+      whyToday:
+        "Celebrates poetry, beauty, and faithful human love without apology.",
+      funFact:
+        "Inspired Gregory of Nyssa's thrilling idea of 'Epektasis' — eternal growth in love and wonder!",
+      termExplained:
+        "'Song of Songs' — Hebrew superlative meaning 'The Greatest Song of All'.",
+    },
+  },
+  amos: {
+    ka: {
+      whoStory:
+        "ამოსი უბრალო მწყემსი და ლეღვის მომვლელი იყო ძვ.წ. VIII საუკუნეში, რომელმაც გაბედა მდიდარი სამეფოს კარზე მისვლა და უსამართლობის მხილება.",
+      bigIdea:
+        "„იდინოს სამართლიანობამ წყალივით და სიმართლემ — დაუშრეტელ მდინარესავით“ — რიტუალი და სიმღერა ფუჭია, თუ ადამიანებს ჩაგრავ.",
+      whyToday:
+        "მარტინ ლუთერ კინგმა თავის ისტორიულ სიტყვაში „მე მაქვს ოცნება“ ზუსტად ამოსის ეს ფრაზა გაიმეორა!",
+      funFact:
+        "ამოსი თავს წინასწარმეტყველთა კლუბის წევრად არც კი თვლიდა — „მე მხოლოდ მწყემსი ვიყავი, მაგრამ უსამართლობაზე ვერ გავჩუმდი!“",
+      termExplained:
+        "„მიშპატ“ (Mishpat) — აქტიური სამართლიანობა, რომელიც სუსტს მხარში უდგება.",
+    },
+    en: {
+      whoStory:
+        "Amos was a humble shepherd and fig-farmer in the 8th century BC who walked into royal courts to speak truth to power.",
+      bigIdea:
+        "'Let justice roll down like waters, and righteousness like an ever-flowing stream' — worship means nothing while the poor are crushed.",
+      whyToday:
+        "Martin Luther King Jr. quoted Amos's exact words in his historic 'I Have a Dream' speech!",
+      funFact:
+        "Amos insisted he wasn't a professional prophet at all — just a shepherd who refused to stay silent!",
+      termExplained:
+        "'Mishpat' — Hebrew for active, restorative justice.",
+    },
+  },
+  jeremiah: {
+    ka: {
+      whoStory:
+        "იერემია იერუსალიმის ყველაზე ემოციური და მამაცი წინასწარმეტყველი იყო, რომელსაც რთული სიმართლის თქმის გამო ბევრი ეწინააღმდეგებოდა.",
+      bigIdea:
+        "იერემიამ იწინასწარმეტყველა „ახალი აღთქმა“, რომელიც ქვის ფილებზე კი არა, პირდაპირ ადამიანის გულში ჩაიწერება.",
+      whyToday:
+        "გვასწავლის, რომ სიმართლის ერთგულება მაშინაც ღირს, როცა ყველა სხვა მხარეს მიდის.",
+      funFact:
+        "სახელწოდება „ახალი აღთქმა“ (New Testament) სწორედ იერემიას 31-ე თავიდან მოდის!",
+      termExplained:
+        "„ახალი აღთქმა“ — კანონი, რომელიც გარედან იძულებით კი არა, შინაგანი გულით იცხოვრება.",
+    },
+    en: {
+      whoStory:
+        "Jeremiah was Jerusalem's most tender yet fearless prophet, speaking honest warnings when few wanted to hear.",
+      bigIdea:
+        "He envisioned a 'New Covenant' written not on stone tablets, but directly on the human heart.",
+      whyToday:
+        "Models moral courage and honesty even when standing alone.",
+      funFact:
+        "The very name 'New Testament' (New Covenant) comes directly from Jeremiah chapter 31!",
+      termExplained:
+        "'New Covenant' — inner transformation of the heart rather than external compulsion.",
+    },
+  },
+  ezekiel: {
+    ka: {
+      whoStory:
+        "ეზეკიელი ბაბილონში გადასახლებული პოეტი-წინასწარმეტყველი იყო, რომელმაც სამშობლოსგან შორს მყოფ ადამიანებს იმედი დაუბრუნა.",
+      bigIdea:
+        "ეზეკიელის ცნობილ ხილვაში („გამხმარი ძვლების ველი“) ქარი და სუნთქვა სიცოცხლეს უბრუნებს იმას, რაც ყველას დაკარგული ეგონა.",
+      whyToday:
+        "გვახსენებს, რომ ყველაზე მძიმე კრიზისის შემდეგაც შესაძლებელია განახლება და „ქვის გულის“ შეცვლა „ცოცხალი გულით“.",
+      funFact:
+        "ეზეკიელის ოთხი ცოცხალი არსების ხილვა (ლომი, ხარი, არწივი, ანგელოზი) გახდა ოთხი მახარებლის (მათე, მარკოზი, ლუკა, იოანე) სიმბოლო ყველა ტაძარში!",
+      termExplained:
+        "„ტეტრამორფი“ — ოთხი ფრთოსანი სიმბოლო ეზეკიელიდან, რომლებსაც გელათისა და სვეტიცხოვლის ფრესკებზეც ნახავთ.",
+    },
+    en: {
+      whoStory:
+        "Ezekiel was a visionary prophet in Babylonian exile who brought hope to a displaced community.",
+      bigIdea:
+        "His unforgettable Valley of Dry Bones vision promises that fresh breath can revive what seems completely lost.",
+      whyToday:
+        "Speaks of renewal — replacing a 'heart of stone' with a living, compassionate heart.",
+      funFact:
+        "Ezekiel's four winged creatures (lion, ox, eagle, human) became the universal emblems of the four Gospel writers!",
+      termExplained:
+        "'Tetramorph' — the four symbolic figures bridging Ezekiel, Revelation, and cathedral art.",
+    },
+  },
+  daniel: {
+    ka: {
+      whoStory:
+        "დანიელი ახალგაზრდა ბრძენი იყო ბაბილონის სამეფო კარზე, რომელმაც სიზმრების ახსნით, პატიოსნებითა და სიმამაცით მთელი იმპერია გააოცა.",
+      bigIdea:
+        "ამქვეყნიური იმპერიები ჩნდებიან და ქრებიან, მაგრამ სიბრძნე, სინდისი და სიმართლე ყველა ტირანიაზე ძლიერია.",
+      whyToday:
+        "დანიელის წიგნში პირველად ჩნდება სახელი „ძე კაცისა“ — სახელი, რომლითაც იესო საკუთარ თავს ყველაზე ხშირად მოიხსენიებდა.",
+      funFact:
+        "დანიელის ამბავი ლომების ხაროში მსოფლიო ხელოვნებისა და ბავშვთა წიგნების ერთ-ერთი უძველესი სიმბოლოა სიმამაცეზე!",
+      termExplained:
+        "„ძე კაცისა“ — დანიელის ხილვიდან მომავალი სახე ადამიანური და სამართლიანი სამეფოსი.",
+    },
+    en: {
+      whoStory:
+        "Daniel was a courageous young scholar in Babylon who stayed faithful to his conscience in the heart of empire.",
+      bigIdea:
+        "Earthly empires rise and crumble, but wisdom, integrity, and human dignity outlast every tyrant.",
+      whyToday:
+        "Introduced the title 'Son of Man' — the very name Jesus chose most often for himself.",
+      funFact:
+        "Daniel in the lions' den became one of antiquity's favorite symbols of fearless calm!",
+      termExplained:
+        "'Son of Man' — Daniel's vision of a humane kingdom replacing beastly empires.",
+    },
+  },
+  jonah: {
+    ka: {
+      whoStory:
+        "იონას წიგნი ბიბლიის ყველაზე მოკლე და ყველაზე საოცარი ირონიით სავსე ამბავია წინასწარმეტყველზე, რომელიც დავალებისგან გემით გაიქცა და გიგანტურმა ვეშაპმა გადაყლაპა!",
+      bigIdea:
+        "იონას ეგონა, რომ სიკეთე და პატიება მხოლოდ „მისიანებს“ ეკუთვნოდა — წიგნი კი სიცილით და სითბოთი ასწავლის, რომ თანაგრძნობა ყველა ადამიანს (და თვით ცხოველებსაც!) ეკუთვნის.",
+      whyToday:
+        "უძველესი ამბავია იმაზე, როგორ უნდა გადალახო სიძულვილი და მტრის მიმართაც კი ადამიანურობა შეინარჩუნო.",
+      funFact:
+        "იონას წიგნი სულ 4 პატარა თავია და მთავრდება კითხვის ნიშნით — რომ პასუხი თავად მკითხველმა გასცეს!",
+      termExplained:
+        "„ნინევე“ — უძველესი დიდი ქალაქი, რომელიც იონას ამბავში პატიების სიმბოლოდ იქცა.",
+    },
+    en: {
+      whoStory:
+        "Jonah is the Bible's shortest, wittiest story — about a reluctant prophet who ran away by ship and got swallowed by a great fish!",
+      bigIdea:
+        "Jonah wanted mercy only for his own tribe, and the story gently laughs at narrow-mindedness, showing compassion belongs to everyone.",
+      whyToday:
+        "A timeless lesson in overcoming prejudice and wishing well even to rivals.",
+      funFact:
+        "The entire book is only 4 tiny chapters and ends with an open question for the reader to answer!",
+      termExplained:
+        "'Nineveh' — the rival city whose forgiveness becomes the surprise punchline of Jonah.",
+    },
+  },
+  malachi: {
+    ka: {
+      whoStory:
+        "მალაქია ძველი აღთქმის უკანასკნელი წინასწარმეტყველია — ხმა, რომელიც ძველ აღთქმას ასრულებს და ახალი ეპოქის კარს აღებს.",
+      bigIdea:
+        "„განა ერთი მამა არ გვყავს ყველას?“ — წიგნი მოუწოდებს თაობებს, შეურიგდნენ ერთმანეთს („მამების გული შვილებისკენ, შვილებისა — მამებისკენ“).",
+      whyToday:
+        "თაობათა შორის ხიდისა და პატიოსანი ურთიერთობის მარადიული მოწოდებაა.",
+      funFact:
+        "სახელი „მალაქია“ ებრაულად პირდაპირ ნიშნავს „ჩემი მაცნე“!",
+      termExplained:
+        "„მალაქი“ — მაცნე; წიგნი, რომელიც ძველი აღთქმის ფინალურ აკორდს ქმნის.",
+    },
+    en: {
+      whoStory:
+        "Malachi is the final prophetic voice of the Old Testament, standing at the threshold of a new era.",
+      bigIdea:
+        "'Have we not all one Father?' — closing with a plea to heal the rift between parents and children.",
+      whyToday:
+        "A timeless call for honesty and reconciliation across generations.",
+      funFact:
+        "The Hebrew name 'Malachi' literally means 'My Messenger'!",
+      termExplained:
+        "'Messenger' — the bridging motif connecting the close of the Old Testament to the Gospels.",
+    },
+  },
+  "justin-martyr": {
+    ka: {
+      whoStory:
+        "იუსტინე ფილოსოფოსი II საუკუნის მოაზროვნე იყო, რომელმაც გაქრისტიანების შემდეგაც არ გაიხადა ფილოსოფოსის მოსასხამი და რომში სკოლა გახსნა.",
+      bigIdea:
+        "იუსტინემ მოიგონა ბრწყინვალე იდეა „თესლოვანი ლოგოსის“ (Logos Spermatikos) შესახებ: ყველა სიმართლე, რაც სოკრატემ, პლატონმა თუ პოეტებმა თქვეს, ერთი და იმავე სინათლის ნაპერწკალია!",
+      whyToday:
+        "საუკეთესო ხიდია რწმენასა და მეცნიერება/ფილოსოფიას შორის: სიმართლე სადაც არ უნდა იპოვო, ის ყველას საერთო საგანძურია.",
+      funFact:
+        "იუსტინემ თავისი წიგნები პირდაპირ რომის იმპერატორ ფილოსოფოსს, მარკუს ავრელიუსს მისწერა!",
+      termExplained:
+        "„Logos Spermatikos“ — სიმართლის თესლი, რომელიც ყველა კულტურასა და ადამიანშია გაბნეული.",
+    },
+    en: {
+      whoStory:
+        "Justin Martyr (2nd c.) kept wearing his philosopher's cloak after becoming a Christian and opened an open school of philosophy in Rome.",
+      bigIdea:
+        "He coined 'Logos Spermatikos' ('Seed of the Word'): every truth discovered by Socrates, Plato, or any culture is a spark of the same universal Light.",
+      whyToday:
+        "One of history's most generous bridges between faith, philosophy, and world cultures.",
+      funFact:
+        "Justin addressed his open letters directly to the Roman philosopher-emperor Marcus Aurelius!",
+      termExplained:
+        "'Logos Spermatikos' — seeds of truth scattered across all human wisdom.",
+    },
+  },
+  irenaeus: {
+    ka: {
+      whoStory:
+        "ირინეოს ლიონელი II საუკუნის მოაზროვნე იყო, რომელმაც სამყაროსა და ადამიანის სხეულის სილამაზე დაიცვა იმ დროს, როცა ზოგიერთი სექტა მატერიას ბოროტებად აცხადებდა.",
+      bigIdea:
+        "მისმა უკვდავმა ფრაზამ შეცვალა აზროვნება: „ღვთის დიდება არის ცოცხალი, სრულად გახსნილი ადამიანი!“",
+      whyToday:
+        "გვახსენებს, რომ ადამიანის სიხარული, შემოქმედება და სრულფასოვანი ცხოვრება სულიერებას კი არ ეწინააღმდეგება, არამედ მისი ნაყოფია.",
+      funFact:
+        "ირინეოსმა პირველმა ახსნა, რატომ გვაქვს ზუსტად 4 სახარება — როგორც ქვეყნიერების 4 მხარე და 4 ქარი!",
+      termExplained:
+        "„Gloria Dei vivens homo“ — „ღვთის დიდება ცოცხალი ადამიანია“.",
+    },
+    en: {
+      whoStory:
+        "Irenaeus of Lyon (2nd c.) defended the goodness of the physical world and human life against pessimistic sects.",
+      bigIdea:
+        "His unforgettable motto rings across centuries: 'The glory of God is a human being fully alive!'",
+      whyToday:
+        "Affirms that creativity, embodiment, and joy belong at the heart of a meaningful life.",
+      funFact:
+        "Irenaeus was the first thinker to celebrate the four Gospels together as a balanced fourfold symphony!",
+      termExplained:
+        "'Recapitulation' — the idea that all of human history is gathered up and healed.",
+    },
+  },
+  "clement-alexandria": {
+    ka: {
+      whoStory:
+        "კლიმენტი ალექსანდრიელი II–III საუკუნეების ბრწყინვალე მასწავლებელი იყო, რომელიც ეგვიპტის უდიდეს საუნივერსიტეტო ქალაქში, ალექსანდრიაში ასწავლიდა.",
+      bigIdea:
+        "ტერტულიანესგან განსხვავებით, კლიმენტი ამბობდა: „ფილოსოფია, მუსიკა და მეცნიერება რწმენის მტერი კი არა, მისი საუკეთესო მასწავლებელია!“",
+      whyToday:
+        "სწორედ კლიმენტის გახსნილმა მიდგომამ შექმნა საუნივერსიტეტო განათლებისა და დიალოგის ტრადიცია.",
+      funFact:
+        "კლიმენტის წიგნებში 300-ზე მეტი ძველი ბერძენი პოეტისა და ფილოსოფოსის ციტატაა გადარჩენილი, რომელთა ნაწილი სხვაგან აღარ შემორჩა!",
+      termExplained:
+        "„სტრომატა“ („ხალიჩები“) — კლიმენტის წიგნი, სადაც ბიბლია, პლატონი და ჰომეროსი ერთ ფერად ხალიჩად არის მოქსოვილი.",
+    },
+    en: {
+      whoStory:
+        "Clement of Alexandria (2nd–3rd c.) taught in the great library city of Alexandria, welcoming philosophy, poetry, and science.",
+      bigIdea:
+        "Against anti-intellectualism, Clement argued that Greek philosophy is a friend and stepping stone toward truth.",
+      whyToday:
+        "Inspired the open-minded tradition of Christian humanism and universities.",
+      funFact:
+        "Clement quoted over 300 ancient Greek poets and thinkers — preserving lines that would otherwise be lost forever!",
+      termExplained:
+        "'Stromata' ('Patchwork Tapestries') — Clement's vibrant weave of Scripture and classical literature.",
+    },
+  },
+  origen: {
+    ka: {
+      whoStory:
+        "ორიგენე ალექსანდრიელი III საუკუნის უდიდესი ბიბლიის მკვლევარი და მთარგმნელი იყო — კაცი, რომელმაც თანამედროვე ტექსტოლოგია გამოიგონა.",
+      bigIdea:
+        "მან შექმნა „ჰექსაპლა“ — 6 პარალელურ სვეტად დალაგებული ბიბლია (ებრაული + 5 ბერძნული თარგმანი), რათა ყოველი სიტყვა ზუსტად შეედარებინა.",
+      whyToday:
+        "ჩვენი ატლასის „თარგმანების შედარების“ (Diff) ინსტრუმენტი ორიგენეს 1,800 წლის წინანდელი იდეის ციფრული გაგრძელებაა!",
+      funFact:
+        "ორიგენეს მეტსახელი იყო „ადამანტიოსი“ — „ალმასის ადამიანი“, მისი დაუღალავი შრომისმოყვარეობის გამო!",
+      termExplained:
+        "„ჰექსაპლა“ (ექვსსვეტიანი) — ისტორიაში პირველი პარალელური ბიბლიური გამოცემა.",
+    },
+    en: {
+      whoStory:
+        "Origen of Alexandria (3rd c.) was antiquity's greatest biblical scholar and the pioneer of comparative textual study.",
+      bigIdea:
+        "He compiled the 'Hexapla' — placing the Hebrew text and five Greek translations side by side in six columns to compare every nuance.",
+      whyToday:
+        "Our Atlas's side-by-side Translation Diff is a digital descendant of Origen's 1,800-year-old method!",
+      funFact:
+        "His nickname was 'Adamantius' — 'Man of Diamond' — for his tireless curiosity!",
+      termExplained:
+        "'Hexapla' ('Sixfold') — the world's first parallel-column critical edition of Scripture.",
+    },
+  },
+  athanasius: {
+    ka: {
+      whoStory:
+        "ათანასე ალექსანდრიელი IV საუკუნის შეუპოვარი მოაზროვნე იყო, რომელიც 5-ჯერ გადაასახლეს იმპერატორებმა, მაგრამ სიმართლეზე უარი არ თქვა.",
+      bigIdea:
+        "მან დაწერა „წმინდა ანტონის ცხოვრება“ (რომელმაც წმ. ავგუსტინე შეცვალა) და გააჟღერა თეოზისის იდეა: ადამიანი მოწოდებულია უსასრულო სულიერი ზრდისკენ.",
+      whyToday:
+        "მის საპატივცემულოდ გაჩნდა ცნობილი გამოთქმა „Athanasius contra mundum“ — „ათანასე მთელი მსოფლიოს წინააღმდეგ“, როცა ერთი ადამიანი სიმართლის მხარეს დგას.",
+      funFact:
+        "367 წელს სწორედ ათანასეს სააღდგომო წერილში გამოჩნდა პირველად ახალი აღთქმის 27 წიგნის დღევანდელი სრული სია!",
+      termExplained:
+        "„Athanasius contra mundum“ — სიმბოლო სიმამაცისა, როცა პრინციპს უმრავლესობის ზეწოლის გამო არ ღალატობ.",
+    },
+    en: {
+      whoStory:
+        "Athanasius of Alexandria (4th c.) was exiled five times by emperors yet never bent his conscience.",
+      bigIdea:
+        "He wrote 'The Life of St. Antony' (which inspired St. Augustine) and articulated humanity's calling to boundless spiritual growth.",
+      whyToday:
+        "Gave the world the phrase 'Athanasius contra mundum' ('Athanasius against the world') for standing firm on principle.",
+      funFact:
+        "In 367 AD, Athanasius's Easter letter listed the exact 27 books of the New Testament for the very first time in history!",
+      termExplained:
+        "'Contra Mundum' — quiet courage to stand for truth even when outnumbered.",
+    },
+  },
+  "ephrem-mtsire": {
+    ka: {
+      whoStory:
+        "ეფრემ მცირე XI საუკუნის ბრწყინვალე ქართველი ფილოლოგი და მთარგმნელი იყო, რომელიც ანტიოქიის მახლობლად, შავ მთაზე მოღვაწეობდა.",
+      bigIdea:
+        "ეფრემმა ქართულ ენაში შემოიტანა აკადემიური სიზუსტე — სქოლიოები, კომენტარები და ფილოსოფიური ტერმინების ზუსტი თარგმნა, რამაც გელათის აკადემიას გზა გაუხსნა.",
+      whyToday:
+        "მისი თარგმანების წყალობით XII საუკუნის ქართველ მკითხველებს შეეძლოთ ბასილი დიდი, იოანე დამასკელი და დიონისე არეოპაგელი მშობლიურ ენაზე ეკითხათ.",
+      funFact:
+        "ეფრემ მცირე პირველი ქართველი მთარგმნელი იყო, ვინც წიგნებს თანამედროვე სამეცნიერო სქოლიოები და წყაროების მითითება დაურთო!",
+      termExplained:
+        "„შავი მთის სკოლა“ — XI საუკუნის ქართული სამეცნიერო-მთარგმნელობითი კერა ანტიოქიასთან.",
+    },
+    en: {
+      whoStory:
+        "Ephrem Mtsire (11th c.) was a pioneering Georgian philologist and translator working at the Black Mountain monasteries near Antioch.",
+      bigIdea:
+        "He introduced scholarly rigor to Georgian letters — critical footnotes, marginal commentaries, and exact philosophical translation — paving the way for Gelati Academy.",
+      whyToday:
+        "Made Basil the Great, John of Damascus, and Pseudo-Dionysius accessible in classical Georgian.",
+      funFact:
+        "Ephrem was the first Georgian scholar to attach modern-style critical footnotes and source citations to his translations!",
+      termExplained:
+        "'Black Mountain School' — the 11th-century Georgian translation bridge between Byzantium and Gelati.",
+    },
+  },
 };
