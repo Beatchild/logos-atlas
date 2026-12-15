@@ -9,10 +9,83 @@ import {
 } from "@/domain/acousticsEngine";
 import { useAtlas } from "@/state/AtlasContext";
 
+interface RealRecording {
+  id: string;
+  src: string;
+  era: string;
+  ka: { title: string; subtitle: string; credit: string };
+  en: { title: string; subtitle: string; credit: string };
+}
+
+const ARCHIVAL_RECORDINGS: RealRecording[] = [
+  {
+    id: "gregorian",
+    src: "/audio/gregorian-chant.ogg",
+    era: "IX–XI სს.",
+    ka: {
+      title: "გრიგორიანული Kyrie XI",
+      subtitle: "ერთხმიანი მონასტრული გალობა — „უფალო, შეგვიწყალენ“",
+      credit: "Wikimedia Commons · Public Domain",
+    },
+    en: {
+      title: "Gregorian Chant — Kyrie XI",
+      subtitle: "Unaccompanied monastic monophony — 'Lord, have mercy'",
+      credit: "Wikimedia Commons · Public Domain",
+    },
+  },
+  {
+    id: "schola",
+    src: "/audio/choral-kyrie.ogg",
+    era: "შუა საუკუნეები",
+    ka: {
+      title: "Schola Gregoriana — Kyrie Eleison",
+      subtitle: "მგალობელთა გუნდის რეზონანსი ტაძრის ქვის თაღებში",
+      credit: "Schola Gregoriana · CC / Public Domain",
+    },
+    en: {
+      title: "Schola Gregoriana — Kyrie Eleison",
+      subtitle: "Choral chant echoing through stone cathedral vaults",
+      credit: "Schola Gregoriana · CC / Public Domain",
+    },
+  },
+  {
+    id: "palestrina",
+    src: "/audio/palestrina-polyphony.ogg",
+    era: "XVI ს. · რენესანსი",
+    ka: {
+      title: "პალესტრინა — Kyrie (მრავალხმიანობა)",
+      subtitle: "როგორ იქცა იგივე ლოცვა („უფალო, შეგვიწყალენ“) რენესანსის პოლიფონიად",
+      credit: "The Tudor Consort · CC-BY",
+    },
+    en: {
+      title: "Palestrina — Kyrie (Renaissance Polyphony)",
+      subtitle: "The exact same prayer woven into luminous multi-voice counterpoint",
+      credit: "The Tudor Consort · CC-BY",
+    },
+  },
+  {
+    id: "bach",
+    src: "/audio/bach-chorale.ogg",
+    era: "XVIII ს. · ბაროკო",
+    ka: {
+      title: "იოჰან სებასტიან ბახი — ტაძრის ორგანი (BWV 565)",
+      subtitle: "მათემატიკური არქიტექტურა და საკრალური ხმა ბაროკოს ეპოქაში",
+      credit: "Wikimedia Commons · Public Domain",
+    },
+    en: {
+      title: "J. S. Bach — Cathedral Organ (BWV 565)",
+      subtitle: "Baroque musical architecture and mathematical counterpoint",
+      credit: "Wikimedia Commons · Public Domain",
+    },
+  },
+];
+
 export function AcousticsStudio() {
   const { lang, theme } = useAtlas();
   const engineRef = useRef<ReturnType<typeof createAcousticsEngine> | null>(null);
   const waveCanvasRef = useRef<HTMLCanvasElement | null>(null);
+  const audioRefs = useRef<Record<string, HTMLAudioElement | null>>({});
+  const [activeTrackId, setActiveTrackId] = useState<string | null>(null);
 
   const [playing, setPlaying] = useState(false);
   const [mode, setMode] = useState<ChantMode>("georgian");
@@ -111,16 +184,86 @@ export function AcousticsStudio() {
     engineRef.current?.setVoiceMuted(key, nextMuted);
   };
 
+  const handleTrackPlay = (id: string) => {
+    if (playing && engineRef.current) {
+      engineRef.current.stop();
+      setPlaying(false);
+    }
+    for (const [key, el] of Object.entries(audioRefs.current)) {
+      if (key !== id && el && !el.paused) {
+        el.pause();
+      }
+    }
+    setActiveTrackId(id);
+  };
+
   return (
     <section className="rounded-[6px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6">
-      <div className="mb-1 font-mono-num text-[10.5px] tracking-[0.1em] text-[var(--accent-bright)] uppercase">
-        {lang === "ka" ? "ერთი ლოცვა · 3 აკუსტიკური ტრადიცია" : "ONE PRAYER · 3 ACOUSTIC TRADITIONS"}
+      {/* Real Archival Sacred Recordings — Compare "Kyrie Eleison" & Sacred Sound Across Centuries */}
+      <div className="mb-7 border-b border-[var(--border-hairline)] pb-6">
+        <div className="mb-1 font-mono-num text-[10.5px] tracking-[0.1em] text-[var(--accent-bright)] uppercase">
+          {lang === "ka"
+            ? "ნამდვილი საარქივო ჩანაწერები · „უფალო, შეგვიწყალენ“ საუკუნეებში"
+            : "REAL ARCHIVAL RECORDINGS · 'KYRIE ELEISON' ACROSS CENTURIES"}
+        </div>
+        <h2 className="font-display text-[26px] font-semibold text-[var(--text-primary)]">
+          {lang === "ka"
+            ? "ერთი ლოცვა — 4 ეპოქის ცოცხალი ჟღერადობა"
+            : "One Prayer — Four Centuries of Living Sacred Sound"}
+        </h2>
+        <p className="mt-1 text-[13px] text-[var(--text-secondary)]">
+          {lang === "ka"
+            ? "მოუსმინე რეალურ საარქივო ჩანაწერებს და შეადარე, როგორ იცვლებოდა საკრალური მუსიკა ერთხმიანი გალობიდან პოლიფონიამდე და ბახის ორგანამდე."
+            : "Listen to authentic public-domain recordings and compare how sacred sound evolved from monastic monophony to Renaissance polyphony and Bach's organ."}
+        </p>
+
+        <div className="mt-4 grid gap-3 md:grid-cols-2">
+          {ARCHIVAL_RECORDINGS.map((rec) => {
+            const active = activeTrackId === rec.id;
+            return (
+              <div
+                key={rec.id}
+                className={`rounded-[6px] border p-4 transition ${
+                  active
+                    ? "border-[var(--accent-border)] bg-[var(--bg-elevated)]"
+                    : "border-[var(--border-hairline)] bg-[var(--bg-canvas)]"
+                }`}
+              >
+                <div className="flex items-center justify-between gap-2 font-mono-num text-[10px]">
+                  <span className="text-[var(--accent-bright)]">{rec.era}</span>
+                  <span className="text-[var(--text-muted)]">{rec[lang].credit}</span>
+                </div>
+                <h3 className="font-display mt-1 text-[17px] font-semibold text-[var(--text-primary)]">
+                  {rec[lang].title}
+                </h3>
+                <p className="mt-0.5 text-[12px] text-[var(--text-secondary)]">
+                  {rec[lang].subtitle}
+                </p>
+                <audio
+                  ref={(el) => {
+                    audioRefs.current[rec.id] = el;
+                  }}
+                  controls
+                  preload="metadata"
+                  src={rec.src}
+                  onPlay={() => handleTrackPlay(rec.id)}
+                  onPause={() => setActiveTrackId((cur) => (cur === rec.id ? null : cur))}
+                  className="mt-3 h-9 w-full"
+                />
+              </div>
+            );
+          })}
+        </div>
       </div>
-      <h2 className="font-display text-[26px] font-semibold text-[var(--text-primary)]">
+
+      <div className="mb-1 font-mono-num text-[10.5px] tracking-[0.1em] text-[var(--accent-bright)] uppercase">
+        {lang === "ka" ? "ინტერაქტიული 3-ხმიანი სინთეზატორი · ქვის აკუსტიკა" : "INTERACTIVE 3-VOICE MIXER · STONE ACOUSTICS"}
+      </div>
+      <h3 className="font-display text-[22px] font-semibold text-[var(--text-primary)]">
         {lang === "ka"
-          ? "ლიტურგიული აკუსტიკისა და ქართული პოლიფონიის სტუდია"
-          : "Liturgical Acoustics & Georgian Polyphony Studio"}
-      </h2>
+          ? "ქართული პოლიფონიის 3-ხმიანი დამშლელი და გუმბათის რეზონანსი"
+          : "Georgian 3-Voice Polyphony Isolator & Dome Resonance"}
+      </h3>
       <p className="mt-1 text-[13px] text-[var(--text-secondary)]">
         {lang === "ka"
           ? "მოუსმინე და ცალ-ცალკე გამორთე პირველი, მეორე და ბანი ხმები — შეადარე ქართული სამხმიანობა ბიზანტიურ იზონსა და ლათინურ გრიგორიანულ წყობას."
