@@ -259,8 +259,30 @@ export function DebatesAndEssaysView() {
                 KNOWLEDGE_GRAPH.essays.find((e) => e.id === openEssayId) ??
                 KNOWLEDGE_GRAPH.essays[0];
               if (!essay) return null;
+              const essayArt =
+                essay[lang].sections
+                  .map((s) => (s.focusNodeId ? NODE_ARTWORKS[s.focusNodeId] : null))
+                  .find(Boolean) ?? null;
               return (
                 <article className="rounded-[6px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6 md:p-8">
+                  {essayArt && (
+                    <figure className="mb-5">
+                      <div className="overflow-hidden rounded-[6px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)]">
+                        <img
+                          src={essayArt.src}
+                          alt={lang === "ka" ? essayArt.titleKa : essayArt.titleEn}
+                          style={{ objectPosition: essayArt.objectPosition ?? "center 24%" }}
+                          className="aspect-[16/8] w-full object-cover"
+                        />
+                      </div>
+                      <figcaption className="mt-1.5 flex items-baseline justify-between gap-2 text-[11px] text-[var(--text-muted)]">
+                        <span>{lang === "ka" ? essayArt.titleKa : essayArt.titleEn}</span>
+                        <span className="shrink-0 font-mono-num text-[10px]">
+                          {lang === "ka" ? essayArt.creditKa : essayArt.creditEn}
+                        </span>
+                      </figcaption>
+                    </figure>
+                  )}
                   <div className="mb-2 flex items-center gap-2 font-mono-num text-[11px]">
                     <span style={{ color: eraColors[essay.era] }}>{t.eras[essay.era]}</span>
                     <span className="text-[var(--text-muted)]">· {essay.readTime}</span>

@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { NODE_BY_ID } from "@/data/knowledge";
+import { NODE_ARTWORKS } from "@/data/knowledge/node-artworks";
 import { polarToXY } from "@/domain/circosLayout";
 import { useAtlas } from "@/state/AtlasContext";
 
@@ -292,6 +293,20 @@ export function ScrollytellingView() {
                 {activeStep.year}
               </text>
             </svg>
+
+            {NODE_ARTWORKS[activeStep.nodeId] && (
+              <figure className="mt-3 overflow-hidden rounded-[6px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)]">
+                <img
+                  src={NODE_ARTWORKS[activeStep.nodeId].src}
+                  alt={lang === "ka" ? NODE_ARTWORKS[activeStep.nodeId].titleKa : NODE_ARTWORKS[activeStep.nodeId].titleEn}
+                  style={{ objectPosition: NODE_ARTWORKS[activeStep.nodeId].objectPosition ?? "center 24%" }}
+                  className="aspect-[16/9] w-full object-cover"
+                />
+                <figcaption className="px-2.5 py-1.5 text-[10.5px] text-[var(--text-muted)]">
+                  {lang === "ka" ? NODE_ARTWORKS[activeStep.nodeId].titleKa : NODE_ARTWORKS[activeStep.nodeId].titleEn}
+                </figcaption>
+              </figure>
+            )}
 
             <div className="mt-3 flex items-center justify-between gap-2 border-t border-[var(--border-hairline)] pt-3">
               <div className="flex gap-1.5">

@@ -1108,4 +1108,472 @@ export const NODE_STORY_PROFILES: Record<string, NodeStoryProfile> = {
         "'Sculpting in Time' — Tarkovsky's famous book on cinema as living poetry.",
     },
   },
+  stoics: {
+    ka: {
+      whoStory:
+        "სტოიკოსები ძველი ბერძენი და რომაელი ფილოსოფოსები იყვნენ (ზენონი, ეპიქტეტე, მარკუს ავრელიუსი), რომლებიც ათენის მოხატულ სვეტებიან გალერეაში („სტოაში“) იკრიბებოდნენ.",
+      bigIdea:
+        "შენ ყოველთვის ვერ აკონტროლებ, რა მოხდება გარეთ (ამინდი, სხვისი სიტყვა), მაგრამ ყოველთვის შეგიძლია აკონტროლო შენი პასუხი და შინაგანი სიმშვიდე.",
+      whyToday:
+        "სტოიციზმის პრაქტიკა დღეს თანამედროვე ფსიქოლოგიისა (CBT) და სტრესის მართვის მთავარი საფუძველია.",
+      funFact:
+        "სტოიციზმის ორი უდიდესი მასწავლებლიდან ერთი რომის იმპერატორი (მარკუს ავრელიუსი) იყო, მეორე კი — ყოფილი მონა (ეპიქტეტე)!",
+      termExplained:
+        "„Apatheia“ — სტოიკოსებისთვის ეს გულგრილობა კი არა, პანიკისა და ბრაზისგან თავისუფალი ნათელი გონებაა.",
+    },
+    en: {
+      whoStory:
+        "The Stoics (Zeno, Epictetus, Marcus Aurelius) were Greek and Roman philosophers who met at Athens' painted porch ('Stoa').",
+      bigIdea:
+        "You cannot always control what happens outside you, but you always control your own character, choices, and inner steadiness.",
+      whyToday:
+        "Stoic tools directly inspired modern Cognitive Behavioral Therapy (CBT) and resilience psychology.",
+      funFact:
+        "Stoicism's two greatest voices were a Roman Emperor (Marcus Aurelius) and a formerly enslaved man (Epictetus)!",
+      termExplained:
+        "'Logos' (Stoic) — the rational harmony weaving through the entire cosmos.",
+    },
+  },
+  septuagint: {
+    ka: {
+      whoStory:
+        "ძვ.წ. III საუკუნეში ალექსანდრიის ბიბლიოთეკაში ებრაელმა მთარგმნელებმა ძველი აღთქმა პირველად თარგმნეს ძველ ბერძნულ ენაზე — ასე გაჩნდა „სეპტუაგინტა“ (LXX).",
+      bigIdea:
+        "ეს თარგმანი გახდა დიდი ხიდი იერუსალიმსა და ათენს შორის — სწორედ ამ ბერძნული ბიბლიიდან ციტირებდნენ ახალი აღთქმის ავტორებიც და ქართველი მთარგმნელებიც.",
+      whyToday:
+        "მართლმადიდებლური 77-წიგნიანი ბიბლია და ქართული ძველი აღთქმა სწორედ სეპტუაგინტის ტრადიციას ეფუძნება.",
+      funFact:
+        "სახელი „სეპტუაგინტა“ (70) ლეგენდიდან მოდის, რომლის მიხედვითაც 72 ბრძენმა ტექსტი 72 დღეში თარგმნა!",
+      termExplained:
+        "„LXX“ — ლათინური ციფრი 70, სეპტუაგინტის საერთაშორისო შემოკლება.",
+    },
+    en: {
+      whoStory:
+        "In 3rd-century BC Alexandria, Jewish scholars translated the Hebrew Bible into Greek for the first time — creating the Septuagint (LXX).",
+      bigIdea:
+        "It built the bridge between Jerusalem and Greek culture, giving the New Testament and early Church their shared vocabulary.",
+      whyToday:
+        "The Orthodox 77-book canon and classical Georgian Bible descend directly from the Septuagint.",
+      funFact:
+        "Its name ('Seventy') recalls the ancient story of 72 scholars translating the scrolls in Alexandria!",
+      termExplained:
+        "'LXX' — Roman numeral 70, the universal scholarly shorthand for the Septuagint.",
+    },
+  },
+  qumran: {
+    ka: {
+      whoStory:
+        "1947 წელს მკვდარი ზღვის სანაპიროზე ახალგაზრდა მწყემსმა დაკარგული თხის ძებნისას გამოქვაბულში თიხის დოქები და 2,000 წლის წინანდელი გრაგნილები იპოვა.",
+      bigIdea:
+        "ყუმრანის (მკვდარი ზღვის) გრაგნილებმა დაამტკიცა, რომ ძველი აღთქმის ტექსტები 20 საუკუნის განმავლობაში საოცარი სიზუსტით იყო გადაწერილი.",
+      whyToday:
+        "ეს XX საუკუნის უდიდესი არქეოლოგიური აღმოჩენაა, რომელიც გვაჩვენებს, როგორი იყო სამყარო ზუსტად სახარების დაწერამდე.",
+      funFact:
+        "გრაგნილებს შორის იყო ესაიას წიგნის 7-მეტრიანი სრული გრაგნილი, რომელიც დღესაც თავისუფლად იკითხება!",
+      termExplained:
+        "„მკვდარი ზღვის გრაგნილები“ — ძვ.წ. III – ახ.წ. I საუკუნეების უძველესი ბიბლიური ხელნაწერები.",
+    },
+    en: {
+      whoStory:
+        "In 1947, a young shepherd chasing a stray goat near the Dead Sea tossed a stone into a cave — and heard clay jars shatter, revealing 2,000-year-old scrolls.",
+      bigIdea:
+        "The Dead Sea Scrolls proved that ancient Hebrew Scripture was copied with astonishing fidelity across millennia.",
+      whyToday:
+        "The greatest manuscript discovery of the 20th century, illuminating the exact world just before the Gospels.",
+      funFact:
+        "Among them was a 24-foot complete scroll of Isaiah — still crisp and readable today!",
+      termExplained:
+        "'Qumran' — the desert community near the Dead Sea where these ancient scrolls were hidden.",
+    },
+  },
+  proverbs: {
+    ka: {
+      whoStory:
+        "იგავნი სოლომონისა არის ძველი აღთქმის სიბრძნის წიგნი — მოკლე, ცხოვრებისეული რჩევების კრებული მეგობრობაზე, სიტყვის ძალაზე, შრომასა და პატიოსნებაზე.",
+      bigIdea:
+        "სიბრძნე მხოლოდ წიგნებში კი არ ზის, არამედ ქუჩაში და ყოველდღიურ არჩევანში გელოდება — როგორ ელაპარაკები სხვებს და როგორ მართავ ბრაზს.",
+      whyToday:
+        "მსოფლიოს ათობით ცნობილი ანდაზა („რბილი პასუხი რისხვას აცხრობს“, „მეგობარი გაჭირვებაში იცნობა“) სწორედ ამ წიგნიდან მოდის.",
+      funFact:
+        "იგავებში სიბრძნე (ებრ. ხოხმა / ბერძ. სოფია) აღწერილია როგორც ცოცხალი პოეტი და მხატვარი, რომელიც სამყაროს შექმნისას ხარობდა!",
+      termExplained:
+        "„სოფია“ (Σοφία) — სიბრძნე; სწორედ ამ სიტყვიდან მოდის „ფილოსოფია“ (სიბრძნის სიყვარული) და „აია-სოფია“.",
+    },
+    en: {
+      whoStory:
+        "The Book of Proverbs is an ancient treasury of short, sharp wisdom about friendship, honesty, patience, and the power of words.",
+      bigIdea:
+        "Wisdom isn't locked inside dusty libraries — it meets you in everyday choices, how you speak, and how you treat neighbors.",
+      whyToday:
+        "Countless everyday sayings ('A gentle answer turns away wrath') come straight from Proverbs.",
+      funFact:
+        "Proverbs pictures Wisdom ('Sophia') rejoicing like a master artist alongside the creation of the cosmos!",
+      termExplained:
+        "'Sophia' (Greek for Wisdom) — the root of both 'philosophy' (love of wisdom) and 'Hagia Sophia'.",
+    },
+  },
+  ecclesiastes: {
+    ka: {
+      whoStory:
+        "ეკლესიასტე ბიბლიის ყველაზე მოულოდნელი და ფილოსოფიური წიგნია — მეფე-ბრძენის გულწრფელი ფიქრი იმაზე, თუ რა რჩება ცხოვრებაში მნიშვნელოვანი, როცა ყველაფერი მიედინება.",
+      bigIdea:
+        "„ყოველივეს თავისი დრო აქვს“ — ფული და დიდება კვამლივით ქრება, ამიტომ დააფასე დღევანდელი დღე, მეგობრობა, შრომა და სიყვარული.",
+      whyToday:
+        "ეკლესიასტემ შთააგონა ბლეზ პასკალი, შექსპირი, მერაბ მამარდაშვილი და XX საუკუნის მუსიკაც კი („Turn! Turn! Turn!“).",
+      funFact:
+        "სიტყვა „ამაოება“ ებრაულ ორიგინალში არის „ჰეველ“ (Hevel) — რაც პირდაპირ „ორთქლს“ ან „ამოსუნთქვას“ ნიშნავს, ანუ რაღაცას, რასაც ხელით ვერ დაიჭერ!",
+      termExplained:
+        "„ჰეველ“ (Hevel) — სუნთქვა, ნისლი; ცხოვრების სწრაფმავალი, მაგრამ ძვირფასი წამი.",
+    },
+    en: {
+      whoStory:
+        "Ecclesiastes is the Bible's most unexpectedly philosophical book — an honest reflection on time, mortality, and what truly lasts.",
+      bigIdea:
+        "'To everything there is a season' — wealth and status vanish like mist, so cherish today's joy, friendship, and honest work.",
+      whyToday:
+        "Inspired Pascal, Shakespeare, modern existentialism, and even famous folk songs.",
+      funFact:
+        "The Hebrew word translated 'vanity' is 'Hevel' — literally meaning 'vapor' or 'breath' on a cold morning!",
+      termExplained:
+        "'Hevel' — fleeting mist; a reminder not to chase illusions.",
+    },
+  },
+  romans: {
+    ka: {
+      whoStory:
+        "რომაელთა მიმართ ეპისტოლე პავლე მოციქულის ყველაზე ღრმა წერილია, რომელიც მან კორინთოდან რომის ახალგაზრდა თემს მისწერა.",
+      bigIdea:
+        "პავლე გულწრფელად აღიარებს შინაგან ბრძოლას: „იმ სიკეთეს კი არ ვაკეთებ, რაც მინდა, არამედ იმას, რაც არ მინდა“ — და ხსნის, რომ ადამიანს შიში კი არა, სიყვარული და პატიება ცვლის.",
+      whyToday:
+        "ამ წერილის ერთმა აბზაცმა 386 წელს სრულიად შეცვალა წმინდა ავგუსტინეს ცხოვრება და მთელი ევროპული ფილოსოფია.",
+      funFact:
+        "რომაელთა წერილი ქალმა დიაკონმა, ფებემ, ფეხითა და გემით ჩაიტანა საბერძნეთიდან რომში!",
+      termExplained:
+        "„მადლი“ (Charis) — უპირობო საჩუქარი, რომელსაც დამსახურება კი არა, მიღება სჭირდება.",
+    },
+    en: {
+      whoStory:
+        "Paul's Letter to the Romans is his deepest philosophical letter, written from Corinth to a diverse community in Rome.",
+      bigIdea:
+        "Paul candidly describes inner human conflict ('I do not do the good I want') and argues that love and grace — not fear — transform the heart.",
+      whyToday:
+        "A single paragraph of Romans changed St. Augustine's life in 386 AD and reshaped Western thought.",
+      funFact:
+        "A woman named Phoebe carried and first read this letter to the churches in Rome!",
+      termExplained:
+        "'Charis' (Grace) — unmerited gift and generosity.",
+    },
+  },
+  revelation: {
+    ka: {
+      whoStory:
+        "გამოცხადების წიგნი (აპოკალიფსი) ბიბლიის ბოლო წიგნია, რომელიც კუნძულ პატმოსზე გადასახლებულმა იოანემ პოეტური სიმბოლოებითა და ხილვებით დაწერა.",
+      bigIdea:
+        "სიტყვა „აპოკალიფსი“ კატასტროფას არ ნიშნავს — ის „ფარდის ახდას“ ნიშნავს: იმპერიები და უსამართლობა წარმავალია, ბოლო სიტყვა კი სინათლესა და სიცოცხლის ხეს ეკუთვნის.",
+      whyToday:
+        "ამ წიგნის სიმბოლოებმა მთელი მსოფლიო ხელოვნება, მუსიკა და ლიტერატურა (დიურერი, ბახი, დანტე) შექმნა.",
+      funFact:
+        "ბიბლია იწყება ბაღით (დაბადება) და მთავრდება ქალაქ-ბაღით (გამოცხადება), სადაც სიცოცხლის მდინარე მიედინება!",
+      termExplained:
+        "„Apokalypsis“ (ბერძნულად) — „გამოცხადება, ფარდის ახდა“ — და არა „ქვეყნის აღსასრული“.",
+    },
+    en: {
+      whoStory:
+        "The Book of Revelation is the Bible's final book, written in vivid poetic symbols by John while exiled on the Greek island of Patmos.",
+      bigIdea:
+        "'Apocalypse' doesn't mean doom — it means 'unveiling': empires and cruelty fade, and history ends in healing light.",
+      whyToday:
+        "Its imagery shaped Western art, music, and literature from Albrecht Dürer to Bach.",
+      funFact:
+        "The Bible opens in a garden (Genesis) and closes in a garden-city (Revelation) with a river of life!",
+      termExplained:
+        "'Apokalypsis' — Greek for 'unveiling', lifting the curtain on deeper reality.",
+    },
+  },
+  "st-macrina": {
+    ka: {
+      whoStory:
+        "წმინდა მაკრინე IV საუკუნის გამორჩეული ქალი მოაზროვნე იყო — ბასილი დიდისა და გრიგოლ ნოსელის უფროსი და და მათი ფილოსოფიური მასწავლებელი.",
+      bigIdea:
+        "მაკრინემ თავისი მამული თავისუფალ თემად აქცია, სადაც ბატონები და ყოფილი მონები თანასწორად ცხოვრობდნენ, სწავლობდნენ და გაჭირვებულებს ეხმარებოდნენ.",
+      whyToday:
+        "გვახსენებს, რომ ქრისტიანული ფილოსოფიის ოქროს ხანას ქალი მოაზროვნეებიც ქმნიდნენ — ხშირად კულისებში, მაგრამ გადამწყვეტი ხმით.",
+      funFact:
+        "გრიგოლ ნოსელმა თავის ცნობილ ფილოსოფიურ წიგნში „სულისა და აღდგომის შესახებ“ სწორედ მაკრინე დახატა სოკრატეს მსგავს ბრძენ მასწავლებლად!",
+      termExplained:
+        "„Didaskalos“ — ასე უწოდებდნენ ბასილი და გრიგოლი თავიანთ დას: „ჩვენი მასწავლებელი“.",
+    },
+    en: {
+      whoStory:
+        "St. Macrina (4th c.) was the brilliant elder sister and philosophical mentor of Basil the Great and Gregory of Nyssa.",
+      bigIdea:
+        "She transformed her family estate into a free community where former masters and enslaved people lived, studied, and cared for the poor as equals.",
+      whyToday:
+        "Restores the vital role of women philosophers in shaping early Christian thought.",
+      funFact:
+        "In his famous dialogue 'On the Soul and the Resurrection', Gregory of Nyssa casts Macrina in the role of a Christian Socrates!",
+      termExplained:
+        "'Didaskalos' — 'The Teacher', the title her famous brothers gave her.",
+    },
+  },
+  "gregory-nazianzus": {
+    ka: {
+      whoStory:
+        "გრიგოლ ღვთისმეტყველი (ნაზიანზელი) IV საუკუნის პოეტი და მოაზროვნე იყო, რომელსაც თანამედროვეები „ქრისტიან დემოსთენეს“ ეძახდნენ.",
+      bigIdea:
+        "მან და ბასილი დიდმა ჩამოაყალიბეს პიროვნების თავისუფლებისა და სამების ურთიერთსიყვარულის ენა — და იცავდნენ ქალთა და მამაკაცთა თანასწორ პასუხისმგებლობას.",
+      whyToday:
+        "მისი ცნობილი ფრაზა „რაც არ შეერთებულა, ის არც განკურნებულა“ დღემდე ადამიანური თანაგრძნობის ერთ-ერთი უძლიერესი ფორმულაა.",
+      funFact:
+        "ათენში სწავლისას გრიგოლი და ბასილი ისეთი განუყრელი მეგობრები იყვნენ, რომ მათი მეგობრობა საუკუნეების განმავლობაში სანიმუშოდ ითვლებოდა!",
+      termExplained:
+        "„ღვთისმეტყველი“ (Theologos) — საეკლესიო ისტორიაში ეს ტიტული მხოლოდ სამ ადამიანს მიენიჭა, მათ შორის გრიგოლს.",
+    },
+    en: {
+      whoStory:
+        "Gregory of Nazianzus (4th c.) was a gifted poet, orator, and lifelong friend of Basil the Great.",
+      bigIdea:
+        "He crafted the poetic language of the Trinity as loving communion and championed equal moral standards for women and men.",
+      whyToday:
+        "His maxim 'What has not been assumed has not been healed' remains a pillar of human empathy.",
+      funFact:
+        "While studying in Athens, Gregory and Basil's friendship became one of antiquity's most celebrated models of loyalty!",
+      termExplained:
+        "'Theologos' — 'The Theologian', an honor granted to only three figures in Eastern Christian history.",
+    },
+  },
+  "chalcedon-451": {
+    ka: {
+      whoStory:
+        "451 წელს კონსტანტინოპოლის მოპირდაპირე ნაპირზე, ქალკედონში შეიკრიბა მეოთხე მსოფლიო კრება — ისტორიის ერთ-ერთი ყველაზე მნიშვნელოვანი ფილოსოფიური ფორუმი.",
+      bigIdea:
+        "ქალკედონმა იპოვა ოქროს ბალანსი: ქრისტეში ღვთაებრივი და ადამიანური ბუნება შეერთებულია „შეურევნელად და განუყოფელად“ — არც ერთი არ შლის მეორეს.",
+      whyToday:
+        "ეს პრინციპი გვასწავლის, რომ სულიერი და მატერიალური, რწმენა და გონება, ერთობა და მრავალფეროვნება ერთმანეთს კი არ ანადგურებს, არამედ ავსებს.",
+      funFact:
+        "ქალკედონის ოთხი ცნობილი სიტყვა (შეურევნელად, უცვლელად, განუყოფელად, განუშორებელად) ფილოსოფიური სიზუსტის შედევრად ითვლება!",
+      termExplained:
+        "„შეურევნელად და განუყოფელად“ — ჰარმონია, სადაც განსხვავება ნარჩუნდება, მაგრამ ერთობა არ ირღვევა.",
+    },
+    en: {
+      whoStory:
+        "In 451 AD across the Bosphorus from Constantinople, the Fourth Ecumenical Council met at Chalcedon.",
+      bigIdea:
+        "Chalcedon defined a luminous balance: in Christ, the divine and human are united 'without confusion and without division'.",
+      whyToday:
+        "Models how unity and diversity — spirit and matter, faith and reason — can coexist without erasing each other.",
+      funFact:
+        "Its four Greek adverbs are still studied by philosophers as a masterpiece of conceptual precision!",
+      termExplained:
+        "'Chalcedonian Balance' — holding two realities together without collapsing or splitting them.",
+    },
+  },
+  "ioane-zosime": {
+    ka: {
+      whoStory:
+        "იოანე ზოსიმე X საუკუნის ქართველი ბერი, ჰიმნოგრაფი და წიგნის მცველი იყო, რომელიც ჯერ პალესტინაში, შემდეგ კი სინას მთის მონასტერში მოღვაწეობდა.",
+      bigIdea:
+        "მისმა უკვდავმა ჰიმნმა „ქებაი და დიდებაი ქართულისა ენისაი“ ქართული ენა მსოფლიო კულტურული და სულიერი ისტორიის ცენტრში დააყენა.",
+      whyToday:
+        "იოანე ზოსიმეს მიერ აკინძული ხელნაწერები სინას მთაზე დღემდე საქართველოს უძველესი ისტორიის ცოცხალი არქივია.",
+      funFact:
+        "სინას მთის უდაბნოს მშრალმა ჰავამ იოანე ზოსიმეს ხელით აკინძული 1,000-წლიანი ქართული წიგნები თითქმის უვნებლად შემოინახა!",
+      termExplained:
+        "„სინას ქართული კოლექცია“ — უძველესი ქართული ხელნაწერების ერთ-ერთი უმდიდრესი საცავი მსოფლიოში.",
+    },
+    en: {
+      whoStory:
+        "Ioane Zosime was a 10th-century Georgian monk, hymnographer, and bookbinder working in Palestine and at St. Catherine's Monastery on Mount Sinai.",
+      bigIdea:
+        "His famous hymn 'Praise and Glory of the Georgian Language' celebrated Georgian as a vessel of universal wisdom and memory.",
+      whyToday:
+        "The manuscripts he bound and preserved on Mount Sinai remain an irreplaceable archive of early Georgian culture.",
+      funFact:
+        "Sinai's dry desert air preserved books bound by Ioane Zosime's own hands for over 1,000 years!",
+      termExplained:
+        "'Sinai Collection' — one of the world's oldest surviving libraries of Georgian manuscripts.",
+    },
+  },
+  "arsen-ikaltoeli": {
+    ka: {
+      whoStory:
+        "არსენ იყალთოელი XI–XII საუკუნეების უდიდესი ქართველი მეცნიერი, დავით აღმაშენებლის თანამებრძოლი და იყალთოს აკადემიის დამაარსებელი იყო.",
+      bigIdea:
+        "არსენმა ქართულად თარგმნა ბიზანტიური ფილოსოფიისა და ღვთისმეტყველების უმთავრესი ენციკლოპედია („დოგმატიკონი“) და კახეთში უმაღლესი სკოლა გახსნა.",
+      whyToday:
+        "იყალთოსა და გელათის აკადემიები გვახსენებს, რომ XII საუკუნის საქართველო განათლებას ქვეყნის მთავარ ძალად მიიჩნევდა.",
+      funFact:
+        "გადმოცემით, სწორედ იყალთოს აკადემიაში სწავლობდა ახალგაზრდა შოთა რუსთაველი!",
+      termExplained:
+        "„დოგმატიკონი“ — არსენ იყალთოელის მიერ შედგენილი უზარმაზარი ფილოსოფიურ-თეოლოგიური კრებული.",
+    },
+    en: {
+      whoStory:
+        "Arsen of Ikalto (11th–12th c.) was a scholar, translator, adviser to King David the Builder, and founder of Georgia's Ikalto Academy.",
+      bigIdea:
+        "He translated major works of Byzantine philosophy and theology into Georgian ('Dogmatikon') and built an academy of sciences and arts in Kakheti.",
+      whyToday:
+        "Shows how 12th-century Georgia treated higher education as the true backbone of national renewal.",
+      funFact:
+        "Georgian tradition holds that the young poet Shota Rustaveli studied right at Ikalto Academy!",
+      termExplained:
+        "'Ikalto Academy' — medieval Georgian center of philosophy, rhetoric, astronomy, and winemaking.",
+    },
+  },
+  hildegard: {
+    ka: {
+      whoStory:
+        "ჰილდეგარდ ბინგენელი XII საუკუნის გერმანელი მონაზონი, კომპოზიტორი, ექიმი, ბოტანიკოსი და მწერალი იყო — ნამდვილი რენესანსი რენესანსამდე 300 წლით ადრე.",
+      bigIdea:
+        "ჰილდეგარდი ბუნების სასიცოცხლო ძალას „ვირიდიტასს“ (მწვანე სიმწიფეს) ეძახდა: ადამიანი, მუსიკა და ბუნება ერთი ცოცხალი სიმფონიაა.",
+      whyToday:
+        "მის მიერ 900 წლის წინ დაწერილ საგალობლებს დღესაც ასრულებენ მსოფლიოს საუკეთესო ანსამბლები.",
+      funFact:
+        "ჰილდეგარდმა შექმნა საკუთარი საიდუმლო ენა და ანბანი (Lingua Ignota) და დაწერა შუა საუკუნეების ერთ-ერთი პირველი სამედიცინო ენციკლოპედია!",
+      termExplained:
+        "„Viriditas“ — სიცოცხლის სიმწვანე, შემოქმედებითი განახლების ძალა ბუნებასა და ადამიანში.",
+    },
+    en: {
+      whoStory:
+        "Hildegard of Bingen (12th c.) was a German abbess, composer, physician, botanist, and visionary artist — a Renaissance mind 300 years early.",
+      bigIdea:
+        "She called nature's life-giving energy 'Viriditas' (greening power): cosmos, music, and human care form one living symphony.",
+      whyToday:
+        "Her haunting 900-year-old musical compositions are still recorded and performed worldwide.",
+      funFact:
+        "Hildegard even invented her own constructed language and alphabet ('Lingua Ignota')!",
+      termExplained:
+        "'Viriditas' — the lush, renewing greenness of life.",
+    },
+  },
+  lemaitre: {
+    ka: {
+      whoStory:
+        "ჟორჟ ლემეტრი XX საუკუნის ბელგიელი ფიზიკოსი, კოსმოლოგი და კათოლიკე მღვდელი იყო — სწორედ მან აღმოაჩინა „დიდი აფეთქების“ თეორია!",
+      bigIdea:
+        "1927 წელს ლემეტრმა აინშტაინის განტოლებებით დაამტკიცა, რომ სამყარო სტატიკური კი არა, გაფართოებადია და მას დასაწყისი („პირველადი ატომი“) ჰქონდა.",
+      whyToday:
+        "თანამედროვე კოსმოლოგიის მთავარი თეორია (Big Bang) სწორედ ლემეტრის შრომით დაიწყო.",
+      funFact:
+        "თავიდან აინშტაინმა ლემეტრს უთხრა: „შენი მათემატიკა სწორია, მაგრამ ფიზიკა — საშინელი“. რამდენიმე წელში კი აინშტაინი ფეხზე წამოდგა და ტაში დაუკრა: „ეს შექმნის ყველაზე ლამაზი ახსნაა!“",
+      termExplained:
+        "„პირველადი ატომი“ — ასე უწოდებდა ლემეტრი იმას, რასაც დღეს „დიდ აფეთქებას“ (Big Bang) ვეძახით.",
+    },
+    en: {
+      whoStory:
+        "Georges Lemaître was a 20th-century Belgian physicist, astronomer, and Catholic priest — and the original author of the Big Bang theory!",
+      bigIdea:
+        "In 1927, using Einstein's equations, he proved the universe is expanding from a single beginning he called the 'Primeval Atom'.",
+      whyToday:
+        "Modern astrophysics and our entire picture of cosmic history begin with Lemaître's insight.",
+      funFact:
+        "Einstein first dismissed Lemaître's idea — then a few years later stood up to applaud it as 'the most beautiful explanation of creation I have ever heard!'",
+      termExplained:
+        "'Primeval Atom' — Lemaître's poetic name for what we now call the Big Bang.",
+    },
+  },
+  nietzsche: {
+    ka: {
+      whoStory:
+        "ფრიდრიხ ნიცშე XIX საუკუნის გერმანელი ფილოსოფოსი და მწერალი იყო, რომელმაც თანამედროვე სამყაროს ყველაზე მწვავე და გულწრფელი კითხვები დაუსვა.",
+      bigIdea:
+        "ნიცშემ იწინასწარმეტყველა, რომ თუ ადამიანები ძველ ფასეულობებს დაკარგავენ, დადგება სიცარიელის („ნიჰილიზმის“) ეპოქა — ამიტომ ადამიანმა თავად უნდა შექმნას ცხოვრების აზრი.",
+      whyToday:
+        "ნიცშესა და დოსტოევსკის დიალოგი დღემდე მთავარი ფილოსოფიური კამათია: ძალა და თვითშექმნა თუ თანაგრძნობა და სიყვარული?",
+      funFact:
+        "ნიცშემ აღმოაჩინა დოსტოევსკი სიცოცხლის ბოლო წლებში და დაწერა: „დოსტოევსკი ერთადერთი ფსიქოლოგია, ვისგანაც რამე ვისწავლე!“",
+      termExplained:
+        "„ნიჰილიზმი“ — განცდა, თითქოს არაფერს აქვს აზრი; სწორედ ამ საფრთხეზე აფრთხილებდა ნიცშე XX საუკუნეს.",
+    },
+    en: {
+      whoStory:
+        "Friedrich Nietzsche was a 19th-century German philosopher and stylist who posed the sharpest challenge to modern culture and religion.",
+      bigIdea:
+        "He warned that losing traditional meaning would trigger an age of emptiness ('nihilism'), challenging individuals to create life-affirming values.",
+      whyToday:
+        "The clash between Nietzsche and Dostoevsky remains one of the defining debates of modern thought.",
+      funFact:
+        "When Nietzsche discovered Dostoevsky, he wrote: 'Dostoevsky is the only psychologist from whom I have anything to learn!'",
+      termExplained:
+        "'Nihilism' — the collapse of meaning; the crisis Nietzsche foresaw for the 20th century.",
+    },
+  },
+  arendt: {
+    ka: {
+      whoStory:
+        "ჰანა არენდტი XX საუკუნის უდიდესი პოლიტიკური ფილოსოფოსი იყო, რომელმაც თავად გამოიარა დევნა და მთელი ცხოვრება თავისუფლებისა და სინდისის დაცვას მიუძღვნა.",
+      bigIdea:
+        "არენდტმა აჩვენა, რომ ყველაზე დიდი ბოროტება ხშირად მონსტრებისგან კი არა, იმ ადამიანებისგან მოდის, ვინც „ფიქრს წყვეტს“ და ბრმად ასრულებს ბრძანებას.",
+      whyToday:
+        "მისი გაფრთხილება „ფიქრის უარყოფის“ საფრთხეზე დღესაც ყველაზე მნიშვნელოვანი გაკვეთილია მოქალაქეებისთვის.",
+      funFact:
+        "ჰანა არენდტმა თავისი სადოქტორო დისერტაცია წმინდა ავგუსტინეს სიყვარულის ფილოსოფიაზე დაწერა — და მისი მთავარი სიტყვა „ახალი დასაწყისი“ (Natality) სწორედ ავგუსტინედან აიღო!",
+      termExplained:
+        "„Natality“ (შობადობა) — არენდტის იმედიანი იდეა, რომ ყოველი ადამიანი სამყაროში სრულიად ახალი, კეთილი დასაწყისის ძალით მოდის.",
+    },
+    en: {
+      whoStory:
+        "Hannah Arendt was one of the 20th century's greatest political thinkers, dedicating her life to defending human freedom and moral judgment.",
+      bigIdea:
+        "She discovered that terrible evil often grows when ordinary people stop thinking for themselves and blindly follow orders.",
+      whyToday:
+        "Her call to stay awake, think critically, and protect civic space speaks urgently to every generation.",
+      funFact:
+        "Arendt wrote her doctoral dissertation on St. Augustine's concept of love — borrowing her signature idea of 'new beginnings' directly from him!",
+      termExplained:
+        "'Natality' — Arendt's hopeful principle that every human being enters the world with the power to start something genuinely new.",
+    },
+  },
+  levinas: {
+    ka: {
+      whoStory:
+        "ემანუელ ლევინასი XX საუკუნის ფრანგი ფილოსოფოსი იყო, რომელმაც II მსოფლიო ომის ტრაგედიის შემდეგ მთელი ფილოსოფია ერთ მარტივ გამოცდილებაზე — სხვა ადამიანთან შეხვედრაზე ააგო.",
+      bigIdea:
+        "როცა სხვა ადამიანს თვალებში უყურებ, მისი „სახე“ უსიტყვოდ გეუბნება: „ნუ დამაზიანებ, მე ცოცხალი პიროვნება ვარ“ — ეთიკა სწორედ აქედან იწყება.",
+      whyToday:
+        "ციფრული ეკრანების ეპოქაში ლევინასი გვახსენებს, რომ ნიკნეიმებისა და კომენტარების მიღმა ცოცხალი, მგრძნობიარე ადამიანები დგანან.",
+      funFact:
+        "ლევინასი ხშირად ციტირებდა დოსტოევსკის ფრაზას „ძმები კარამაზოვებიდან“: „თითოეული ჩვენგანი ყველას წინაშეა პასუხისმგებელი“!",
+      termExplained:
+        "„სხვისი სახე“ (The Face) — ცოცხალი ადამიანი, რომელსაც ვერასოდეს აქცევ უბრალო რიცხვად ან სტატისტიკად.",
+    },
+    en: {
+      whoStory:
+        "Emmanuel Levinas was a 20th-century French philosopher who rebuilt philosophy around one human experience: encountering another person.",
+      bigIdea:
+        "Looking into another person's face awakens immediate moral responsibility — reminding us that every person is infinitely more than a label.",
+      whyToday:
+        "In an age of screens and algorithms, Levinas reminds us there is a real human face behind every profile.",
+      funFact:
+        "Levinas loved quoting Dostoevsky: 'Each of us is responsible before all for all'!",
+      termExplained:
+        "'The Face of the Other' — the irreducible dignity of another living person.",
+    },
+  },
+  baudrillard: {
+    ka: {
+      whoStory:
+        "ჟან ბოდრიარი XX საუკუნის ფრანგი ფილოსოფოსი იყო, რომელმაც პირველმა აღწერა, როგორ ცვლის ეკრანები, რეკლამა და ვირტუალური სურათები ჩვენს რეალობას.",
+      bigIdea:
+        "ბოდრიარმა უწოდა „სიმულაკრი“ ისეთ ასლს, რომელსაც უკვე ნამდვილი ორიგინალი აღარ აქვს — და გაგვაფრთხილა, რომ იდეალურმა ეკრანულმა ფილტრებმა ნამდვილი ცხოვრება არ ჩაანაცვლოს.",
+      whyToday:
+        "სოციალური ქსელების, ფილტრებისა და Deepfake-ების ეპოქაში ბოდრიარის იდეები პირდაპირ ეხმიანება VIII საუკუნის იოანე დამასკელის კითხვას: რომელი გამოსახულება გვაახლოებს რეალობასთან და რომელი — გვაშორებს?",
+      funFact:
+        "ცნობილ ფილმ „მატრიცაში“ (The Matrix) ნეო სწორედ ჟან ბოდრიარის წიგნში „სიმულაკრები და სიმულაცია“ მალავს დისკებს!",
+      termExplained:
+        "„სიმულაკრი“ — ხელოვნური გამოსახულება, რომელიც ნამდვილ რეალობაზე უფრო „რეალურად“ გვეჩვენება.",
+    },
+    en: {
+      whoStory:
+        "Jean Baudrillard was a 20th-century French thinker who foresaw how screens, media, and virtual images reshape our sense of reality.",
+      bigIdea:
+        "He coined 'simulacrum' for copies detached from any real original — warning that polished virtual worlds can eclipse lived reality.",
+      whyToday:
+        "In the era of social-media filters and deepfakes, Baudrillard's warning echoes John of Damascus' 8th-century distinction between true icons and hollow illusions.",
+      funFact:
+        "In the film 'The Matrix', Neo hides his data disks inside a real copy of Baudrillard's book 'Simulacra and Simulation'!",
+      termExplained:
+        "'Simulacrum' — a hyper-real image that replaces the living reality it once represented.",
+    },
+  },
 };
