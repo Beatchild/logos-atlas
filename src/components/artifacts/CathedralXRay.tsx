@@ -310,6 +310,68 @@ export function CathedralXRay() {
           </div>
         </div>
       </div>
+
+      {/* #42 Sacred Architecture Across 4 Cultures (Real Photography) */}
+      <div className="mt-8 border-t border-[var(--border-hairline)] pt-6">
+        <div className="mb-4">
+          <div className="font-mono-num text-[10.5px] tracking-[0.1em] text-[var(--accent-bright)] uppercase">
+            {lang === "ka"
+              ? "ერთი რწმენა ქვაში · 4 კულტურის არქიტექტურა"
+              : "ONE FAITH IN STONE · 4 SACRED ARCHITECTURES"}
+          </div>
+          <h3 className="font-display mt-1 text-[21px] font-semibold text-[var(--text-primary)]">
+            {lang === "ka"
+              ? "მცხეთა · კონსტანტინოპოლი · პარიზი · ლალიბელა"
+              : "Mtskheta · Constantinople · Paris · Lalibela"}
+          </h3>
+        </div>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            {
+              src: "/plates/svetitskhoveli.jpg",
+              ka: { name: "სვეტიცხოველი", meta: "XI ს. · საქართველო", note: "ქართული ჯვარ-გუმბათოვანი ქვა, ზეცისკენ აზიდული კონუსური გუმბათი." },
+              en: { name: "Svetitskhoveli", meta: "11th c. · Georgia", note: "Georgian cross-dome stone harmony with a soaring conical drum." },
+            },
+            {
+              src: "/plates/hagia-sophia.jpg",
+              ka: { name: "აია-სოფია", meta: "537 წ. · ბიზანტია", note: "40 სარკმლით შემორტყმული „ზეციდან ჩამოკიდებული“ გუმბათი." },
+              en: { name: "Hagia Sophia", meta: "537 AD · Byzantium", note: "A dome 'suspended from heaven' on a ring of forty glowing windows." },
+            },
+            {
+              src: "/plates/notre-dame.jpg",
+              ka: { name: "ნოტრ-დამი", meta: "XII–XIII სს. · პარიზი", note: "გოთიკური ვერტიკალი და ვიტრაჟები — დიონისე არეოპაგელის სინათლის თეოლოგია." },
+              en: { name: "Notre-Dame", meta: "12th–13th c. · Paris", note: "Gothic verticality and stained glass inspired by Dionysius' theology of light." },
+            },
+            {
+              src: "/plates/lalibela.jpg",
+              ka: { name: "ლალიბელა", meta: "XII ს. · ეთიოპია", note: "მთლიან წითელ ვულკანურ კლდეში ზემოდან ქვემოთ გამოკვეთილი ჯვრის ტაძარი." },
+              en: { name: "Lalibela", meta: "12th c. · Ethiopia", note: "Carved top-down from a single block of living red volcanic rock." },
+            },
+          ].map((c) => (
+            <figure
+              key={c.src}
+              className="overflow-hidden rounded-[6px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)]"
+            >
+              <img
+                src={c.src}
+                alt={c[lang].name}
+                className="aspect-[4/3] w-full object-cover"
+              />
+              <figcaption className="p-3">
+                <div className="font-mono-num text-[10px] text-[var(--accent-bright)]">
+                  {c[lang].meta}
+                </div>
+                <div className="font-display mt-0.5 text-[16px] font-semibold text-[var(--text-primary)]">
+                  {c[lang].name}
+                </div>
+                <p className="mt-1 text-[12px] leading-relaxed text-[var(--text-secondary)]">
+                  {c[lang].note}
+                </p>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
     </section>
   );
 }

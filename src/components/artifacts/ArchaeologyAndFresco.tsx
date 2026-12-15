@@ -175,27 +175,46 @@ export function ArchaeologyAndFresco() {
           </h2>
         </div>
 
-        <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
-          {ARCHAEOLOGY_ITEMS.map((item) => (
-            <article
-              key={item.id}
-              className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-4"
-            >
-              <div className="flex items-center justify-between font-mono-num text-[10.5px]">
-                <span className="text-[var(--accent-bright)]">{item.year}</span>
-                <span className="text-[var(--text-muted)]">{item.coords}</span>
-              </div>
-              <h3 className="font-display mt-1 text-[18px] font-semibold text-[var(--text-primary)]">
-                {item[lang].name}
-              </h3>
-              <div className="font-mono-num text-[10.5px] text-[var(--text-muted)]">
-                {item[lang].place}
-              </div>
-              <p className="mt-2 text-[12px] leading-relaxed text-[var(--text-secondary)]">
-                {item[lang].note}
-              </p>
-            </article>
-          ))}
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {ARCHAEOLOGY_ITEMS.map((item) => {
+            const photoMap: Record<string, string> = {
+              bolnisi: "/plates/bolnisi-sioni.jpg",
+              "bir-el-qutt": "/plates/jerusalem-cross.jpg",
+              dura: "/plates/sinai-monastery.jpg",
+              "tel-dan": "/plates/georgian-palimpsest.jpg",
+              pilate: "/plates/alaverdi-monastery.jpg",
+            };
+            const photo = photoMap[item.id];
+            return (
+              <article
+                key={item.id}
+                className="overflow-hidden rounded-[6px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)]"
+              >
+                {photo && (
+                  <img
+                    src={photo}
+                    alt={item[lang].name}
+                    className="aspect-[16/10] w-full object-cover"
+                  />
+                )}
+                <div className="p-4">
+                  <div className="flex items-center justify-between font-mono-num text-[10.5px]">
+                    <span className="text-[var(--accent-bright)]">{item.year}</span>
+                    <span className="text-[var(--text-muted)]">{item.coords}</span>
+                  </div>
+                  <h3 className="font-display mt-1 text-[18px] font-semibold text-[var(--text-primary)]">
+                    {item[lang].name}
+                  </h3>
+                  <div className="font-mono-num text-[10.5px] text-[var(--text-muted)]">
+                    {item[lang].place}
+                  </div>
+                  <p className="mt-2 text-[12px] leading-relaxed text-[var(--text-secondary)]">
+                    {item[lang].note}
+                  </p>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </section>
     </div>

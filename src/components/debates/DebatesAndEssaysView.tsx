@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { KNOWLEDGE_GRAPH, NODE_BY_ID } from "@/data/knowledge";
+import { NODE_ARTWORKS } from "@/data/knowledge/node-artworks";
 import { UI_STRINGS } from "@/data/ui-strings";
 import { useAtlas } from "@/state/AtlasContext";
 import { ChurchRiverTree } from "./ChurchRiverTree";
@@ -109,29 +110,38 @@ export function DebatesAndEssaysView() {
                   </div>
 
                   <div className="grid gap-3 md:grid-cols-2">
-                    <div className="rounded-[4px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-4">
-                      <div className="font-mono-num text-[10.5px] tracking-[0.06em] text-[var(--era-patristic)] uppercase">
-                        {loc.sideA.name}
-                      </div>
-                      <p className="mt-1.5 text-[13.5px] leading-relaxed text-[var(--text-primary)]">
-                        {loc.sideA.thesis}
-                      </p>
-                      <div className="mt-2 font-mono-num text-[11px] text-[var(--text-muted)]">
-                        {loc.sideA.root}
-                      </div>
-                    </div>
-
-                    <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-4">
-                      <div className="font-mono-num text-[10.5px] tracking-[0.06em] text-[var(--era-nt)] uppercase">
-                        {loc.sideB.name}
-                      </div>
-                      <p className="mt-1.5 text-[13.5px] leading-relaxed text-[var(--text-primary)]">
-                        {loc.sideB.thesis}
-                      </p>
-                      <div className="mt-2 font-mono-num text-[11px] text-[var(--text-muted)]">
-                        {loc.sideB.root}
-                      </div>
-                    </div>
+                    {[
+                      { side: loc.sideA, colorClass: "text-[var(--era-patristic)]", pid: d.participants[0] },
+                      { side: loc.sideB, colorClass: "text-[var(--era-nt)]", pid: d.participants[1] },
+                    ].map(({ side, colorClass, pid }, sIdx) => {
+                      const art = pid ? NODE_ARTWORKS[pid] : null;
+                      return (
+                        <div
+                          key={sIdx}
+                          className="rounded-[6px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-4"
+                        >
+                          <div className="flex items-center gap-3">
+                            {art && (
+                              <img
+                                src={art.src}
+                                alt={side.name}
+                                style={{ objectPosition: art.objectPosition ?? "center 20%" }}
+                                className="h-11 w-11 shrink-0 rounded-[6px] border border-[var(--border-hairline)] object-cover"
+                              />
+                            )}
+                            <div className={`font-mono-num text-[10.5px] tracking-[0.06em] uppercase ${colorClass}`}>
+                              {side.name}
+                            </div>
+                          </div>
+                          <p className="mt-2.5 text-[13.5px] leading-relaxed text-[var(--text-primary)]">
+                            {side.thesis}
+                          </p>
+                          <div className="mt-2 font-mono-num text-[11px] text-[var(--text-muted)]">
+                            {side.root}
+                          </div>
+                        </div>
+                      );
+                    })}
                   </div>
 
                   <div className="mt-3.5 border-t border-[var(--border-hairline)] pt-3 text-[12.5px] text-[var(--text-secondary)]">
