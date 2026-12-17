@@ -26,6 +26,7 @@ export function InspectionDrawer() {
     toggleKnockout,
     runShortestPath,
     openReadingPassage,
+    setLens,
   } = useAtlas();
 
   const t = UI_STRINGS[lang];
@@ -235,65 +236,87 @@ export function InspectionDrawer() {
 
           {/* Real Museum Artwork / Portrait Plate (when available) */}
           {artwork && (
-            <figure className="mb-5 shrink-0">
-              <div className="overflow-hidden rounded-[6px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)]">
+            <figure className="group mb-5 shrink-0">
+              <div className="relative overflow-hidden rounded-[8px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)]">
                 <img
                   src={artwork.src}
                   alt={lang === "ka" ? artwork.titleKa : artwork.titleEn}
                   style={{ objectPosition: artwork.objectPosition ?? "center 25%" }}
-                  className="aspect-[16/10] w-full object-cover"
+                  className="aspect-[16/10] w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                 />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#09090B]/65 via-transparent to-transparent" />
+                <div className="absolute right-3 bottom-2.5 left-3 flex items-baseline justify-between gap-2 text-[10.5px]">
+                  <span className="font-medium text-zinc-100 drop-shadow">
+                    {lang === "ka" ? artwork.titleKa : artwork.titleEn}
+                  </span>
+                  <span className="shrink-0 font-mono-num text-[9.5px] text-zinc-300">
+                    {lang === "ka" ? artwork.creditKa : artwork.creditEn}
+                  </span>
+                </div>
               </div>
-              <figcaption className="mt-1.5 flex items-baseline justify-between gap-2 text-[11px] text-[var(--text-muted)]">
-                <span className="font-medium text-[var(--text-secondary)]">
-                  {lang === "ka" ? artwork.titleKa : artwork.titleEn}
-                </span>
-                <span className="shrink-0 font-mono-num text-[10px]">
-                  {lang === "ka" ? artwork.creditKa : artwork.creditEn}
-                </span>
-              </figcaption>
             </figure>
           )}
 
-          {/* 1. Rich, Kid- & Beginner-Friendly Story Guide — Continuous Editorial Sheet */}
-          {nodeStory && (
-            <div className="mb-5 shrink-0 space-y-4">
-              {/* Who was this? / What is this? */}
+          {/* Direct Jump to Full Bible Reader when this node is a Biblical book/passage */}
+          {node.osisRef && (
+            <button
+              type="button"
+              onClick={() => setLens("reading")}
+              className="mb-4 flex w-full cursor-pointer items-center justify-between rounded-[7px] border border-[var(--accent-border)] bg-[var(--accent-soft)] px-3.5 py-2.5 text-left transition hover:bg-[var(--accent)]/20"
+            >
               <div>
-                <div className="text-[12px] font-semibold text-[var(--accent-bright)]">
-                  {lang === "ka" ? "ვინ იყო / რა ამბავია?" : "Who Was This? / The Story"}
+                <div className="font-mono-num text-[9.5px] uppercase tracking-[0.14em] text-[var(--accent-bright)]">
+                  {lang === "ka" ? "სრული ბიბლიის მკითხველი" : "FULL BIBLE READER"}
                 </div>
-                <p className="mt-1.5 border-l-2 border-[var(--accent)] pl-3.5 text-[14px] leading-[1.72] text-[var(--text-primary)]">
+                <div className="text-[12.5px] font-medium text-[var(--text-primary)]">
+                  {lang === "ka"
+                    ? "წაიკითხე ტექსტი და 338,733 პარალელი"
+                    : "Read full chapter & 338,733 cross-refs"}
+                </div>
+              </div>
+              <span className="font-mono-num text-xs text-[var(--accent-bright)]">→</span>
+            </button>
+          )}
+
+          {/* 1. Rich, Kid- & Beginner-Friendly Story Guide — Numbered Editorial Cards */}
+          {nodeStory && (
+            <div className="mb-5 shrink-0 space-y-3">
+              {/* 01. Who was this? / What is this? */}
+              <div className="rounded-[7px] border border-[var(--border-hairline)] border-l-2 border-l-[var(--accent)] bg-[var(--bg-canvas)] p-3.5">
+                <div className="font-mono-num text-[10px] font-semibold uppercase tracking-[0.12em] text-[var(--accent-bright)]">
+                  {lang === "ka" ? "01 · ვინ იყო / რა ამბავია?" : "01 · WHO WAS THIS? / THE STORY"}
+                </div>
+                <p className="mt-1.5 text-[13.5px] leading-[1.7] text-[var(--text-primary)]">
                   {nodeStory.whoStory}
                 </p>
               </div>
 
-              {/* The Big Idea Simply */}
-              <div>
-                <div className="text-[12px] font-semibold text-[var(--text-primary)]">
-                  {lang === "ka" ? "მთავარი იდეა მარტივად" : "The Big Idea Simply"}
+              {/* 02. The Big Idea Simply */}
+              <div className="rounded-[7px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-3.5">
+                <div className="font-mono-num text-[10px] font-semibold uppercase tracking-[0.12em] text-[var(--text-muted)]">
+                  {lang === "ka" ? "02 · მთავარი იდეა მარტივად" : "02 · THE BIG IDEA SIMPLY"}
                 </div>
-                <p className="mt-1 text-[13.5px] leading-[1.72] text-[var(--text-secondary)]">
+                <p className="mt-1.5 text-[13px] leading-[1.7] text-[var(--text-secondary)]">
                   {nodeStory.bigIdea}
                 </p>
               </div>
 
-              {/* Why it matters today */}
-              <div>
-                <div className="text-[12px] font-semibold text-[var(--text-primary)]">
-                  {lang === "ka" ? "რატომ არის ეს დღესაც მნიშვნელოვანი?" : "Why Does It Matter Today?"}
+              {/* 03. Why it matters today */}
+              <div className="rounded-[7px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-3.5">
+                <div className="font-mono-num text-[10px] font-semibold uppercase tracking-[0.12em] text-[var(--text-muted)]">
+                  {lang === "ka" ? "03 · რატომ გეხება დღეს?" : "03 · WHY IT MATTERS TODAY"}
                 </div>
-                <p className="mt-1 text-[13.5px] leading-[1.7] text-[var(--text-secondary)]">
+                <p className="mt-1.5 text-[13px] leading-[1.7] text-[var(--text-secondary)]">
                   {nodeStory.whyToday}
                 </p>
               </div>
 
-              {/* Memorable Fact — Editorial Inset (no heavy box-in-box) */}
-              <div className="border-t border-[var(--border-hairline)] pt-3.5">
-                <div className="text-[11.5px] font-semibold text-[var(--accent-bright)]">
-                  {lang === "ka" ? "საინტერესო ფაქტი" : "Did You Know?"}
+              {/* 04. Memorable Fact */}
+              <div className="rounded-[7px] border border-[var(--accent-border)]/40 bg-[var(--bg-canvas)] p-3.5">
+                <div className="font-mono-num text-[10px] font-semibold uppercase tracking-[0.12em] text-[var(--accent-bright)]">
+                  {lang === "ka" ? "04 · საინტერესო ფაქტი" : "04 · DID YOU KNOW?"}
                 </div>
-                <p className="mt-1 text-[13px] leading-[1.68] text-[var(--text-primary)]">
+                <p className="mt-1.5 text-[13px] leading-[1.68] text-[var(--text-primary)]">
                   {nodeStory.funFact}
                 </p>
               </div>
