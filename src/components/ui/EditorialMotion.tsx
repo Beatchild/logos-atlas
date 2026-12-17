@@ -78,12 +78,12 @@ export function QuickJumpBar({
   return (
     <nav
       aria-label={label}
-      className="flex items-center gap-2 overflow-x-auto rounded-[6px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-2"
+      className="flex items-center gap-2 overflow-x-auto rounded-[6px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:flex-wrap"
     >
       <span className="shrink-0 font-mono-num text-[10px] uppercase tracking-[0.12em] text-[var(--text-muted)]">
         {label}
       </span>
-      <div className="flex items-center gap-1.5">
+      <div className="flex items-center gap-1.5 md:flex-wrap">
         {items.map((item) => (
           <button
             key={item.id}

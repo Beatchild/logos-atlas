@@ -202,6 +202,15 @@ export function Georgia25SacredSitesView() {
     return GEORGIA_25_SACRED_SITES.filter((s) => s.zone === zone);
   }, [zone]);
 
+  const featuredSites = useMemo(
+    () => visible.filter((s) => Boolean(SITE_IMAGES[s.id])),
+    [visible]
+  );
+  const directorySites = useMemo(
+    () => visible.filter((s) => !SITE_IMAGES[s.id]),
+    [visible]
+  );
+
   return (
     <section
       id="georgia-25-sacred-sites"
@@ -243,26 +252,23 @@ export function Georgia25SacredSitesView() {
         ))}
       </div>
 
-      {/* 25 Sites Grid */}
-      <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-        {visible.map((site) => {
-          const img = SITE_IMAGES[site.id];
-          return (
+      {/* Uniform-Height Featured Landmarks with Photography */}
+      {featuredSites.length > 0 && (
+        <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {featuredSites.map((site) => (
             <article
               key={site.id}
               className="group flex flex-col justify-between overflow-hidden rounded-lg border border-white/[0.08] bg-[#09090B] transition-colors hover:border-[#E5A95C]/40"
             >
               <div>
-                {img && (
-                  <div className="relative h-36 w-full overflow-hidden border-b border-white/[0.06] bg-[#111113]">
-                    <img
-                      src={img}
-                      alt={lang === "ka" ? site.nameKa : site.nameEn}
-                      className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.04]"
-                    />
-                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#09090B]/70 via-transparent to-transparent" />
-                  </div>
-                )}
+                <div className="relative h-36 w-full overflow-hidden border-b border-white/[0.06] bg-[#111113]">
+                  <img
+                    src={SITE_IMAGES[site.id]}
+                    alt={lang === "ka" ? site.nameKa : site.nameEn}
+                    className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                  />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#09090B]/70 via-transparent to-transparent" />
+                </div>
                 <div className="p-4">
                   <div className="flex items-start justify-between gap-2">
                     <h3 className="font-serif text-base font-medium text-white">
@@ -300,9 +306,62 @@ export function Georgia25SacredSitesView() {
                 </button>
               </div>
             </article>
-          );
-        })}
-      </div>
+          ))}
+        </div>
+      )}
+
+      {/* Uniform-Height Regional Directory */}
+      {directorySites.length > 0 && (
+        <div className="mt-6 border-t border-white/[0.08] pt-5">
+          <p className="mb-3 font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-500">
+            {lang === "ka" ? "სულიერი ცენტრების სრული რეესტრი" : "REGIONAL DIRECTORY"}
+          </p>
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
+            {directorySites.map((site) => (
+              <article
+                key={site.id}
+                className="flex flex-col justify-between rounded-lg border border-white/[0.08] bg-[#09090B] p-4 transition-colors hover:border-white/[0.18]"
+              >
+                <div>
+                  <div className="flex items-start justify-between gap-2">
+                    <h3 className="font-serif text-base font-medium text-white">
+                      {lang === "ka" ? site.nameKa : site.nameEn}
+                    </h3>
+                    <div className="flex shrink-0 items-center gap-1">
+                      {site.unesco && (
+                        <span className="rounded bg-[#E5A95C]/20 px-1.5 py-0.5 font-mono text-[9px] text-[#E5A95C]">
+                          UNESCO
+                        </span>
+                      )}
+                      <span className="rounded bg-white/[0.05] px-1.5 py-0.5 font-mono text-[10px] text-zinc-400">
+                        {site.century}
+                      </span>
+                    </div>
+                  </div>
+                  <p className="mt-1 font-mono text-[10px] text-[#E5A95C]/80">
+                    {lang === "ka" ? site.regionKa : site.regionEn}
+                  </p>
+                  <p className="mt-2 text-xs leading-relaxed text-zinc-300">
+                    {lang === "ka" ? site.summaryKa : site.summaryEn}
+                  </p>
+                </div>
+                <div className="mt-3 flex justify-end border-t border-white/[0.06] pt-2.5">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setLens("atlas");
+                      selectNode(site.nodeId);
+                    }}
+                    className="font-mono text-[10px] text-[#E5A95C] hover:underline"
+                  >
+                    {lang === "ka" ? "ატლასზე გახსნა →" : "Open in Atlas →"}
+                  </button>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      )}
     </section>
   );
 }

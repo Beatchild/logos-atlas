@@ -39,6 +39,15 @@ export function SacredArt30GalleryView() {
     return SACRED_ART_30_MASTERPIECES.filter((m) => m.discipline === disc);
   }, [disc]);
 
+  const featuredPlates = useMemo(
+    () => visible.filter((item) => Boolean(MASTERPIECE_IMAGES[item.id])),
+    [visible]
+  );
+  const catalogItems = useMemo(
+    () => visible.filter((item) => !MASTERPIECE_IMAGES[item.id]),
+    [visible]
+  );
+
   return (
     <section
       id="sacred-art-30"
@@ -79,25 +88,23 @@ export function SacredArt30GalleryView() {
         ))}
       </div>
 
-      <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-        {visible.map((item) => {
-          const img = MASTERPIECE_IMAGES[item.id];
-          return (
+      {/* Uniform-Height Featured Visual Plates */}
+      {featuredPlates.length > 0 && (
+        <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {featuredPlates.map((item) => (
             <article
               key={item.id}
               className="group flex flex-col justify-between overflow-hidden rounded-lg border border-white/[0.08] bg-[#09090B] transition-colors hover:border-[#E5A95C]/40"
             >
               <div>
-                {img && (
-                  <div className="relative h-40 w-full overflow-hidden border-b border-white/[0.06] bg-[#111113]">
-                    <img
-                      src={img}
-                      alt={lang === "ka" ? item.titleKa : item.titleEn}
-                      className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.04]"
-                    />
-                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#09090B]/70 via-transparent to-transparent" />
-                  </div>
-                )}
+                <div className="relative h-40 w-full overflow-hidden border-b border-white/[0.06] bg-[#111113]">
+                  <img
+                    src={MASTERPIECE_IMAGES[item.id]}
+                    alt={lang === "ka" ? item.titleKa : item.titleEn}
+                    className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                  />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#09090B]/70 via-transparent to-transparent" />
+                </div>
                 <div className="p-4">
                   <div className="flex items-start justify-between gap-2">
                     <h3 className="font-serif text-base font-medium text-white">
@@ -129,9 +136,56 @@ export function SacredArt30GalleryView() {
                 </button>
               </div>
             </article>
-          );
-        })}
-      </div>
+          ))}
+        </div>
+      )}
+
+      {/* Uniform-Height Editorial Index Catalog */}
+      {catalogItems.length > 0 && (
+        <div className="mt-6 border-t border-white/[0.08] pt-5">
+          <p className="mb-3 font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-500">
+            {lang === "ka" ? "დამატებითი შედევრების კატალოგი" : "COMPLETE CATALOG INDEX"}
+          </p>
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
+            {catalogItems.map((item) => (
+              <article
+                key={item.id}
+                className="flex flex-col justify-between rounded-lg border border-white/[0.08] bg-[#09090B] p-4 transition-colors hover:border-white/[0.18]"
+              >
+                <div>
+                  <div className="flex items-start justify-between gap-2">
+                    <h3 className="font-serif text-base font-medium text-white">
+                      {lang === "ka" ? item.titleKa : item.titleEn}
+                    </h3>
+                    <span className="shrink-0 rounded bg-[#E5A95C]/10 px-2 py-0.5 font-mono text-[10px] text-[#E5A95C]">
+                      {item.year}
+                    </span>
+                  </div>
+                  <p className="mt-1 font-mono text-[10px] text-zinc-400">
+                    {lang === "ka" ? item.creatorKa : item.creatorEn} ·{" "}
+                    {lang === "ka" ? item.placeKa : item.placeEn}
+                  </p>
+                  <p className="mt-2 text-xs leading-relaxed text-zinc-300">
+                    {lang === "ka" ? item.meaningKa : item.meaningEn}
+                  </p>
+                </div>
+                <div className="mt-3 flex justify-end border-t border-white/[0.06] pt-2.5">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setLens("atlas");
+                      selectNode(item.nodeId);
+                    }}
+                    className="font-mono text-[10px] text-[#E5A95C] hover:underline"
+                  >
+                    {lang === "ka" ? "ატლასზე →" : "Atlas →"}
+                  </button>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      )}
     </section>
   );
 }
