@@ -153,6 +153,15 @@ export function ReadingPrismView() {
         },
       };
     };
+    const isStaticEdge =
+      typeof window !== "undefined" &&
+      (window.location.hostname.endsWith(".workers.dev") ||
+        window.location.hostname.endsWith(".pages.dev"));
+    if (isStaticEdge) {
+      setCrossRefData(buildStaticFallback());
+      setLoadingRefs(false);
+      return;
+    }
     fetch(`/api/crossrefs/${encodeURIComponent(activeRef)}?canon=${canon}`)
       .then((res) => (res.ok ? res.json() : null))
       .then((data: CrossRefApiResponse | null) => {
