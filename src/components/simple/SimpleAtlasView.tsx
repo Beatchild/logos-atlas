@@ -13,6 +13,7 @@ import {
   GospelLivingExplorer,
 } from "./GospelLivingSection";
 import { FamilyDialoguesSection, HardQuestionsSection } from "./LivingCultureSection";
+import { ChristianTraditionSection } from "./ChristianTraditionSection";
 
 interface SimpleStory {
   id: string;
@@ -597,7 +598,7 @@ export function SimpleAtlasView() {
 
   const activeBridge = OPENING_BRIDGES[bridgeIdx] ?? OPENING_BRIDGES[0];
 
-  const [chapter, setChapter] = useState<"theses" | "gospel" | "stories" | "roadmap">("theses");
+  const [chapter, setChapter] = useState<"theses" | "gospel" | "tradition" | "stories" | "roadmap">("theses");
 
   const openInFullAtlas = (id: string) => {
     setSimpleMode(false);
@@ -613,6 +614,7 @@ export function SimpleAtlasView() {
   const CHAPTER_TABS = [
     { id: "theses", ka: "თეზისები", en: "Theses" },
     { id: "gospel", ka: "იგავები", en: "Parables" },
+    { id: "tradition", ka: "ტრადიცია", en: "Tradition" },
     { id: "stories", ka: "ამბები", en: "Stories" },
     { id: "roadmap", ka: "მარშრუტი", en: "Roadmap" },
   ] as const;
@@ -696,8 +698,11 @@ export function SimpleAtlasView() {
           </div>
         )}
 
-        {/* Chapter 2: 7 Gospel Parables, 10 Phrases in Context, & Lord's Prayer 7 Lines */}
+        {/* Chapter 2: 7 Gospel Parables, 10 Phrases in Context, Everyday Idioms, & Lord's Prayer */}
         {chapter === "gospel" && <GospelLivingExplorer />}
+
+        {/* Chapter 2b: Living Christian Tradition (Liturgy, Nicene Creed, Feasts, Beatitudes, 7 Mysteries, Desert Fathers) */}
+        {chapter === "tradition" && <ChristianTraditionSection />}
 
         {/* Chapter 3: 5 Eras + 16 Stories + 5 Georgian Heritage Masterpieces */}
         {chapter === "stories" && (
