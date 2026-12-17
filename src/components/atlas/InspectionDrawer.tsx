@@ -5,6 +5,7 @@ import { KNOWLEDGE_GRAPH, NODE_BY_ID } from "@/data/knowledge";
 import { NODE_ARTWORKS } from "@/data/knowledge/node-artworks";
 import { UI_STRINGS } from "@/data/ui-strings";
 import { resolveEdgeDossier } from "@/domain/edgeDossier";
+import { downloadMuseumCardPng } from "@/domain/museumCardExport";
 import { resolveNodeStory } from "@/domain/nodeStoryGuide";
 import { normalizeOsisRef } from "@/domain/versification";
 import { readNotebookEntries, toggleNotebookBookmark } from "@/components/layout/NotebookModal";
@@ -518,6 +519,36 @@ export function InspectionDrawer() {
                   className="btn-outline h-[30px] flex-1 font-mono-num text-[11px]"
                 >
                   {copiedMode === "embed" ? "✓" : "Embed <>"}
+                </button>
+              </div>
+
+              <div className="flex gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (!node || !nodeStory) return;
+                    void downloadMuseumCardPng({
+                      title: node[lang].name,
+                      subtitle: node[lang].subtitle,
+                      eraLabel: t.eras[node.era],
+                      year: node.year,
+                      body: `${nodeStory.whoStory} ${nodeStory.bigIdea}`,
+                      quote: node.original,
+                      imageUrl: artwork?.src,
+                      lang,
+                      filename: `logos-atlas-${node.id}`,
+                    });
+                  }}
+                  className="btn-outline h-[30px] flex-1 font-mono-num text-[11px]"
+                >
+                  {lang === "ka" ? "PNG ბარათი ↓" : "PNG Card ↓"}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => window.print()}
+                  className="btn-outline h-[30px] flex-1 font-mono-num text-[11px]"
+                >
+                  {lang === "ka" ? "დაბეჭდე · A4" : "Print · A4"}
                 </button>
               </div>
             </div>

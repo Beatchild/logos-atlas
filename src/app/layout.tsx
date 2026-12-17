@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import "./globals.css";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL || "https://logos-atlas.tbilisimap.workers.dev";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -18,8 +19,23 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Logos Atlas — 3,500 Years on One Living Map",
     description:
-      "Explore 338,733 real scriptural cross-references, Church Fathers, philosophers, debates, sacred acoustics, and Georgian cultural heritage.",
+      "Explore 94 thinkers and texts, 338,733 real scriptural cross-references, 47 museum artworks, sacred acoustics, and Georgian cultural heritage.",
     type: "website",
+    images: [
+      {
+        url: "/plates/school-of-athens.jpg",
+        width: 1200,
+        height: 800,
+        alt: "Logos Atlas — 3,500-Year Interactive Cultural Atlas",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Logos Atlas — 3,500 Years on One Living Map",
+    description:
+      "Scripture, Greek Antiquity, Church Fathers, Georgian monastic academies, and Modern Philosophy.",
+    images: ["/plates/school-of-athens.jpg"],
   },
 };
 

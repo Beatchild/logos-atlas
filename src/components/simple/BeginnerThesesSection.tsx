@@ -9,6 +9,7 @@ import {
 } from "@/data/knowledge/christianity-theses";
 import { NODE_BY_ID } from "@/data/knowledge";
 import { NODE_ARTWORKS } from "@/data/knowledge/node-artworks";
+import { downloadMuseumCardPng } from "@/domain/museumCardExport";
 import { useAtlas } from "@/state/AtlasContext";
 
 export function BeginnerThesesSection({
@@ -227,23 +228,52 @@ export function BeginnerThesesSection({
                 <span>{active.scriptureRef}</span>
               </div>
 
-              <button
-                type="button"
-                onClick={toggleSpeak}
-                className={
-                  speaking
-                    ? "btn-primary h-[30px] px-3 font-mono-num text-[11px]"
-                    : "btn-outline h-[30px] px-3 font-mono-num text-[11px]"
-                }
-              >
-                {speaking
-                  ? lang === "ka"
-                    ? "■ გაჩერება"
-                    : "■ Stop"
-                  : lang === "ka"
-                    ? "▶ წამიკითხე"
-                    : "▶ Read Aloud"}
-              </button>
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={toggleSpeak}
+                  className={
+                    speaking
+                      ? "btn-primary h-[30px] px-3 font-mono-num text-[11px]"
+                      : "btn-outline h-[30px] px-3 font-mono-num text-[11px]"
+                  }
+                >
+                  {speaking
+                    ? lang === "ka"
+                      ? "■ გაჩერება"
+                      : "■ Stop"
+                    : lang === "ka"
+                      ? "▶ წამიკითხე"
+                      : "▶ Read Aloud"}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    void downloadMuseumCardPng({
+                      title: loc.question,
+                      subtitle: `${active.scriptureRef} · ${lang === "ka" ? `თეზისი ${active.number} / 12` : `Thesis ${active.number} / 12`}`,
+                      eraLabel: lang === "ka" ? "12 თეზისი" : "12 Theses",
+                      year: active.scriptureRef,
+                      body: `${loc.thesis} ${loc.explanation}`,
+                      imageUrl: thesisArtwork?.src,
+                      lang,
+                      filename: `logos-atlas-thesis-${active.number}`,
+                    });
+                  }}
+                  title={lang === "ka" ? "ჩამოტვირთე 1080×1350 PNG ბარათი" : "Download 1080×1350 PNG Card"}
+                  className="btn-outline h-[30px] px-2.5 font-mono-num text-[11px]"
+                >
+                  PNG ↓
+                </button>
+                <button
+                  type="button"
+                  onClick={() => window.print()}
+                  title={lang === "ka" ? "დაბეჭდე A4 სასწავლო ფურცლად" : "Print A4 Study Sheet"}
+                  className="btn-outline hidden h-[30px] px-2.5 font-mono-num text-[11px] sm:inline-flex"
+                >
+                  A4
+                </button>
+              </div>
             </div>
 
             {/* Question Heading */}

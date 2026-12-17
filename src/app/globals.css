@@ -322,3 +322,29 @@ g[role="button"]:focus {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* A4 Classroom & Family Print Sheet */
+@media print {
+  header,
+  nav,
+  button,
+  audio,
+  canvas,
+  .glass-dock {
+    display: none !important;
+  }
+  html,
+  body,
+  main {
+    height: auto !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    color: #141311 !important;
+  }
+  aside {
+    position: static !important;
+    width: 100% !important;
+    border: none !important;
+    overflow: visible !important;
+  }
+}

@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import type { EraId } from "@/domain/types";
+import { KNOWLEDGE_GRAPH } from "@/data/knowledge";
 import { NODE_ARTWORKS } from "@/data/knowledge/node-artworks";
 import { useAtlas } from "@/state/AtlasContext";
 import { BeginnerThesesSection } from "./BeginnerThesesSection";
@@ -604,6 +605,11 @@ export function SimpleAtlasView() {
     selectNode(id);
   };
 
+  // Deterministic "Daily Encounter" rotating cleanly across all 94 Atlas nodes by calendar day
+  const daySeed = Math.floor(Date.now() / 86_400_000);
+  const dailyNode = KNOWLEDGE_GRAPH.nodes[daySeed % KNOWLEDGE_GRAPH.nodes.length];
+  const dailyArt = dailyNode ? NODE_ARTWORKS[dailyNode.id] : null;
+
   const CHAPTER_TABS = [
     { id: "theses", ka: "თეზისები", en: "Theses" },
     { id: "gospel", ka: "იგავები", en: "Parables" },
@@ -647,6 +653,40 @@ export function SimpleAtlasView() {
             })}
           </div>
         </section>
+
+        {/* Quiet Single-Row Daily Encounter Strip (Rotates Across All 94 Nodes Daily) */}
+        {dailyNode && (
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-[6px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-4 py-3">
+            <div className="flex min-w-0 items-center gap-3">
+              {dailyArt && (
+                <img
+                  src={dailyArt.src}
+                  alt={dailyNode[lang].name}
+                  style={{ objectPosition: dailyArt.objectPosition ?? "center 20%" }}
+                  className="h-10 w-10 shrink-0 rounded-[5px] border border-[var(--border-hairline)] object-cover"
+                />
+              )}
+              <div className="min-w-0">
+                <div className="font-mono-num text-[10px] tracking-[0.08em] text-[var(--accent-bright)] uppercase">
+                  {lang === "ka" ? `დღის შეხვედრა · ${dailyNode.year}` : `DAILY ENCOUNTER · ${dailyNode.year}`}
+                </div>
+                <div className="truncate text-[13.5px] font-medium text-[var(--text-primary)]">
+                  {dailyNode[lang].name} —{" "}
+                  <span className="font-normal text-[var(--text-secondary)]">
+                    {dailyNode[lang].subtitle}
+                  </span>
+                </div>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() => openInFullAtlas(dailyNode.id)}
+              className="btn-outline h-[28px] shrink-0 px-3 text-[11.5px]"
+            >
+              {lang === "ka" ? "გახსენი ატლასში →" : "Open in Atlas →"}
+            </button>
+          </div>
+        )}
 
         {/* Chapter 1: 12 Core Theses of Christianity + 2-Minute Reflection Pairs */}
         {chapter === "theses" && (
