@@ -15,6 +15,7 @@ import { useAtlas } from "@/state/AtlasContext";
 import { PrayersAndHolyWeekSection } from "./GrandChristianExpansion";
 import { LiturgicalTodayBanner, WomenSaintsGallerySection } from "./MonumentalExpansionViews";
 import { CommandmentsAndLordsPrayerSection } from "./ScriptureEthicsViews";
+import { LiturgicalColorsAndFastsSection } from "./MythsColorsParablesViews";
 
 type TraditionTab = "liturgy" | "creed" | "feasts" | "beatitudes" | "mysteries" | "desert" | "prayers" | "women" | "commandments";
 
@@ -132,8 +133,9 @@ export function ChristianTraditionSection() {
         </ol>
       )}
 
-      {/* 3. Great Feasts */}
+      {/* 3. Great Feasts + Liturgical Colors & 4 Great Fasts */}
       {tab === "feasts" && (
+        <div className="space-y-8">
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {GREAT_FEASTS.map((f) => {
             const loc = f[lang];
@@ -173,6 +175,8 @@ export function ChristianTraditionSection() {
               </article>
             );
           })}
+        </div>
+          <LiturgicalColorsAndFastsSection />
         </div>
       )}
 

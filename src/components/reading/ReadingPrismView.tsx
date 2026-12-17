@@ -15,6 +15,7 @@ import { ChapterReaderTensionNatureSection } from "@/components/simple/Scripture
 import { BridgeAndBiblicalRibbonSection } from "@/components/simple/BridgePowerTreasuryViews";
 import { JohannineSignsAndIAmSection } from "@/components/simple/JohannineSignsAndIAm";
 import { SevenCovenantsSection } from "@/components/simple/CovenantsVirtuesPilgrimageViews";
+import { TwelveParablesTwistsSection } from "@/components/simple/MythsColorsParablesViews";
 
 interface CrossRefApiEntry {
   to: string;
@@ -588,6 +589,9 @@ export function ReadingPrismView() {
 
         {/* Verse-by-Verse Chapter Reader, Tension Layer & Biblical Nature */}
         <ChapterReaderTensionNatureSection />
+
+        {/* Twelve Great Parables & Surprising Plot Twists */}
+        <TwelveParablesTwistsSection />
 
         {/* The 7 Great Covenants of Scripture */}
         <SevenCovenantsSection />

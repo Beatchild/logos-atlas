@@ -99,6 +99,12 @@ import {
   SEVEN_COVENANTS,
   VIRTUES_HEALING_MAP,
 } from "@/data/knowledge/covenants-virtues-pilgrimage";
+import {
+  FOUR_GREAT_FASTS,
+  LITURGICAL_COLORS,
+  TEN_MYTHS_VS_REALITY,
+  TWELVE_PARABLES_TWISTS,
+} from "@/data/knowledge/myths-colors-parables";
 
 describe("Living Christian Tradition & Culture Content Integrity", () => {
   it("contains complete canonical counts for Liturgy, Creed, Feasts, Beatitudes, Mysteries, and Desert Sayings", () => {
@@ -360,6 +366,20 @@ describe("Living Christian Tradition & Culture Content Integrity", () => {
       ...SEVEN_COVENANTS.map((x) => x.relatedNodeId),
       ...VIRTUES_HEALING_MAP.map((x) => x.relatedNodeId),
       ...PILGRIMAGE_ROUTES.map((x) => x.relatedNodeId),
+    ];
+    expect(ids.filter((id) => !NODE_BY_ID[id])).toEqual([]);
+  });
+
+  it("validates Liturgical Colors, 4 Great Fasts, 12 Parables, and 10 Historical Myths vs Reality", () => {
+    expect(LITURGICAL_COLORS.length).toBe(6);
+    expect(FOUR_GREAT_FASTS.length).toBe(4);
+    expect(TWELVE_PARABLES_TWISTS.length).toBe(12);
+    expect(TEN_MYTHS_VS_REALITY.length).toBe(10);
+    const ids = [
+      ...LITURGICAL_COLORS.map((x) => x.relatedNodeId),
+      ...FOUR_GREAT_FASTS.map((x) => x.relatedNodeId),
+      ...TWELVE_PARABLES_TWISTS.map((x) => x.relatedNodeId),
+      ...TEN_MYTHS_VS_REALITY.map((x) => x.relatedNodeId),
     ];
     expect(ids.filter((id) => !NODE_BY_ID[id])).toEqual([]);
   });
