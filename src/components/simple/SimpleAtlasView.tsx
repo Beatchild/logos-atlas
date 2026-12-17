@@ -32,6 +32,10 @@ import {
   Georgia25SacredSitesView,
   MasterTimeline2000View,
 } from "./Timeline2000AndSacred25Views";
+import {
+  LogosMasteryQuiz30View,
+  SacredArt30GalleryView,
+} from "./SacredArt30AndQuiz30Views";
 
 interface SimpleStory {
   id: string;
@@ -1139,6 +1143,12 @@ export function SimpleAtlasView() {
 
         {/* 25 Great Sacred Monasteries & Diaspora Spiritual Centers */}
         <Georgia25SacredSitesView />
+
+        {/* 30 Masterpieces of Sacred Art, Architecture & Music */}
+        <SacredArt30GalleryView />
+
+        {/* LOGOS Academy Interactive Mastery Quiz */}
+        <LogosMasteryQuiz30View />
       </div>
     </div>
   );

@@ -10,6 +10,8 @@ import { ENCYCLOPEDIA_100 } from "@/data/knowledge/encyclopedia-100";
 import { PRAYER_HYMN_TREASURY } from "@/data/knowledge/prayer-hymn-treasury-24";
 import { MASTER_TIMELINE_2000 } from "@/data/knowledge/timeline-2000-years";
 import { GEORGIA_25_SACRED_SITES } from "@/data/knowledge/georgia-25-sacred-sites";
+import { SACRED_ART_30_MASTERPIECES } from "@/data/knowledge/sacred-art-30-masterpieces";
+import { LOGOS_MASTERY_QUIZ_20 } from "@/data/knowledge/logos-mastery-quiz-30";
 import {
   BIBLE_BOOK_PATRISTIC_LINKS,
   DEFAULT_NT_PATRISTIC_NOTES,
@@ -619,5 +621,15 @@ describe("Living Christian Tradition & Culture Content Integrity", () => {
     expect(GEORGIA_25_SACRED_SITES.length).toBe(25);
     expect(new Set(GEORGIA_25_SACRED_SITES.map((s) => s.id)).size).toBe(25);
     expect(GEORGIA_25_SACRED_SITES.map((s) => s.nodeId).filter((id) => !NODE_BY_ID[id])).toEqual([]);
+
+    expect(SACRED_ART_30_MASTERPIECES.length).toBe(30);
+    expect(new Set(SACRED_ART_30_MASTERPIECES.map((m) => m.id)).size).toBe(30);
+    expect(
+      SACRED_ART_30_MASTERPIECES.map((m) => m.nodeId).filter((id) => !NODE_BY_ID[id])
+    ).toEqual([]);
+
+    expect(LOGOS_MASTERY_QUIZ_20.length).toBe(15);
+    expect(new Set(LOGOS_MASTERY_QUIZ_20.map((q) => q.id)).size).toBe(15);
+    expect(LOGOS_MASTERY_QUIZ_20.map((q) => q.nodeId).filter((id) => !NODE_BY_ID[id])).toEqual([]);
   });
 });
