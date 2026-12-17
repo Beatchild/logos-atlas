@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { KNOWLEDGE_GRAPH } from "@/data/knowledge";
 import type { ResearcherAnswer } from "@/domain/atlasResearcher";
 import { useAtlas } from "@/state/AtlasContext";
 
@@ -41,7 +42,39 @@ export function AskAtlasModal() {
       if (res.ok) {
         const data = (await res.json()) as ResearcherAnswer;
         setAnswer(data);
+      } else {
+        throw new Error("static fallback");
       }
+    } catch {
+      const qLower = trimmed.toLowerCase();
+      const matchedNodes = KNOWLEDGE_GRAPH.nodes
+        .filter((n) =>
+          `${n.ka.name} ${n.en.name} ${n.ka.subtitle} ${n.en.subtitle} ${n.ka.essence} ${n.en.essence} ${n.original ?? ""}`
+            .toLowerCase()
+            .includes(qLower)
+        )
+        .slice(0, 5)
+        .map((n) => ({
+          id: n.id,
+          name: n[lang].name,
+          year: n.year,
+          era: n.era,
+          essence: n[lang].essence,
+          citations: n.citations,
+        }));
+      setAnswer({
+        query: trimmed,
+        lang,
+        mode: "local-grounded",
+        summary:
+          matchedNodes.length > 0
+            ? matchedNodes.map((m) => `${m.name} (${m.year}): ${m.essence}`).join(" · ")
+            : lang === "ka"
+              ? "სცადეთ მოაზროვნის ან წიგნის სახელი (მაგ. პლატონი, პეტრიწი, პასკალი, დაბადება)."
+              : "Try a thinker or book name (e.g., Plato, Petritsi, Pascal, Genesis).",
+        matchedNodes,
+        matchedConnections: [],
+      });
     } finally {
       setLoading(false);
     }
