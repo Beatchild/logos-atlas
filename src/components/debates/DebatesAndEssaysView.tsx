@@ -13,6 +13,8 @@ import { ScrollytellingView } from "./ScrollytellingView";
 import { CultureEchoesSection, EmotionsPsychologySection } from "@/components/simple/LivingCultureSection";
 import { EcumenicalCouncilsSection } from "@/components/simple/GrandChristianExpansion";
 import { SyncChronicleSection } from "@/components/simple/MonumentalExpansionViews";
+import { AiEthicsGeorgianLitCompassSection } from "@/components/simple/ScriptureEthicsViews";
+import { ProphetsAndAutocephalySection } from "@/components/simple/GeorgiaArtClassroomViews";
 
 type SubTab = "debates" | "stories" | "concepts" | "essays";
 
@@ -67,6 +69,7 @@ export function DebatesAndEssaysView() {
             <ScrollytellingView />
             <EcumenicalCouncilsSection />
             <SyncChronicleSection />
+            <ProphetsAndAutocephalySection />
             <CultureEchoesSection />
             <ChurchRiverTree />
           </div>
@@ -223,6 +226,7 @@ export function DebatesAndEssaysView() {
             })}
           </div>
           <EmotionsPsychologySection />
+          <AiEthicsGeorgianLitCompassSection />
           <DesertPsychologyBridge />
           <CosmologyEvolution />
           </div>

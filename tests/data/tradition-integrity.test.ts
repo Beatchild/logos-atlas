@@ -37,6 +37,28 @@ import {
   GOSPEL_HARMONY_EVENTS,
   SACRED_SYMBOLS_GUIDE,
 } from "@/data/knowledge/bible-people-symbols-harmony";
+import {
+  AI_ERA_ANTHROPOLOGY,
+  BIBLICAL_NATURE_PLACES,
+  CHAPTER_READER_PACKS,
+  ETHICAL_DILEMMAS_MAP,
+  GEORGIAN_LIT_BIBLE,
+  LORDS_PRAYER_ANATOMY,
+  TEN_COMMANDMENTS,
+  TENSION_LAYER_ENTRIES,
+} from "@/data/knowledge/scripture-ethics-depth";
+import {
+  AUTOCEPHALY_CHRONICLE,
+  COMPASS_RESULTS,
+  FAMILY_EVENING_STORIES,
+  GEORGIAN_GOSPELS_MARGINALIA,
+  HAGIOGRAPHY_GEO_DRAMAS,
+  INTELLECTUAL_COMPASS_QUESTIONS,
+  MASTERPIECE_XRAYS,
+  PROPHETS_VS_EMPIRES,
+  SACRED_MAP_PINS,
+  TEACHER_LESSON_PLANS,
+} from "@/data/knowledge/georgia-art-classroom";
 
 describe("Living Christian Tradition & Culture Content Integrity", () => {
   it("contains complete canonical counts for Liturgy, Creed, Feasts, Beatitudes, Mysteries, and Desert Sayings", () => {
@@ -134,5 +156,52 @@ describe("Living Christian Tradition & Culture Content Integrity", () => {
 
     const swPath = path.resolve(process.cwd(), "public", "sw.js");
     expect(fs.existsSync(swPath)).toBe(true);
+  });
+
+  it("validates all 20-feature grand expansion datasets, node links, and masterpiece X-Ray plates", () => {
+    expect(TEN_COMMANDMENTS.length).toBe(10);
+    expect(LORDS_PRAYER_ANATOMY.length).toBe(7);
+    expect(CHAPTER_READER_PACKS.length).toBe(3);
+    expect(BIBLICAL_NATURE_PLACES.length).toBe(12);
+    expect(TENSION_LAYER_ENTRIES.length).toBe(6);
+    expect(AI_ERA_ANTHROPOLOGY.length).toBe(5);
+    expect(ETHICAL_DILEMMAS_MAP.length).toBe(5);
+    expect(GEORGIAN_LIT_BIBLE.length).toBe(6);
+    expect(SACRED_MAP_PINS.length).toBe(20);
+    expect(GEORGIAN_GOSPELS_MARGINALIA.length).toBe(5);
+    expect(AUTOCEPHALY_CHRONICLE.length).toBe(8);
+    expect(HAGIOGRAPHY_GEO_DRAMAS.length).toBe(3);
+    expect(PROPHETS_VS_EMPIRES.length).toBe(5);
+    expect(MASTERPIECE_XRAYS.length).toBe(4);
+    expect(TEACHER_LESSON_PLANS.length).toBe(6);
+    expect(FAMILY_EVENING_STORIES.length).toBe(12);
+    expect(INTELLECTUAL_COMPASS_QUESTIONS.length).toBe(5);
+
+    const allIds = [
+      ...TEN_COMMANDMENTS.map((x) => x.relatedNodeId),
+      ...LORDS_PRAYER_ANATOMY.map((x) => x.relatedNodeId),
+      ...CHAPTER_READER_PACKS.map((x) => x.relatedNodeId),
+      ...BIBLICAL_NATURE_PLACES.map((x) => x.relatedNodeId),
+      ...TENSION_LAYER_ENTRIES.map((x) => x.relatedNodeId),
+      ...AI_ERA_ANTHROPOLOGY.map((x) => x.relatedNodeId),
+      ...ETHICAL_DILEMMAS_MAP.map((x) => x.relatedNodeId),
+      ...GEORGIAN_LIT_BIBLE.map((x) => x.relatedNodeId),
+      ...SACRED_MAP_PINS.map((x) => x.relatedNodeId),
+      ...GEORGIAN_GOSPELS_MARGINALIA.map((x) => x.relatedNodeId),
+      ...AUTOCEPHALY_CHRONICLE.map((x) => x.relatedNodeId),
+      ...HAGIOGRAPHY_GEO_DRAMAS.map((x) => x.relatedNodeId),
+      ...PROPHETS_VS_EMPIRES.map((x) => x.relatedNodeId),
+      ...MASTERPIECE_XRAYS.map((x) => x.relatedNodeId),
+      ...TEACHER_LESSON_PLANS.map((x) => x.relatedNodeId),
+      ...FAMILY_EVENING_STORIES.map((x) => x.relatedNodeId),
+      ...Object.values(COMPASS_RESULTS).flatMap((r) => r.recommendedNodes),
+    ];
+    expect(allIds.filter((id) => !NODE_BY_ID[id])).toEqual([]);
+
+    const publicDir = path.resolve(process.cwd(), "public");
+    const missingPlates = MASTERPIECE_XRAYS.map((m) => m.image).filter(
+      (img) => !fs.existsSync(path.join(publicDir, img.replace(/^\//, "")))
+    );
+    expect(missingPlates).toEqual([]);
   });
 });

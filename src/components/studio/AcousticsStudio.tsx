@@ -381,6 +381,34 @@ export function AcousticsStudio() {
           );
         })}
       </div>
+
+      {/* Georgian 3-School Liturgical Chant Architecture */}
+      <div className="mt-6 border-t border-[var(--border-hairline)] pt-5">
+        <div className="font-mono-num text-[10.5px] tracking-[0.08em] text-[var(--accent-bright)] uppercase">
+          {lang === "ka" ? "ქართული საეკლესიო გალობის 3 ისტორიული სკოლა (UNESCO)" : "3 HISTORIC SCHOOLS OF GEORGIAN LITURGICAL CHANT (UNESCO)"}
+        </div>
+        <div className="mt-3 grid gap-3 md:grid-cols-3">
+          {[
+            {
+              ka: { name: "სვეტიცხოვლის (ქართლ-კახური) სკოლა", desc: "მშვიდი, საზეიმო და დარბაისლური სამხმიანობა — პირველი, მოძახილი და ბანი ერთიან დროით სუნთქვაში." },
+              en: { name: "Svetitskhoveli (Kartli-Kakheti) School", desc: "Solemn, luminous three-voice chant balancing melody, middle voice (modzakhili), and resonant bass (bani)." },
+            },
+            {
+              ka: { name: "გელათის აკადემიური სკოლა", desc: "XII საუკუნის გელათის ტრადიცია — მდიდარი ჰარმონიული გადასვლებითა და ნევმირებული ხელნაწერებით." },
+              en: { name: "Gelati Academy School", desc: "12th-century monastic tradition preserved in neumatic manuscripts with rich harmonic movement." },
+            },
+            {
+              ka: { name: "შემოქმედის (გურიის) სკოლა", desc: "უნიკალური კონტრაპუნქტული ოსტატობა — სამივე ხმა თანაბარი სულიერი და მუსიკალური თავისუფლებით მოძრაობს." },
+              en: { name: "Shemokmedi (Guria) School", desc: "Extraordinary contrapuntal mastery where all three voices move with equal melodic freedom." },
+            },
+          ].map((sc, idx) => (
+            <div key={idx} className="rounded-[6px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-3.5">
+              <div className="font-display text-[16px] font-semibold text-[var(--text-primary)]">{sc[lang].name}</div>
+              <p className="mt-1 text-[12px] leading-[1.6] text-[var(--text-secondary)]">{sc[lang].desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
     </section>
   );
 }

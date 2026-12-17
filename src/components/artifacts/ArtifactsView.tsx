@@ -15,6 +15,12 @@ import { ArchivalPlateZoom } from "./ArchivalPlateZoom";
 import { AssyrianFathersSection } from "@/components/simple/GrandChristianExpansion";
 import { GeorgianMonumentsSection } from "@/components/simple/MonumentalExpansionViews";
 import { OpenDataAndEmbedPanel, SacredSymbolsFieldGuideSection } from "@/components/simple/LivingReferenceViews";
+import {
+  DiscoveryMapAndQrPosterSection,
+  GeorgianGospelsMarginaliaSection,
+  MasterpieceXRaySection,
+  SacredGeoMapSection,
+} from "@/components/simple/GeorgiaArtClassroomViews";
 
 type ArtifactGroup = "map" | "manuscripts" | "cathedral" | "archaeology";
 
@@ -59,6 +65,7 @@ export function ArtifactsView() {
         {group === "map" && (
           <div className="space-y-6">
             <GeoTimeMap />
+            <SacredGeoMapSection />
             <ManuscriptRoutesLab />
           </div>
         )}
@@ -66,6 +73,7 @@ export function ArtifactsView() {
         {group === "manuscripts" && (
           <div className="space-y-6">
             <ArchivalPlateZoom />
+            <GeorgianGospelsMarginaliaSection />
             <AssyrianFathersSection />
             <PalimpsestLab />
             <AlphabetsLab />
@@ -76,6 +84,7 @@ export function ArtifactsView() {
         {group === "cathedral" && (
           <div className="space-y-6">
             <CathedralXRay />
+            <MasterpieceXRaySection />
             <GeorgianMonumentsSection />
             <SacredSymbolsFieldGuideSection />
             <LiturgicalWheel />
@@ -86,6 +95,7 @@ export function ArtifactsView() {
           <div className="space-y-6">
             <ArchaeologyAndFresco />
             <ForgottenWorldsAndMonastery />
+            <DiscoveryMapAndQrPosterSection />
             <OpenDataAndEmbedPanel />
           </div>
         )}

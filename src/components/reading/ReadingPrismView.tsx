@@ -11,6 +11,7 @@ import { StylometryLab } from "./StylometryLab";
 import { LexicalWordInspector } from "./LexicalWordInspector";
 import { Bible77PassportsSection } from "@/components/simple/MonumentalExpansionViews";
 import { GospelHarmonySection } from "@/components/simple/LivingReferenceViews";
+import { ChapterReaderTensionNatureSection } from "@/components/simple/ScriptureEthicsViews";
 
 interface CrossRefApiEntry {
   to: string;
@@ -551,6 +552,9 @@ export function ReadingPrismView() {
 
         {/* Comparative Stylometry Lab (#20) */}
         <StylometryLab />
+
+        {/* Verse-by-Verse Chapter Reader, Tension Layer & Biblical Nature */}
+        <ChapterReaderTensionNatureSection />
 
         {/* Four-Gospel Parallel Harmony Table (20 Events) */}
         <GospelHarmonySection />

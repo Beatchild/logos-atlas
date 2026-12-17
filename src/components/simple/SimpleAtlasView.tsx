@@ -16,6 +16,7 @@ import { FamilyDialoguesSection, HardQuestionsSection } from "./LivingCultureSec
 import { ChristianTraditionSection } from "./ChristianTraditionSection";
 import { StudyTracksAndGlossarySection } from "./GrandChristianExpansion";
 import { BiblicalPeopleSection } from "./LivingReferenceViews";
+import { TeacherHubAndFamilyStoriesSection } from "./GeorgiaArtClassroomViews";
 
 interface SimpleStory {
   id: string;
@@ -1038,6 +1039,7 @@ export function SimpleAtlasView() {
         {chapter === "roadmap" && (
           <div className="space-y-10">
             <StudyTracksAndGlossarySection />
+            <TeacherHubAndFamilyStoriesSection />
             <HardQuestionsSection />
             <FamilyDialoguesSection />
             <BeginnerRoadmapAndFaq section="all" />

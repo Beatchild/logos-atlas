@@ -14,8 +14,9 @@ import {
 import { useAtlas } from "@/state/AtlasContext";
 import { PrayersAndHolyWeekSection } from "./GrandChristianExpansion";
 import { LiturgicalTodayBanner, WomenSaintsGallerySection } from "./MonumentalExpansionViews";
+import { CommandmentsAndLordsPrayerSection } from "./ScriptureEthicsViews";
 
-type TraditionTab = "liturgy" | "creed" | "feasts" | "beatitudes" | "mysteries" | "desert" | "prayers" | "women";
+type TraditionTab = "liturgy" | "creed" | "feasts" | "beatitudes" | "mysteries" | "desert" | "prayers" | "women" | "commandments";
 
 export function ChristianTraditionSection() {
   const { lang, setSimpleMode, setLens, selectNode } = useAtlas();
@@ -35,6 +36,7 @@ export function ChristianTraditionSection() {
     { id: "mysteries", ka: "7 საიდუმლო", en: "7 Mysteries" },
     { id: "desert", ka: "უდაბნოს მამები", en: "Desert Fathers" },
     { id: "prayers", ka: "ლოცვები და შვიდეული", en: "Prayers & Holy Week" },
+    { id: "commandments", ka: "10 მცნება და მამაო ჩვენო", en: "10 Commandments & Lord's Prayer" },
     { id: "women", ka: "ქალები და წმინდანები", en: "Women & Saints" },
   ];
 
@@ -291,6 +293,9 @@ export function ChristianTraditionSection() {
 
       {/* 8. Women Thinkers, Mystics & Saints Gallery */}
       {tab === "women" && <WomenSaintsGallerySection />}
+
+      {/* 9. Ten Commandments & Lord's Prayer 7 Petitions */}
+      {tab === "commandments" && <CommandmentsAndLordsPrayerSection />}
     </section>
   );
 }
