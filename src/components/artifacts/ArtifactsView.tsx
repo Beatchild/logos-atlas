@@ -12,6 +12,7 @@ import { ArchaeologyAndFresco } from "./ArchaeologyAndFresco";
 import { ForgottenWorldsAndMonastery } from "./ForgottenWorldsAndMonastery";
 import { ManuscriptRoutesLab } from "./ManuscriptRoutesLab";
 import { ArchivalPlateZoom } from "./ArchivalPlateZoom";
+import { AssyrianFathersSection } from "@/components/simple/GrandChristianExpansion";
 
 type ArtifactGroup = "map" | "manuscripts" | "cathedral" | "archaeology";
 
@@ -63,6 +64,7 @@ export function ArtifactsView() {
         {group === "manuscripts" && (
           <div className="space-y-6">
             <ArchivalPlateZoom />
+            <AssyrianFathersSection />
             <PalimpsestLab />
             <AlphabetsLab />
             <PreservedInGeorgian />

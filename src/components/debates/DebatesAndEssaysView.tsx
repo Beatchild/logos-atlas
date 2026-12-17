@@ -11,6 +11,7 @@ import { CosmologyEvolution } from "./CosmologyEvolution";
 import { DeepDossiersIndex } from "./DeepDossiersIndex";
 import { ScrollytellingView } from "./ScrollytellingView";
 import { CultureEchoesSection, EmotionsPsychologySection } from "@/components/simple/LivingCultureSection";
+import { EcumenicalCouncilsSection } from "@/components/simple/GrandChristianExpansion";
 
 type SubTab = "debates" | "stories" | "concepts" | "essays";
 
@@ -59,10 +60,11 @@ export function DebatesAndEssaysView() {
           </div>
         </div>
 
-        {/* Visual Storytelling, Cinema & Literature Echoes, + 2,000-Year River */}
+        {/* Visual Storytelling, Cinema & Literature Echoes, 7 Ecumenical Councils + 2,000-Year River */}
         {subTab === "stories" && (
           <div className="space-y-8">
             <ScrollytellingView />
+            <EcumenicalCouncilsSection />
             <CultureEchoesSection />
             <ChurchRiverTree />
           </div>

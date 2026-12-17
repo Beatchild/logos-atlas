@@ -14,6 +14,7 @@ import {
 } from "./GospelLivingSection";
 import { FamilyDialoguesSection, HardQuestionsSection } from "./LivingCultureSection";
 import { ChristianTraditionSection } from "./ChristianTraditionSection";
+import { StudyTracksAndGlossarySection } from "./GrandChristianExpansion";
 
 interface SimpleStory {
   id: string;
@@ -1031,9 +1032,10 @@ export function SimpleAtlasView() {
           </div>
         )}
 
-        {/* Chapter 4: 5-Step Reading Roadmap, Honest Hard Questions, Family Dialogues & Eternal Questions */}
+        {/* Chapter 4: 5-Step Reading Roadmap, Curated Study Tracks, Glossary, Hard Questions & Eternal Questions */}
         {chapter === "roadmap" && (
           <div className="space-y-10">
+            <StudyTracksAndGlossarySection />
             <HardQuestionsSection />
             <FamilyDialoguesSection />
             <BeginnerRoadmapAndFaq section="all" />

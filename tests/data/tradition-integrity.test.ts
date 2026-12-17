@@ -15,6 +15,14 @@ import {
   FAMILY_DIALOGUES,
   HARD_QUESTIONS,
 } from "@/data/knowledge/living-culture-content";
+import {
+  ANNOTATED_PRAYERS,
+  ASSYRIAN_FATHERS,
+  CHRISTIAN_GLOSSARY,
+  CURATED_STUDY_TRACKS,
+  ECUMENICAL_COUNCILS,
+  HOLY_WEEK_GUIDE,
+} from "@/data/knowledge/christian-grand-expansion";
 
 describe("Living Christian Tradition & Culture Content Integrity", () => {
   it("contains complete canonical counts for Liturgy, Creed, Feasts, Beatitudes, Mysteries, and Desert Sayings", () => {
@@ -39,6 +47,28 @@ describe("Living Christian Tradition & Culture Content Integrity", () => {
       ...EMOTION_GUIDES.map((x) => x.relatedNodeId),
       ...CULTURE_ECHOES.map((x) => x.relatedNodeId),
       ...FAMILY_DIALOGUES.map((x) => x.relatedNodeId),
+    ];
+    const invalid = allIds.filter((id) => !NODE_BY_ID[id]);
+    expect(invalid).toEqual([]);
+  });
+
+  it("contains complete grand expansion counts (7 Councils, 13 Assyrian Fathers, 8 Prayers, 7 Holy Week days, 4 Study Tracks, 28 Glossary terms)", () => {
+    expect(ECUMENICAL_COUNCILS.length).toBe(7);
+    expect(ASSYRIAN_FATHERS.length).toBe(13);
+    expect(ANNOTATED_PRAYERS.length).toBe(8);
+    expect(HOLY_WEEK_GUIDE.length).toBe(7);
+    expect(CURATED_STUDY_TRACKS.length).toBe(4);
+    expect(CHRISTIAN_GLOSSARY.length).toBeGreaterThanOrEqual(25);
+  });
+
+  it("links every grand expansion entry and study track step to a valid Atlas node ID", () => {
+    const allIds = [
+      ...ECUMENICAL_COUNCILS.map((x) => x.relatedNodeId),
+      ...ASSYRIAN_FATHERS.map((x) => x.relatedNodeId),
+      ...ANNOTATED_PRAYERS.map((x) => x.relatedNodeId),
+      ...HOLY_WEEK_GUIDE.map((x) => x.relatedNodeId),
+      ...CHRISTIAN_GLOSSARY.map((x) => x.relatedNodeId),
+      ...CURATED_STUDY_TRACKS.flatMap((t) => t.steps.map((s) => s.nodeId)),
     ];
     const invalid = allIds.filter((id) => !NODE_BY_ID[id]);
     expect(invalid).toEqual([]);

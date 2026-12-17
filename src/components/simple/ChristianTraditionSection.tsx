@@ -12,8 +12,9 @@ import {
   SEVEN_MYSTERIES,
 } from "@/data/knowledge/christian-living-tradition";
 import { useAtlas } from "@/state/AtlasContext";
+import { PrayersAndHolyWeekSection } from "./GrandChristianExpansion";
 
-type TraditionTab = "liturgy" | "creed" | "feasts" | "beatitudes" | "mysteries" | "desert";
+type TraditionTab = "liturgy" | "creed" | "feasts" | "beatitudes" | "mysteries" | "desert" | "prayers";
 
 export function ChristianTraditionSection() {
   const { lang, setSimpleMode, setLens, selectNode } = useAtlas();
@@ -32,6 +33,7 @@ export function ChristianTraditionSection() {
     { id: "beatitudes", ka: "ნეტარებანი", en: "Beatitudes" },
     { id: "mysteries", ka: "7 საიდუმლო", en: "7 Mysteries" },
     { id: "desert", ka: "უდაბნოს მამები", en: "Desert Fathers" },
+    { id: "prayers", ka: "ლოცვები და შვიდეული", en: "Prayers & Holy Week" },
   ];
 
   return (
@@ -280,6 +282,9 @@ export function ChristianTraditionSection() {
           })}
         </div>
       )}
+
+      {/* 7. Annotated Prayers & 7-Day Holy Week Guide */}
+      {tab === "prayers" && <PrayersAndHolyWeekSection />}
     </section>
   );
 }
