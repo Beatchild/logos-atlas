@@ -635,7 +635,7 @@ export function SimpleAtlasView() {
             </h1>
           </div>
 
-          <div className="inline-flex shrink-0 flex-nowrap gap-1 overflow-x-auto rounded-[7px] bg-[var(--bg-elevated)] p-1">
+          <div className="inline-flex shrink-0 flex-wrap gap-1 rounded-[7px] bg-[var(--bg-elevated)] p-1">
             {CHAPTER_TABS.map((t) => {
               const active = chapter === t.id;
               return (
