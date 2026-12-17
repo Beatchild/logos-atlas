@@ -31,6 +31,7 @@ import {
 } from "@/components/simple/IIIFAndMultilingualSection";
 import { ReversePerspectiveDemo } from "@/components/simple/OpticsNotationConnectionLab";
 import { VineAndEcologySection } from "@/components/simple/CivilizationVineCanonViews";
+import { PilgrimageRoutesSection } from "@/components/simple/CovenantsVirtuesPilgrimageViews";
 
 type ArtifactGroup = "map" | "manuscripts" | "cathedral" | "archaeology";
 
@@ -76,6 +77,7 @@ export function ArtifactsView() {
           <div className="space-y-6">
             <GeoTimeMap />
             <SacredGeoMapSection />
+            <PilgrimageRoutesSection />
             <ManuscriptRoutesLab />
           </div>
         )}

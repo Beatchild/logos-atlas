@@ -20,6 +20,7 @@ import { CouncilSimulatorSection } from "@/components/simple/CouncilSimulatorAnd
 import { DrawYourConnectionLab } from "@/components/simple/OpticsNotationConnectionLab";
 import { ChurchAndPowerSection } from "@/components/simple/BridgePowerTreasuryViews";
 import { CivilizationPillarsSection } from "@/components/simple/CivilizationVineCanonViews";
+import { VirtuesHealingMapSection } from "@/components/simple/CovenantsVirtuesPilgrimageViews";
 
 type SubTab = "debates" | "stories" | "concepts" | "essays";
 
@@ -237,6 +238,7 @@ export function DebatesAndEssaysView() {
           <EmotionsPsychologySection />
           <AiEthicsGeorgianLitCompassSection />
           <CivilizationPillarsSection />
+          <VirtuesHealingMapSection />
           <DesertPsychologyBridge />
           <CosmologyEvolution />
           </div>

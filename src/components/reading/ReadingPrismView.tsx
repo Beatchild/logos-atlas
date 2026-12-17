@@ -14,6 +14,7 @@ import { GospelHarmonySection } from "@/components/simple/LivingReferenceViews";
 import { ChapterReaderTensionNatureSection } from "@/components/simple/ScriptureEthicsViews";
 import { BridgeAndBiblicalRibbonSection } from "@/components/simple/BridgePowerTreasuryViews";
 import { JohannineSignsAndIAmSection } from "@/components/simple/JohannineSignsAndIAm";
+import { SevenCovenantsSection } from "@/components/simple/CovenantsVirtuesPilgrimageViews";
 
 interface CrossRefApiEntry {
   to: string;
@@ -587,6 +588,9 @@ export function ReadingPrismView() {
 
         {/* Verse-by-Verse Chapter Reader, Tension Layer & Biblical Nature */}
         <ChapterReaderTensionNatureSection />
+
+        {/* The 7 Great Covenants of Scripture */}
+        <SevenCovenantsSection />
 
         {/* Biblical Eras Ribbon (2000 BC - 100 AD) & 400-Year Intertestamental Bridge */}
         <BridgeAndBiblicalRibbonSection />

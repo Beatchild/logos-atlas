@@ -94,6 +94,11 @@ import {
   SEVEN_IAM_SAYINGS,
   SEVEN_SIGNS_JOHN,
 } from "@/data/knowledge/johannine-signs-iam";
+import {
+  PILGRIMAGE_ROUTES,
+  SEVEN_COVENANTS,
+  VIRTUES_HEALING_MAP,
+} from "@/data/knowledge/covenants-virtues-pilgrimage";
 
 describe("Living Christian Tradition & Culture Content Integrity", () => {
   it("contains complete canonical counts for Liturgy, Creed, Feasts, Beatitudes, Mysteries, and Desert Sayings", () => {
@@ -343,6 +348,18 @@ describe("Living Christian Tradition & Culture Content Integrity", () => {
     const ids = [
       ...SEVEN_SIGNS_JOHN.map((x) => x.relatedNodeId),
       ...SEVEN_IAM_SAYINGS.map((x) => x.relatedNodeId),
+    ];
+    expect(ids.filter((id) => !NODE_BY_ID[id])).toEqual([]);
+  });
+
+  it("validates 7 Covenants, 8 Virtues Healing Map, and 5 Pilgrimage Routes", () => {
+    expect(SEVEN_COVENANTS.length).toBe(7);
+    expect(VIRTUES_HEALING_MAP.length).toBe(8);
+    expect(PILGRIMAGE_ROUTES.length).toBe(5);
+    const ids = [
+      ...SEVEN_COVENANTS.map((x) => x.relatedNodeId),
+      ...VIRTUES_HEALING_MAP.map((x) => x.relatedNodeId),
+      ...PILGRIMAGE_ROUTES.map((x) => x.relatedNodeId),
     ];
     expect(ids.filter((id) => !NODE_BY_ID[id])).toEqual([]);
   });
