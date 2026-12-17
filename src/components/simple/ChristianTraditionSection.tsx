@@ -13,8 +13,9 @@ import {
 } from "@/data/knowledge/christian-living-tradition";
 import { useAtlas } from "@/state/AtlasContext";
 import { PrayersAndHolyWeekSection } from "./GrandChristianExpansion";
+import { LiturgicalTodayBanner, WomenSaintsGallerySection } from "./MonumentalExpansionViews";
 
-type TraditionTab = "liturgy" | "creed" | "feasts" | "beatitudes" | "mysteries" | "desert" | "prayers";
+type TraditionTab = "liturgy" | "creed" | "feasts" | "beatitudes" | "mysteries" | "desert" | "prayers" | "women";
 
 export function ChristianTraditionSection() {
   const { lang, setSimpleMode, setLens, selectNode } = useAtlas();
@@ -34,10 +35,12 @@ export function ChristianTraditionSection() {
     { id: "mysteries", ka: "7 საიდუმლო", en: "7 Mysteries" },
     { id: "desert", ka: "უდაბნოს მამები", en: "Desert Fathers" },
     { id: "prayers", ka: "ლოცვები და შვიდეული", en: "Prayers & Holy Week" },
+    { id: "women", ka: "ქალები და წმინდანები", en: "Women & Saints" },
   ];
 
   return (
     <section className="space-y-6">
+      <LiturgicalTodayBanner />
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-[13.5px] text-[var(--text-secondary)]">
           {lang === "ka"
@@ -285,6 +288,9 @@ export function ChristianTraditionSection() {
 
       {/* 7. Annotated Prayers & 7-Day Holy Week Guide */}
       {tab === "prayers" && <PrayersAndHolyWeekSection />}
+
+      {/* 8. Women Thinkers, Mystics & Saints Gallery */}
+      {tab === "women" && <WomenSaintsGallerySection />}
     </section>
   );
 }

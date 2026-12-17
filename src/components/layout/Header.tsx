@@ -39,8 +39,21 @@ export function Header() {
   const [compareOpen, setCompareOpen] = useState(false);
   const [notebookOpen, setNotebookOpen] = useState(false);
   const [glossaryOpen, setGlossaryOpen] = useState(false);
+  const [presentationMode, setPresentationMode] = useState(false);
   const menuRef = useRef<HTMLDivElement | null>(null);
   const ui = UI_STRINGS[lang];
+
+  const togglePresentation = () => {
+    const next = !presentationMode;
+    setPresentationMode(next);
+    document.documentElement.classList.toggle("presentation-mode", next);
+    if (next && document.documentElement.requestFullscreen && !document.fullscreenElement) {
+      document.documentElement.requestFullscreen().catch(() => {});
+    } else if (!next && document.fullscreenElement) {
+      document.exitFullscreen().catch(() => {});
+    }
+    setMenuOpen(false);
+  };
 
   useEffect(() => {
     const onDocClick = (e: MouseEvent) => {
@@ -228,6 +241,17 @@ export function Header() {
                 <span>{lang === "ka" ? "ბიბლიური კანონი" : "Canon"}</span>
                 <span className="font-mono-num text-[11px] text-[var(--accent-bright)]">
                   {canon === 77 ? ui.canon77 : ui.canon66}
+                </span>
+              </button>
+
+              <button
+                type="button"
+                onClick={togglePresentation}
+                className="flex w-full cursor-pointer items-center justify-between rounded-lg px-2.5 py-2 text-left text-[12px] text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)]"
+              >
+                <span>{lang === "ka" ? "სალექციო რეჟიმი" : "Presentation Mode"}</span>
+                <span className="font-mono-num text-[11px] text-[var(--accent-bright)]">
+                  {presentationMode ? (lang === "ka" ? "ჩართული" : "ON") : "OFF"}
                 </span>
               </button>
             </div>

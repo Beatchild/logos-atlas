@@ -12,6 +12,7 @@ import { DeepDossiersIndex } from "./DeepDossiersIndex";
 import { ScrollytellingView } from "./ScrollytellingView";
 import { CultureEchoesSection, EmotionsPsychologySection } from "@/components/simple/LivingCultureSection";
 import { EcumenicalCouncilsSection } from "@/components/simple/GrandChristianExpansion";
+import { SyncChronicleSection } from "@/components/simple/MonumentalExpansionViews";
 
 type SubTab = "debates" | "stories" | "concepts" | "essays";
 
@@ -65,6 +66,7 @@ export function DebatesAndEssaysView() {
           <div className="space-y-8">
             <ScrollytellingView />
             <EcumenicalCouncilsSection />
+            <SyncChronicleSection />
             <CultureEchoesSection />
             <ChurchRiverTree />
           </div>

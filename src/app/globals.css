@@ -348,3 +348,15 @@ g[role="button"]:focus {
     overflow: visible !important;
   }
 }
+
+/* Classroom / Projector Presentation Mode */
+html.presentation-mode {
+  font-size: 118%;
+}
+html.presentation-mode header {
+  opacity: 0.35;
+  transition: opacity 200ms ease;
+}
+html.presentation-mode header:hover {
+  opacity: 1;
+}

@@ -1,3 +1,5 @@
+import fs from "fs";
+import path from "path";
 import { describe, expect, it } from "vitest";
 import { NODE_BY_ID } from "@/data/knowledge";
 import {
@@ -23,6 +25,13 @@ import {
   ECUMENICAL_COUNCILS,
   HOLY_WEEK_GUIDE,
 } from "@/data/knowledge/christian-grand-expansion";
+import { BIBLE_77_BOOKS } from "@/data/knowledge/bible-77-passports";
+import {
+  GEORGIAN_MONUMENTS,
+  MONTHLY_CALENDAR_HIGHLIGHTS,
+  SYNC_CHRONICLE,
+  WOMEN_SAINTS_THINKERS,
+} from "@/data/knowledge/monumental-expansion";
 
 describe("Living Christian Tradition & Culture Content Integrity", () => {
   it("contains complete canonical counts for Liturgy, Creed, Feasts, Beatitudes, Mysteries, and Desert Sayings", () => {
@@ -72,5 +81,35 @@ describe("Living Christian Tradition & Culture Content Integrity", () => {
     ];
     const invalid = allIds.filter((id) => !NODE_BY_ID[id]);
     expect(invalid).toEqual([]);
+  });
+
+  it("contains complete monumental expansion datasets (77 Bible books, 16 Monuments, 11+ Chronicle eras, 10 Women Saints, 12 Calendar months)", () => {
+    expect(BIBLE_77_BOOKS.length).toBe(77);
+    expect(BIBLE_77_BOOKS.filter((b) => b.canon === "ot").length).toBe(39);
+    expect(BIBLE_77_BOOKS.filter((b) => b.canon === "deuterocanon").length).toBe(11);
+    expect(BIBLE_77_BOOKS.filter((b) => b.canon === "nt").length).toBe(27);
+    expect(GEORGIAN_MONUMENTS.length).toBe(16);
+    expect(SYNC_CHRONICLE.length).toBeGreaterThanOrEqual(11);
+    expect(WOMEN_SAINTS_THINKERS.length).toBe(10);
+    expect(MONTHLY_CALENDAR_HIGHLIGHTS.length).toBe(12);
+  });
+
+  it("links every monumental expansion entry to valid Atlas node IDs and verified local JPEG plates", () => {
+    const allIds = [
+      ...BIBLE_77_BOOKS.map((x) => x.relatedNodeId),
+      ...GEORGIAN_MONUMENTS.map((x) => x.relatedNodeId),
+      ...SYNC_CHRONICLE.map((x) => x.relatedNodeId),
+      ...WOMEN_SAINTS_THINKERS.map((x) => x.relatedNodeId),
+      ...MONTHLY_CALENDAR_HIGHLIGHTS.map((x) => x.relatedNodeId),
+    ];
+    expect(allIds.filter((id) => !NODE_BY_ID[id])).toEqual([]);
+
+    const publicDir = path.resolve(process.cwd(), "public");
+    const images = [
+      ...GEORGIAN_MONUMENTS.map((m) => m.image),
+      ...WOMEN_SAINTS_THINKERS.map((w) => w.image),
+    ];
+    const missingImages = images.filter((img) => !fs.existsSync(path.join(publicDir, img.replace(/^\//, ""))));
+    expect(missingImages).toEqual([]);
   });
 });

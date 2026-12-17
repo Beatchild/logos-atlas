@@ -9,6 +9,7 @@ import { useAtlas } from "@/state/AtlasContext";
 import { EusebianCanons } from "./EusebianCanons";
 import { StylometryLab } from "./StylometryLab";
 import { LexicalWordInspector } from "./LexicalWordInspector";
+import { Bible77PassportsSection } from "@/components/simple/MonumentalExpansionViews";
 
 interface CrossRefApiEntry {
   to: string;
@@ -549,6 +550,9 @@ export function ReadingPrismView() {
 
         {/* Comparative Stylometry Lab (#20) */}
         <StylometryLab />
+
+        {/* Complete 77-Book Orthodox Septuagint / 66-Book Bible Passports */}
+        <Bible77PassportsSection />
         </>
         )}
       </div>

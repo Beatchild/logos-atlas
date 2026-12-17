@@ -13,6 +13,7 @@ import { ForgottenWorldsAndMonastery } from "./ForgottenWorldsAndMonastery";
 import { ManuscriptRoutesLab } from "./ManuscriptRoutesLab";
 import { ArchivalPlateZoom } from "./ArchivalPlateZoom";
 import { AssyrianFathersSection } from "@/components/simple/GrandChristianExpansion";
+import { GeorgianMonumentsSection } from "@/components/simple/MonumentalExpansionViews";
 
 type ArtifactGroup = "map" | "manuscripts" | "cathedral" | "archaeology";
 
@@ -74,6 +75,7 @@ export function ArtifactsView() {
         {group === "cathedral" && (
           <div className="space-y-6">
             <CathedralXRay />
+            <GeorgianMonumentsSection />
             <LiturgicalWheel />
           </div>
         )}

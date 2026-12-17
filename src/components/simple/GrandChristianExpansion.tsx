@@ -209,6 +209,54 @@ export function StudyTracksAndGlossarySection() {
     selectNode(nodeId);
   };
 
+  const downloadFile = (filename: string, content: string, mime: string) => {
+    const blob = new Blob([content], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+
+  const exportAnkiGlossary = () => {
+    const rows = CHRISTIAN_GLOSSARY.map((g) => {
+      const loc = g[lang];
+      const front = `${loc.term} (${g.original})`.replace(/\t|\n/g, " ");
+      const back = `${loc.plain} — ${loc.example}`.replace(/\t|\n/g, " ");
+      return `${front}\t${back}\tlogos-atlas`;
+    });
+    downloadFile(
+      `logos-atlas-glossary-anki-${lang}.tsv`,
+      rows.join("\n"),
+      "text/tab-separated-values;charset=utf-8"
+    );
+  };
+
+  const exportMarkdownTrack = () => {
+    const loc = activeTrack[lang];
+    const lines = [
+      `# ${loc.title}`,
+      `> ${loc.audience}`,
+      "",
+      loc.summary,
+      "",
+      ...activeTrack.steps.map((s) => {
+        const sl = s[lang];
+        const checked = completed[`${activeTrack.id}:${s.day}`] ? "x" : " ";
+        return `- [${checked}] **${sl.title}** (${sl.focus}) — ${sl.reflection}`;
+      }),
+      "",
+      "---",
+      "Exported from Logos Atlas (https://logos-atlas.tbilisimap.workers.dev)",
+    ];
+    downloadFile(
+      `logos-atlas-${activeTrack.id}-${lang}.md`,
+      lines.join("\n"),
+      "text/markdown;charset=utf-8"
+    );
+  };
+
   const activeTrack = CURATED_STUDY_TRACKS.find((t) => t.id === activeTrackId) ?? CURATED_STUDY_TRACKS[0];
   const doneCount = activeTrack.steps.filter((s) => completed[`${activeTrack.id}:${s.day}`]).length;
   const pct = Math.round((doneCount / activeTrack.steps.length) * 100);
@@ -242,8 +290,17 @@ export function StudyTracksAndGlossarySection() {
             </h2>
           </div>
 
-          <div className="font-mono-num text-[11.5px] text-[var(--text-secondary)]">
-            {lang === "ka" ? `პროგრესი: ${doneCount}/${activeTrack.steps.length} (${pct}%)` : `Progress: ${doneCount}/${activeTrack.steps.length} (${pct}%)`}
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="font-mono-num text-[11.5px] text-[var(--text-secondary)]">
+              {lang === "ka" ? `პროგრესი: ${doneCount}/${activeTrack.steps.length} (${pct}%)` : `Progress: ${doneCount}/${activeTrack.steps.length} (${pct}%)`}
+            </span>
+            <button
+              type="button"
+              onClick={exportMarkdownTrack}
+              className="cursor-pointer rounded-[6px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2.5 py-1 font-mono-num text-[11px] text-[var(--text-secondary)] transition hover:border-[var(--accent-border)] hover:text-[var(--accent-bright)]"
+            >
+              {lang === "ka" ? "↓ Markdown / Obsidian" : "↓ Markdown / Obsidian"}
+            </button>
           </div>
         </div>
 
@@ -348,6 +405,13 @@ export function StudyTracksAndGlossarySection() {
               placeholder={lang === "ka" ? "მოძებნე ტერმინი (მაგ. თეოსისი, ლოგოსი)..." : "Search term (e.g. Theosis, Logos)..."}
               className="h-[32px] w-full rounded-[6px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3 text-[12.5px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus:outline-none sm:w-[240px]"
             />
+            <button
+              type="button"
+              onClick={exportAnkiGlossary}
+              className="h-[32px] cursor-pointer rounded-[6px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2.5 font-mono-num text-[11px] text-[var(--text-secondary)] transition hover:border-[var(--accent-border)] hover:text-[var(--accent-bright)]"
+            >
+              {lang === "ka" ? "↓ Anki ბარათები (.tsv)" : "↓ Anki Deck (.tsv)"}
+            </button>
             <div className="inline-flex flex-wrap gap-1 rounded-[7px] bg-[var(--bg-elevated)] p-1">
               {(
                 [
