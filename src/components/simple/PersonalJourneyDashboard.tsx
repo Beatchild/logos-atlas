@@ -86,8 +86,8 @@ export function PersonalJourneyDashboard() {
         kind: "success",
         text:
           lang === "ka"
-            ? "სარეზერვო ასლი ჩამოიტვირთა (logos-atlas-personal-journey.json)."
-            : "Backup downloaded (logos-atlas-personal-journey.json).",
+            ? "სარეზერვო ფაილი ჩამოიტვირთა."
+            : "Backup file downloaded.",
       });
     } catch {
       setStatusMsg({
@@ -118,8 +118,8 @@ export function PersonalJourneyDashboard() {
             kind: "error",
             text:
               lang === "ka"
-                ? "არასწორი ფაილი — აირჩიეთ LOGOS ATLAS-ის JSON სარეზერვო ასლი."
-                : "Invalid file — please select a LOGOS ATLAS JSON backup.",
+                ? "აირჩიეთ LOGOS ATLAS-ის სარეზერვო ფაილი."
+                : "Please select a valid LOGOS ATLAS backup file.",
           });
           return;
         }
@@ -149,16 +149,16 @@ export function PersonalJourneyDashboard() {
           kind: "success",
           text:
             lang === "ka"
-              ? "პროგრესი წარმატებით აღდგა სარეზერვო ფაილიდან."
-              : "Personal progress successfully restored from backup.",
+              ? "პროგრესი წარმატებით აღდგა."
+              : "Personal progress restored.",
         });
       } catch {
         setStatusMsg({
           kind: "error",
           text:
             lang === "ka"
-              ? "JSON ფაილი დაზიანებულია ან ვერ წაიკითხა."
-              : "Could not parse JSON backup file.",
+              ? "ფაილი ვერ წაიკითხა."
+              : "Could not read backup file.",
         });
       } finally {
         if (fileInputRef.current) fileInputRef.current.value = "";
@@ -172,41 +172,35 @@ export function PersonalJourneyDashboard() {
   const quizPct = Math.min(100, Math.round((stats.quizBest / 15) * 100));
 
   return (
-    <section className="rounded-xl border border-[#E5A95C]/25 bg-[#111113] p-5 md:p-6">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] pb-4">
+    <section className="border-y border-[var(--border-hairline)] py-7">
+      <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="font-mono text-[10.5px] uppercase tracking-[0.18em] text-[#E5A95C]">
-            {lang === "ka"
-              ? "ჩემი სასწავლო პროგრესი · შენახულია ამ მოწყობილობაზე"
-              : "MY PERSONAL JOURNEY · SAVED LOCALLY ON THIS DEVICE"}
+          <p className="text-[11px] font-medium tracking-[0.06em] uppercase text-[var(--accent)]">
+            {lang === "ka" ? "პირადი სასწავლო პროგრესი" : "Personal Study Progress"}
           </p>
-          <h2 className="mt-1 font-serif text-xl font-medium text-white md:text-2xl">
-            {lang === "ka" ? "შენი პერსონალური სტატისტიკა" : "Your Personal Study Dashboard"}
+          <h2 className="mt-1 font-serif text-2xl font-medium tracking-[-0.02em] text-[var(--text-primary)]">
+            {lang === "ka" ? "შენი მოგზაურობა ატლასში" : "Your Journey in the Atlas"}
           </h2>
         </div>
 
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <input
             ref={fileInputRef}
             type="file"
             accept="application/json,.json"
             onChange={handleImportFile}
             className="hidden"
-            aria-label={lang === "ka" ? "JSON სარეზერვო ასლის აღდგენა" : "Import JSON backup"}
+            aria-label={lang === "ka" ? "სარეზერვო ასლის აღდგენა" : "Restore backup"}
           />
-          <button
-            type="button"
-            onClick={exportPersonalBackup}
-            className="cursor-pointer rounded-md border border-white/[0.12] bg-[#18181B] px-3 py-1.5 font-mono text-xs text-zinc-200 transition-colors hover:border-[#E5A95C]/50 hover:text-[#E5A95C]"
-          >
-            {lang === "ka" ? "სარეზერვო ასლი (JSON ↓)" : "Backup (JSON ↓)"}
+          <button type="button" onClick={exportPersonalBackup} className="btn-ed-ghost">
+            {lang === "ka" ? "ასლის შენახვა" : "Export backup"}
           </button>
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
-            className="cursor-pointer rounded-md border border-white/[0.12] bg-[#18181B] px-3 py-1.5 font-mono text-xs text-zinc-200 transition-colors hover:border-[#E5A95C]/50 hover:text-[#E5A95C]"
+            className="btn-ed-ghost"
           >
-            {lang === "ka" ? "აღდგენა (JSON ↑)" : "Restore (JSON ↑)"}
+            {lang === "ka" ? "აღდგენა" : "Restore"}
           </button>
           <button
             type="button"
@@ -214,9 +208,9 @@ export function PersonalJourneyDashboard() {
               setSimpleMode(false);
               setLens("reading");
             }}
-            className="cursor-pointer rounded-md border border-[#E5A95C]/50 bg-[#E5A95C]/10 px-3 py-1.5 font-mono text-xs text-[#E5A95C] hover:bg-[#E5A95C]/20"
+            className="btn-ed-primary"
           >
-            {lang === "ka" ? "გააგრძელე კითხვა →" : "Continue Reading →"}
+            {lang === "ka" ? "გააგრძელე კითხვა" : "Continue reading"}
           </button>
         </div>
       </div>
@@ -224,65 +218,65 @@ export function PersonalJourneyDashboard() {
       {statusMsg && (
         <div
           role="status"
-          className={`mt-3 rounded-md border px-3 py-2 font-mono text-xs ${
+          className={`mt-4 rounded-md border px-3.5 py-2 text-xs ${
             statusMsg.kind === "success"
-              ? "border-[#E5A95C]/35 bg-[#E5A95C]/10 text-[#E5A95C]"
-              : "border-red-400/35 bg-red-950/30 text-red-200"
+              ? "border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)]"
+              : "border-[var(--danger)]/40 bg-[var(--danger-soft)] text-[var(--danger)]"
           }`}
         >
           {statusMsg.text}
         </div>
       )}
 
-      <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <div className="rounded-lg border border-white/[0.08] bg-[#09090B] p-3.5">
-          <div className="font-mono text-2xl font-semibold tabular-nums text-[#E5A95C]">
+      <div className="mt-6 grid grid-cols-2 gap-6 sm:grid-cols-4 sm:gap-0 sm:divide-x sm:divide-[var(--border-hairline)]">
+        <div className="sm:pr-6">
+          <div className="font-mono-num text-3xl font-medium text-[var(--text-primary)]">
             {stats.planDays}
-            <span className="text-xs font-normal text-zinc-500"> / 365</span>
+            <span className="text-sm font-normal text-[var(--text-muted)]"> / 365</span>
           </div>
-          <div className="mt-1 font-mono text-[10px] text-zinc-400">
+          <div className="mt-1 text-xs text-[var(--text-secondary)]">
             {lang === "ka" ? "ბიბლიის 365-დღიანი გეგმა" : "365-Day Bible Plan"}
           </div>
-          <div className="mt-2.5 h-1 w-full overflow-hidden rounded-full bg-white/[0.08]">
-            <div className="h-full bg-[#E5A95C] transition-all duration-300" style={{ width: `${planPct}%` }} />
+          <div className="mt-3 h-[2px] w-full overflow-hidden bg-[var(--border-hairline)]">
+            <div className="h-full bg-[var(--accent)] transition-all duration-300" style={{ width: `${planPct}%` }} />
           </div>
         </div>
 
-        <div className="rounded-lg border border-white/[0.08] bg-[#09090B] p-3.5">
-          <div className="font-mono text-2xl font-semibold tabular-nums text-white">
+        <div className="sm:px-6">
+          <div className="font-mono-num text-3xl font-medium text-[var(--text-primary)]">
             {stats.savedNotes}
           </div>
-          <div className="mt-1 font-mono text-[10px] text-zinc-400">
+          <div className="mt-1 text-xs text-[var(--text-secondary)]">
             {lang === "ka" ? "შენახული სანიშნე და შენიშვნა" : "Saved Bookmarks & Notes"}
           </div>
-          <div className="mt-2.5 font-mono text-[10px] text-zinc-500">
-            {lang === "ka" ? "ლოკალური ბიბლიის ჩანაწერები" : "Local Scripture notes"}
+          <div className="mt-3 text-[11px] text-[var(--text-muted)]">
+            {lang === "ka" ? "ინახება ამ მოწყობილობაზე" : "Stored on this device"}
           </div>
         </div>
 
-        <div className="rounded-lg border border-white/[0.08] bg-[#09090B] p-3.5">
-          <div className="font-mono text-2xl font-semibold tabular-nums text-white">
+        <div className="sm:px-6">
+          <div className="font-mono-num text-3xl font-medium text-[var(--text-primary)]">
             {stats.courseLessons}
-            <span className="text-xs font-normal text-zinc-500"> / 21</span>
+            <span className="text-sm font-normal text-[var(--text-muted)]"> / 21</span>
           </div>
-          <div className="mt-1 font-mono text-[10px] text-zinc-400">
-            {lang === "ka" ? "7-დღიანი კურსების გაკვეთილი" : "7-Day Course Lessons"}
+          <div className="mt-1 text-xs text-[var(--text-secondary)]">
+            {lang === "ka" ? "კურსების გაკვეთილი" : "Course Lessons"}
           </div>
-          <div className="mt-2.5 h-1 w-full overflow-hidden rounded-full bg-white/[0.08]">
-            <div className="h-full bg-[#E5A95C] transition-all duration-300" style={{ width: `${coursePct}%` }} />
+          <div className="mt-3 h-[2px] w-full overflow-hidden bg-[var(--border-hairline)]">
+            <div className="h-full bg-[var(--accent)] transition-all duration-300" style={{ width: `${coursePct}%` }} />
           </div>
         </div>
 
-        <div className="rounded-lg border border-white/[0.08] bg-[#09090B] p-3.5">
-          <div className="font-mono text-2xl font-semibold tabular-nums text-white">
+        <div className="sm:pl-6">
+          <div className="font-mono-num text-3xl font-medium text-[var(--text-primary)]">
             {stats.quizBest}
-            <span className="text-xs font-normal text-zinc-500"> / 15</span>
+            <span className="text-sm font-normal text-[var(--text-muted)]"> / 15</span>
           </div>
-          <div className="mt-1 font-mono text-[10px] text-zinc-400">
-            {lang === "ka" ? "ვიქტორინის საუკეთესო შედეგი" : "Academy Quiz Best"}
+          <div className="mt-1 text-xs text-[var(--text-secondary)]">
+            {lang === "ka" ? "ვიქტორინის საუკეთესო შედეგი" : "Best Quiz Score"}
           </div>
-          <div className="mt-2.5 h-1 w-full overflow-hidden rounded-full bg-white/[0.08]">
-            <div className="h-full bg-[#E5A95C] transition-all duration-300" style={{ width: `${quizPct}%` }} />
+          <div className="mt-3 h-[2px] w-full overflow-hidden bg-[var(--border-hairline)]">
+            <div className="h-full bg-[var(--accent)] transition-all duration-300" style={{ width: `${quizPct}%` }} />
           </div>
         </div>
       </div>

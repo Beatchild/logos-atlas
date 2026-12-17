@@ -658,49 +658,41 @@ export function SimpleAtlasView() {
       className="h-full w-full flex-1 overflow-y-auto bg-[var(--bg-canvas)] px-5 pb-16 md:px-10"
     >
       <ScrollProgressHairline containerRef={scrollRef} />
-      <div className="mx-auto max-w-[1060px] space-y-6 pt-6 md:pt-7">
-        {/* Cinematic Museum Hero Banner with Real Fresco Backdrop + 4 Live Counters */}
-        <section className="relative overflow-hidden rounded-xl border border-white/[0.1] bg-[#09090B]">
-          <img
-            src="/plates/kintsvisi-archangel.jpg"
-            alt="Kintsvisi Archangel Fresco"
-            className="pointer-events-none absolute inset-0 h-full w-full object-cover object-right opacity-30"
-          />
-          <div
-            className="pointer-events-none absolute inset-0"
-            style={{
-              background:
-                "linear-gradient(95deg, #09090B 38%, rgba(9,9,11,0.82) 70%, rgba(9,9,11,0.45) 100%)",
-            }}
-          />
-          <div className="relative z-10 p-6 md:p-8">
-            <div className="font-mono-num text-[10.5px] uppercase tracking-[0.16em] text-[#E5A95C]">
-              {lang === "ka"
-                ? "LOGOS ATLAS · 3,500-წლიანი ცოცხალი ენციკლოპედია · ძვ.წ. 1400 — 2026"
-                : "LOGOS ATLAS · 3,500-YEAR LIVING ENCYCLOPEDIA · 1400 BC — 2026"}
+      <div className="mx-auto max-w-[1100px] space-y-10 pt-8 md:pt-12">
+        {/* Asymmetric Museum Editorial Hero (Zero Heavy Box, Seamless Light + Dark Theme) */}
+        <section className="grid grid-cols-1 items-center gap-8 border-b border-[var(--border-hairline)] pb-10 lg:grid-cols-12 lg:gap-10">
+          <div className="lg:col-span-7">
+            <div className="flex items-center gap-2.5 text-[11.5px] font-medium tracking-[0.06em] uppercase text-[var(--accent)]">
+              <span>{lang === "ka" ? "3,500-წლიანი ცოცხალი ატლასი" : "3,500-Year Living Atlas"}</span>
+              <span className="text-[var(--text-muted)]">·</span>
+              <span className="font-mono-num text-[var(--text-muted)]">
+                {lang === "ka" ? "ძვ.წ. 1400 — 2026" : "1400 BC — 2026"}
+              </span>
             </div>
-            <h1 className="font-display mt-2 max-w-2xl text-[30px] leading-[1.1] font-semibold tracking-[-0.03em] text-white md:text-[42px]">
+
+            <h1 className="font-serif mt-3.5 text-[32px] leading-[1.14] font-medium tracking-[-0.025em] text-[var(--text-primary)] md:text-[44px]">
               {lang === "ka"
-                ? "ბიბლია, აზროვნება და ქართული კულტურა — ცოცხლად და გასაგებად"
-                : "Scripture, Philosophy & Georgian Heritage — Vivid and Clear"}
+                ? "ბიბლია, აზროვნება და ქართული მემკვიდრეობა ერთ სივრცეში"
+                : "Scripture, Philosophy & Georgian Heritage in One Living Archive"}
             </h1>
-            <p className="mt-2.5 max-w-xl text-sm leading-relaxed text-zinc-300">
+
+            <p className="mt-4 max-w-xl text-[15px] leading-[1.7] text-[var(--text-secondary)]">
               {lang === "ka"
-                ? "წაიკითხე სრული 66-წიგნიანი ქართული ბიბლია, ნახე 338,733 კავშირი და აღმოაჩინე, როგორ უკავშირდება ძველი სიბრძნე შენს დღევანდელ ცხოვრებას."
-                : "Read the complete 66-book Georgian Bible, explore 338,733 cross-references, and discover how 3,500 years of wisdom speak today."}
+                ? "წაიკითხე სრული 66-წიგნიანი ქართული ბიბლია განმარტებებით, იკვლიე 338,733 პარალელი და აღმოაჩინე, როგორ ესაუბრება ათასწლეულების სიბრძნე დღევანდელობას."
+                : "Read the complete 66-book Georgian Bible with commentary, explore 338,733 cross-references, and trace how three millennia of wisdom speak today."}
             </p>
 
-            {/* 3 Direct Visual Entry Portals */}
-            <div className="mt-5 flex flex-wrap gap-2.5">
+            {/* Clean Human-Crafted Pill Actions */}
+            <div className="mt-6 flex flex-wrap items-center gap-3">
               <button
                 type="button"
                 onClick={() => {
                   setSimpleMode(false);
                   setLens("reading");
                 }}
-                className="cursor-pointer rounded-md border border-[#E5A95C] bg-[#E5A95C] px-4 py-2 font-mono text-xs font-semibold text-[#09090B] transition-opacity hover:opacity-90"
+                className="btn-ed-primary"
               >
-                {lang === "ka" ? "წაიკითხე სრული ბიბლია →" : "Read Full Bible →"}
+                {lang === "ka" ? "წაიკითხე ბიბლია" : "Read the Bible"}
               </button>
               <button
                 type="button"
@@ -708,51 +700,73 @@ export function SimpleAtlasView() {
                   setSimpleMode(false);
                   setLens("atlas");
                 }}
-                className="cursor-pointer rounded-md border border-white/[0.16] bg-[#18181B]/90 px-4 py-2 font-mono text-xs text-white transition-colors hover:border-[#E5A95C]/60"
+                className="btn-ed-secondary"
               >
-                {lang === "ka" ? "ინტერაქტიული ატლასი →" : "Interactive Atlas →"}
+                {lang === "ka" ? "გახსენი ატლასი" : "Explore Atlas"}
               </button>
               <button
                 type="button"
                 onClick={() => setChapter("museum")}
-                className="cursor-pointer rounded-md border border-white/[0.12] bg-[#111113]/90 px-4 py-2 font-mono text-xs text-zinc-200 transition-colors hover:border-white/30 hover:text-white"
+                className="btn-ed-ghost"
               >
-                {lang === "ka" ? "მუზეუმი და ვიქტორინა →" : "Museum & Quiz →"}
+                {lang === "ka" ? "მუზეუმი და ვიქტორინა" : "Museum & Quiz"}
               </button>
             </div>
 
-            {/* 4 Precision Stat Hairline Strip */}
-            <div className="mt-6 grid grid-cols-2 gap-3 border-t border-white/[0.1] pt-4 sm:grid-cols-4">
+            {/* Quiet Hairline Stat Bar */}
+            <div className="mt-8 grid grid-cols-2 gap-4 border-t border-[var(--border-hairline)] pt-5 sm:grid-cols-4">
               <div>
-                <div className="font-mono text-lg font-semibold tabular-nums text-white">30,478</div>
-                <div className="font-mono text-[10px] text-zinc-400">
-                  {lang === "ka" ? "ბიბლიის მუხლი (66 წიგნი)" : "Bible Verses (66 Books)"}
+                <div className="font-mono-num text-lg font-medium text-[var(--text-primary)]">30,478</div>
+                <div className="mt-0.5 text-[11.5px] text-[var(--text-muted)]">
+                  {lang === "ka" ? "ბიბლიის მუხლი" : "Bible verses"}
                 </div>
               </div>
               <div>
-                <div className="font-mono text-lg font-semibold tabular-nums text-[#E5A95C]">338,733</div>
-                <div className="font-mono text-[10px] text-zinc-400">
-                  {lang === "ka" ? "ცოცხალი ბიბლიური პარალელი" : "Live Cross-References"}
+                <div className="font-mono-num text-lg font-medium text-[var(--accent)]">338,733</div>
+                <div className="mt-0.5 text-[11.5px] text-[var(--text-muted)]">
+                  {lang === "ka" ? "ბიბლიური პარალელი" : "Cross-references"}
                 </div>
               </div>
               <div>
-                <div className="font-mono text-lg font-semibold tabular-nums text-white">1,009</div>
-                <div className="font-mono text-[10px] text-zinc-400">
-                  {lang === "ka" ? "ისტორიული მოაზროვნე" : "Verified Thinkers"}
+                <div className="font-mono-num text-lg font-medium text-[var(--text-primary)]">1,009</div>
+                <div className="mt-0.5 text-[11.5px] text-[var(--text-muted)]">
+                  {lang === "ka" ? "მოაზროვნე" : "Thinkers"}
                 </div>
               </div>
               <div>
-                <div className="font-mono text-lg font-semibold tabular-nums text-white">100+</div>
-                <div className="font-mono text-[10px] text-zinc-400">
-                  {lang === "ka" ? "ენციკლოპედიური ცნება" : "Encyclopedia Concepts"}
+                <div className="font-mono-num text-lg font-medium text-[var(--text-primary)]">150+</div>
+                <div className="mt-0.5 text-[11.5px] text-[var(--text-muted)]">
+                  {lang === "ka" ? "თავის განმარტება" : "Chapter notes"}
                 </div>
               </div>
             </div>
           </div>
+
+          {/* Right Museum Artwork Plate */}
+          <figure className="lg:col-span-5">
+            <div className="overflow-hidden rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)]">
+              <img
+                src="/plates/kintsvisi-archangel.jpg"
+                alt="Kintsvisi Archangel Fresco"
+                className="aspect-[4/3] w-full object-cover object-center"
+              />
+            </div>
+            <figcaption className="mt-2.5 flex items-center justify-between text-[11.5px] text-[var(--text-muted)]">
+              <span>
+                {lang === "ka"
+                  ? "ყინწვისის მთავარანგელოზი · ფრესკა"
+                  : "Kintsvisi Archangel · Fresco"}
+              </span>
+              <span className="font-mono-num">XIII ს.</span>
+            </figcaption>
+          </figure>
         </section>
 
-        {/* Focused Chapter Switcher */}
-        <div className="flex flex-wrap gap-1.5 rounded-lg border border-white/[0.08] bg-[#111113] p-1.5">
+        {/* Clean Underline Chapter Navigation (No Chunky Box Container) */}
+        <nav
+          aria-label={lang === "ka" ? "განყოფილებები" : "Sections"}
+          className="no-scrollbar -mx-2 flex items-center gap-1 overflow-x-auto border-b border-[var(--border-hairline)] px-2"
+        >
           {CHAPTER_TABS.map((t) => {
             const active = chapter === t.id;
             return (
@@ -760,54 +774,71 @@ export function SimpleAtlasView() {
                 key={t.id}
                 type="button"
                 onClick={() => setChapter(t.id)}
-                className={`cursor-pointer whitespace-nowrap rounded-md px-3.5 py-2 text-[12.5px] transition ${
+                className={`relative cursor-pointer whitespace-nowrap px-3.5 pb-3 pt-1 text-[13.5px] transition-colors ${
                   active
-                    ? "bg-[#E5A95C]/15 font-semibold text-[#E5A95C]"
-                    : "text-zinc-400 hover:bg-white/[0.04] hover:text-white"
+                    ? "font-medium text-[var(--text-primary)]"
+                    : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
                 }`}
               >
                 {t[lang]}
+                {active && (
+                  <span className="absolute inset-x-3 bottom-0 h-[2px] bg-[var(--accent)]" />
+                )}
               </button>
             );
           })}
-        </div>
+        </nav>
 
-        {/* Interactive Verse & Commentary of the Moment Strip */}
-        <LivingVerseMomentCard />
+        {/* Unified Borderless 2-Column Editorial Strip: Daily Passage + Daily Encounter */}
+        <section className="grid grid-cols-1 gap-8 border-b border-[var(--border-hairline)] pb-9 md:grid-cols-12 md:gap-0 md:divide-x md:divide-[var(--border-hairline)]">
+          <div className="md:col-span-7 md:pr-8">
+            <LivingVerseMomentCard />
+          </div>
 
-        {/* Quiet Single-Row Daily Encounter Strip (Rotates Across All 94 Nodes Daily) */}
-        {dailyNode && (
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-[6px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-4 py-3">
-            <div className="flex min-w-0 items-center gap-3">
-              {dailyArt && (
-                <img
-                  src={dailyArt.src}
-                  alt={dailyNode[lang].name}
-                  style={{ objectPosition: dailyArt.objectPosition ?? "center 20%" }}
-                  className="h-10 w-10 shrink-0 rounded-[5px] border border-[var(--border-hairline)] object-cover"
-                />
-              )}
-              <div className="min-w-0">
-                <div className="font-mono-num text-[10px] tracking-[0.08em] text-[var(--accent-bright)] uppercase">
-                  {lang === "ka" ? `დღის შეხვედრა · ${dailyNode.year}` : `DAILY ENCOUNTER · ${dailyNode.year}`}
-                </div>
-                <div className="truncate text-[13.5px] font-medium text-[var(--text-primary)]">
-                  {dailyNode[lang].name} —{" "}
-                  <span className="font-normal text-[var(--text-secondary)]">
-                    {dailyNode[lang].subtitle}
+          {dailyNode && (
+            <div className="flex flex-col justify-between gap-4 md:col-span-5 md:pl-8">
+              <div>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[11px] font-medium tracking-[0.06em] uppercase text-[var(--accent)]">
+                    {lang === "ka" ? "დღის შეხვედრა" : "Daily Encounter"}
+                  </span>
+                  <span className="font-mono-num text-[11px] text-[var(--text-muted)]">
+                    {dailyNode.year}
                   </span>
                 </div>
+
+                <div className="mt-3 flex items-start gap-3.5">
+                  {dailyArt && (
+                    <img
+                      src={dailyArt.src}
+                      alt={dailyNode[lang].name}
+                      style={{ objectPosition: dailyArt.objectPosition ?? "center 20%" }}
+                      className="h-14 w-14 shrink-0 rounded-md border border-[var(--border-hairline)] object-cover"
+                    />
+                  )}
+                  <div className="min-w-0">
+                    <h3 className="font-serif text-[18px] font-medium leading-snug text-[var(--text-primary)]">
+                      {dailyNode[lang].name}
+                    </h3>
+                    <p className="mt-1 text-[13px] leading-relaxed text-[var(--text-secondary)]">
+                      {dailyNode[lang].subtitle}
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="pt-1">
+                <button
+                  type="button"
+                  onClick={() => openInFullAtlas(dailyNode.id)}
+                  className="btn-ed-chip"
+                >
+                  {lang === "ka" ? "იხილე ატლასში" : "Inspect in Atlas"}
+                </button>
               </div>
             </div>
-            <button
-              type="button"
-              onClick={() => openInFullAtlas(dailyNode.id)}
-              className="btn-outline h-[28px] shrink-0 px-3 text-[11.5px]"
-            >
-              {lang === "ka" ? "გახსენი ატლასში →" : "Open in Atlas →"}
-            </button>
-          </div>
-        )}
+          )}
+        </section>
 
         {/* Chapter 1: Visual 3-Part Core Ideas Explainer + Ideas Genealogy Storyboard + 12 Core Theses */}
         {chapter === "theses" && (

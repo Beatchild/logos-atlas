@@ -168,27 +168,24 @@ export function CoreIdeasVisualExplainer() {
   const item = VISUAL_IDEAS[activeIdx] ?? VISUAL_IDEAS[0];
 
   return (
-    <section className="overflow-hidden rounded-xl border border-white/[0.08] bg-[#111113]">
-      {/* Top selector strip */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] bg-[#09090B] px-5 py-3.5">
+    <section className="py-2">
+      {/* Clean Editorial Header + Minimal Number Selector */}
+      <div className="flex flex-wrap items-center justify-between gap-3 pb-5">
         <div>
-          <p className="font-mono text-[10.5px] uppercase tracking-[0.18em] text-[#E5A95C]">
+          <p className="text-[11px] font-medium uppercase tracking-[0.06em] text-[var(--accent)]">
             {lang === "ka"
-              ? "ვიზუალური ახსნა · 6 მთავარი იდეა მარტივ ენაზე"
-              : "VISUAL EXPLAINER · 6 CORE IDEAS IN PLAIN LANGUAGE"}
+              ? "ექვსი მთავარი იდეა მარტივ ენაზე"
+              : "Six Core Ideas in Plain Language"}
           </p>
         </div>
-        <div className="flex flex-wrap gap-1.5">
+        <div className="flex flex-wrap items-center gap-1.5">
           {VISUAL_IDEAS.map((v, idx) => (
             <button
               key={v.id}
               type="button"
+              data-active={idx === activeIdx ? "true" : "false"}
               onClick={() => setActiveIdx(idx)}
-              className={`rounded-md border px-2.5 py-1 font-mono text-[11px] transition-colors ${
-                idx === activeIdx
-                  ? "border-[#E5A95C] bg-[#E5A95C]/15 text-[#E5A95C]"
-                  : "border-white/[0.08] bg-[#111113] text-zinc-400 hover:border-white/20 hover:text-white"
-              }`}
+              className="btn-ed-chip h-7 px-3 font-mono-num text-[11.5px]"
             >
               {v.num}
             </button>
@@ -196,63 +193,55 @@ export function CoreIdeasVisualExplainer() {
         </div>
       </div>
 
-      {/* Asymmetric Split: Full-Height Museum Artwork Plate (left 5 cols) + 3-Part Human Story (right 7 cols) */}
-      <div className="grid grid-cols-1 lg:grid-cols-12">
-        <div className="relative min-h-[280px] overflow-hidden bg-[#09090B] lg:col-span-5 lg:min-h-[420px]">
-          <img
-            key={item.image}
-            src={item.image}
-            alt={lang === "ka" ? item.titleKa : item.titleEn}
-            className="h-full w-full object-cover object-center transition-transform duration-500 ease-out hover:scale-[1.03]"
-          />
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#09090B] via-[#09090B]/30 to-transparent" />
-          <div className="absolute right-4 bottom-4 left-4 flex items-end justify-between gap-2">
-            <div>
-              <span className="inline-block rounded border border-[#E5A95C]/40 bg-[#09090B]/85 px-2 py-0.5 font-mono text-[10px] text-[#E5A95C]">
-                {item.original}
-              </span>
-              <p className="mt-1.5 font-mono text-[11px] text-zinc-300">
-                {lang === "ka" ? item.captionKa : item.captionEn}
-              </p>
-            </div>
-            <span className="font-mono text-2xl font-light tabular-nums text-white/40">
-              {item.num}
-            </span>
+      {/* Asymmetric Museum Exhibition Spread (No Box-in-Box) */}
+      <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10">
+        <figure className="lg:col-span-5">
+          <div className="overflow-hidden rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)]">
+            <img
+              key={item.image}
+              src={item.image}
+              alt={lang === "ka" ? item.titleKa : item.titleEn}
+              className="aspect-[4/3] w-full object-cover object-center transition-transform duration-500 ease-out hover:scale-[1.02]"
+            />
           </div>
-        </div>
+          <figcaption className="mt-2.5 flex items-center justify-between gap-2 text-[12px] text-[var(--text-muted)]">
+            <span>{lang === "ka" ? item.captionKa : item.captionEn}</span>
+            <span className="font-mono-num text-[11px] text-[var(--accent)]">{item.original}</span>
+          </figcaption>
+        </figure>
 
-        <div className="flex flex-col justify-between p-5 md:p-7 lg:col-span-7">
+        <div className="flex flex-col justify-between lg:col-span-7">
           <div>
-            <h2 className="font-serif text-2xl font-medium leading-tight tracking-tight text-white md:text-[28px]">
+            <h2 className="font-serif text-2xl font-medium leading-[1.2] tracking-[-0.02em] text-[var(--text-primary)] md:text-[30px]">
               {lang === "ka" ? item.titleKa : item.titleEn}
             </h2>
 
-            {/* 3 Crystal-Clear Human Blocks */}
-            <div className="mt-5 space-y-3.5">
-              <div className="rounded-lg border border-[#E5A95C]/25 bg-[#09090B] p-4">
-                <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#E5A95C]">
-                  {lang === "ka" ? "01 · მარტივად (10 წამში)" : "01 · IN PLAIN WORDS (10 SECONDS)"}
+            {/* Hairline Editorial Prose Blocks (Zero Nested Boxes) */}
+            <div className="mt-5 divide-y divide-[var(--border-hairline)] border-t border-[var(--border-hairline)]">
+              <div className="py-4">
+                <div className="text-[11px] font-medium uppercase tracking-[0.06em] text-[var(--accent)]">
+                  {lang === "ka" ? "მარტივად" : "In plain words"}
                 </div>
-                <p className="mt-1.5 text-[14.5px] leading-relaxed text-zinc-100">
+                <p className="mt-1.5 text-[15px] leading-[1.7] text-[var(--text-primary)]">
                   {lang === "ka" ? item.simpleKa : item.simpleEn}
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                <div className="rounded-lg border border-white/[0.08] bg-[#09090B] p-4">
-                  <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-400">
-                    {lang === "ka" ? "02 · ცოცხალი მაგალითი" : "02 · VIVID ANALOGY"}
+              <div className="grid grid-cols-1 gap-5 py-4 sm:grid-cols-2">
+                <div>
+                  <div className="text-[11px] font-medium uppercase tracking-[0.06em] text-[var(--text-muted)]">
+                    {lang === "ka" ? "ცოცხალი მაგალითი" : "Everyday analogy"}
                   </div>
-                  <p className="mt-1.5 text-xs leading-relaxed text-zinc-300">
+                  <p className="mt-1.5 text-[13.5px] leading-[1.65] text-[var(--text-secondary)]">
                     {lang === "ka" ? item.exampleKa : item.exampleEn}
                   </p>
                 </div>
 
-                <div className="rounded-lg border border-white/[0.08] bg-[#09090B] p-4">
-                  <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-400">
-                    {lang === "ka" ? "03 · რატომ გჭირდება 2026-ში" : "03 · WHY IT MATTERS TODAY"}
+                <div>
+                  <div className="text-[11px] font-medium uppercase tracking-[0.06em] text-[var(--text-muted)]">
+                    {lang === "ka" ? "დღევანდელ ცხოვრებაში" : "Why it matters today"}
                   </div>
-                  <p className="mt-1.5 text-xs leading-relaxed text-zinc-300">
+                  <p className="mt-1.5 text-[13.5px] leading-[1.65] text-[var(--text-secondary)]">
                     {lang === "ka" ? item.todayKa : item.todayEn}
                   </p>
                 </div>
@@ -260,22 +249,22 @@ export function CoreIdeasVisualExplainer() {
             </div>
           </div>
 
-          {/* Bottom nav */}
-          <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.08] pt-4">
-            <div className="flex items-center gap-2">
+          {/* Clean Sans-Serif Navigation Controls */}
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-hairline)] pt-4">
+            <div className="flex items-center gap-1.5">
               <button
                 type="button"
                 onClick={() => setActiveIdx((i) => (i - 1 + VISUAL_IDEAS.length) % VISUAL_IDEAS.length)}
-                className="rounded-md border border-white/[0.1] bg-[#18181B] px-3 py-1.5 font-mono text-xs text-zinc-300 hover:border-white/25 hover:text-white"
+                className="btn-ed-ghost"
               >
-                ← {lang === "ka" ? "წინა" : "Prev"}
+                {lang === "ka" ? "წინა" : "Previous"}
               </button>
               <button
                 type="button"
                 onClick={() => setActiveIdx((i) => (i + 1) % VISUAL_IDEAS.length)}
-                className="rounded-md border border-white/[0.1] bg-[#18181B] px-3 py-1.5 font-mono text-xs text-zinc-300 hover:border-white/25 hover:text-white"
+                className="btn-ed-chip"
               >
-                {lang === "ka" ? "შემდეგი იდეა" : "Next Idea"} →
+                {lang === "ka" ? "შემდეგი იდეა" : "Next idea"}
               </button>
             </div>
 
@@ -285,9 +274,9 @@ export function CoreIdeasVisualExplainer() {
                 setLens("atlas");
                 selectNode(item.nodeId);
               }}
-              className="rounded-md border border-[#E5A95C]/50 bg-[#E5A95C]/10 px-3.5 py-1.5 font-mono text-xs text-[#E5A95C] hover:bg-[#E5A95C]/20"
+              className="btn-ed-secondary h-8 px-3.5 text-[12.5px]"
             >
-              {lang === "ka" ? "გახსენი ატლასზე →" : "Open in Atlas →"}
+              {lang === "ka" ? "იხილე ატლასში" : "Inspect in Atlas"}
             </button>
           </div>
         </div>

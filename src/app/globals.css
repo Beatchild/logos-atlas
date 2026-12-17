@@ -118,24 +118,20 @@ html, body {
   transition: background-color 200ms var(--ease), color 200ms var(--ease);
 }
 
-/* Pure Swiss Editorial Geometry: crisp 3px–4px archival corners (zero bloated SaaS pills or rounded-2xl bubbles) */
-.rounded-2xl { border-radius: 4px; }
-.rounded-xl { border-radius: 4px; }
-.rounded-lg { border-radius: 3px; }
-button.rounded-full,
-a.rounded-full,
-select.rounded-full,
-input.rounded-full { border-radius: 3px; }
+/* Refined Architectural Radiuses (clean 6px–10px, pill allowed for intentional chips) */
+.rounded-2xl { border-radius: 10px; }
+.rounded-xl { border-radius: 8px; }
+.rounded-lg { border-radius: 6px; }
 .is-dot { border-radius: 9999px; }
 
 button {
   transition: background-color 160ms var(--ease), border-color 160ms var(--ease), color 160ms var(--ease), transform 110ms var(--ease), opacity 160ms var(--ease);
 }
 button:active:not(:disabled) {
-  transform: scale(0.98);
+  transform: scale(0.985);
 }
 
-/* Spatial Floating Glass-Dock Islands (mamardashviliatlas.org.ge craft) */
+/* Spatial Floating Glass-Dock Islands */
 .glass-dock {
   background: var(--dock-bg);
   border: 1px solid var(--dock-border);
@@ -144,42 +140,103 @@ button:active:not(:disabled) {
   -webkit-backdrop-filter: blur(14px);
 }
 
-/* Unified Editorial Button Primitives */
-.btn-primary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  border-radius: 6px;
-  border: 1px solid var(--chrome-active-bg);
-  background: var(--chrome-active-bg);
-  color: var(--chrome-active-ink);
-  font-weight: 500;
-  letter-spacing: -0.005em;
-  white-space: nowrap;
-  cursor: pointer;
-}
-.btn-primary:hover:not(:disabled) {
-  opacity: 0.88;
-}
-
-.btn-outline {
+/* Human-Crafted Editorial Button Primitives (Clean FiraGO Sans, Zero AI Monospace Pills) */
+.btn-primary,
+.btn-ed-primary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.45rem;
-  border-radius: 6px;
-  border: 1px solid var(--border-hover);
-  background: var(--bg-surface);
-  color: var(--text-primary);
+  height: 38px;
+  padding: 0 18px;
+  border-radius: 9999px;
+  border: 1px solid var(--chrome-active-bg);
+  background: var(--chrome-active-bg);
+  color: var(--chrome-active-ink);
+  font-family: var(--font-sans);
+  font-size: 13px;
   font-weight: 500;
-  letter-spacing: -0.005em;
+  letter-spacing: -0.01em;
   white-space: nowrap;
   cursor: pointer;
 }
-.btn-outline:hover:not(:disabled) {
+.btn-primary:hover:not(:disabled),
+.btn-ed-primary:hover:not(:disabled) {
+  opacity: 0.88;
+}
+
+.btn-outline,
+.btn-ed-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 9999px;
+  border: 1px solid var(--border-hover);
+  background: transparent;
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.btn-outline:hover:not(:disabled),
+.btn-ed-secondary:hover:not(:disabled) {
   border-color: var(--border-strong);
-  background: var(--bg-elevated);
+  background: var(--chrome-pill-hover);
+}
+
+.btn-ed-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.btn-ed-ghost:hover:not(:disabled) {
+  color: var(--text-primary);
+  background: var(--chrome-pill-hover);
+}
+
+.btn-ed-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  height: 32px;
+  padding: 0 13px;
+  border-radius: 9999px;
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.btn-ed-chip:hover:not(:disabled) {
+  border-color: var(--border-hover);
+  color: var(--text-primary);
+}
+.btn-ed-chip[data-active="true"] {
+  border-color: var(--chrome-active-bg);
+  background: var(--chrome-active-bg);
+  color: var(--chrome-active-ink);
 }
 
 button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible {

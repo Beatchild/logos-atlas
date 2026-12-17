@@ -704,123 +704,102 @@ export function FullBibleReader() {
   return (
     <section
       id="reading-full-bible"
-      className="rounded-xl border border-white/[0.08] bg-[#111113] p-5 md:p-7"
+      className="border-t border-[var(--border-hairline)] pt-7"
     >
-      {/* Header */}
-      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-white/[0.08] pb-5">
+      {/* Clean Editorial Bible Header */}
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[var(--border-hairline)] pb-5">
         <div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#E5A95C]">
+          <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-[var(--accent)]">
             {lang === "ka"
-              ? "სრული წმინდა წერილი · 66 წიგნი · 1,185 თავი · 30,478 მუხლი"
-              : "COMPLETE HOLY SCRIPTURE · 66 BOOKS · 1,185 CHAPTERS · 30,478 VERSES"}
+              ? "სრული წმინდა წერილი · 66 წიგნი · 30,478 მუხლი"
+              : "Complete Holy Scripture · 66 Books · 30,478 Verses"}
           </p>
-          <h2 className="mt-1.5 font-serif text-2xl font-medium tracking-tight text-white md:text-3xl">
-            {lang === "ka" ? "ბიბლიის სრული მკითხველი" : "Full Georgian Bible Reader"}
+          <h2 className="mt-1.5 font-serif text-2xl font-medium tracking-[-0.02em] text-[var(--text-primary)] md:text-3xl">
+            {lang === "ka" ? "ბიბლიის მკითხველი და განმარტებები" : "Georgian Study Bible"}
           </h2>
-          <p className="mt-1.5 max-w-2xl text-sm text-zinc-400">
+          <p className="mt-1.5 max-w-2xl text-[13.5px] leading-relaxed text-[var(--text-secondary)]">
             {lang === "ka"
-              ? "წაიკითხე ან მოძებნე 30,478 მუხლში მყისიერად. დააკლიკე ნებისმიერ მუხლს — გვერდით გაიხსნება 338,733 ბიბლიური პარალელი და წმინდა მამების ბმები."
-              : "Read or search across all 30,478 verses offline-ready. Click any verse for live OpenBible cross-references and Patristic links."}
+              ? "წაიკითხე ან მოძებნე 30,478 მუხლში. დააკლიკე ნებისმიერ მუხლს — გვერდით გაიხსნება 150+ თავის განმარტება, 338,733 პარალელი და ძველქართული ლექსიკონი."
+              : "Read or search all 30,478 verses. Click any verse for chapter commentary, 338,733 cross-references, and Patristic links."}
           </p>
         </div>
 
-        {/* Action controls: Global Search, 365-Day Plan, EN Parallel, Font Scale */}
+        {/* Clean Sans-Serif Editorial Tool Pills */}
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
+            data-active={showBookshelf ? "true" : "false"}
             onClick={() => setShowBookshelf((v) => !v)}
-            className={`rounded-md border px-3 py-1.5 font-mono text-xs transition-colors ${
-              showBookshelf
-                ? "border-[#E5A95C] bg-[#E5A95C]/15 text-[#E5A95C]"
-                : "border-white/[0.12] bg-[#18181B] text-zinc-200 hover:border-[#E5A95C]/50 hover:text-white"
-            }`}
+            className="btn-ed-chip"
           >
-            {lang === "ka" ? "66 წიგნის თარო" : "66-Book Shelf"}
+            {lang === "ka" ? "66 წიგნი" : "66 Books"}
           </button>
           <button
             type="button"
+            data-active={showLifeTopics ? "true" : "false"}
             onClick={() => setShowLifeTopics((v) => !v)}
-            className={`rounded-md border px-3 py-1.5 font-mono text-xs transition-colors ${
-              showLifeTopics
-                ? "border-[#E5A95C] bg-[#E5A95C]/15 text-[#E5A95C]"
-                : "border-white/[0.12] bg-[#18181B] text-zinc-200 hover:border-[#E5A95C]/50 hover:text-white"
-            }`}
+            className="btn-ed-chip"
           >
-            {lang === "ka" ? "რა წავიკითხო, როცა..." : "What to Read When..."}
+            {lang === "ka" ? "რა წავიკითხო" : "Life Topics"}
           </button>
           <button
             type="button"
+            data-active={showGospelHarmony ? "true" : "false"}
             onClick={() => setShowGospelHarmony((v) => !v)}
-            className={`rounded-md border px-3 py-1.5 font-mono text-xs transition-colors ${
-              showGospelHarmony
-                ? "border-[#E5A95C] bg-[#E5A95C]/15 text-[#E5A95C]"
-                : "border-white/[0.12] bg-[#18181B] text-zinc-200 hover:border-[#E5A95C]/50 hover:text-white"
-            }`}
+            className="btn-ed-chip"
           >
-            {lang === "ka" ? "იგავები & სასწაულები (77)" : "Parables & Miracles (77)"}
+            {lang === "ka" ? "იგავები და სასწაულები" : "Parables & Miracles"}
           </button>
           <button
             type="button"
+            data-active={showGlobalSearch ? "true" : "false"}
             onClick={() => setShowGlobalSearch((v) => !v)}
-            className={`rounded-md border px-3 py-1.5 font-mono text-xs transition-colors ${
-              showGlobalSearch
-                ? "border-[#E5A95C] bg-[#E5A95C]/15 text-[#E5A95C]"
-                : "border-white/[0.12] bg-[#18181B] text-zinc-200 hover:border-[#E5A95C]/50 hover:text-white"
-            }`}
+            className="btn-ed-chip"
           >
-            {lang === "ka" ? "ძიება 30,478 მუხლში" : "Search 30,478 Verses"}
+            {lang === "ka" ? "ძიება ტექსტში" : "Search Text"}
           </button>
           <button
             type="button"
+            data-active={showReadingPlan ? "true" : "false"}
             onClick={() => setShowReadingPlan((v) => !v)}
-            className={`rounded-md border px-3 py-1.5 font-mono text-xs transition-colors ${
-              showReadingPlan
-                ? "border-[#E5A95C] bg-[#E5A95C]/15 text-[#E5A95C]"
-                : "border-white/[0.12] bg-[#18181B] text-zinc-200 hover:border-[#E5A95C]/50 hover:text-white"
-            }`}
+            className="btn-ed-chip"
           >
             {lang === "ka"
-              ? `365-დღიანი გეგმა (${completedDays.length}/365)`
-              : `365-Day Plan (${completedDays.length}/365)`}
+              ? `365-დღიანი გეგმა (${completedDays.length})`
+              : `365-Day Plan (${completedDays.length})`}
           </button>
           <button
             type="button"
+            data-active={showOriginalLexicon ? "true" : "false"}
             onClick={() => setShowOriginalLexicon((v) => !v)}
-            className={`rounded-md border px-3 py-1.5 font-mono text-xs transition-colors ${
-              showOriginalLexicon
-                ? "border-[#E5A95C] bg-[#E5A95C]/15 text-[#E5A95C]"
-                : "border-white/[0.12] bg-[#18181B] text-zinc-200 hover:border-[#E5A95C]/50 hover:text-white"
-            }`}
+            className="btn-ed-chip"
           >
-            {lang === "ka" ? "ორიგინალი (60 GR/HE)" : "Original (60 GR/HE)"}
+            {lang === "ka" ? "ლექსიკონი (60)" : "Lexicon (60)"}
           </button>
           <button
             type="button"
+            data-active={showEnglishParallel ? "true" : "false"}
             onClick={() => setShowEnglishParallel((v) => !v)}
-            className={`rounded-md border px-3 py-1.5 font-mono text-xs transition-colors ${
-              showEnglishParallel
-                ? "border-[#E5A95C] bg-[#E5A95C]/15 text-[#E5A95C]"
-                : "border-white/[0.1] bg-[#18181B] text-zinc-300 hover:border-white/25 hover:text-white"
-            }`}
+            className="btn-ed-chip"
           >
-            {lang === "ka" ? "EN პარალელი" : "EN Parallel"}
+            {lang === "ka" ? "ინგლისური პარალელი" : "EN Parallel"}
           </button>
-          <div className="flex items-center overflow-hidden rounded-md border border-white/[0.1] bg-[#18181B]">
+          <div className="flex h-8 items-center overflow-hidden rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)]">
             <button
               type="button"
               onClick={() => setFontScale((s) => Math.max(0.85, Number((s - 0.1).toFixed(2))))}
-              className="px-2.5 py-1.5 font-mono text-xs text-zinc-300 hover:bg-white/[0.06] hover:text-white"
+              className="px-2.5 text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
               aria-label="Decrease font size"
             >
               A-
             </button>
-            <span className="border-x border-white/[0.08] px-2 py-1.5 font-mono text-[11px] tabular-nums text-zinc-400">
+            <span className="border-x border-[var(--border-hairline)] px-2 font-mono-num text-[11px] text-[var(--text-muted)]">
               {Math.round(fontScale * 100)}%
             </span>
             <button
               type="button"
               onClick={() => setFontScale((s) => Math.min(1.4, Number((s + 0.1).toFixed(2))))}
-              className="px-2.5 py-1.5 font-mono text-xs text-zinc-300 hover:bg-white/[0.06] hover:text-white"
+              className="px-2.5 text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
               aria-label="Increase font size"
             >
               A+

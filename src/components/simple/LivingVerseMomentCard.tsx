@@ -22,55 +22,59 @@ export function LivingVerseMomentCard() {
   const citation = `${book ? (lang === "ka" ? book.ka : book.en) : code} ${chapStr}:${verseStr}`;
 
   return (
-    <div className="rounded-xl border border-[#E5A95C]/25 bg-[#111113] p-4 md:p-5">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-[#E5A95C]">
-          {lang === "ka"
-            ? `დღის მუხლი და განმარტება · ${citation}`
-            : `VERSE & COMMENTARY OF THE MOMENT · ${citation}`}
+    <article className="flex flex-col justify-between gap-4 py-1">
+      <div>
+        <div className="flex items-center justify-between gap-3">
+          <span className="text-[11px] font-medium tracking-[0.06em] uppercase text-[var(--accent)]">
+            {lang === "ka" ? "დღის მუხლი" : "Daily Passage"}
+          </span>
+          <span className="font-mono-num text-[11px] text-[var(--text-muted)]">
+            {citation}
+          </span>
         </div>
-        <div className="flex items-center gap-1.5">
-          <button
-            type="button"
-            onClick={() => setIdx((prev) => (prev + 1) % entries.length)}
-            className="cursor-pointer rounded border border-white/[0.12] bg-[#18181B] px-2.5 py-1 font-mono text-[11px] text-zinc-200 transition-colors hover:border-[#E5A95C]/50 hover:text-[#E5A95C]"
-          >
-            {lang === "ka" ? "სხვა მუხლი ↻" : "Next Verse ↻"}
-          </button>
-          <button
-            type="button"
-            onClick={() =>
-              downloadVersePosterPng({
-                bookTitle: book ? (lang === "ka" ? book.ka : book.en) : code,
-                chapter: Number(chapStr) || 1,
-                verse: Number(verseStr) || 1,
-                text: lang === "ka" ? item.plainKa : item.plainEn,
-                lang,
-              })
-            }
-            className="cursor-pointer rounded border border-white/[0.1] bg-[#18181B] px-2.5 py-1 font-mono text-[11px] text-zinc-300 hover:border-[#E5A95C]/50 hover:text-[#E5A95C]"
-          >
-            PNG ↓
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              setSimpleMode(false);
-              setLens("reading");
-            }}
-            className="cursor-pointer rounded border border-[#E5A95C]/50 bg-[#E5A95C]/10 px-2.5 py-1 font-mono text-[11px] text-[#E5A95C] hover:bg-[#E5A95C]/20"
-          >
-            {lang === "ka" ? "ბიბლიაში →" : "Open Bible →"}
-          </button>
-        </div>
+
+        <blockquote className="mt-3 font-serif text-[18px] leading-[1.6] text-[var(--text-primary)] md:text-[20px]">
+          {lang === "ka" ? item.plainKa : item.plainEn}
+        </blockquote>
+        <p className="mt-2.5 text-[13px] leading-[1.65] text-[var(--text-secondary)]">
+          {lang === "ka" ? item.depthKa : item.depthEn}
+        </p>
       </div>
 
-      <p className="mt-2.5 font-serif text-base leading-relaxed text-white md:text-lg">
-        {lang === "ka" ? item.plainKa : item.plainEn}
-      </p>
-      <p className="mt-1.5 border-l-2 border-[#E5A95C]/50 pl-3 text-xs leading-relaxed text-zinc-400">
-        {lang === "ka" ? item.depthKa : item.depthEn}
-      </p>
-    </div>
+      <div className="flex flex-wrap items-center gap-2 pt-1">
+        <button
+          type="button"
+          onClick={() => {
+            setSimpleMode(false);
+            setLens("reading");
+          }}
+          className="btn-ed-chip"
+        >
+          {lang === "ka" ? "გახსენი ბიბლიაში" : "Read in Bible"}
+        </button>
+        <button
+          type="button"
+          onClick={() => setIdx((prev) => (prev + 1) % entries.length)}
+          className="btn-ed-ghost"
+        >
+          {lang === "ka" ? "სხვა მუხლი" : "Another verse"}
+        </button>
+        <button
+          type="button"
+          onClick={() =>
+            downloadVersePosterPng({
+              bookTitle: book ? (lang === "ka" ? book.ka : book.en) : code,
+              chapter: Number(chapStr) || 1,
+              verse: Number(verseStr) || 1,
+              text: lang === "ka" ? item.plainKa : item.plainEn,
+              lang,
+            })
+          }
+          className="btn-ed-ghost"
+        >
+          {lang === "ka" ? "შენახვა (PNG)" : "Save image"}
+        </button>
+      </div>
+    </article>
   );
 }
