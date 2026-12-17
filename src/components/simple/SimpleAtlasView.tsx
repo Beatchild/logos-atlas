@@ -37,6 +37,7 @@ import {
   SacredArt30GalleryView,
 } from "./SacredArt30AndQuiz30Views";
 import { CoreIdeasVisualExplainer } from "./CoreIdeasVisualExplainer";
+import { IdeasGenealogyStoryboard } from "./IdeasGenealogyStoryboard";
 
 interface SimpleStory {
   id: string;
@@ -802,10 +803,11 @@ export function SimpleAtlasView() {
           </div>
         )}
 
-        {/* Chapter 1: Visual 3-Part Core Ideas Explainer + 12 Core Theses + 2-Minute Reflection Pairs */}
+        {/* Chapter 1: Visual 3-Part Core Ideas Explainer + Ideas Genealogy Storyboard + 12 Core Theses */}
         {chapter === "theses" && (
           <div className="space-y-8">
             <CoreIdeasVisualExplainer />
+            <IdeasGenealogyStoryboard />
             <BeginnerThesesSection compact />
             <DailyReflectionStrip />
           </div>

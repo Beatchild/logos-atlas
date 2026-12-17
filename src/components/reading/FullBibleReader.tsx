@@ -71,6 +71,22 @@ const SUGGESTED_SEARCH_ROOTS = [
   "ჯუარ",
 ];
 
+const BOOKSHELF_GROUPS: Array<{
+  id: string;
+  ka: string;
+  en: string;
+  codes: string[];
+}> = [
+  { id: "pentateuch", ka: "ხუთწიგნეული (5)", en: "Pentateuch (5)", codes: ["GEN", "EXO", "LEV", "NUM", "DEU"] },
+  { id: "history", ka: "ისტორიული წიგნები (12)", en: "Historical (12)", codes: ["JOS", "JDG", "RUT", "1SA", "2SA", "1KI", "2KI", "1CH", "2CH", "EZR", "NEH", "EST"] },
+  { id: "wisdom", ka: "სიბრძნე და პოეზია (5)", en: "Wisdom & Poetry (5)", codes: ["JOB", "PSA", "PRO", "ECC", "SNG"] },
+  { id: "major-prophets", ka: "დიდი წინასწარმეტყველნი (5)", en: "Major Prophets (5)", codes: ["ISA", "JER", "LAM", "EZK", "DAN"] },
+  { id: "minor-prophets", ka: "მცირე წინასწარმეტყველნი (12)", en: "Minor Prophets (12)", codes: ["HOS", "JOL", "AMO", "OBA", "JON", "MIC", "NAH", "HAB", "ZEP", "HAG", "ZEC", "MAL"] },
+  { id: "gospels", ka: "სახარებები და საქმე (5)", en: "Gospels & Acts (5)", codes: ["MAT", "MRK", "LUK", "JHN", "ACT"] },
+  { id: "paul", ka: "პავლეს ეპისტოლეები (13)", en: "Paul's Letters (13)", codes: ["ROM", "1CO", "2CO", "GAL", "EPH", "PHP", "COL", "1TH", "2TH", "1TI", "2TI", "TIT", "PHM"] },
+  { id: "general", ka: "კათოლიკე ეპისტოლეები და გამოცხადება (9)", en: "General & Revelation (9)", codes: ["HEB", "JAS", "1PE", "2PE", "1JN", "2JN", "3JN", "JUD", "REV"] },
+];
+
 const BOOK_BY_CODE = new Map<string, BibleBookMeta>(
   BIBLE_BOOKS.map((b) => [b.code, b])
 );
@@ -140,6 +156,7 @@ export function FullBibleReader() {
   const [showReadingPlan, setShowReadingPlan] = useState<boolean>(false);
   const [showOriginalLexicon, setShowOriginalLexicon] = useState<boolean>(false);
   const [showLifeTopics, setShowLifeTopics] = useState<boolean>(false);
+  const [showBookshelf, setShowBookshelf] = useState<boolean>(false);
   const [lifeTopicGroup, setLifeTopicGroup] = useState<"all" | LifeTopicGroup>("all");
   const [completedDays, setCompletedDays] = useState<number[]>([]);
   const [activePlanDay, setActivePlanDay] = useState<number>(1);
@@ -677,6 +694,17 @@ export function FullBibleReader() {
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
+            onClick={() => setShowBookshelf((v) => !v)}
+            className={`rounded-md border px-3 py-1.5 font-mono text-xs transition-colors ${
+              showBookshelf
+                ? "border-[#E5A95C] bg-[#E5A95C]/15 text-[#E5A95C]"
+                : "border-white/[0.12] bg-[#18181B] text-zinc-200 hover:border-[#E5A95C]/50 hover:text-white"
+            }`}
+          >
+            {lang === "ka" ? "66 წიგნის თარო" : "66-Book Shelf"}
+          </button>
+          <button
+            type="button"
             onClick={() => setShowLifeTopics((v) => !v)}
             className={`rounded-md border px-3 py-1.5 font-mono text-xs transition-colors ${
               showLifeTopics
@@ -755,6 +783,59 @@ export function FullBibleReader() {
           </div>
         </div>
       </div>
+
+      {/* Collapsible 66-Book Visual Bookshelf Matrix */}
+      {showBookshelf && (
+        <div className="mt-4 rounded-lg border border-[#E5A95C]/30 bg-[#09090B] p-4">
+          <div className="mb-3 flex items-center justify-between gap-2">
+            <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#E5A95C]">
+              {lang === "ka"
+                ? "ბიბლიის 66 წიგნის ვიზუალური რუკა · 8 თარო"
+                : "66-BOOK VISUAL BIBLE BOOKSHELF · 8 SHELVES"}
+            </span>
+            <span className="font-mono text-[10px] text-zinc-500">
+              {lang === "ka" ? "დააკლიკე ნებისმიერ წიგნს" : "Click any book to open"}
+            </span>
+          </div>
+          <div className="max-h-[420px] space-y-3 overflow-y-auto pr-1">
+            {BOOKSHELF_GROUPS.map((shelf) => (
+              <div key={shelf.id}>
+                <div className="mb-1.5 font-mono text-[10px] uppercase tracking-wider text-zinc-400">
+                  {lang === "ka" ? shelf.ka : shelf.en}
+                </div>
+                <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+                  {shelf.codes.map((code) => {
+                    const meta = BOOK_BY_CODE.get(code);
+                    if (!meta) return null;
+                    const isCurrent = code === bookCode;
+                    return (
+                      <button
+                        key={code}
+                        type="button"
+                        onClick={() => {
+                          jumpTo(code, 1, 1);
+                          setSidebarTab("commentary");
+                          setShowBookshelf(false);
+                        }}
+                        className={`rounded-md border px-2.5 py-2 text-left transition-colors ${
+                          isCurrent
+                            ? "border-[#E5A95C] bg-[#E5A95C]/15 text-[#E5A95C]"
+                            : "border-white/[0.08] bg-[#111113] text-zinc-200 hover:border-[#E5A95C]/50 hover:bg-[#18181B]"
+                        }`}
+                      >
+                        <div className="font-mono text-[9.5px] opacity-65">{code}</div>
+                        <div className="mt-0.5 truncate text-[11.5px] font-medium">
+                          {lang === "ka" ? meta.ka : meta.en}
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
 
       {/* Collapsible 24 Life Situations Navigator ("What to Read When...") */}
       {showLifeTopics && (
