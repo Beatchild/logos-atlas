@@ -4,6 +4,13 @@ import React, { useMemo, useState } from "react";
 import { GEORGIAN_GOSPEL_MANUSCRIPTS } from "@/data/knowledge/georgian-gospel-manuscripts";
 import { useAtlas } from "@/state/AtlasContext";
 
+const MANUSCRIPT_PLATES: Record<string, string> = {
+  "khanmeti-gospels": "/plates/georgian-palimpsest.jpg",
+  "adish-gospels": "/plates/gelati-gospels.jpg",
+  "gelati-gospels": "/plates/gelati-gospels.jpg",
+  "vani-gospels": "/plates/rustaveli-fresco.jpg",
+};
+
 export function GeorgianManuscriptsGallery() {
   const { lang, setLens, selectNode } = useAtlas();
   const [scriptFilter, setScriptFilter] = useState<"all" | "asomtavruli" | "nuskhuri">("all");
@@ -100,8 +107,19 @@ export function GeorgianManuscriptsGallery() {
         </div>
 
         {/* Right: Active Manuscript Dossier */}
-        <div className="flex flex-col justify-between rounded-lg border border-white/[0.08] bg-[#09090B] p-5 lg:col-span-7">
+        <div className="flex flex-col justify-between overflow-hidden rounded-lg border border-white/[0.08] bg-[#09090B] lg:col-span-7">
           <div>
+            {MANUSCRIPT_PLATES[active.id] && (
+              <div className="relative h-44 w-full overflow-hidden border-b border-white/[0.06]">
+                <img
+                  src={MANUSCRIPT_PLATES[active.id]}
+                  alt={lang === "ka" ? active.titleKa : active.titleEn}
+                  className="h-full w-full object-cover object-center"
+                />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#09090B] via-transparent to-transparent" />
+              </div>
+            )}
+            <div className="p-5">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.06] pb-3.5">
               <div>
                 <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#E5A95C]">
@@ -144,9 +162,10 @@ export function GeorgianManuscriptsGallery() {
                 {lang === "ka" ? active.detailKa : active.detailEn}
               </p>
             </div>
+            </div>
           </div>
 
-          <div className="mt-5 flex items-center justify-end border-t border-white/[0.06] pt-4">
+          <div className="flex items-center justify-end border-t border-white/[0.06] px-5 py-4">
             <button
               type="button"
               onClick={() => {

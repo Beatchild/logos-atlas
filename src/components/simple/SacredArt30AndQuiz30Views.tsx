@@ -15,6 +15,21 @@ const DISC_TABS: Array<{ id: "all" | MasterpieceDiscipline; ka: string; en: stri
   { id: "music", ka: "მუსიკა და კინო (10)", en: "Music & Cinema (10)" },
 ];
 
+const MASTERPIECE_IMAGES: Record<string, string> = {
+  "sinai-pantocrator": "/plates/sinai-monastery.jpg",
+  "gelati-mosaic": "/plates/gelati-monastery.jpg",
+  "kintsvisi-angel": "/plates/kintsvisi-archangel.jpg",
+  "rublev-trinity": "/plates/rublev-trinity.jpg",
+  "rembrandt-prodigal": "/plates/rembrandt-prodigal.jpg",
+  "hagia-sophia": "/plates/hagia-sophia.jpg",
+  "svetitskhoveli-arch": "/plates/svetitskhoveli.jpg",
+  "gelati-arch": "/plates/gelati-monastery.jpg",
+  "chartres-arch": "/plates/notre-dame.jpg",
+  "hildegard-chants": "/plates/hildegard-miniature.jpg",
+  "bach-matthew": "/plates/bach-portrait.jpg",
+  "tarkovsky-rublev": "/plates/tarkovsky-portrait.jpg",
+};
+
 export function SacredArt30GalleryView() {
   const { lang, setLens, selectNode } = useAtlas();
   const [disc, setDisc] = useState<"all" | MasterpieceDiscipline>("all");
@@ -64,43 +79,58 @@ export function SacredArt30GalleryView() {
         ))}
       </div>
 
-      <div className="mt-5 grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
-        {visible.map((item) => (
-          <article
-            key={item.id}
-            className="flex flex-col justify-between rounded-lg border border-white/[0.08] bg-[#09090B] p-4 transition-colors hover:border-white/[0.18]"
-          >
-            <div>
-              <div className="flex items-start justify-between gap-2">
-                <h3 className="font-serif text-base font-medium text-white">
-                  {lang === "ka" ? item.titleKa : item.titleEn}
-                </h3>
-                <span className="shrink-0 rounded bg-[#E5A95C]/10 px-2 py-0.5 font-mono text-[10px] text-[#E5A95C]">
-                  {item.year}
-                </span>
+      <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+        {visible.map((item) => {
+          const img = MASTERPIECE_IMAGES[item.id];
+          return (
+            <article
+              key={item.id}
+              className="group flex flex-col justify-between overflow-hidden rounded-lg border border-white/[0.08] bg-[#09090B] transition-colors hover:border-[#E5A95C]/40"
+            >
+              <div>
+                {img && (
+                  <div className="relative h-40 w-full overflow-hidden border-b border-white/[0.06] bg-[#111113]">
+                    <img
+                      src={img}
+                      alt={lang === "ka" ? item.titleKa : item.titleEn}
+                      className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                    />
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#09090B]/70 via-transparent to-transparent" />
+                  </div>
+                )}
+                <div className="p-4">
+                  <div className="flex items-start justify-between gap-2">
+                    <h3 className="font-serif text-base font-medium text-white">
+                      {lang === "ka" ? item.titleKa : item.titleEn}
+                    </h3>
+                    <span className="shrink-0 rounded bg-[#E5A95C]/10 px-2 py-0.5 font-mono text-[10px] text-[#E5A95C]">
+                      {item.year}
+                    </span>
+                  </div>
+                  <p className="mt-1 font-mono text-[10px] text-zinc-400">
+                    {lang === "ka" ? item.creatorKa : item.creatorEn} ·{" "}
+                    {lang === "ka" ? item.placeKa : item.placeEn}
+                  </p>
+                  <p className="mt-2 text-xs leading-relaxed text-zinc-300">
+                    {lang === "ka" ? item.meaningKa : item.meaningEn}
+                  </p>
+                </div>
               </div>
-              <p className="mt-1 font-mono text-[10px] text-zinc-400">
-                {lang === "ka" ? item.creatorKa : item.creatorEn} ·{" "}
-                {lang === "ka" ? item.placeKa : item.placeEn}
-              </p>
-              <p className="mt-2 text-xs leading-relaxed text-zinc-300">
-                {lang === "ka" ? item.meaningKa : item.meaningEn}
-              </p>
-            </div>
-            <div className="mt-3 flex justify-end border-t border-white/[0.06] pt-2.5">
-              <button
-                type="button"
-                onClick={() => {
-                  setLens("atlas");
-                  selectNode(item.nodeId);
-                }}
-                className="font-mono text-[10px] text-[#E5A95C] hover:underline"
-              >
-                {lang === "ka" ? "ატლასზე →" : "Atlas →"}
-              </button>
-            </div>
-          </article>
-        ))}
+              <div className="flex justify-end border-t border-white/[0.06] px-4 py-2.5">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setLens("atlas");
+                    selectNode(item.nodeId);
+                  }}
+                  className="font-mono text-[10px] text-[#E5A95C] hover:underline"
+                >
+                  {lang === "ka" ? "ატლასზე →" : "Atlas →"}
+                </button>
+              </div>
+            </article>
+          );
+        })}
       </div>
     </section>
   );

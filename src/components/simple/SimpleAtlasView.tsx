@@ -36,6 +36,7 @@ import {
   LogosMasteryQuiz30View,
   SacredArt30GalleryView,
 } from "./SacredArt30AndQuiz30Views";
+import { CoreIdeasVisualExplainer } from "./CoreIdeasVisualExplainer";
 
 interface SimpleStory {
   id: string;
@@ -620,7 +621,9 @@ export function SimpleAtlasView() {
 
   const activeBridge = OPENING_BRIDGES[bridgeIdx] ?? OPENING_BRIDGES[0];
 
-  const [chapter, setChapter] = useState<"theses" | "gospel" | "tradition" | "stories" | "roadmap">("theses");
+  const [chapter, setChapter] = useState<
+    "theses" | "gospel" | "tradition" | "stories" | "encyclopedia" | "museum" | "roadmap"
+  >("theses");
 
   const openInFullAtlas = (id: string) => {
     setSimpleMode(false);
@@ -628,16 +631,18 @@ export function SimpleAtlasView() {
     selectNode(id);
   };
 
-  // Deterministic "Daily Encounter" rotating cleanly across all 94 Atlas nodes by calendar day
+  // Deterministic "Daily Encounter" rotating cleanly across all 124 Atlas nodes by calendar day
   const daySeed = Math.floor(Date.now() / 86_400_000);
   const dailyNode = KNOWLEDGE_GRAPH.nodes[daySeed % KNOWLEDGE_GRAPH.nodes.length];
   const dailyArt = dailyNode ? NODE_ARTWORKS[dailyNode.id] : null;
 
   const CHAPTER_TABS = [
-    { id: "theses", ka: "თეზისები", en: "Theses" },
+    { id: "theses", ka: "მთავარი იდეები", en: "Core Ideas" },
     { id: "gospel", ka: "იგავები", en: "Parables" },
     { id: "tradition", ka: "ტრადიცია", en: "Tradition" },
     { id: "stories", ka: "ამბები", en: "Stories" },
+    { id: "encyclopedia", ka: "ენციკლოპედია და ქრონიკა", en: "Encyclopedia & Timeline" },
+    { id: "museum", ka: "მუზეუმი და ვიქტორინა", en: "Museum & Quiz" },
     { id: "roadmap", ka: "მარშრუტი", en: "Roadmap" },
   ] as const;
 
@@ -650,39 +655,118 @@ export function SimpleAtlasView() {
     >
       <ScrollProgressHairline containerRef={scrollRef} />
       <div className="mx-auto max-w-[1060px] space-y-6 pt-6 md:pt-7">
-        {/* Compact Single-Row Editorial Header + Segmented Chapter Switcher (Fits 12 Theses Above Fold!) */}
-        <section className="flex flex-col justify-between gap-4 border-b border-[var(--border-hairline)] pb-4 lg:flex-row lg:items-end">
-          <div>
-            <div className="font-mono-num text-[10.5px] tracking-[0.08em] text-[var(--text-muted)]">
-              {lang === "ka" ? "დამწყების გზამკვლევი · 1400 ძვ.წ. — 2026" : "BEGINNER GUIDE · 1400 BC — 2026"}
-            </div>
-            <h1 className="font-display mt-1 text-[28px] leading-[1.1] font-semibold tracking-[-0.02em] text-[var(--text-primary)] md:text-[34px]">
+        {/* Cinematic Museum Hero Banner with Real Fresco Backdrop + 4 Live Counters */}
+        <section className="relative overflow-hidden rounded-xl border border-white/[0.1] bg-[#09090B]">
+          <img
+            src="/plates/kintsvisi-archangel.jpg"
+            alt="Kintsvisi Archangel Fresco"
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover object-right opacity-30"
+          />
+          <div
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(95deg, #09090B 38%, rgba(9,9,11,0.82) 70%, rgba(9,9,11,0.45) 100%)",
+            }}
+          />
+          <div className="relative z-10 p-6 md:p-8">
+            <div className="font-mono-num text-[10.5px] uppercase tracking-[0.16em] text-[#E5A95C]">
               {lang === "ka"
-                ? "ქრისტიანობის მთავარი იდეები — მარტივად"
-                : "Core Ideas of Christianity — Clearly"}
+                ? "LOGOS ATLAS · 3,500-წლიანი ცოცხალი ენციკლოპედია · ძვ.წ. 1400 — 2026"
+                : "LOGOS ATLAS · 3,500-YEAR LIVING ENCYCLOPEDIA · 1400 BC — 2026"}
+            </div>
+            <h1 className="font-display mt-2 max-w-2xl text-[30px] leading-[1.1] font-semibold tracking-[-0.03em] text-white md:text-[42px]">
+              {lang === "ka"
+                ? "ბიბლია, აზროვნება და ქართული კულტურა — ცოცხლად და გასაგებად"
+                : "Scripture, Philosophy & Georgian Heritage — Vivid and Clear"}
             </h1>
-          </div>
+            <p className="mt-2.5 max-w-xl text-sm leading-relaxed text-zinc-300">
+              {lang === "ka"
+                ? "წაიკითხე სრული 66-წიგნიანი ქართული ბიბლია, ნახე 338,733 კავშირი და აღმოაჩინე, როგორ უკავშირდება ძველი სიბრძნე შენს დღევანდელ ცხოვრებას."
+                : "Read the complete 66-book Georgian Bible, explore 338,733 cross-references, and discover how 3,500 years of wisdom speak today."}
+            </p>
 
-          <div className="inline-flex shrink-0 flex-wrap gap-1 rounded-[7px] bg-[var(--bg-elevated)] p-1">
-            {CHAPTER_TABS.map((t) => {
-              const active = chapter === t.id;
-              return (
-                <button
-                  key={t.id}
-                  type="button"
-                  onClick={() => setChapter(t.id)}
-                  className={`cursor-pointer whitespace-nowrap rounded-[5px] px-3 py-1.5 text-[12.5px] transition ${
-                    active
-                      ? "bg-[var(--bg-surface)] font-semibold text-[var(--text-primary)] shadow-[0_1px_2px_rgba(20,19,17,0.08)]"
-                      : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-                  }`}
-                >
-                  {t[lang]}
-                </button>
-              );
-            })}
+            {/* 3 Direct Visual Entry Portals */}
+            <div className="mt-5 flex flex-wrap gap-2.5">
+              <button
+                type="button"
+                onClick={() => {
+                  setSimpleMode(false);
+                  setLens("reading");
+                }}
+                className="cursor-pointer rounded-md border border-[#E5A95C] bg-[#E5A95C] px-4 py-2 font-mono text-xs font-semibold text-[#09090B] transition-opacity hover:opacity-90"
+              >
+                {lang === "ka" ? "წაიკითხე სრული ბიბლია →" : "Read Full Bible →"}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setSimpleMode(false);
+                  setLens("atlas");
+                }}
+                className="cursor-pointer rounded-md border border-white/[0.16] bg-[#18181B]/90 px-4 py-2 font-mono text-xs text-white transition-colors hover:border-[#E5A95C]/60"
+              >
+                {lang === "ka" ? "ინტერაქტიული ატლასი →" : "Interactive Atlas →"}
+              </button>
+              <button
+                type="button"
+                onClick={() => setChapter("museum")}
+                className="cursor-pointer rounded-md border border-white/[0.12] bg-[#111113]/90 px-4 py-2 font-mono text-xs text-zinc-200 transition-colors hover:border-white/30 hover:text-white"
+              >
+                {lang === "ka" ? "მუზეუმი და ვიქტორინა →" : "Museum & Quiz →"}
+              </button>
+            </div>
+
+            {/* 4 Precision Stat Hairline Strip */}
+            <div className="mt-6 grid grid-cols-2 gap-3 border-t border-white/[0.1] pt-4 sm:grid-cols-4">
+              <div>
+                <div className="font-mono text-lg font-semibold tabular-nums text-white">30,478</div>
+                <div className="font-mono text-[10px] text-zinc-400">
+                  {lang === "ka" ? "ბიბლიის მუხლი (66 წიგნი)" : "Bible Verses (66 Books)"}
+                </div>
+              </div>
+              <div>
+                <div className="font-mono text-lg font-semibold tabular-nums text-[#E5A95C]">338,733</div>
+                <div className="font-mono text-[10px] text-zinc-400">
+                  {lang === "ka" ? "ცოცხალი ბიბლიური პარალელი" : "Live Cross-References"}
+                </div>
+              </div>
+              <div>
+                <div className="font-mono text-lg font-semibold tabular-nums text-white">1,009</div>
+                <div className="font-mono text-[10px] text-zinc-400">
+                  {lang === "ka" ? "ისტორიული მოაზროვნე" : "Verified Thinkers"}
+                </div>
+              </div>
+              <div>
+                <div className="font-mono text-lg font-semibold tabular-nums text-white">100+</div>
+                <div className="font-mono text-[10px] text-zinc-400">
+                  {lang === "ka" ? "ენციკლოპედიური ცნება" : "Encyclopedia Concepts"}
+                </div>
+              </div>
+            </div>
           </div>
         </section>
+
+        {/* Focused Chapter Switcher */}
+        <div className="flex flex-wrap gap-1.5 rounded-lg border border-white/[0.08] bg-[#111113] p-1.5">
+          {CHAPTER_TABS.map((t) => {
+            const active = chapter === t.id;
+            return (
+              <button
+                key={t.id}
+                type="button"
+                onClick={() => setChapter(t.id)}
+                className={`cursor-pointer whitespace-nowrap rounded-md px-3.5 py-2 text-[12.5px] transition ${
+                  active
+                    ? "bg-[#E5A95C]/15 font-semibold text-[#E5A95C]"
+                    : "text-zinc-400 hover:bg-white/[0.04] hover:text-white"
+                }`}
+              >
+                {t[lang]}
+              </button>
+            );
+          })}
+        </div>
 
         {/* Quiet Single-Row Daily Encounter Strip (Rotates Across All 94 Nodes Daily) */}
         {dailyNode && (
@@ -718,9 +802,10 @@ export function SimpleAtlasView() {
           </div>
         )}
 
-        {/* Chapter 1: 12 Core Theses of Christianity + 2-Minute Reflection Pairs */}
+        {/* Chapter 1: Visual 3-Part Core Ideas Explainer + 12 Core Theses + 2-Minute Reflection Pairs */}
         {chapter === "theses" && (
-          <div>
+          <div className="space-y-8">
+            <CoreIdeasVisualExplainer />
             <BeginnerThesesSection compact />
             <DailyReflectionStrip />
           </div>
@@ -1135,20 +1220,22 @@ export function SimpleAtlasView() {
           </div>
         )}
 
-        {/* Grand 100-Concept Theology, Philosophy & Georgian Culture Encyclopedia */}
-        <Encyclopedia100View />
+        {/* Chapter 5: Grand 100-Concept Encyclopedia & 2,000-Year Master Timeline */}
+        {chapter === "encyclopedia" && (
+          <div className="space-y-8">
+            <Encyclopedia100View />
+            <MasterTimeline2000View />
+          </div>
+        )}
 
-        {/* 2,000-Year Parallel World & Georgia Master Timeline */}
-        <MasterTimeline2000View />
-
-        {/* 25 Great Sacred Monasteries & Diaspora Spiritual Centers */}
-        <Georgia25SacredSitesView />
-
-        {/* 30 Masterpieces of Sacred Art, Architecture & Music */}
-        <SacredArt30GalleryView />
-
-        {/* LOGOS Academy Interactive Mastery Quiz */}
-        <LogosMasteryQuiz30View />
+        {/* Chapter 6: 25 Sacred Centers, 30 Masterpieces Gallery & LOGOS Academy Quiz */}
+        {chapter === "museum" && (
+          <div className="space-y-8">
+            <SacredArt30GalleryView />
+            <Georgia25SacredSitesView />
+            <LogosMasteryQuiz30View />
+          </div>
+        )}
       </div>
     </div>
   );
