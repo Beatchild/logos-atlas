@@ -16,6 +16,7 @@ import { PrayersAndHolyWeekSection } from "./GrandChristianExpansion";
 import { LiturgicalTodayBanner, WomenSaintsGallerySection } from "./MonumentalExpansionViews";
 import { CommandmentsAndLordsPrayerSection } from "./ScriptureEthicsViews";
 import { LiturgicalColorsAndFastsSection } from "./MythsColorsParablesViews";
+import { LiturgyOfTheHoursSection } from "./HolyLandHoursScienceViews";
 
 type TraditionTab = "liturgy" | "creed" | "feasts" | "beatitudes" | "mysteries" | "desert" | "prayers" | "women" | "commandments";
 
@@ -69,8 +70,9 @@ export function ChristianTraditionSection() {
         </div>
       </div>
 
-      {/* 1. Step-by-Step Divine Liturgy Guide */}
+      {/* 1. Step-by-Step Divine Liturgy Guide + 7 Daily Hours */}
       {tab === "liturgy" && (
+        <div className="space-y-8">
         <ol className="divide-y divide-[var(--border-hairline)] border-t border-b border-[var(--border-hairline)] bg-[var(--bg-surface)]">
           {LITURGY_STEPS.map((st) => {
             const loc = st[lang];
@@ -102,6 +104,8 @@ export function ChristianTraditionSection() {
             );
           })}
         </ol>
+        <LiturgyOfTheHoursSection />
+        </div>
       )}
 
       {/* 2. Nicene-Constantinopolitan Creed Unpacked */}

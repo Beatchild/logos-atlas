@@ -36,6 +36,7 @@ import {
   GeorgianScriptsLabSection,
   IconographyDecoderSection,
 } from "@/components/simple/PsalterIconographyScriptsViews";
+import { GeorgiansInHolyLandSection } from "@/components/simple/HolyLandHoursScienceViews";
 
 type ArtifactGroup = "map" | "manuscripts" | "cathedral" | "archaeology";
 
@@ -82,6 +83,7 @@ export function ArtifactsView() {
             <GeoTimeMap />
             <SacredGeoMapSection />
             <PilgrimageRoutesSection />
+            <GeorgiansInHolyLandSection />
             <ManuscriptRoutesLab />
           </div>
         )}

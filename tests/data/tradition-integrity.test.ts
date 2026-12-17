@@ -113,6 +113,11 @@ import {
   toAsomtavruli,
   toNuskhuri,
 } from "@/data/knowledge/psalter-iconography-scripts";
+import {
+  FAITH_AND_SCIENCE_PIONEERS,
+  GEORGIANS_IN_HOLY_LAND,
+  LITURGY_OF_THE_HOURS,
+} from "@/data/knowledge/holyland-hours-science";
 
 describe("Living Christian Tradition & Culture Content Integrity", () => {
   it("contains complete canonical counts for Liturgy, Creed, Feasts, Beatitudes, Mysteries, and Desert Sayings", () => {
@@ -403,6 +408,18 @@ describe("Living Christian Tradition & Culture Content Integrity", () => {
       ...LIVING_PSALTER.map((x) => x.relatedNodeId),
       ...ICONOGRAPHY_CODES.map((x) => x.relatedNodeId),
       ...GEORGIAN_SCRIPT_SPECIMENS.map((x) => x.relatedNodeId),
+    ];
+    expect(ids.filter((id) => !NODE_BY_ID[id])).toEqual([]);
+  });
+
+  it("validates Georgians in the Holy Land, Liturgy of the Hours, and Faith & Science Pioneers", () => {
+    expect(GEORGIANS_IN_HOLY_LAND.length).toBe(6);
+    expect(LITURGY_OF_THE_HOURS.length).toBe(7);
+    expect(FAITH_AND_SCIENCE_PIONEERS.length).toBe(8);
+    const ids = [
+      ...GEORGIANS_IN_HOLY_LAND.map((x) => x.relatedNodeId),
+      ...LITURGY_OF_THE_HOURS.map((x) => x.relatedNodeId),
+      ...FAITH_AND_SCIENCE_PIONEERS.map((x) => x.relatedNodeId),
     ];
     expect(ids.filter((id) => !NODE_BY_ID[id])).toEqual([]);
   });
