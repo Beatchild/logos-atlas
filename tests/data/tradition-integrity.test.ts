@@ -105,6 +105,14 @@ import {
   TEN_MYTHS_VS_REALITY,
   TWELVE_PARABLES_TWISTS,
 } from "@/data/knowledge/myths-colors-parables";
+import {
+  GEORGIAN_ALPHABET_META,
+  GEORGIAN_SCRIPT_SPECIMENS,
+  ICONOGRAPHY_CODES,
+  LIVING_PSALTER,
+  toAsomtavruli,
+  toNuskhuri,
+} from "@/data/knowledge/psalter-iconography-scripts";
 
 describe("Living Christian Tradition & Culture Content Integrity", () => {
   it("contains complete canonical counts for Liturgy, Creed, Feasts, Beatitudes, Mysteries, and Desert Sayings", () => {
@@ -380,6 +388,21 @@ describe("Living Christian Tradition & Culture Content Integrity", () => {
       ...FOUR_GREAT_FASTS.map((x) => x.relatedNodeId),
       ...TWELVE_PARABLES_TWISTS.map((x) => x.relatedNodeId),
       ...TEN_MYTHS_VS_REALITY.map((x) => x.relatedNodeId),
+    ];
+    expect(ids.filter((id) => !NODE_BY_ID[id])).toEqual([]);
+  });
+
+  it("validates the 12-State Living Psalter, 8 Iconography Codes, and 3-Script Georgian Paleography Lab", () => {
+    expect(LIVING_PSALTER.length).toBe(12);
+    expect(ICONOGRAPHY_CODES.length).toBe(8);
+    expect(GEORGIAN_SCRIPT_SPECIMENS.length).toBe(6);
+    expect(GEORGIAN_ALPHABET_META.length).toBe(38);
+    expect(toAsomtavruli("აბგ")).toBe("ႠႡႢ");
+    expect(toNuskhuri("აბგ")).toBe("ⴀⴁⴂ");
+    const ids = [
+      ...LIVING_PSALTER.map((x) => x.relatedNodeId),
+      ...ICONOGRAPHY_CODES.map((x) => x.relatedNodeId),
+      ...GEORGIAN_SCRIPT_SPECIMENS.map((x) => x.relatedNodeId),
     ];
     expect(ids.filter((id) => !NODE_BY_ID[id])).toEqual([]);
   });

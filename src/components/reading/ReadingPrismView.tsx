@@ -16,6 +16,7 @@ import { BridgeAndBiblicalRibbonSection } from "@/components/simple/BridgePowerT
 import { JohannineSignsAndIAmSection } from "@/components/simple/JohannineSignsAndIAm";
 import { SevenCovenantsSection } from "@/components/simple/CovenantsVirtuesPilgrimageViews";
 import { TwelveParablesTwistsSection } from "@/components/simple/MythsColorsParablesViews";
+import { LivingPsalterSection } from "@/components/simple/PsalterIconographyScriptsViews";
 
 interface CrossRefApiEntry {
   to: string;
@@ -592,6 +593,9 @@ export function ReadingPrismView() {
 
         {/* Twelve Great Parables & Surprising Plot Twists */}
         <TwelveParablesTwistsSection />
+
+        {/* The Living Psalter — 12 Psalms for 12 Human States */}
+        <LivingPsalterSection />
 
         {/* The 7 Great Covenants of Scripture */}
         <SevenCovenantsSection />

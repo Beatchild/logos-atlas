@@ -32,6 +32,10 @@ import {
 import { ReversePerspectiveDemo } from "@/components/simple/OpticsNotationConnectionLab";
 import { VineAndEcologySection } from "@/components/simple/CivilizationVineCanonViews";
 import { PilgrimageRoutesSection } from "@/components/simple/CovenantsVirtuesPilgrimageViews";
+import {
+  GeorgianScriptsLabSection,
+  IconographyDecoderSection,
+} from "@/components/simple/PsalterIconographyScriptsViews";
 
 type ArtifactGroup = "map" | "manuscripts" | "cathedral" | "archaeology";
 
@@ -91,6 +95,7 @@ export function ArtifactsView() {
             <AssyrianFathersSection />
             <VineAndEcologySection />
             <PalimpsestLab />
+            <GeorgianScriptsLabSection />
             <AlphabetsLab />
             <PreservedInGeorgian />
           </div>
@@ -100,6 +105,7 @@ export function ArtifactsView() {
           <div className="space-y-6">
             <CathedralXRay />
             <ReversePerspectiveDemo />
+            <IconographyDecoderSection />
             <MasterpieceXRaySection />
             <GeorgianMonumentsSection />
             <SacredSymbolsFieldGuideSection />
