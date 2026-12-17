@@ -2,6 +2,7 @@ import fs from "fs";
 import path from "path";
 import { describe, expect, it } from "vitest";
 import { NODE_BY_ID } from "@/data/knowledge";
+import { formatDayRangeLabel, getBibleReadingPlan365 } from "@/domain/bibleReadingPlan";
 import {
   BIBLE_BOOK_PATRISTIC_LINKS,
   DEFAULT_NT_PATRISTIC_NOTES,
@@ -571,5 +572,14 @@ describe("Living Christian Tradition & Culture Content Integrity", () => {
       ...DEFAULT_NT_PATRISTIC_NOTES.map((n) => n.nodeId),
     ];
     expect(patristicNodeIds.filter((id) => !NODE_BY_ID[id])).toEqual([]);
+
+    const plan = getBibleReadingPlan365();
+    expect(plan.length).toBe(365);
+    const totalChaptersInPlan = plan.reduce((sum, d) => sum + d.chapters.length, 0);
+    expect(totalChaptersInPlan).toBe(1189);
+    const uniqueBooks = new Set(plan.flatMap((d) => d.chapters.map((c) => c.bookCode)));
+    expect(uniqueBooks.size).toBe(66);
+    expect(formatDayRangeLabel(plan[0], "ka")).toContain("დაბადება");
+    expect(formatDayRangeLabel(plan[364], "ka")).toContain("გამოცხადება");
   });
 });

@@ -3,6 +3,10 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { BIBLE_BOOKS, type BibleBookMeta } from "@/domain/bibleBooks";
 import {
+  formatDayRangeLabel,
+  getBibleReadingPlan365,
+} from "@/domain/bibleReadingPlan";
+import {
   BIBLE_BOOK_PATRISTIC_LINKS,
   DEFAULT_NT_PATRISTIC_NOTES,
   DEFAULT_OT_PATRISTIC_NOTES,
@@ -12,6 +16,20 @@ import { useAtlas } from "@/state/AtlasContext";
 type BookChaptersMap = Record<string, Record<string, string>>;
 type OpenBibleBookMap = Record<string, Array<{ to: string; votes: number }>>;
 type CorpusRow = [number, number, number, string]; // [bookIdx, chapter, verse, text]
+
+interface SavedVerseNote {
+  ref: string; // e.g. "JHN.1.1"
+  bookCode: string;
+  chapter: number;
+  verse: number;
+  bookmarked: boolean;
+  note: string;
+  excerpt: string;
+  updatedAt: number;
+}
+
+const NOTES_STORAGE_KEY = "logos-atlas-bible-notes-v1";
+const PLAN_STORAGE_KEY = "logos-atlas-bible-plan-v1";
 
 interface QuickBookmark {
   code: string;
@@ -103,7 +121,15 @@ export function FullBibleReader() {
   const [fontScale, setFontScale] = useState<number>(1);
   const [showEnglishParallel, setShowEnglishParallel] = useState<boolean>(false);
   const [copiedVerse, setCopiedVerse] = useState<number | null>(null);
-  const [sidebarTab, setSidebarTab] = useState<"xrefs" | "fathers">("xrefs");
+  const [sidebarTab, setSidebarTab] = useState<"xrefs" | "fathers" | "notes">("xrefs");
+
+  // 365-Day Reading Plan state (localStorage persisted)
+  const [showReadingPlan, setShowReadingPlan] = useState<boolean>(false);
+  const [completedDays, setCompletedDays] = useState<number[]>([]);
+  const [activePlanDay, setActivePlanDay] = useState<number>(1);
+
+  // Personal Verse Bookmarks & Notes state (localStorage persisted)
+  const [savedNotes, setSavedNotes] = useState<Record<string, SavedVerseNote>>({});
 
   // Full-Bible 30,478-Verse Search state
   const [showGlobalSearch, setShowGlobalSearch] = useState<boolean>(false);
@@ -129,6 +155,133 @@ export function FullBibleReader() {
   const verseElRefs = useRef<Record<number, HTMLDivElement | null>>({});
 
   const currentBook = BOOK_BY_CODE.get(bookCode) ?? BIBLE_BOOKS[0];
+  const readingPlan = useMemo(() => getBibleReadingPlan365(), []);
+
+  // Hydrate personal notes & 365-day plan from localStorage
+  useEffect(() => {
+    try {
+      const rawNotes = localStorage.getItem(NOTES_STORAGE_KEY);
+      if (rawNotes) {
+        setSavedNotes(JSON.parse(rawNotes) as Record<string, SavedVerseNote>);
+      }
+      const rawPlan = localStorage.getItem(PLAN_STORAGE_KEY);
+      if (rawPlan) {
+        const parsed = JSON.parse(rawPlan) as number[];
+        if (Array.isArray(parsed)) {
+          setCompletedDays(parsed);
+          const nextUnfinished = readingPlan.find((d) => !parsed.includes(d.day))?.day ?? 1;
+          setActivePlanDay(nextUnfinished);
+        }
+      }
+    } catch {
+      // ignore storage access errors
+    }
+  }, [readingPlan]);
+
+  function persistNotes(next: Record<string, SavedVerseNote>) {
+    setSavedNotes(next);
+    try {
+      localStorage.setItem(NOTES_STORAGE_KEY, JSON.stringify(next));
+    } catch {
+      // ignore quota errors
+    }
+  }
+
+  function toggleBookmark(vNum: number, excerpt: string) {
+    const refKey = `${bookCode}.${chapterNum}.${vNum}`;
+    const existing = savedNotes[refKey];
+    const nextBookmarked = !(existing?.bookmarked ?? false);
+    const nextNote = existing?.note ?? "";
+    const copy = { ...savedNotes };
+    if (!nextBookmarked && !nextNote.trim()) {
+      delete copy[refKey];
+    } else {
+      copy[refKey] = {
+        ref: refKey,
+        bookCode,
+        chapter: chapterNum,
+        verse: vNum,
+        bookmarked: nextBookmarked,
+        note: nextNote,
+        excerpt: excerpt.slice(0, 140),
+        updatedAt: Date.now(),
+      };
+    }
+    persistNotes(copy);
+  }
+
+  function updateVerseNote(vNum: number, excerpt: string, text: string) {
+    const refKey = `${bookCode}.${chapterNum}.${vNum}`;
+    const existing = savedNotes[refKey];
+    const copy = { ...savedNotes };
+    if (!text.trim() && !(existing?.bookmarked ?? false)) {
+      delete copy[refKey];
+    } else {
+      copy[refKey] = {
+        ref: refKey,
+        bookCode,
+        chapter: chapterNum,
+        verse: vNum,
+        bookmarked: existing?.bookmarked ?? true,
+        note: text,
+        excerpt: excerpt.slice(0, 140),
+        updatedAt: Date.now(),
+      };
+    }
+    persistNotes(copy);
+  }
+
+  function togglePlanDayDone(day: number) {
+    const next = completedDays.includes(day)
+      ? completedDays.filter((d) => d !== day)
+      : [...completedDays, day].sort((a, b) => a - b);
+    setCompletedDays(next);
+    try {
+      localStorage.setItem(PLAN_STORAGE_KEY, JSON.stringify(next));
+    } catch {
+      // ignore
+    }
+  }
+
+  function exportNotesMarkdown() {
+    const list = Object.values(savedNotes).sort((a, b) => b.updatedAt - a.updatedAt);
+    if (list.length === 0) return;
+    const lines: string[] = [
+      `# LOGOS ATLAS — ${lang === "ka" ? "ჩემი ბიბლიური სანიშნეები და შენიშვნები" : "My Bible Bookmarks & Study Notes"}`,
+      "",
+    ];
+    for (const item of list) {
+      const meta = BOOK_BY_CODE.get(item.bookCode);
+      const title = meta ? (lang === "ka" ? meta.ka : meta.en) : item.bookCode;
+      lines.push(`## ${title} ${item.chapter}:${item.verse}`);
+      lines.push(`> ${item.excerpt}`);
+      if (item.note.trim()) {
+        lines.push("");
+        lines.push(item.note.trim());
+      }
+      lines.push("");
+    }
+    const blob = new Blob([lines.join("\n")], { type: "text/markdown;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "logos-atlas-bible-notes.md";
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  const savedNotesList = useMemo(
+    () => Object.values(savedNotes).sort((a, b) => b.updatedAt - a.updatedAt),
+    [savedNotes]
+  );
+
+  const selectedVerseText = useMemo(() => {
+    if (!selectedVerse || !bookData) return "";
+    return bookData[String(chapterNum)]?.[String(selectedVerse)] ?? "";
+  }, [selectedVerse, bookData, chapterNum]);
+
+  const currentPlanEntry = readingPlan[Math.max(0, Math.min(364, activePlanDay - 1))];
+  const planPercent = Math.round((completedDays.length / 365) * 100);
 
   const filteredBooks = useMemo(() => {
     if (testamentFilter === "ALL") return BIBLE_BOOKS;
@@ -419,7 +572,7 @@ export function FullBibleReader() {
           </p>
         </div>
 
-        {/* Action controls: Global Search, EN Parallel, Font Scale */}
+        {/* Action controls: Global Search, 365-Day Plan, EN Parallel, Font Scale */}
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
@@ -431,6 +584,19 @@ export function FullBibleReader() {
             }`}
           >
             {lang === "ka" ? "ძიება 30,478 მუხლში" : "Search 30,478 Verses"}
+          </button>
+          <button
+            type="button"
+            onClick={() => setShowReadingPlan((v) => !v)}
+            className={`rounded-md border px-3 py-1.5 font-mono text-xs transition-colors ${
+              showReadingPlan
+                ? "border-[#E5A95C] bg-[#E5A95C]/15 text-[#E5A95C]"
+                : "border-white/[0.12] bg-[#18181B] text-zinc-200 hover:border-[#E5A95C]/50 hover:text-white"
+            }`}
+          >
+            {lang === "ka"
+              ? `365-დღიანი გეგმა (${completedDays.length}/365)`
+              : `365-Day Plan (${completedDays.length}/365)`}
           </button>
           <button
             type="button"
@@ -466,6 +632,110 @@ export function FullBibleReader() {
           </div>
         </div>
       </div>
+
+      {/* Collapsible 365-Day Bible Reading Plan Drawer */}
+      {showReadingPlan && currentPlanEntry && (
+        <div className="mt-4 rounded-lg border border-[#E5A95C]/30 bg-[#09090B] p-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#E5A95C]">
+                {lang === "ka"
+                  ? "ბიბლია 1 წელიწადში · 365 დღე · 66 წიგნი"
+                  : "BIBLE IN ONE YEAR · 365 DAYS · 66 BOOKS"}
+              </span>
+              <p className="mt-0.5 text-xs text-zinc-400">
+                {lang === "ka"
+                  ? `შესრულებულია ${completedDays.length} / 365 დღე (${planPercent}%) — პროგრესი ავტომატურად ინახება ამ ბრაუზერში.`
+                  : `Completed ${completedDays.length} / 365 days (${planPercent}%) — saved automatically in this browser.`}
+              </p>
+            </div>
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                disabled={activePlanDay <= 1}
+                onClick={() => setActivePlanDay((d) => Math.max(1, d - 1))}
+                className="rounded border border-white/[0.1] bg-[#18181B] px-2.5 py-1 font-mono text-xs text-zinc-300 hover:text-white disabled:opacity-30"
+              >
+                ←
+              </button>
+              <select
+                aria-label={lang === "ka" ? "აირჩიე დღე" : "Select plan day"}
+                value={activePlanDay}
+                onChange={(e) => setActivePlanDay(Number(e.target.value))}
+                className="rounded border border-white/[0.12] bg-[#18181B] px-2.5 py-1 font-mono text-xs tabular-nums text-white outline-none focus:border-[#E5A95C]"
+              >
+                {readingPlan.map((d) => (
+                  <option key={d.day} value={d.day} className="bg-[#111113] text-white">
+                    {completedDays.includes(d.day) ? "✓ " : ""}
+                    {lang === "ka" ? `დღე ${d.day}` : `Day ${d.day}`} · {formatDayRangeLabel(d, lang)}
+                  </option>
+                ))}
+              </select>
+              <button
+                type="button"
+                disabled={activePlanDay >= 365}
+                onClick={() => setActivePlanDay((d) => Math.min(365, d + 1))}
+                className="rounded border border-white/[0.1] bg-[#18181B] px-2.5 py-1 font-mono text-xs text-zinc-300 hover:text-white disabled:opacity-30"
+              >
+                →
+              </button>
+            </div>
+          </div>
+
+          {/* Progress Bar */}
+          <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-white/[0.06]">
+            <div
+              className="h-full bg-[#E5A95C] transition-all duration-300"
+              style={{ width: `${planPercent}%` }}
+            />
+          </div>
+
+          {/* Active Day Card */}
+          <div className="mt-3.5 flex flex-wrap items-center justify-between gap-3 rounded-md border border-white/[0.08] bg-[#111113] p-3.5">
+            <div>
+              <div className="font-mono text-xs text-[#E5A95C]">
+                {lang === "ka" ? `დღე ${currentPlanEntry.day} / 365` : `Day ${currentPlanEntry.day} / 365`}
+              </div>
+              <div className="mt-0.5 font-serif text-base text-white">
+                {formatDayRangeLabel(currentPlanEntry, lang)}
+              </div>
+              <div className="mt-2 flex flex-wrap gap-1.5">
+                {currentPlanEntry.chapters.map((ch) => (
+                  <button
+                    key={`${ch.bookCode}-${ch.chapter}`}
+                    type="button"
+                    onClick={() => {
+                      jumpTo(ch.bookCode, ch.chapter, 1);
+                      setShowReadingPlan(false);
+                    }}
+                    className="rounded border border-white/[0.1] bg-[#18181B] px-2.5 py-1 font-mono text-[11px] text-zinc-200 transition-colors hover:border-[#E5A95C]/60 hover:text-[#E5A95C]"
+                  >
+                    {lang === "ka" ? ch.bookKa : ch.bookEn} {ch.chapter} →
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => togglePlanDayDone(currentPlanEntry.day)}
+              className={`rounded-md border px-3.5 py-2 font-mono text-xs font-medium transition-colors ${
+                completedDays.includes(currentPlanEntry.day)
+                  ? "border-[#E5A95C] bg-[#E5A95C]/20 text-[#E5A95C]"
+                  : "border-white/[0.14] bg-[#18181B] text-zinc-200 hover:border-[#E5A95C]/60 hover:text-white"
+              }`}
+            >
+              {completedDays.includes(currentPlanEntry.day)
+                ? lang === "ka"
+                  ? "წაკითხულია ✓"
+                  : "Completed ✓"
+                : lang === "ka"
+                ? "მონიშნე წაკითხულად"
+                : "Mark Day Done"}
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* Collapsible Full-Bible 30,478-Verse Search Drawer */}
       {showGlobalSearch && (
@@ -808,6 +1078,21 @@ export function FullBibleReader() {
                         )}
                       </div>
                       <div className="flex shrink-0 items-center gap-1.5">
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            toggleBookmark(v.num, v.text);
+                          }}
+                          title={lang === "ka" ? "სანიშნეში დამატება" : "Bookmark verse"}
+                          className={`rounded border px-1.5 py-0.5 font-mono text-[11px] transition-colors ${
+                            savedNotes[`${bookCode}.${chapterNum}.${v.num}`]?.bookmarked
+                              ? "border-[#E5A95C]/60 bg-[#E5A95C]/15 text-[#E5A95C]"
+                              : "border-white/[0.08] bg-[#18181B] text-zinc-500 opacity-60 hover:text-[#E5A95C] group-hover:opacity-100"
+                          }`}
+                        >
+                          ★
+                        </button>
                         {refCount > 0 && (
                           <span
                             title={
@@ -891,7 +1176,20 @@ export function FullBibleReader() {
                   : "text-zinc-400 hover:text-white"
               }`}
             >
-              {lang === "ka" ? "მამები და ატლასი" : "Fathers & Atlas"}
+              {lang === "ka" ? "მამები" : "Fathers"}
+            </button>
+            <button
+              type="button"
+              onClick={() => setSidebarTab("notes")}
+              className={`flex-1 rounded px-2 py-1.5 font-mono text-[11px] transition-colors ${
+                sidebarTab === "notes"
+                  ? "bg-[#E5A95C]/15 text-[#E5A95C]"
+                  : "text-zinc-400 hover:text-white"
+              }`}
+            >
+              {lang === "ka"
+                ? `სანიშნე (${savedNotesList.length})`
+                : `Notes (${savedNotesList.length})`}
             </button>
           </div>
 
@@ -954,7 +1252,7 @@ export function FullBibleReader() {
                 )}
               </div>
             </>
-          ) : (
+          ) : sidebarTab === "fathers" ? (
             <>
               <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#E5A95C]">
                 {lang === "ka" ? "პატრისტიკა და აზროვნების ატლასი" : "PATRISTICS & ATLAS LINKS"}
@@ -997,6 +1295,99 @@ export function FullBibleReader() {
                     </button>
                   </div>
                 ))}
+              </div>
+            </>
+          ) : (
+            <>
+              <div className="flex items-center justify-between gap-2">
+                <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#E5A95C]">
+                  {lang === "ka" ? "ჩემი სანიშნეები და შენიშვნები" : "MY BOOKMARKS & NOTES"}
+                </p>
+                {savedNotesList.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={exportNotesMarkdown}
+                    className="rounded border border-white/[0.1] bg-[#18181B] px-2 py-0.5 font-mono text-[10px] text-zinc-300 hover:border-[#E5A95C]/50 hover:text-[#E5A95C]"
+                  >
+                    .MD ↓
+                  </button>
+                )}
+              </div>
+
+              {/* Active verse personal note editor */}
+              {selectedVerse && (
+                <div className="mt-3 rounded-md border border-white/[0.08] bg-[#111113] p-3">
+                  <div className="flex items-center justify-between">
+                    <span className="font-mono text-xs text-[#E5A95C]">
+                      {lang === "ka" ? currentBook.ka : currentBook.en} {chapterNum}:{selectedVerse}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => toggleBookmark(selectedVerse, selectedVerseText)}
+                      className="font-mono text-[10px] text-zinc-400 hover:text-[#E5A95C]"
+                    >
+                      {savedNotes[`${bookCode}.${chapterNum}.${selectedVerse}`]?.bookmarked
+                        ? lang === "ka"
+                          ? "★ შენახულია"
+                          : "★ Saved"
+                        : lang === "ka"
+                        ? "☆ დაამატე სანიშნე"
+                        : "☆ Bookmark"}
+                    </button>
+                  </div>
+                  <textarea
+                    rows={3}
+                    value={savedNotes[`${bookCode}.${chapterNum}.${selectedVerse}`]?.note ?? ""}
+                    onChange={(e) =>
+                      updateVerseNote(selectedVerse, selectedVerseText, e.target.value)
+                    }
+                    placeholder={
+                      lang === "ka"
+                        ? "ჩაწერე შენი ფიქრი ან კომენტარი ამ მუხლზე..."
+                        : "Write your personal reflection or study note on this verse..."
+                    }
+                    className="mt-2 w-full resize-none rounded border border-white/[0.1] bg-[#09090B] p-2 text-xs text-zinc-100 placeholder:text-zinc-500 outline-none focus:border-[#E5A95C]"
+                  />
+                </div>
+              )}
+
+              {/* Saved Bookmarks & Notes list */}
+              <div className="mt-3 max-h-[340px] space-y-2 overflow-y-auto pr-1">
+                {savedNotesList.length === 0 ? (
+                  <div className="rounded-md border border-white/[0.06] bg-[#111113] p-4 text-xs text-zinc-400">
+                    {lang === "ka"
+                      ? "ჯერ სანიშნე არ გაქვს. დააკლიკე ★ ნებისმიერ მუხლზე ან ჩაწერე შენიშვნა ზემოთ."
+                      : "No bookmarks yet. Click ★ on any verse or add a note above."}
+                  </div>
+                ) : (
+                  savedNotesList.map((item) => {
+                    const meta = BOOK_BY_CODE.get(item.bookCode);
+                    const title = meta ? (lang === "ka" ? meta.ka : meta.en) : item.bookCode;
+                    return (
+                      <button
+                        key={item.ref}
+                        type="button"
+                        onClick={() => jumpTo(item.bookCode, item.chapter, item.verse)}
+                        className="block w-full rounded-md border border-white/[0.08] bg-[#111113] p-3 text-left transition-colors hover:border-[#E5A95C]/50 hover:bg-[#18181B]"
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="font-mono text-[11px] font-medium text-[#E5A95C]">
+                            ★ {title} {item.chapter}:{item.verse}
+                          </span>
+                          <span className="font-mono text-[10px] text-zinc-500">→</span>
+                        </div>
+                        <p className="mt-1 line-clamp-2 text-[11px] text-zinc-400">
+                          „{item.excerpt}“
+                        </p>
+                        {item.note.trim() && (
+                          <p className="mt-1.5 border-l-2 border-[#E5A95C]/50 pl-2 text-xs text-zinc-200">
+                            {item.note}
+                          </p>
+                        )}
+                      </button>
+                    );
+                  })
+                )}
               </div>
             </>
           )}
