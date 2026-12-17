@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { useAtlas } from "@/state/AtlasContext";
 
 interface JourneyStats {
@@ -10,8 +10,21 @@ interface JourneyStats {
   quizBest: number;
 }
 
+interface BackupPayload {
+  platform?: string;
+  bibleReadingPlanDays?: unknown;
+  bibleNotes?: unknown;
+  coursesProgress?: unknown;
+  quizBestScore?: unknown;
+}
+
 export function PersonalJourneyDashboard() {
   const { lang, setSimpleMode, setLens } = useAtlas();
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const [statusMsg, setStatusMsg] = useState<{
+    kind: "success" | "error";
+    text: string;
+  } | null>(null);
   const [stats, setStats] = useState<JourneyStats>({
     planDays: 0,
     savedNotes: 0,
@@ -19,7 +32,7 @@ export function PersonalJourneyDashboard() {
     quizBest: 0,
   });
 
-  useEffect(() => {
+  const readStats = useCallback(() => {
     try {
       const planRaw = localStorage.getItem("logos-atlas-bible-plan-v1");
       const planArr = planRaw ? (JSON.parse(planRaw) as unknown[]) : [];
@@ -44,6 +57,12 @@ export function PersonalJourneyDashboard() {
     }
   }, []);
 
+  useEffect(() => {
+    readStats();
+    window.addEventListener("storage", readStats);
+    return () => window.removeEventListener("storage", readStats);
+  }, [readStats]);
+
   function exportPersonalBackup() {
     try {
       const backup = {
@@ -63,10 +82,94 @@ export function PersonalJourneyDashboard() {
       a.download = "logos-atlas-personal-journey.json";
       a.click();
       URL.revokeObjectURL(url);
+      setStatusMsg({
+        kind: "success",
+        text:
+          lang === "ka"
+            ? "სარეზერვო ასლი ჩამოიტვირთა (logos-atlas-personal-journey.json)."
+            : "Backup downloaded (logos-atlas-personal-journey.json).",
+      });
     } catch {
-      // ignore
+      setStatusMsg({
+        kind: "error",
+        text: lang === "ka" ? "ექსპორტი ვერ შესრულდა." : "Could not export backup.",
+      });
     }
   }
+
+  function handleImportFile(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(String(reader.result || "")) as BackupPayload;
+        const hasKnownKey =
+          parsed &&
+          typeof parsed === "object" &&
+          (parsed.platform === "LOGOS ATLAS" ||
+            "bibleReadingPlanDays" in parsed ||
+            "bibleNotes" in parsed ||
+            "coursesProgress" in parsed ||
+            "quizBestScore" in parsed);
+
+        if (!hasKnownKey) {
+          setStatusMsg({
+            kind: "error",
+            text:
+              lang === "ka"
+                ? "არასწორი ფაილი — აირჩიეთ LOGOS ATLAS-ის JSON სარეზერვო ასლი."
+                : "Invalid file — please select a LOGOS ATLAS JSON backup.",
+          });
+          return;
+        }
+
+        if (Array.isArray(parsed.bibleReadingPlanDays)) {
+          const cleanDays = parsed.bibleReadingPlanDays.filter(
+            (d): d is number => typeof d === "number" && Number.isInteger(d) && d >= 1 && d <= 365
+          );
+          localStorage.setItem("logos-atlas-bible-plan-v1", JSON.stringify(cleanDays));
+        }
+        if (parsed.bibleNotes && typeof parsed.bibleNotes === "object" && !Array.isArray(parsed.bibleNotes)) {
+          localStorage.setItem("logos-atlas-bible-notes-v1", JSON.stringify(parsed.bibleNotes));
+        }
+        if (
+          parsed.coursesProgress &&
+          typeof parsed.coursesProgress === "object" &&
+          !Array.isArray(parsed.coursesProgress)
+        ) {
+          localStorage.setItem("logos-atlas-courses-v1", JSON.stringify(parsed.coursesProgress));
+        }
+        if (typeof parsed.quizBestScore === "number" && Number.isFinite(parsed.quizBestScore) && parsed.quizBestScore >= 0) {
+          localStorage.setItem("logos-atlas-quiz-best-v1", String(Math.floor(parsed.quizBestScore)));
+        }
+
+        readStats();
+        setStatusMsg({
+          kind: "success",
+          text:
+            lang === "ka"
+              ? "პროგრესი წარმატებით აღდგა სარეზერვო ფაილიდან."
+              : "Personal progress successfully restored from backup.",
+        });
+      } catch {
+        setStatusMsg({
+          kind: "error",
+          text:
+            lang === "ka"
+              ? "JSON ფაილი დაზიანებულია ან ვერ წაიკითხა."
+              : "Could not parse JSON backup file.",
+        });
+      } finally {
+        if (fileInputRef.current) fileInputRef.current.value = "";
+      }
+    };
+    reader.readAsText(file);
+  }
+
+  const planPct = Math.min(100, Math.round((stats.planDays / 365) * 100));
+  const coursePct = Math.min(100, Math.round((stats.courseLessons / 21) * 100));
+  const quizPct = Math.min(100, Math.round((stats.quizBest / 15) * 100));
 
   return (
     <section className="rounded-xl border border-[#E5A95C]/25 bg-[#111113] p-5 md:p-6">
@@ -83,12 +186,27 @@ export function PersonalJourneyDashboard() {
         </div>
 
         <div className="flex flex-wrap gap-2">
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept="application/json,.json"
+            onChange={handleImportFile}
+            className="hidden"
+            aria-label={lang === "ka" ? "JSON სარეზერვო ასლის აღდგენა" : "Import JSON backup"}
+          />
           <button
             type="button"
             onClick={exportPersonalBackup}
             className="cursor-pointer rounded-md border border-white/[0.12] bg-[#18181B] px-3 py-1.5 font-mono text-xs text-zinc-200 transition-colors hover:border-[#E5A95C]/50 hover:text-[#E5A95C]"
           >
-            {lang === "ka" ? "სარეზერვო ასლი (JSON ↓)" : "Backup Progress (JSON ↓)"}
+            {lang === "ka" ? "სარეზერვო ასლი (JSON ↓)" : "Backup (JSON ↓)"}
+          </button>
+          <button
+            type="button"
+            onClick={() => fileInputRef.current?.click()}
+            className="cursor-pointer rounded-md border border-white/[0.12] bg-[#18181B] px-3 py-1.5 font-mono text-xs text-zinc-200 transition-colors hover:border-[#E5A95C]/50 hover:text-[#E5A95C]"
+          >
+            {lang === "ka" ? "აღდგენა (JSON ↑)" : "Restore (JSON ↑)"}
           </button>
           <button
             type="button"
@@ -103,6 +221,19 @@ export function PersonalJourneyDashboard() {
         </div>
       </div>
 
+      {statusMsg && (
+        <div
+          role="status"
+          className={`mt-3 rounded-md border px-3 py-2 font-mono text-xs ${
+            statusMsg.kind === "success"
+              ? "border-[#E5A95C]/35 bg-[#E5A95C]/10 text-[#E5A95C]"
+              : "border-red-400/35 bg-red-950/30 text-red-200"
+          }`}
+        >
+          {statusMsg.text}
+        </div>
+      )}
+
       <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
         <div className="rounded-lg border border-white/[0.08] bg-[#09090B] p-3.5">
           <div className="font-mono text-2xl font-semibold tabular-nums text-[#E5A95C]">
@@ -112,6 +243,9 @@ export function PersonalJourneyDashboard() {
           <div className="mt-1 font-mono text-[10px] text-zinc-400">
             {lang === "ka" ? "ბიბლიის 365-დღიანი გეგმა" : "365-Day Bible Plan"}
           </div>
+          <div className="mt-2.5 h-1 w-full overflow-hidden rounded-full bg-white/[0.08]">
+            <div className="h-full bg-[#E5A95C] transition-all duration-300" style={{ width: `${planPct}%` }} />
+          </div>
         </div>
 
         <div className="rounded-lg border border-white/[0.08] bg-[#09090B] p-3.5">
@@ -120,6 +254,9 @@ export function PersonalJourneyDashboard() {
           </div>
           <div className="mt-1 font-mono text-[10px] text-zinc-400">
             {lang === "ka" ? "შენახული სანიშნე და შენიშვნა" : "Saved Bookmarks & Notes"}
+          </div>
+          <div className="mt-2.5 font-mono text-[10px] text-zinc-500">
+            {lang === "ka" ? "ლოკალური ბიბლიის ჩანაწერები" : "Local Scripture notes"}
           </div>
         </div>
 
@@ -131,6 +268,9 @@ export function PersonalJourneyDashboard() {
           <div className="mt-1 font-mono text-[10px] text-zinc-400">
             {lang === "ka" ? "7-დღიანი კურსების გაკვეთილი" : "7-Day Course Lessons"}
           </div>
+          <div className="mt-2.5 h-1 w-full overflow-hidden rounded-full bg-white/[0.08]">
+            <div className="h-full bg-[#E5A95C] transition-all duration-300" style={{ width: `${coursePct}%` }} />
+          </div>
         </div>
 
         <div className="rounded-lg border border-white/[0.08] bg-[#09090B] p-3.5">
@@ -140,6 +280,9 @@ export function PersonalJourneyDashboard() {
           </div>
           <div className="mt-1 font-mono text-[10px] text-zinc-400">
             {lang === "ka" ? "ვიქტორინის საუკეთესო შედეგი" : "Academy Quiz Best"}
+          </div>
+          <div className="mt-2.5 h-1 w-full overflow-hidden rounded-full bg-white/[0.08]">
+            <div className="h-full bg-[#E5A95C] transition-all duration-300" style={{ width: `${quizPct}%` }} />
           </div>
         </div>
       </div>
