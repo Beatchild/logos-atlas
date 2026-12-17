@@ -17,6 +17,7 @@ import { JohannineSignsAndIAmSection } from "@/components/simple/JohannineSignsA
 import { SevenCovenantsSection } from "@/components/simple/CovenantsVirtuesPilgrimageViews";
 import { TwelveParablesTwistsSection } from "@/components/simple/MythsColorsParablesViews";
 import { LivingPsalterSection } from "@/components/simple/PsalterIconographyScriptsViews";
+import { BiblicalGenresGuideSection } from "@/components/simple/GenresArchitectureStatecraftViews";
 
 interface CrossRefApiEntry {
   to: string;
@@ -596,6 +597,9 @@ export function ReadingPrismView() {
 
         {/* The Living Psalter — 12 Psalms for 12 Human States */}
         <LivingPsalterSection />
+
+        {/* How to Read the 8 Literary Genres of the Bible */}
+        <BiblicalGenresGuideSection />
 
         {/* The 7 Great Covenants of Scripture */}
         <SevenCovenantsSection />

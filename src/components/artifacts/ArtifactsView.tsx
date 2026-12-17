@@ -37,6 +37,10 @@ import {
   IconographyDecoderSection,
 } from "@/components/simple/PsalterIconographyScriptsViews";
 import { GeorgiansInHolyLandSection } from "@/components/simple/HolyLandHoursScienceViews";
+import {
+  GeorgianStatecraftSection,
+  SacredArchitectureStylesSection,
+} from "@/components/simple/GenresArchitectureStatecraftViews";
 
 type ArtifactGroup = "map" | "manuscripts" | "cathedral" | "archaeology";
 
@@ -95,6 +99,7 @@ export function ArtifactsView() {
             <GeorgianGospelsMarginaliaSection />
             <IiifManuscriptShowcase />
             <AssyrianFathersSection />
+            <GeorgianStatecraftSection />
             <VineAndEcologySection />
             <PalimpsestLab />
             <GeorgianScriptsLabSection />
@@ -108,6 +113,7 @@ export function ArtifactsView() {
             <CathedralXRay />
             <ReversePerspectiveDemo />
             <IconographyDecoderSection />
+            <SacredArchitectureStylesSection />
             <MasterpieceXRaySection />
             <GeorgianMonumentsSection />
             <SacredSymbolsFieldGuideSection />

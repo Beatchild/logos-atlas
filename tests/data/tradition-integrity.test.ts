@@ -118,6 +118,11 @@ import {
   GEORGIANS_IN_HOLY_LAND,
   LITURGY_OF_THE_HOURS,
 } from "@/data/knowledge/holyland-hours-science";
+import {
+  BIBLICAL_GENRES_GUIDE,
+  GEORGIAN_STATECRAFT_PILLARS,
+  SACRED_ARCHITECTURE_STYLES,
+} from "@/data/knowledge/genres-architecture-statecraft";
 
 describe("Living Christian Tradition & Culture Content Integrity", () => {
   it("contains complete canonical counts for Liturgy, Creed, Feasts, Beatitudes, Mysteries, and Desert Sayings", () => {
@@ -420,6 +425,18 @@ describe("Living Christian Tradition & Culture Content Integrity", () => {
       ...GEORGIANS_IN_HOLY_LAND.map((x) => x.relatedNodeId),
       ...LITURGY_OF_THE_HOURS.map((x) => x.relatedNodeId),
       ...FAITH_AND_SCIENCE_PIONEERS.map((x) => x.relatedNodeId),
+    ];
+    expect(ids.filter((id) => !NODE_BY_ID[id])).toEqual([]);
+  });
+
+  it("validates 8 Biblical Literary Genres, 6 Sacred Architecture Styles, and 8 Georgian Statecraft Pillars", () => {
+    expect(BIBLICAL_GENRES_GUIDE.length).toBe(8);
+    expect(SACRED_ARCHITECTURE_STYLES.length).toBe(6);
+    expect(GEORGIAN_STATECRAFT_PILLARS.length).toBe(8);
+    const ids = [
+      ...BIBLICAL_GENRES_GUIDE.map((x) => x.relatedNodeId),
+      ...SACRED_ARCHITECTURE_STYLES.map((x) => x.relatedNodeId),
+      ...GEORGIAN_STATECRAFT_PILLARS.map((x) => x.relatedNodeId),
     ];
     expect(ids.filter((id) => !NODE_BY_ID[id])).toEqual([]);
   });
