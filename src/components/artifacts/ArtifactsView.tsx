@@ -25,6 +25,10 @@ import {
   GlobalWorldsAndDialogueSection,
   ManuscriptRestorerSection,
 } from "@/components/simple/CouncilSimulatorAndRestorer";
+import {
+  GlobalMultilingualBridgeSection,
+  IiifManuscriptShowcase,
+} from "@/components/simple/IIIFAndMultilingualSection";
 
 type ArtifactGroup = "map" | "manuscripts" | "cathedral" | "archaeology";
 
@@ -79,6 +83,7 @@ export function ArtifactsView() {
             <ArchivalPlateZoom />
             <ManuscriptRestorerSection />
             <GeorgianGospelsMarginaliaSection />
+            <IiifManuscriptShowcase />
             <AssyrianFathersSection />
             <PalimpsestLab />
             <AlphabetsLab />
@@ -102,6 +107,7 @@ export function ArtifactsView() {
             <GlobalWorldsAndDialogueSection />
             <ForgottenWorldsAndMonastery />
             <DiscoveryMapAndQrPosterSection />
+            <GlobalMultilingualBridgeSection />
             <OpenDataAndEmbedPanel />
           </div>
         )}

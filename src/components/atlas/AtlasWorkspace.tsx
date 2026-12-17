@@ -18,6 +18,10 @@ const CosmographCanvas = dynamic(
   () => import("./CosmographCanvas").then((m) => m.CosmographCanvas),
   { ssr: false }
 );
+const Cosmos3DCanvas = dynamic(
+  () => import("./Cosmos3DCanvas").then((m) => m.Cosmos3DCanvas),
+  { ssr: false }
+);
 
 function formatYear(y: number, lang: "ka" | "en"): string {
   if (y < 0) return lang === "ka" ? `${Math.abs(y)} ძვ.წ.` : `${Math.abs(y)} BC`;
@@ -117,6 +121,7 @@ export function AtlasWorkspace() {
   const [filtersOpen, setFiltersOpen] = useState<boolean>(false);
   const [presentationMode, setPresentationMode] = useState<boolean>(false);
   const [tourCopied, setTourCopied] = useState<boolean>(false);
+  const [cosmos3D, setCosmos3D] = useState<boolean>(false);
 
   useEffect(() => {
     const onDocClick = (e: MouseEvent) => {
@@ -320,9 +325,15 @@ export function AtlasWorkspace() {
         {/* Pure Unobstructed Cartographic Canvas Stage */}
         <div className="relative min-h-0 flex-1">
           {/* Pure Unobstructed Cartographic Canvas Stage */}
-          {engine === "circos" && <CircosCanvas svgRef={svgRef} />}
-          {engine === "bible66" && <BibleBooksCircos svgRef={svgRef} />}
-          {engine === "cosmos" && <CosmographCanvas />}
+          {cosmos3D ? (
+            <Cosmos3DCanvas />
+          ) : (
+            <>
+              {engine === "circos" && <CircosCanvas svgRef={svgRef} />}
+              {engine === "bible66" && <BibleBooksCircos svgRef={svgRef} />}
+              {engine === "cosmos" && <CosmographCanvas />}
+            </>
+          )}
 
           {/* Slim Top-Left Epoch Unfolding Caption (never overlaps bottom labels, zero duplicate pause button) */}
           {!presentationMode && !guideOpen && engine !== "bible66" && (timePlaying || timeCutoff < 2000) && (() => {
@@ -431,6 +442,18 @@ export function AtlasWorkspace() {
 
               {/* Consolidated Upward View & Filters Popover */}
               <div ref={filtersRef} className="relative">
+                <button
+                  type="button"
+                  onClick={() => setCosmos3D((v) => !v)}
+                  className={`inline-flex h-7 cursor-pointer items-center whitespace-nowrap rounded-lg px-2 font-mono-num text-[11px] font-semibold transition ${
+                    cosmos3D
+                      ? "bg-[var(--accent)] text-[#09090B]"
+                      : "text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)]"
+                  }`}
+                >
+                  3D
+                </button>
+                <span className="h-3.5 w-px bg-[var(--border-hairline)]" aria-hidden="true" />
                 <button
                   type="button"
                   onClick={() => setFiltersOpen((v) => !v)}

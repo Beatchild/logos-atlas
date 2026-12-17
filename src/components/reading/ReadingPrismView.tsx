@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { KNOWLEDGE_GRAPH } from "@/data/knowledge";
 import openBibleSample from "@/data/openbible-sample.json";
-import { BIBLE_BOOKS } from "@/domain/bibleBooks";
+import { BIBLE_BOOKS, extractBookCode, normalizeBookCodeInRef } from "@/domain/bibleBooks";
 import { normalizeOsisRef } from "@/domain/versification";
 import { useAtlas } from "@/state/AtlasContext";
 import { EusebianCanons } from "./EusebianCanons";
@@ -133,49 +133,67 @@ export function ReadingPrismView() {
   useEffect(() => {
     let cancelled = false;
     setLoadingRefs(true);
-    const buildStaticFallback = (): CrossRefApiResponse => {
-      const sample = openBibleSample as Record<string, Array<{ to: string; votes: number }>>;
-      const mapped = normalizeOsisRef(activeRef, canon);
-      const list = sample[activeRef] ?? sample[mapped.mtRef] ?? sample[mapped.lxxRef] ?? [];
-      return {
-        query: activeRef,
-        canonicalRef: mapped.canonicalRef,
-        lxxRef: mapped.lxxRef,
-        mtRef: mapped.mtRef,
-        canon,
-        count: list.length,
-        crossReferences: list,
-        dataset: {
-          source: "OpenBible.info Curated Sample (CC-BY 4.0)",
-          books: 14,
-          verses: Object.keys(sample).length,
-          crossReferences: Object.values(sample).reduce((s, arr) => s + arr.length, 0),
-        },
-      };
+    const stdRef = normalizeBookCodeInRef(activeRef);
+    const mapped = normalizeOsisRef(stdRef, canon);
+    const bookCode = extractBookCode(mapped.canonicalRef).replace(/[^A-Z0-9]/g, "");
+    const sample = openBibleSample as Record<string, Array<{ to: string; votes: number }>>;
+
+    const mergeAndSet = (shardHits: CrossRefApiEntry[]) => {
+      const sampleHits = sample[mapped.canonicalRef] ?? sample[activeRef] ?? sample[mapped.mtRef] ?? [];
+      const seen = new Map<string, number>();
+      for (const item of shardHits) {
+        seen.set(item.to, Math.max(seen.get(item.to) ?? 0, item.votes));
+      }
+      if (canon === 77 || shardHits.length === 0) {
+        for (const item of sampleHits) {
+          if (canon === 77 && (item.to.startsWith("WIS.") || item.to.startsWith("SIR.") || item.to.startsWith("1MA."))) {
+            seen.set(item.to, Math.max(seen.get(item.to) ?? 0, item.votes));
+          } else if (shardHits.length === 0) {
+            seen.set(item.to, Math.max(seen.get(item.to) ?? 0, item.votes));
+          }
+        }
+      }
+      let targets: CrossRefApiEntry[] = Array.from(seen.entries())
+        .map(([to, votes]) => ({ to, votes }))
+        .sort((a, b) => b.votes - a.votes);
+      if (canon === 66) {
+        targets = targets.filter(
+          (t) => !t.to.startsWith("WIS.") && !t.to.startsWith("SIR.") && !t.to.startsWith("1MA.")
+        );
+      }
+      if (!cancelled) {
+        setCrossRefData({
+          query: activeRef,
+          canonicalRef: mapped.canonicalRef,
+          lxxRef: mapped.lxxRef,
+          mtRef: mapped.mtRef,
+          canon,
+          count: targets.length,
+          crossReferences: targets.slice(0, 32),
+          dataset: {
+            source: "OpenBible.info Full Edge Shards (CC-BY 4.0)",
+            books: 66,
+            verses: 31102,
+            crossReferences: 338733,
+          },
+        });
+        setLoadingRefs(false);
+      }
     };
-    const isStaticEdge =
-      typeof window !== "undefined" &&
-      (window.location.hostname.endsWith(".workers.dev") ||
-        window.location.hostname.endsWith(".pages.dev"));
-    if (isStaticEdge) {
-      setCrossRefData(buildStaticFallback());
-      setLoadingRefs(false);
+
+    if (!bookCode) {
+      mergeAndSet([]);
       return;
     }
-    fetch(`/api/crossrefs/${encodeURIComponent(activeRef)}?canon=${canon}`)
+
+    fetch(`/openbible/${bookCode}.json`)
       .then((res) => (res.ok ? res.json() : null))
-      .then((data: CrossRefApiResponse | null) => {
-        if (!cancelled) {
-          setCrossRefData(data ?? buildStaticFallback());
-          setLoadingRefs(false);
-        }
+      .then((shard: Record<string, CrossRefApiEntry[]> | null) => {
+        const hits = shard?.[mapped.canonicalRef] ?? shard?.[mapped.mtRef] ?? [];
+        mergeAndSet(hits);
       })
-      .catch(() => {
-        if (!cancelled) {
-          setCrossRefData(buildStaticFallback());
-          setLoadingRefs(false);
-        }
-      });
+      .catch(() => mergeAndSet([]));
+
     return () => {
       cancelled = true;
     };

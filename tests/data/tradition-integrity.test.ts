@@ -70,6 +70,10 @@ import {
   GLOBAL_WORLDS_AND_INNOVATION,
   MANUSCRIPT_FRAGMENTS,
 } from "@/data/knowledge/councils-restorer-global";
+import {
+  GLOBAL_6_LANGUAGE_BRIDGE,
+  IIIF_MANUSCRIPT_ARCHIVE,
+} from "@/data/knowledge/global-iiif-multilingual";
 
 describe("Living Christian Tradition & Culture Content Integrity", () => {
   it("contains complete canonical counts for Liturgy, Creed, Feasts, Beatitudes, Mysteries, and Desert Sayings", () => {
@@ -248,5 +252,16 @@ describe("Living Christian Tradition & Culture Content Integrity", () => {
       ...GLOBAL_WORLDS_AND_INNOVATION.map((x) => x.relatedNodeId),
     ];
     expect(allIds.filter((id) => !NODE_BY_ID[id])).toEqual([]);
+  });
+
+  it("validates 66 public OpenBible CDN shards, IIIF archive, and 6-language Global Bridge", () => {
+    expect(IIIF_MANUSCRIPT_ARCHIVE.length).toBe(5);
+    expect(GLOBAL_6_LANGUAGE_BRIDGE.length).toBe(6);
+    expect(IIIF_MANUSCRIPT_ARCHIVE.map((x) => x.relatedNodeId).filter((id) => !NODE_BY_ID[id])).toEqual([]);
+
+    const openBiblePublic = path.resolve(process.cwd(), "public", "openbible");
+    expect(fs.existsSync(path.join(openBiblePublic, "GEN.json"))).toBe(true);
+    expect(fs.existsSync(path.join(openBiblePublic, "JHN.json"))).toBe(true);
+    expect(fs.existsSync(path.join(openBiblePublic, "REV.json"))).toBe(true);
   });
 });

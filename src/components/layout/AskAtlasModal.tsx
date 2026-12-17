@@ -1,7 +1,9 @@
 "use client";
 
 import React, { useState } from "react";
-import { KNOWLEDGE_GRAPH } from "@/data/knowledge";
+import { KNOWLEDGE_GRAPH, NODE_BY_ID } from "@/data/knowledge";
+import { BIBLE_77_BOOKS } from "@/data/knowledge/bible-77-passports";
+import { CHRISTIAN_GLOSSARY, ECUMENICAL_COUNCILS } from "@/data/knowledge/christian-grand-expansion";
 import type { ResearcherAnswer } from "@/domain/atlasResearcher";
 import { useAtlas } from "@/state/AtlasContext";
 
@@ -33,6 +35,103 @@ export function AskAtlasModal() {
     if (!trimmed) return;
     setQuery(trimmed);
     setLoading(true);
+    const buildGroundedLocal = (): ResearcherAnswer => {
+      const tokens = trimmed
+        .toLowerCase()
+        .split(/[\s,?.!—\-:()„“"']+/)
+        .filter((tok) => tok.length >= 3);
+
+      const scoreText = (haystack: string) => {
+        const lower = haystack.toLowerCase();
+        let score = 0;
+        if (lower.includes(trimmed.toLowerCase())) score += 8;
+        for (const tok of tokens) {
+          if (lower.includes(tok)) score += 2;
+        }
+        return score;
+      };
+
+      const scoredNodes = KNOWLEDGE_GRAPH.nodes
+        .map((n) => ({
+          node: n,
+          score: scoreText(
+            `${n.ka.name} ${n.en.name} ${n.ka.subtitle} ${n.en.subtitle} ${n.ka.essence} ${n.en.essence} ${n.original ?? ""}`
+          ),
+        }))
+        .filter((x) => x.score > 0)
+        .sort((a, b) => b.score - a.score)
+        .slice(0, 5);
+
+      const matchedIds = new Set(scoredNodes.map((x) => x.node.id));
+      const matchedConnections = KNOWLEDGE_GRAPH.edges
+        .filter((e) => matchedIds.has(e.source) || matchedIds.has(e.target))
+        .slice(0, 4)
+        .map((e) => ({
+          from: NODE_BY_ID[e.source]?.[lang].shortName ?? e.source,
+          to: NODE_BY_ID[e.target]?.[lang].shortName ?? e.target,
+          text: e[lang],
+        }));
+
+      const extraNotes: string[] = [];
+      for (const g of CHRISTIAN_GLOSSARY) {
+        if (scoreText(`${g.ka.term} ${g.en.term} ${g.original} ${g.ka.plain} ${g.en.plain}`) >= 2) {
+          extraNotes.push(`${g[lang].term} (${g.original}): ${g[lang].plain}`);
+          if (extraNotes.length >= 2) break;
+        }
+      }
+      for (const c of ECUMENICAL_COUNCILS) {
+        if (scoreText(`${c.ka.name} ${c.en.name} ${c.ka.question} ${c.en.question} ${c.ka.decision}`) >= 2) {
+          extraNotes.push(`${c[lang].name} (${c.year}): ${c[lang].decision}`);
+          if (extraNotes.length >= 3) break;
+        }
+      }
+      for (const b of BIBLE_77_BOOKS) {
+        if (scoreText(`${b.ka.name} ${b.en.name} ${b.ka.summary} ${b.en.summary}`) >= 2) {
+          extraNotes.push(`${b[lang].name}: ${b[lang].summary}`);
+          if (extraNotes.length >= 4) break;
+        }
+      }
+
+      const matchedNodes = scoredNodes.map(({ node: n }) => ({
+        id: n.id,
+        name: n[lang].name,
+        year: n.year,
+        era: n.era,
+        essence: n[lang].essence,
+        citations: n.citations,
+      }));
+
+      const parts = [
+        ...matchedNodes.slice(0, 3).map((m) => `${m.name} (${m.year}): ${m.essence}`),
+        ...extraNotes,
+      ];
+
+      return {
+        query: trimmed,
+        lang,
+        mode: "local-grounded",
+        summary:
+          parts.length > 0
+            ? parts.join(" · ")
+            : lang === "ka"
+              ? "სცადეთ მოაზროვნის, ტერმინის, კრების ან ბიბლიური წიგნის სახელი (მაგ. პლატონი, პეტრიწი, თეოსისი, ნიკეა, იობი)."
+              : "Try a thinker, term, council, or Bible book name (e.g., Plato, Petritsi, Theosis, Nicaea, Job).",
+        matchedNodes,
+        matchedConnections,
+      };
+    };
+
+    const isStaticEdge =
+      typeof window !== "undefined" &&
+      (window.location.hostname.endsWith(".workers.dev") ||
+        window.location.hostname.endsWith(".pages.dev"));
+
+    if (isStaticEdge) {
+      setAnswer(buildGroundedLocal());
+      setLoading(false);
+      return;
+    }
+
     try {
       const res = await fetch("/api/ask", {
         method: "POST",
@@ -43,38 +142,10 @@ export function AskAtlasModal() {
         const data = (await res.json()) as ResearcherAnswer;
         setAnswer(data);
       } else {
-        throw new Error("static fallback");
+        setAnswer(buildGroundedLocal());
       }
     } catch {
-      const qLower = trimmed.toLowerCase();
-      const matchedNodes = KNOWLEDGE_GRAPH.nodes
-        .filter((n) =>
-          `${n.ka.name} ${n.en.name} ${n.ka.subtitle} ${n.en.subtitle} ${n.ka.essence} ${n.en.essence} ${n.original ?? ""}`
-            .toLowerCase()
-            .includes(qLower)
-        )
-        .slice(0, 5)
-        .map((n) => ({
-          id: n.id,
-          name: n[lang].name,
-          year: n.year,
-          era: n.era,
-          essence: n[lang].essence,
-          citations: n.citations,
-        }));
-      setAnswer({
-        query: trimmed,
-        lang,
-        mode: "local-grounded",
-        summary:
-          matchedNodes.length > 0
-            ? matchedNodes.map((m) => `${m.name} (${m.year}): ${m.essence}`).join(" · ")
-            : lang === "ka"
-              ? "სცადეთ მოაზროვნის ან წიგნის სახელი (მაგ. პლატონი, პეტრიწი, პასკალი, დაბადება)."
-              : "Try a thinker or book name (e.g., Plato, Petritsi, Pascal, Genesis).",
-        matchedNodes,
-        matchedConnections: [],
-      });
+      setAnswer(buildGroundedLocal());
     } finally {
       setLoading(false);
     }
