@@ -17,6 +17,7 @@ import { LiturgicalTodayBanner, WomenSaintsGallerySection } from "./MonumentalEx
 import { CommandmentsAndLordsPrayerSection } from "./ScriptureEthicsViews";
 import { LiturgicalColorsAndFastsSection } from "./MythsColorsParablesViews";
 import { LiturgyOfTheHoursSection } from "./HolyLandHoursScienceViews";
+import { LiturgicalYearCompassSection } from "./DialoguesAndCompassViews";
 
 type TraditionTab = "liturgy" | "creed" | "feasts" | "beatitudes" | "mysteries" | "desert" | "prayers" | "women" | "commandments";
 
@@ -137,9 +138,10 @@ export function ChristianTraditionSection() {
         </ol>
       )}
 
-      {/* 3. Great Feasts + Liturgical Colors & 4 Great Fasts */}
+      {/* 3. Great Feasts + Liturgical Year Compass + Liturgical Colors & 4 Great Fasts */}
       {tab === "feasts" && (
         <div className="space-y-8">
+        <LiturgicalYearCompassSection />
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {GREAT_FEASTS.map((f) => {
             const loc = f[lang];

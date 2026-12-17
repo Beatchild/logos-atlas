@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { KNOWLEDGE_GRAPH, NODE_BY_ID } from "@/data/knowledge";
+import { ScrollProgressHairline } from "@/components/ui/EditorialMotion";
 import { NODE_ARTWORKS } from "@/data/knowledge/node-artworks";
 import { UI_STRINGS } from "@/data/ui-strings";
 import { useAtlas } from "@/state/AtlasContext";
@@ -37,9 +38,15 @@ export function DebatesAndEssaysView() {
     selectNode(nodeId);
   };
 
+  const scrollRef = useRef<HTMLDivElement | null>(null);
+
   return (
-    <div className="h-full w-full flex-1 overflow-y-auto px-5 py-6 pb-24 md:px-10 md:py-7">
-      <div className="mx-auto max-w-[1060px]">
+    <div
+      ref={scrollRef}
+      className="h-full w-full flex-1 overflow-y-auto px-5 pb-24 md:px-10"
+    >
+      <ScrollProgressHairline containerRef={scrollRef} />
+      <div className="mx-auto max-w-[1060px] pt-6 md:pt-7">
         {/* Clean Single-Row Editorial Header + 4 Grouped Tabs (down from 8 tabs) */}
         <div className="mb-6 flex flex-col justify-between gap-3 border-b border-[var(--border-hairline)] pb-4 lg:flex-row lg:items-end">
           <h1 className="font-display text-[28px] leading-[1.1] font-semibold tracking-[-0.02em] text-[var(--text-primary)] md:text-[32px]">

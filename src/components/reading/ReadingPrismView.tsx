@@ -19,6 +19,7 @@ import { SevenCovenantsSection } from "@/components/simple/CovenantsVirtuesPilgr
 import { TwelveParablesTwistsSection } from "@/components/simple/MythsColorsParablesViews";
 import { LivingPsalterSection } from "@/components/simple/PsalterIconographyScriptsViews";
 import { BiblicalGenresGuideSection } from "@/components/simple/GenresArchitectureStatecraftViews";
+import { TenBiblicalDialoguesSection } from "@/components/simple/DialoguesAndCompassViews";
 
 interface CrossRefApiEntry {
   to: string;
@@ -242,6 +243,7 @@ export function ReadingPrismView() {
           items={[
             { id: "reading-prism-top", label: lang === "ka" ? "პრიზმა და 338K პარალელი" : "Prism & 338K Refs" },
             { id: "reading-parables", label: lang === "ka" ? "12 იგავი" : "12 Parables" },
+            { id: "reading-dialogues", label: lang === "ka" ? "10 დიალოგი" : "10 Dialogues" },
             { id: "reading-psalter", label: lang === "ka" ? "ფსალმუნთა სარკე" : "Living Psalter" },
             { id: "reading-genres", label: lang === "ka" ? "8 ჟანრი" : "8 Genres" },
             { id: "reading-books-77", label: lang === "ka" ? "77 წიგნი" : "77 Books" },
@@ -612,6 +614,11 @@ export function ReadingPrismView() {
         {/* Twelve Great Parables & Surprising Plot Twists */}
         <div id="reading-parables" className="scroll-mt-8">
           <TwelveParablesTwistsSection />
+        </div>
+
+        {/* Ten Great Dialogues of Scripture */}
+        <div id="reading-dialogues" className="scroll-mt-8">
+          <TenBiblicalDialoguesSection />
         </div>
 
         {/* The Living Psalter — 12 Psalms for 12 Human States */}

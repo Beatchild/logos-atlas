@@ -124,6 +124,10 @@ import {
   SACRED_ARCHITECTURE_STYLES,
 } from "@/data/knowledge/genres-architecture-statecraft";
 import { ANIMATED_IDEA_JOURNEYS } from "@/components/simple/AnimatedDiscoveryAndTours";
+import {
+  LITURGICAL_YEAR_COMPASS,
+  TEN_BIBLICAL_DIALOGUES,
+} from "@/data/knowledge/dialogues-and-year-compass";
 
 describe("Living Christian Tradition & Culture Content Integrity", () => {
   it("contains complete canonical counts for Liturgy, Creed, Feasts, Beatitudes, Mysteries, and Desert Sayings", () => {
@@ -447,5 +451,15 @@ describe("Living Christian Tradition & Culture Content Integrity", () => {
     const stopIds = ANIMATED_IDEA_JOURNEYS.flatMap((j) => j.stops.map((s) => s.nodeId));
     expect(stopIds.length).toBe(20);
     expect(stopIds.filter((id) => !NODE_BY_ID[id])).toEqual([]);
+  });
+
+  it("validates 10 Biblical Dialogues and 12-Month Liturgical Year Compass", () => {
+    expect(TEN_BIBLICAL_DIALOGUES.length).toBe(10);
+    expect(LITURGICAL_YEAR_COMPASS.length).toBe(12);
+    const ids = [
+      ...TEN_BIBLICAL_DIALOGUES.map((x) => x.relatedNodeId),
+      ...LITURGICAL_YEAR_COMPASS.map((x) => x.relatedNodeId),
+    ];
+    expect(ids.filter((id) => !NODE_BY_ID[id])).toEqual([]);
   });
 });
