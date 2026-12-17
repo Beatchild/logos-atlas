@@ -244,6 +244,63 @@ export function ReadingPrismView() {
     >
       <ScrollProgressHairline containerRef={scrollRef} />
       <div className="mx-auto max-w-[1060px] space-y-6 pt-6 md:pt-7">
+        {/* Cinematic Scripture & Georgian Library Hero */}
+        <section className="relative overflow-hidden rounded-xl border border-white/[0.1] bg-[#09090B]">
+          <img
+            src="/plates/gelati-gospels.jpg"
+            alt="12th Century Gelati Illuminated Gospels"
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-25"
+          />
+          <div
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(95deg, #09090B 40%, rgba(9,9,11,0.82) 72%, rgba(9,9,11,0.5) 100%)",
+            }}
+          />
+          <div className="relative z-10 p-6 md:p-7">
+            <div className="font-mono text-[10.5px] uppercase tracking-[0.18em] text-[#E5A95C]">
+              {lang === "ka"
+                ? "წმინდა წერილისა და ქართული მწერლობის ბიბლიოთეკა"
+                : "LIBRARY OF HOLY SCRIPTURE & GEORGIAN CLASSICS"}
+            </div>
+            <h1 className="font-display mt-1.5 max-w-2xl text-[26px] leading-[1.12] font-semibold tracking-[-0.02em] text-white md:text-[36px]">
+              {lang === "ka"
+                ? "სრული ბიბლია, 338,733 კავშირი და ქართული ხელნაწერები"
+                : "Complete Bible, 338,733 Cross-Refs & Georgian Manuscripts"}
+            </h1>
+            <p className="mt-2 max-w-xl text-sm text-zinc-300">
+              {lang === "ka"
+                ? "დააკლიკე ნებისმიერ მუხლს — ეგრევე ნახავ სხვა წიგნებთან კავშირებს, წმინდა მამების ახსნას, ორიგინალ ბერძნულ/ებრაულ სიტყვებს და შეინახავ PNG ბარათად."
+                : "Click any verse to inspect live OpenBible parallels, Patristic commentary, Greek/Hebrew roots, or export a museum PNG card."}
+            </p>
+
+            {/* 4-Step Visual "How to Use" Strip */}
+            <div className="mt-5 grid grid-cols-2 gap-2.5 border-t border-white/[0.1] pt-4 sm:grid-cols-4">
+              {(
+                [
+                  { n: "01", ka: "აირჩიე წიგნი და თავი", en: "Pick any of 66 books" },
+                  { n: "02", ka: "დააკლიკე მუხლს — ნახე 338K პარალელი", en: "Click verse for parallels" },
+                  { n: "03", ka: "მოძებნე 30,478 მუხლში ან ჩართე აუდიო", en: "Search 30K verses or listen" },
+                  { n: "04", ka: "შეინახე სანიშნე ან PNG პოსტერი", en: "Bookmark or export PNG" },
+                ] as const
+              ).map((step) => (
+                <div
+                  key={step.n}
+                  className="rounded-md border border-white/[0.08] bg-[#111113]/80 px-3 py-2"
+                >
+                  <span className="font-mono text-[10px] font-semibold text-[#E5A95C]">
+                    {step.n}
+                  </span>
+                  <p className="mt-0.5 text-[11.5px] leading-snug text-zinc-200">
+                    {lang === "ka" ? step.ka : step.en}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
         <QuickJumpBar
           label={lang === "ka" ? "სარჩევი" : "Jump to"}
           items={[

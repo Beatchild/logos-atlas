@@ -4,6 +4,15 @@ import React, { useState } from "react";
 import { GEORGIAN_SACRED_CLASSICS } from "@/data/knowledge/georgian-hagiography-reader";
 import { useAtlas } from "@/state/AtlasContext";
 
+const CLASSIC_PLATES: Record<string, string> = {
+  shushanik: "/plates/st-nino-icon.jpg",
+  "abo-tbileli": "/plates/svetitskhoveli.jpg",
+  "grigol-khandzteli": "/plates/alaverdi-monastery.jpg",
+  "ioane-zosime": "/plates/sinai-monastery.jpg",
+  "galobani-sinanulisani": "/plates/gelati-monastery.jpg",
+  vepkhistqaosani: "/plates/rustaveli-fresco.jpg",
+};
+
 export function GeorgianClassicsReader() {
   const { lang, setLens, selectNode } = useAtlas();
   const [activeId, setActiveId] = useState<string>(GEORGIAN_SACRED_CLASSICS[0].id);
@@ -61,20 +70,35 @@ export function GeorgianClassicsReader() {
       {/* Active Classic Reading Plate */}
       <div className="mt-5 grid grid-cols-1 gap-4 lg:grid-cols-12">
         {/* Left: Original Old Georgian Text */}
-        <div className="rounded-lg border border-white/[0.08] bg-[#09090B] p-5 lg:col-span-7">
+        <div className="overflow-hidden rounded-lg border border-white/[0.08] bg-[#09090B] lg:col-span-7">
+          {CLASSIC_PLATES[activeWork.id] && (
+            <div className="relative h-44 w-full overflow-hidden border-b border-white/[0.06]">
+              <img
+                src={CLASSIC_PLATES[activeWork.id]}
+                alt={lang === "ka" ? activeWork.titleKa : activeWork.titleEn}
+                className="h-full w-full object-cover object-center transition-transform duration-500 ease-out hover:scale-[1.03]"
+              />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#09090B] via-[#09090B]/30 to-transparent" />
+              <div className="absolute right-4 bottom-3 left-4 flex items-end justify-between gap-2">
+                <span className="rounded border border-[#E5A95C]/40 bg-[#09090B]/85 px-2 py-0.5 font-mono text-[10px] text-[#E5A95C]">
+                  {activeWork.year} · {lang === "ka" ? activeWork.placeKa : activeWork.placeEn}
+                </span>
+                <span className="rounded border border-white/[0.12] bg-[#09090B]/85 px-2 py-0.5 font-mono text-[10px] text-zinc-200">
+                  {activeWork.bibleEchoRef}
+                </span>
+              </div>
+            </div>
+          )}
+          <div className="p-5">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.06] pb-3">
             <div>
               <h3 className="font-serif text-xl text-white">
                 {lang === "ka" ? activeWork.titleKa : activeWork.titleEn}
               </h3>
               <p className="mt-0.5 font-mono text-[11px] text-zinc-400">
-                {lang === "ka" ? activeWork.authorKa : activeWork.authorEn} · {activeWork.year} ·{" "}
-                {lang === "ka" ? activeWork.placeKa : activeWork.placeEn}
+                {lang === "ka" ? activeWork.authorKa : activeWork.authorEn} · {activeWork.year}
               </p>
             </div>
-            <span className="rounded border border-[#E5A95C]/30 bg-[#E5A95C]/10 px-2 py-0.5 font-mono text-[10px] text-[#E5A95C]">
-              {activeWork.bibleEchoRef}
-            </span>
           </div>
 
           <div className="mt-4">
@@ -88,11 +112,12 @@ export function GeorgianClassicsReader() {
 
           <div className="mt-4 rounded-md border border-white/[0.06] bg-[#111113] p-3.5">
             <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-500">
-              {lang === "ka" ? "თანამედროვე შინაარსი" : "ENGLISH TRANSLATION & CONTEXT"}
+              {lang === "ka" ? "თანამედროვე შინაარსი (მარტივად)" : "ENGLISH TRANSLATION & CONTEXT"}
             </p>
             <p className="mt-1.5 text-sm leading-relaxed text-zinc-300">
               {lang === "ka" ? activeWork.modernKa : activeWork.english}
             </p>
+          </div>
           </div>
         </div>
 
