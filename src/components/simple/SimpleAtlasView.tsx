@@ -27,6 +27,7 @@ import { TeacherHubAndFamilyStoriesSection } from "./GeorgiaArtClassroomViews";
 import { GuessAuthorAndApostlesSection } from "./ExhibitionAndLibraryViews";
 import { GoldenQuotesTreasurySection } from "./BridgePowerTreasuryViews";
 import { MasterpiecesWatchlistSection } from "./CivilizationVineCanonViews";
+import { Encyclopedia100View } from "./Encyclopedia100View";
 
 interface SimpleStory {
   id: string;
@@ -1125,6 +1126,9 @@ export function SimpleAtlasView() {
         </section>
           </div>
         )}
+
+        {/* Grand 100-Concept Theology, Philosophy & Georgian Culture Encyclopedia */}
+        <Encyclopedia100View />
       </div>
     </div>
   );
