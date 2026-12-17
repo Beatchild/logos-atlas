@@ -1,0 +1,666 @@
+"use client";
+
+import React, { useEffect, useMemo, useRef, useState } from "react";
+import { BIBLE_BOOKS, type BibleBookMeta } from "@/domain/bibleBooks";
+import { useAtlas } from "@/state/AtlasContext";
+
+type BookChaptersMap = Record<string, Record<string, string>>;
+type OpenBibleBookMap = Record<string, Array<{ to: string; votes: number }>>;
+
+interface QuickBookmark {
+  code: string;
+  chapter: number;
+  ka: string;
+  en: string;
+}
+
+const QUICK_BOOKMARKS: QuickBookmark[] = [
+  { code: "GEN", chapter: 1, ka: "დაბადება 1", en: "Genesis 1" },
+  { code: "PSA", chapter: 22, ka: "ფსალმ. 22 (23)", en: "Psalm 23" },
+  { code: "ISA", chapter: 53, ka: "ესაია 53", en: "Isaiah 53" },
+  { code: "MAT", chapter: 5, ka: "მათე 5", en: "Matthew 5" },
+  { code: "JHN", chapter: 1, ka: "იოანე 1", en: "John 1" },
+  { code: "1CO", chapter: 13, ka: "1 კორ. 13", en: "1 Cor 13" },
+  { code: "REV", chapter: 21, ka: "გამოცხ. 21", en: "Rev 21" },
+];
+
+const BOOK_BY_CODE = new Map<string, BibleBookMeta>(
+  BIBLE_BOOKS.map((b) => [b.code, b])
+);
+
+function parseRefTarget(ref: string): { code: string; chapter: number; verse: number } | null {
+  const first = ref.split("-")[0]?.trim();
+  if (!first) return null;
+  const parts = first.split(".");
+  if (parts.length < 3) return null;
+  const code = parts[0].toUpperCase();
+  const chapter = Number(parts[1]);
+  const verse = Number(parts[2]);
+  if (!BOOK_BY_CODE.has(code) || !Number.isFinite(chapter) || !Number.isFinite(verse)) {
+    return null;
+  }
+  return { code, chapter, verse };
+}
+
+function formatCrossRefLabel(ref: string, lang: "ka" | "en"): string {
+  const parsed = parseRefTarget(ref);
+  if (!parsed) return ref;
+  const meta = BOOK_BY_CODE.get(parsed.code);
+  const name = meta ? (lang === "ka" ? meta.ka : meta.en) : parsed.code;
+  const rangeParts = ref.split("-");
+  if (rangeParts.length === 2) {
+    const endParts = rangeParts[1].split(".");
+    const endVerse = endParts[2];
+    if (endVerse) {
+      return `${name} ${parsed.chapter}:${parsed.verse}–${endVerse}`;
+    }
+  }
+  return `${name} ${parsed.chapter}:${parsed.verse}`;
+}
+
+export function FullBibleReader() {
+  const { lang } = useAtlas();
+  const [testamentFilter, setTestamentFilter] = useState<"ALL" | "OT" | "NT">("ALL");
+  const [bookCode, setBookCode] = useState<string>("JHN");
+  const [chapterNum, setChapterNum] = useState<number>(1);
+  const [selectedVerse, setSelectedVerse] = useState<number | null>(1);
+  const [chapterQuery, setChapterQuery] = useState<string>("");
+  const [fontScale, setFontScale] = useState<number>(1);
+  const [showEnglishParallel, setShowEnglishParallel] = useState<boolean>(false);
+  const [copiedVerse, setCopiedVerse] = useState<number | null>(null);
+
+  const [bookData, setBookData] = useState<BookChaptersMap | null>(null);
+  const [loadingBook, setLoadingBook] = useState<boolean>(true);
+  const [bookError, setBookError] = useState<string | null>(null);
+
+  const [crossRefMap, setCrossRefMap] = useState<OpenBibleBookMap | null>(null);
+  const [loadingCrossRefs, setLoadingCrossRefs] = useState<boolean>(false);
+
+  const [englishVerses, setEnglishVerses] = useState<Record<string, string> | null>(null);
+  const [loadingEnglish, setLoadingEnglish] = useState<boolean>(false);
+
+  const bookCacheRef = useRef<Map<string, BookChaptersMap>>(new Map());
+  const xrefCacheRef = useRef<Map<string, OpenBibleBookMap>>(new Map());
+  const enCacheRef = useRef<Map<string, Record<string, string>>>(new Map());
+
+  const currentBook = BOOK_BY_CODE.get(bookCode) ?? BIBLE_BOOKS[0];
+
+  const filteredBooks = useMemo(() => {
+    if (testamentFilter === "ALL") return BIBLE_BOOKS;
+    return BIBLE_BOOKS.filter((b) => b.testament === testamentFilter);
+  }, [testamentFilter]);
+
+  // Load Georgian book shard from /bible/ka/<CODE>.json
+  useEffect(() => {
+    let cancelled = false;
+    async function loadBook() {
+      const cached = bookCacheRef.current.get(bookCode);
+      if (cached) {
+        setBookData(cached);
+        setLoadingBook(false);
+        setBookError(null);
+        return;
+      }
+      setLoadingBook(true);
+      setBookError(null);
+      try {
+        const res = await fetch(`/bible/ka/${bookCode}.json`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const json = (await res.json()) as BookChaptersMap;
+        if (!cancelled) {
+          bookCacheRef.current.set(bookCode, json);
+          setBookData(json);
+          setLoadingBook(false);
+        }
+      } catch {
+        if (!cancelled) {
+          setBookError(
+            lang === "ka"
+              ? "წიგნის ჩატვირთვა ვერ მოხერხდა."
+              : "Could not load book text."
+          );
+          setLoadingBook(false);
+        }
+      }
+    }
+    loadBook();
+    return () => {
+      cancelled = true;
+    };
+  }, [bookCode, lang]);
+
+  // Load OpenBible cross-references shard from /openbible/<CODE>.json
+  useEffect(() => {
+    let cancelled = false;
+    async function loadXrefs() {
+      const cached = xrefCacheRef.current.get(bookCode);
+      if (cached) {
+        setCrossRefMap(cached);
+        setLoadingCrossRefs(false);
+        return;
+      }
+      setLoadingCrossRefs(true);
+      try {
+        const res = await fetch(`/openbible/${bookCode}.json`);
+        if (!res.ok) {
+          if (!cancelled) {
+            setCrossRefMap({});
+            setLoadingCrossRefs(false);
+          }
+          return;
+        }
+        const json = (await res.json()) as OpenBibleBookMap;
+        if (!cancelled) {
+          xrefCacheRef.current.set(bookCode, json);
+          setCrossRefMap(json);
+          setLoadingCrossRefs(false);
+        }
+      } catch {
+        if (!cancelled) {
+          setCrossRefMap({});
+          setLoadingCrossRefs(false);
+        }
+      }
+    }
+    loadXrefs();
+    return () => {
+      cancelled = true;
+    };
+  }, [bookCode]);
+
+  // Optional English WEB parallel via bible-api.com
+  useEffect(() => {
+    if (!showEnglishParallel) {
+      setEnglishVerses(null);
+      return;
+    }
+    let cancelled = false;
+    const cacheKey = `${bookCode}.${chapterNum}`;
+    const cached = enCacheRef.current.get(cacheKey);
+    if (cached) {
+      setEnglishVerses(cached);
+      setLoadingEnglish(false);
+      return;
+    }
+    async function fetchEnglish() {
+      setLoadingEnglish(true);
+      try {
+        const query = encodeURIComponent(`${currentBook.en} ${chapterNum}`);
+        const res = await fetch(`https://bible-api.com/${query}?translation=web`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = (await res.json()) as {
+          verses?: Array<{ verse: number; text: string }>;
+        };
+        const map: Record<string, string> = {};
+        for (const v of data.verses ?? []) {
+          map[String(v.verse)] = v.text.replace(/\s+/g, " ").trim();
+        }
+        if (!cancelled) {
+          enCacheRef.current.set(cacheKey, map);
+          setEnglishVerses(map);
+          setLoadingEnglish(false);
+        }
+      } catch {
+        if (!cancelled) {
+          setEnglishVerses(null);
+          setLoadingEnglish(false);
+        }
+      }
+    }
+    fetchEnglish();
+    return () => {
+      cancelled = true;
+    };
+  }, [showEnglishParallel, bookCode, chapterNum, currentBook.en]);
+
+  const chapterNumbers = useMemo(() => {
+    if (!bookData) return [1];
+    return Object.keys(bookData)
+      .map(Number)
+      .filter((n) => Number.isFinite(n))
+      .sort((a, b) => a - b);
+  }, [bookData]);
+
+  // Keep chapterNum within valid bounds when switching books
+  useEffect(() => {
+    if (chapterNumbers.length > 0 && !chapterNumbers.includes(chapterNum)) {
+      setChapterNum(chapterNumbers[0]);
+      setSelectedVerse(1);
+    }
+  }, [chapterNumbers, chapterNum]);
+
+  const versesList = useMemo(() => {
+    const chapterObj = bookData?.[String(chapterNum)];
+    if (!chapterObj) return [];
+    const entries = Object.entries(chapterObj)
+      .map(([num, text]) => ({ num: Number(num), text }))
+      .sort((a, b) => a.num - b.num);
+    const q = chapterQuery.trim().toLowerCase();
+    if (!q) return entries;
+    return entries.filter(
+      (v) =>
+        v.text.toLowerCase().includes(q) ||
+        String(v.num) === q ||
+        (englishVerses?.[String(v.num)]?.toLowerCase().includes(q) ?? false)
+    );
+  }, [bookData, chapterNum, chapterQuery, englishVerses]);
+
+  const activeVerseKey = selectedVerse ? `${bookCode}.${chapterNum}.${selectedVerse}` : null;
+  const activeCrossRefs = useMemo(() => {
+    if (!activeVerseKey || !crossRefMap) return [];
+    return (crossRefMap[activeVerseKey] ?? []).slice(0, 18);
+  }, [activeVerseKey, crossRefMap]);
+
+  const currentChapterIdx = chapterNumbers.indexOf(chapterNum);
+  const canGoPrev = currentChapterIdx > 0;
+  const canGoNext = currentChapterIdx >= 0 && currentChapterIdx < chapterNumbers.length - 1;
+
+  function jumpTo(code: string, chapter: number, verse: number | null = 1) {
+    setBookCode(code);
+    setChapterNum(chapter);
+    setSelectedVerse(verse);
+    setChapterQuery("");
+  }
+
+  function handleCopyVerse(num: number, text: string) {
+    const citation = `${lang === "ka" ? currentBook.ka : currentBook.en} ${chapterNum}:${num}`;
+    const payload = `„${text}“ — ${citation}`;
+    if (typeof navigator !== "undefined" && navigator.clipboard) {
+      navigator.clipboard.writeText(payload).catch(() => {});
+    }
+    setCopiedVerse(num);
+    setTimeout(() => setCopiedVerse((prev) => (prev === num ? null : prev)), 1600);
+  }
+
+  return (
+    <section
+      id="reading-full-bible"
+      className="rounded-xl border border-white/[0.08] bg-[#111113] p-5 md:p-7"
+    >
+      {/* Header */}
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-white/[0.08] pb-5">
+        <div>
+          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#E5A95C]">
+            {lang === "ka"
+              ? "სრული წმინდა წერილი · 66 წიგნი · 1,185 თავი · 30,478 მუხლი"
+              : "COMPLETE HOLY SCRIPTURE · 66 BOOKS · 1,185 CHAPTERS · 30,478 VERSES"}
+          </p>
+          <h2 className="mt-1.5 font-serif text-2xl font-medium tracking-tight text-white md:text-3xl">
+            {lang === "ka" ? "ბიბლიის სრული მკითხველი" : "Full Georgian Bible Reader"}
+          </h2>
+          <p className="mt-1.5 max-w-2xl text-sm text-zinc-400">
+            {lang === "ka"
+              ? "წაიკითხე ძველი და ახალი აღთქმის ყველა წიგნი მყისიერად. დააკლიკე ნებისმიერ მუხლს — გვერდით გაიხსნება 338,733 ბიბლიური პარალელი."
+              : "Read all 66 books of the Old and New Testament offline-ready. Click any verse to inspect its live OpenBible cross-references."}
+          </p>
+        </div>
+
+        {/* Font scale & English parallel toggle */}
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setShowEnglishParallel((v) => !v)}
+            className={`rounded-md border px-3 py-1.5 font-mono text-xs transition-colors ${
+              showEnglishParallel
+                ? "border-[#E5A95C] bg-[#E5A95C]/15 text-[#E5A95C]"
+                : "border-white/[0.1] bg-[#18181B] text-zinc-300 hover:border-white/25 hover:text-white"
+            }`}
+          >
+            {lang === "ka" ? "EN პარალელი" : "EN Parallel"}
+          </button>
+          <div className="flex items-center overflow-hidden rounded-md border border-white/[0.1] bg-[#18181B]">
+            <button
+              type="button"
+              onClick={() => setFontScale((s) => Math.max(0.85, Number((s - 0.1).toFixed(2))))}
+              className="px-2.5 py-1.5 font-mono text-xs text-zinc-300 hover:bg-white/[0.06] hover:text-white"
+              aria-label="Decrease font size"
+            >
+              A-
+            </button>
+            <span className="border-x border-white/[0.08] px-2 py-1.5 font-mono text-[11px] tabular-nums text-zinc-400">
+              {Math.round(fontScale * 100)}%
+            </span>
+            <button
+              type="button"
+              onClick={() => setFontScale((s) => Math.min(1.4, Number((s + 0.1).toFixed(2))))}
+              className="px-2.5 py-1.5 font-mono text-xs text-zinc-300 hover:bg-white/[0.06] hover:text-white"
+              aria-label="Increase font size"
+            >
+              A+
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Quick iconic bookmarks */}
+      <div className="mt-4 flex flex-wrap items-center gap-1.5">
+        <span className="mr-1 font-mono text-[10px] uppercase tracking-wider text-zinc-500">
+          {lang === "ka" ? "სწრაფი გადასვლა:" : "Quick jump:"}
+        </span>
+        {QUICK_BOOKMARKS.map((bm) => {
+          const isActive = bookCode === bm.code && chapterNum === bm.chapter;
+          return (
+            <button
+              key={`${bm.code}-${bm.chapter}`}
+              type="button"
+              onClick={() => jumpTo(bm.code, bm.chapter, 1)}
+              className={`rounded-full border px-2.5 py-1 text-xs transition-colors ${
+                isActive
+                  ? "border-[#E5A95C] bg-[#E5A95C]/15 text-[#E5A95C]"
+                  : "border-white/[0.08] bg-[#18181B] text-zinc-300 hover:border-white/20 hover:text-white"
+              }`}
+            >
+              {lang === "ka" ? bm.ka : bm.en}
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Controls row: Testament, Book, Chapter, Prev/Next, In-chapter search */}
+      <div className="mt-4 grid grid-cols-1 gap-3 rounded-lg border border-white/[0.08] bg-[#09090B] p-3.5 lg:grid-cols-12">
+        {/* Testament toggle */}
+        <div className="flex items-center gap-1 lg:col-span-3">
+          {(
+            [
+              { id: "ALL", ka: "66", en: "All 66" },
+              { id: "OT", ka: "ძვ. აღთქმა", en: "OT (39)" },
+              { id: "NT", ka: "ახ. აღთქმა", en: "NT (27)" },
+            ] as const
+          ).map((t) => (
+            <button
+              key={t.id}
+              type="button"
+              onClick={() => {
+                setTestamentFilter(t.id);
+                if (t.id === "OT" && currentBook.testament !== "OT") {
+                  jumpTo("GEN", 1, 1);
+                } else if (t.id === "NT" && currentBook.testament !== "NT") {
+                  jumpTo("MAT", 1, 1);
+                }
+              }}
+              className={`flex-1 rounded-md border px-2 py-2 text-xs font-medium transition-colors ${
+                testamentFilter === t.id
+                  ? "border-[#E5A95C]/70 bg-[#E5A95C]/15 text-[#E5A95C]"
+                  : "border-white/[0.08] bg-[#111113] text-zinc-400 hover:text-white"
+              }`}
+            >
+              {lang === "ka" ? t.ka : t.en}
+            </button>
+          ))}
+        </div>
+
+        {/* Book selector */}
+        <div className="lg:col-span-4">
+          <select
+            aria-label={lang === "ka" ? "აირჩიე წიგნი" : "Select Bible Book"}
+            value={bookCode}
+            onChange={(e) => jumpTo(e.target.value, 1, 1)}
+            className="w-full rounded-md border border-white/[0.12] bg-[#18181B] px-3 py-2 text-sm text-white outline-none focus:border-[#E5A95C]"
+          >
+            {filteredBooks.map((b, idx) => (
+              <option key={b.code} value={b.code} className="bg-[#111113] text-white">
+                {idx + 1}. {lang === "ka" ? `${b.ka} (${b.en})` : `${b.en} · ${b.ka}`}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        {/* Chapter selector + prev/next */}
+        <div className="flex items-center gap-1.5 lg:col-span-3">
+          <button
+            type="button"
+            disabled={!canGoPrev}
+            onClick={() => canGoPrev && jumpTo(bookCode, chapterNumbers[currentChapterIdx - 1], 1)}
+            className="rounded-md border border-white/[0.1] bg-[#18181B] px-2.5 py-2 text-xs text-zinc-300 transition-colors hover:border-white/25 hover:text-white disabled:opacity-30"
+            title={lang === "ka" ? "წინა თავი" : "Previous chapter"}
+          >
+            ←
+          </button>
+          <select
+            aria-label={lang === "ka" ? "აირჩიე თავი" : "Select Chapter"}
+            value={chapterNum}
+            onChange={(e) => {
+              setChapterNum(Number(e.target.value));
+              setSelectedVerse(1);
+            }}
+            className="flex-1 rounded-md border border-white/[0.12] bg-[#18181B] px-2.5 py-2 font-mono text-sm tabular-nums text-white outline-none focus:border-[#E5A95C]"
+          >
+            {chapterNumbers.map((c) => (
+              <option key={c} value={c} className="bg-[#111113] text-white">
+                {lang === "ka" ? `თავი ${c}` : `Chapter ${c}`}
+              </option>
+            ))}
+          </select>
+          <button
+            type="button"
+            disabled={!canGoNext}
+            onClick={() => canGoNext && jumpTo(bookCode, chapterNumbers[currentChapterIdx + 1], 1)}
+            className="rounded-md border border-white/[0.1] bg-[#18181B] px-2.5 py-2 text-xs text-zinc-300 transition-colors hover:border-white/25 hover:text-white disabled:opacity-30"
+            title={lang === "ka" ? "შემდეგი თავი" : "Next chapter"}
+          >
+            →
+          </button>
+        </div>
+
+        {/* Filter verses in chapter */}
+        <div className="lg:col-span-2">
+          <input
+            type="search"
+            value={chapterQuery}
+            onChange={(e) => setChapterQuery(e.target.value)}
+            placeholder={lang === "ka" ? "ძიება თავში..." : "Filter chapter..."}
+            className="w-full rounded-md border border-white/[0.12] bg-[#18181B] px-3 py-2 text-xs text-white placeholder:text-zinc-500 outline-none focus:border-[#E5A95C]"
+          />
+        </div>
+      </div>
+
+      {/* Main Split: Verses Reader (left 8 cols) + Live Cross-References Inspector (right 4 cols) */}
+      <div className="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-12">
+        {/* Verses Column */}
+        <div className="rounded-lg border border-white/[0.08] bg-[#09090B] p-4 md:p-6 lg:col-span-8">
+          <div className="mb-4 flex items-center justify-between border-b border-white/[0.06] pb-3">
+            <div>
+              <h3 className="font-serif text-xl font-medium text-white">
+                {lang === "ka" ? currentBook.ka : currentBook.en}{" "}
+                <span className="font-mono text-[#E5A95C]">{chapterNum}</span>
+              </h3>
+              <p className="mt-0.5 font-mono text-[11px] text-zinc-500">
+                {currentBook.testament === "OT"
+                  ? lang === "ka"
+                    ? "ძველი აღთქმა"
+                    : "Old Testament"
+                  : lang === "ka"
+                  ? "ახალი აღთქმა"
+                  : "New Testament"}{" "}
+                · {versesList.length} {lang === "ka" ? "მუხლი" : "verses"}
+              </p>
+            </div>
+            {showEnglishParallel && loadingEnglish && (
+              <span className="font-mono text-[11px] text-zinc-500">
+                {lang === "ka" ? "EN იტვირთება..." : "Loading EN..."}
+              </span>
+            )}
+          </div>
+
+          {loadingBook ? (
+            <div className="space-y-3 py-8">
+              {[1, 2, 3, 4, 5].map((i) => (
+                <div key={i} className="h-5 animate-pulse rounded bg-white/[0.05]" />
+              ))}
+            </div>
+          ) : bookError ? (
+            <p className="py-8 text-sm text-zinc-400">{bookError}</p>
+          ) : versesList.length === 0 ? (
+            <p className="py-8 text-sm text-zinc-400">
+              {lang === "ka"
+                ? "ამ ფილტრით მუხლი ვერ მოიძებნა."
+                : "No verses match your filter in this chapter."}
+            </p>
+          ) : (
+            <div className="max-h-[620px] space-y-2 overflow-y-auto pr-1.5">
+              {versesList.map((v) => {
+                const isSelected = selectedVerse === v.num;
+                const refCount = crossRefMap?.[`${bookCode}.${chapterNum}.${v.num}`]?.length ?? 0;
+                const enText = englishVerses?.[String(v.num)];
+                return (
+                  <div
+                    key={v.num}
+                    onClick={() => setSelectedVerse(v.num)}
+                    role="button"
+                    tabIndex={0}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        setSelectedVerse(v.num);
+                      }
+                    }}
+                    className={`group rounded-md border px-3.5 py-2.5 transition-colors cursor-pointer ${
+                      isSelected
+                        ? "border-[#E5A95C]/50 bg-[#E5A95C]/[0.07]"
+                        : "border-transparent hover:border-white/[0.08] hover:bg-white/[0.02]"
+                    }`}
+                  >
+                    <div className="flex items-start gap-3">
+                      <span className="mt-0.5 min-w-[1.75rem] font-mono text-xs font-semibold tabular-nums text-[#E5A95C]">
+                        {v.num}
+                      </span>
+                      <div className="flex-1">
+                        <p
+                          style={{ fontSize: `${fontScale}rem`, lineHeight: 1.75 }}
+                          className="text-zinc-100"
+                        >
+                          {v.text}
+                        </p>
+                        {showEnglishParallel && enText && (
+                          <p
+                            style={{ fontSize: `${Math.max(0.82, fontScale * 0.88)}rem`, lineHeight: 1.6 }}
+                            className="mt-1.5 border-l border-white/[0.12] pl-3 text-zinc-400"
+                          >
+                            {enText}
+                          </p>
+                        )}
+                      </div>
+                      <div className="flex shrink-0 items-center gap-1.5">
+                        {refCount > 0 && (
+                          <span
+                            title={
+                              lang === "ka"
+                                ? `${refCount} ბიბლიური პარალელი`
+                                : `${refCount} cross-references`
+                            }
+                            className="rounded border border-white/[0.08] bg-[#18181B] px-1.5 py-0.5 font-mono text-[10px] tabular-nums text-zinc-400 group-hover:border-[#E5A95C]/40 group-hover:text-[#E5A95C]"
+                          >
+                            ↗ {refCount}
+                          </span>
+                        )}
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            handleCopyVerse(v.num, v.text);
+                          }}
+                          className="rounded border border-white/[0.08] bg-[#18181B] px-2 py-0.5 font-mono text-[10px] text-zinc-400 opacity-0 transition-opacity hover:border-white/25 hover:text-white group-hover:opacity-100 focus:opacity-100"
+                        >
+                          {copiedVerse === v.num
+                            ? lang === "ka"
+                              ? "დაკოპირდა"
+                              : "Copied"
+                            : lang === "ka"
+                            ? "კოპირება"
+                            : "Copy"}
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+
+          {/* Bottom chapter navigation */}
+          <div className="mt-4 flex items-center justify-between border-t border-white/[0.06] pt-3">
+            <button
+              type="button"
+              disabled={!canGoPrev}
+              onClick={() => canGoPrev && jumpTo(bookCode, chapterNumbers[currentChapterIdx - 1], 1)}
+              className="rounded-md border border-white/[0.1] bg-[#18181B] px-3 py-1.5 text-xs text-zinc-300 transition-colors hover:border-white/25 hover:text-white disabled:opacity-30"
+            >
+              ← {lang === "ka" ? "წინა თავი" : "Previous Chapter"}
+            </button>
+            <span className="font-mono text-[11px] tabular-nums text-zinc-500">
+              {chapterNum} / {chapterNumbers[chapterNumbers.length - 1] ?? 1}
+            </span>
+            <button
+              type="button"
+              disabled={!canGoNext}
+              onClick={() => canGoNext && jumpTo(bookCode, chapterNumbers[currentChapterIdx + 1], 1)}
+              className="rounded-md border border-white/[0.1] bg-[#18181B] px-3 py-1.5 text-xs text-zinc-300 transition-colors hover:border-white/25 hover:text-white disabled:opacity-30"
+            >
+              {lang === "ka" ? "შემდეგი თავი" : "Next Chapter"} →
+            </button>
+          </div>
+        </div>
+
+        {/* Live Cross-References Sidebar */}
+        <aside className="rounded-lg border border-white/[0.08] bg-[#09090B] p-4 md:p-5 lg:col-span-4">
+          <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#E5A95C]">
+            {lang === "ka" ? "ცოცხალი პარალელები · OpenBible" : "LIVE CROSS-REFERENCES · OPENBIBLE"}
+          </p>
+          <h4 className="mt-1 font-serif text-lg text-white">
+            {selectedVerse
+              ? `${lang === "ka" ? currentBook.ka : currentBook.en} ${chapterNum}:${selectedVerse}`
+              : lang === "ka"
+              ? "აირჩიე მუხლი"
+              : "Select a verse"}
+          </h4>
+          <p className="mt-1 text-xs text-zinc-400">
+            {lang === "ka"
+              ? "დააკლიკე ნებისმიერ პარალელს — მკითხველი პირდაპირ იმ წიგნსა და მუხლზე გადავა."
+              : "Click any parallel to jump directly to that book, chapter, and verse."}
+          </p>
+
+          <div className="mt-4 max-h-[540px] space-y-2 overflow-y-auto pr-1">
+            {loadingCrossRefs ? (
+              <p className="py-4 font-mono text-xs text-zinc-500">
+                {lang === "ka" ? "პარალელები იტვირთება..." : "Loading cross-references..."}
+              </p>
+            ) : activeCrossRefs.length === 0 ? (
+              <div className="rounded-md border border-white/[0.06] bg-[#111113] p-4 text-xs text-zinc-400">
+                {lang === "ka"
+                  ? "ამ მუხლზე OpenBible ბაზაში პირდაპირი პარალელი არ არის — სცადე სხვა მუხლი (მაგ. იოანე 1:1 ან დაბადება 1:1)."
+                  : "No direct cross-references recorded for this verse. Try John 1:1 or Genesis 1:1."}
+              </div>
+            ) : (
+              activeCrossRefs.map((entry) => {
+                const target = parseRefTarget(entry.to);
+                const label = formatCrossRefLabel(entry.to, lang);
+                return (
+                  <button
+                    key={entry.to}
+                    type="button"
+                    onClick={() => {
+                      if (target) {
+                        jumpTo(target.code, target.chapter, target.verse);
+                      }
+                    }}
+                    className="flex w-full items-center justify-between rounded-md border border-white/[0.08] bg-[#111113] px-3 py-2.5 text-left transition-colors hover:border-[#E5A95C]/50 hover:bg-[#18181B]"
+                  >
+                    <div>
+                      <div className="text-xs font-medium text-zinc-100">{label}</div>
+                      <div className="mt-0.5 font-mono text-[10px] text-zinc-500">
+                        {entry.to}
+                      </div>
+                    </div>
+                    <span className="rounded bg-[#E5A95C]/10 px-2 py-0.5 font-mono text-[10px] tabular-nums text-[#E5A95C]">
+                      ★ {entry.votes}
+                    </span>
+                  </button>
+                );
+              })
+            )}
+          </div>
+        </aside>
+      </div>
+    </section>
+  );
+}

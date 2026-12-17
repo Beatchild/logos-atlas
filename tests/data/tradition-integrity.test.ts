@@ -525,4 +525,31 @@ describe("Living Christian Tradition & Culture Content Integrity", () => {
     );
     expect(badLinks).toEqual([]);
   });
+
+  it("validates Complete Sharded Georgian Bible (66 books, 1,185+ chapters, 30,000+ verses)", () => {
+    const bibleDir = path.resolve(process.cwd(), "public", "bible", "ka");
+    const indexPath = path.join(bibleDir, "_index.json");
+    expect(fs.existsSync(indexPath)).toBe(true);
+    const index = JSON.parse(fs.readFileSync(indexPath, "utf8")) as {
+      totalBooks: number;
+      totalChapters: number;
+      totalVerses: number;
+      books: Array<{ code: string; chapters: number; verses: number }>;
+    };
+    expect(index.totalBooks).toBe(66);
+    expect(index.totalChapters).toBeGreaterThanOrEqual(1180);
+    expect(index.totalVerses).toBeGreaterThanOrEqual(30000);
+    expect(index.books.length).toBe(66);
+
+    for (const sample of ["GEN", "PSA", "MAT", "JHN", "REV"]) {
+      const bookPath = path.join(bibleDir, `${sample}.json`);
+      expect(fs.existsSync(bookPath)).toBe(true);
+      const bookJson = JSON.parse(fs.readFileSync(bookPath, "utf8")) as Record<
+        string,
+        Record<string, string>
+      >;
+      expect(typeof bookJson["1"]?.["1"]).toBe("string");
+      expect(bookJson["1"]["1"].length).toBeGreaterThan(10);
+    }
+  });
 });
