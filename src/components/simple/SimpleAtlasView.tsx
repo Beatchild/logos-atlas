@@ -40,6 +40,7 @@ import { CoreIdeasVisualExplainer } from "./CoreIdeasVisualExplainer";
 import { IdeasGenealogyStoryboard } from "./IdeasGenealogyStoryboard";
 import { MiniCourses7DayView } from "./MiniCourses7DayView";
 import { LivingVerseMomentCard } from "./LivingVerseMomentCard";
+import { PersonalJourneyDashboard } from "./PersonalJourneyDashboard";
 
 interface SimpleStory {
   id: string;
@@ -1161,6 +1162,7 @@ export function SimpleAtlasView() {
         {/* Chapter 4: 5-Step Reading Roadmap, Curated Study Tracks, Glossary, Hard Questions & Eternal Questions */}
         {chapter === "roadmap" && (
           <div className="space-y-10">
+            <PersonalJourneyDashboard />
             <MiniCourses7DayView />
             <StudyTracksAndGlossarySection />
             <TeacherHubAndFamilyStoriesSection />
