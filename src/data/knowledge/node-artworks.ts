@@ -1,3 +1,5 @@
+import { EXPANSION_ARTWORKS } from "./nodes-expansion";
+
 export interface NodeArtworkPlate {
   src: string;
   objectPosition?: string;
@@ -500,4 +502,5 @@ export const NODE_ARTWORKS: Record<string, NodeArtworkPlate> = {
   baudrillard: TURING_PORTRAIT,
   ricoeur: PASCAL_PORTRAIT,
   turing: TURING_PORTRAIT,
+  ...EXPANSION_ARTWORKS,
 };

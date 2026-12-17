@@ -3,6 +3,7 @@ import { NODES_ANTIQUITY } from "./nodes-antiquity";
 import { NODES_NT } from "./nodes-nt";
 import { NODES_PATRISTIC } from "./nodes-patristic";
 import { NODES_MODERN } from "./nodes-modern";
+import { EXPANSION_EDGES, EXPANSION_NODES } from "./nodes-expansion";
 import { EDGES } from "./edges";
 import { DEBATES } from "./debates";
 import { CONCEPTS } from "./concepts";
@@ -18,6 +19,7 @@ export const ALL_NODES: AtlasNode[] = [
   ...NODES_NT,
   ...NODES_PATRISTIC,
   ...NODES_MODERN,
+  ...EXPANSION_NODES,
 ];
 
 export const NODE_BY_ID: Record<string, AtlasNode> = Object.fromEntries(
@@ -26,7 +28,7 @@ export const NODE_BY_ID: Record<string, AtlasNode> = Object.fromEntries(
 
 export const KNOWLEDGE_GRAPH = {
   nodes: ALL_NODES,
-  edges: EDGES,
+  edges: [...EDGES, ...EXPANSION_EDGES],
   debates: DEBATES,
   concepts: CONCEPTS,
   passages: PASSAGES,

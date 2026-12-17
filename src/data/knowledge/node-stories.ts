@@ -1,3 +1,5 @@
+import { EXPANSION_STORIES } from "./nodes-expansion";
+
 export interface NodeStoryProfile {
   ka: {
     whoStory: string;
@@ -2460,4 +2462,5 @@ export const NODE_STORY_PROFILES: Record<string, NodeStoryProfile> = {
         "'Patrology' — the scholarly study of the Church Fathers and ancient manuscripts.",
     },
   },
+  ...EXPANSION_STORIES,
 };
