@@ -2,6 +2,7 @@ import {
   EXTRA_CHAPTER_COMMENTARIES,
   EXTRA_VERSE_COMMENTARIES,
 } from "./bible-chapter-commentaries-expansion";
+import { CHAPTER_COMMENTARIES_150_EXPANSION } from "./bible-chapters-150-expansion";
 
 export interface ChapterCommentary {
   key: string; // e.g. "GEN.1"
@@ -339,6 +340,7 @@ export const VERSE_COMMENTARIES: Record<string, VerseCommentary> = {
 };
 
 export const ALL_CHAPTER_COMMENTARIES: Record<string, ChapterCommentary> = {
+  ...CHAPTER_COMMENTARIES_150_EXPANSION,
   ...CHAPTER_COMMENTARIES,
   ...EXTRA_CHAPTER_COMMENTARIES,
 };

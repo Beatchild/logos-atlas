@@ -65,6 +65,10 @@ import {
   SACRED_SYMBOLS_GUIDE,
 } from "@/data/knowledge/bible-people-symbols-harmony";
 import {
+  GOSPEL_PARABLES_40,
+  GOSPEL_MIRACLES_37,
+} from "@/data/knowledge/gospel-parables-miracles";
+import {
   AI_ERA_ANTHROPOLOGY,
   BIBLICAL_NATURE_PLACES,
   CHAPTER_READER_PACKS,
@@ -603,8 +607,13 @@ describe("Living Christian Tradition & Culture Content Integrity", () => {
     expect(formatDayRangeLabel(plan[0], "ka")).toContain("დაბადება");
     expect(formatDayRangeLabel(plan[364], "ka")).toContain("გამოცხადება");
 
-    expect(BIBLE_ORIGINAL_LEXICON.length).toBe(12);
+    expect(BIBLE_ORIGINAL_LEXICON.length).toBe(60);
     expect(BIBLE_ORIGINAL_LEXICON.map((t) => t.nodeId).filter((id) => !NODE_BY_ID[id])).toEqual([]);
+
+    expect(OLD_GEORGIAN_GLOSSARY.length).toBeGreaterThanOrEqual(200);
+    expect(GOSPEL_PARABLES_40.length).toBe(40);
+    expect(GOSPEL_MIRACLES_37.length).toBe(37);
+    expect(Object.keys(ALL_CHAPTER_COMMENTARIES).length).toBeGreaterThanOrEqual(150);
 
     expect(GEORGIAN_SACRED_CLASSICS.length).toBe(12);
     expect(

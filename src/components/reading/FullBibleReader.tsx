@@ -19,6 +19,11 @@ import {
   type LifeTopicGroup,
 } from "@/data/knowledge/bible-life-topics-24";
 import {
+  GOSPEL_PARABLES_40,
+  GOSPEL_MIRACLES_37,
+  type MiracleCategory,
+} from "@/data/knowledge/gospel-parables-miracles";
+import {
   BIBLE_BOOK_PATRISTIC_LINKS,
   DEFAULT_NT_PATRISTIC_NOTES,
   DEFAULT_OT_PATRISTIC_NOTES,
@@ -156,6 +161,10 @@ export function FullBibleReader() {
   const [showReadingPlan, setShowReadingPlan] = useState<boolean>(false);
   const [showOriginalLexicon, setShowOriginalLexicon] = useState<boolean>(false);
   const [showLifeTopics, setShowLifeTopics] = useState<boolean>(false);
+  const [showGospelHarmony, setShowGospelHarmony] = useState<boolean>(false);
+  const [harmonyTab, setHarmonyTab] = useState<"parables" | "miracles">("parables");
+  const [harmonySearch, setHarmonySearch] = useState<string>("");
+  const [miracleCategory, setMiracleCategory] = useState<"all" | MiracleCategory>("all");
   const [showBookshelf, setShowBookshelf] = useState<boolean>(false);
   const [lifeTopicGroup, setLifeTopicGroup] = useState<"all" | LifeTopicGroup>("all");
   const [completedDays, setCompletedDays] = useState<number[]>([]);
@@ -211,6 +220,31 @@ export function FullBibleReader() {
     if (lifeTopicGroup === "all") return BIBLE_LIFE_TOPICS_24;
     return BIBLE_LIFE_TOPICS_24.filter((t) => t.group === lifeTopicGroup);
   }, [lifeTopicGroup]);
+
+  const visibleParables = useMemo(() => {
+    const q = harmonySearch.trim().toLowerCase();
+    if (!q) return GOSPEL_PARABLES_40;
+    return GOSPEL_PARABLES_40.filter(
+      (p) =>
+        p.titleKa.toLowerCase().includes(q) ||
+        p.titleEn.toLowerCase().includes(q) ||
+        p.themeKa.toLowerCase().includes(q) ||
+        p.meaningKa.toLowerCase().includes(q)
+    );
+  }, [harmonySearch]);
+
+  const visibleMiracles = useMemo(() => {
+    const q = harmonySearch.trim().toLowerCase();
+    return GOSPEL_MIRACLES_37.filter((m) => {
+      if (miracleCategory !== "all" && m.category !== miracleCategory) return false;
+      if (!q) return true;
+      return (
+        m.titleKa.toLowerCase().includes(q) ||
+        m.titleEn.toLowerCase().includes(q) ||
+        m.meaningKa.toLowerCase().includes(q)
+      );
+    });
+  }, [harmonySearch, miracleCategory]);
 
   // Hydrate personal notes & 365-day plan from localStorage
   useEffect(() => {
@@ -716,6 +750,17 @@ export function FullBibleReader() {
           </button>
           <button
             type="button"
+            onClick={() => setShowGospelHarmony((v) => !v)}
+            className={`rounded-md border px-3 py-1.5 font-mono text-xs transition-colors ${
+              showGospelHarmony
+                ? "border-[#E5A95C] bg-[#E5A95C]/15 text-[#E5A95C]"
+                : "border-white/[0.12] bg-[#18181B] text-zinc-200 hover:border-[#E5A95C]/50 hover:text-white"
+            }`}
+          >
+            {lang === "ka" ? "იგავები & სასწაულები (77)" : "Parables & Miracles (77)"}
+          </button>
+          <button
+            type="button"
             onClick={() => setShowGlobalSearch((v) => !v)}
             className={`rounded-md border px-3 py-1.5 font-mono text-xs transition-colors ${
               showGlobalSearch
@@ -747,7 +792,7 @@ export function FullBibleReader() {
                 : "border-white/[0.12] bg-[#18181B] text-zinc-200 hover:border-[#E5A95C]/50 hover:text-white"
             }`}
           >
-            {lang === "ka" ? "ორიგინალი (GR/HE)" : "Original (GR/HE)"}
+            {lang === "ka" ? "ორიგინალი (60 GR/HE)" : "Original (60 GR/HE)"}
           </button>
           <button
             type="button"
@@ -833,6 +878,151 @@ export function FullBibleReader() {
                 </div>
               </div>
             ))}
+          </div>
+        </div>
+      )}
+
+      {/* Collapsible 4-Gospel Harmony Matrix: 40 Parables & 37 Miracles */}
+      {showGospelHarmony && (
+        <div className="mt-4 rounded-lg border border-[#E5A95C]/30 bg-[#09090B] p-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] pb-3">
+            <div>
+              <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#E5A95C]">
+                {lang === "ka"
+                  ? "ოთხთავის ჰარმონია · 40 იგავი და 37 სასწაული"
+                  : "FOUR-GOSPEL HARMONY · 40 PARABLES & 37 MIRACLES"}
+              </span>
+              <p className="mt-0.5 text-xs text-zinc-400">
+                {lang === "ka"
+                  ? "დააკლიკე ნებისმიერ სახარების პარალელს (მათე | მარკოზი | ლუკა | იოანე) ტექსტზე მყისიერი გადასვლისთვის."
+                  : "Click any Gospel parallel badge (Matthew | Mark | Luke | John) to jump directly to the passage."}
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setHarmonyTab("parables")}
+                className={`rounded-md border px-3 py-1 font-mono text-xs transition-colors ${
+                  harmonyTab === "parables"
+                    ? "border-[#E5A95C] bg-[#E5A95C]/15 text-[#E5A95C]"
+                    : "border-white/[0.1] bg-[#18181B] text-zinc-300 hover:text-white"
+                }`}
+              >
+                {lang === "ka" ? `იგავები (${GOSPEL_PARABLES_40.length})` : `Parables (${GOSPEL_PARABLES_40.length})`}
+              </button>
+              <button
+                type="button"
+                onClick={() => setHarmonyTab("miracles")}
+                className={`rounded-md border px-3 py-1 font-mono text-xs transition-colors ${
+                  harmonyTab === "miracles"
+                    ? "border-[#E5A95C] bg-[#E5A95C]/15 text-[#E5A95C]"
+                    : "border-white/[0.1] bg-[#18181B] text-zinc-300 hover:text-white"
+                }`}
+              >
+                {lang === "ka" ? `სასწაულები (${GOSPEL_MIRACLES_37.length})` : `Miracles (${GOSPEL_MIRACLES_37.length})`}
+              </button>
+              <input
+                type="search"
+                value={harmonySearch}
+                onChange={(e) => setHarmonySearch(e.target.value)}
+                placeholder={lang === "ka" ? "გაფილტრე..." : "Filter..."}
+                className="w-40 rounded-md border border-white/[0.12] bg-[#111113] px-2.5 py-1 text-xs text-white placeholder:text-zinc-500 focus:border-[#E5A95C] focus:outline-none"
+              />
+            </div>
+          </div>
+
+          {harmonyTab === "miracles" && (
+            <div className="mt-2.5 flex flex-wrap gap-1.5">
+              {(
+                [
+                  ["all", "ყველა (37)", "All (37)"],
+                  ["healing", "განკურნება", "Healing"],
+                  ["nature", "ბუნება", "Nature"],
+                  ["deliverance", "გათავისუფლება", "Deliverance"],
+                  ["resurrection", "აღდგინება", "Resurrection"],
+                ] as const
+              ).map(([cat, ka, en]) => (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => setMiracleCategory(cat)}
+                  className={`rounded border px-2 py-0.5 font-mono text-[10.5px] transition-colors ${
+                    miracleCategory === cat
+                      ? "border-[#E5A95C] bg-[#E5A95C]/15 text-[#E5A95C]"
+                      : "border-white/[0.08] bg-[#111113] text-zinc-400 hover:text-zinc-200"
+                  }`}
+                >
+                  {lang === "ka" ? ka : en}
+                </button>
+              ))}
+            </div>
+          )}
+
+          <div className="mt-3 grid max-h-[420px] grid-cols-1 gap-2.5 overflow-y-auto pr-1 md:grid-cols-2">
+            {(harmonyTab === "parables" ? visibleParables : visibleMiracles).map((item) => {
+              const rawParallels: Array<["MAT" | "MRK" | "LUK" | "JHN", string, string | undefined]> = [
+                ["MAT", lang === "ka" ? "მათე" : "Mat", item.parallels.MAT],
+                ["MRK", lang === "ka" ? "მარკ." : "Mrk", item.parallels.MRK],
+                ["LUK", lang === "ka" ? "ლუკა" : "Luk", item.parallels.LUK],
+                ["JHN", lang === "ka" ? "იოან." : "Jhn", item.parallels.JHN],
+              ];
+              const parallelEntries = rawParallels.filter(
+                (entry): entry is ["MAT" | "MRK" | "LUK" | "JHN", string, string] =>
+                  typeof entry[2] === "string"
+              );
+
+              return (
+                <div
+                  key={item.id}
+                  className="flex flex-col justify-between rounded-lg border border-white/[0.08] bg-[#111113] p-3"
+                >
+                  <div>
+                    <div className="flex items-start justify-between gap-2">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          jumpTo(item.jump.code, item.jump.chapter, item.jump.verse);
+                          setSidebarTab("commentary");
+                          setShowGospelHarmony(false);
+                        }}
+                        className="text-left font-serif text-sm font-medium text-white hover:text-[#E5A95C]"
+                      >
+                        {lang === "ka" ? item.titleKa : item.titleEn}
+                      </button>
+                      {"themeKa" in item && (
+                        <span className="shrink-0 rounded bg-[#E5A95C]/10 px-1.5 py-0.5 font-mono text-[9.5px] text-[#E5A95C]">
+                          {lang === "ka" ? item.themeKa : item.themeEn}
+                        </span>
+                      )}
+                    </div>
+                    <p className="mt-1 text-xs leading-relaxed text-zinc-400">
+                      {lang === "ka" ? item.meaningKa : item.meaningEn}
+                    </p>
+                  </div>
+                  <div className="mt-2.5 flex flex-wrap gap-1.5 border-t border-white/[0.06] pt-2">
+                    {parallelEntries.map(([gCode, gLabel, refRange]) => {
+                      const [chapStr, versePart] = refRange.split(":");
+                      const cNum = Number(chapStr) || item.jump.chapter;
+                      const vNum = Number((versePart || "1").split("-")[0]) || 1;
+                      return (
+                        <button
+                          key={gCode}
+                          type="button"
+                          onClick={() => {
+                            jumpTo(gCode, cNum, vNum);
+                            setSidebarTab("commentary");
+                            setShowGospelHarmony(false);
+                          }}
+                          className="rounded border border-white/[0.1] bg-[#18181B] px-2 py-0.5 font-mono text-[10px] text-zinc-200 transition-colors hover:border-[#E5A95C] hover:text-[#E5A95C]"
+                        >
+                          {gLabel} {refRange} →
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
       )}
