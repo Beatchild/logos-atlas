@@ -2,10 +2,16 @@
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { BIBLE_BOOKS, type BibleBookMeta } from "@/domain/bibleBooks";
+import {
+  BIBLE_BOOK_PATRISTIC_LINKS,
+  DEFAULT_NT_PATRISTIC_NOTES,
+  DEFAULT_OT_PATRISTIC_NOTES,
+} from "@/data/knowledge/bible-book-patristic-links";
 import { useAtlas } from "@/state/AtlasContext";
 
 type BookChaptersMap = Record<string, Record<string, string>>;
 type OpenBibleBookMap = Record<string, Array<{ to: string; votes: number }>>;
+type CorpusRow = [number, number, number, string]; // [bookIdx, chapter, verse, text]
 
 interface QuickBookmark {
   code: string;
@@ -22,6 +28,17 @@ const QUICK_BOOKMARKS: QuickBookmark[] = [
   { code: "JHN", chapter: 1, ka: "იოანე 1", en: "John 1" },
   { code: "1CO", chapter: 13, ka: "1 კორ. 13", en: "1 Cor 13" },
   { code: "REV", chapter: 21, ka: "გამოცხ. 21", en: "Rev 21" },
+];
+
+const SUGGESTED_SEARCH_ROOTS = [
+  "სიყუარულ",
+  "ნათელ",
+  "სიტყუა",
+  "ჭეშმარიტ",
+  "მშჳდობ",
+  "სამოთხე",
+  "წყალობ",
+  "ჯუარ",
 ];
 
 const BOOK_BY_CODE = new Map<string, BibleBookMeta>(
@@ -58,8 +75,26 @@ function formatCrossRefLabel(ref: string, lang: "ka" | "en"): string {
   return `${name} ${parsed.chapter}:${parsed.verse}`;
 }
 
+function highlightMatch(text: string, query: string): React.ReactNode {
+  const q = query.trim();
+  if (!q) return text;
+  const lowerText = text.toLowerCase();
+  const lowerQ = q.toLowerCase();
+  const idx = lowerText.indexOf(lowerQ);
+  if (idx === -1) return text;
+  return (
+    <>
+      {text.slice(0, idx)}
+      <mark className="rounded bg-[#E5A95C]/25 px-0.5 text-[#F6C885]">
+        {text.slice(idx, idx + q.length)}
+      </mark>
+      {text.slice(idx + q.length)}
+    </>
+  );
+}
+
 export function FullBibleReader() {
-  const { lang } = useAtlas();
+  const { lang, setLens, selectNode } = useAtlas();
   const [testamentFilter, setTestamentFilter] = useState<"ALL" | "OT" | "NT">("ALL");
   const [bookCode, setBookCode] = useState<string>("JHN");
   const [chapterNum, setChapterNum] = useState<number>(1);
@@ -68,6 +103,15 @@ export function FullBibleReader() {
   const [fontScale, setFontScale] = useState<number>(1);
   const [showEnglishParallel, setShowEnglishParallel] = useState<boolean>(false);
   const [copiedVerse, setCopiedVerse] = useState<number | null>(null);
+  const [sidebarTab, setSidebarTab] = useState<"xrefs" | "fathers">("xrefs");
+
+  // Full-Bible 30,478-Verse Search state
+  const [showGlobalSearch, setShowGlobalSearch] = useState<boolean>(false);
+  const [globalQuery, setGlobalQuery] = useState<string>("");
+  const [searchScope, setSearchScope] = useState<"ALL" | "NT" | "OT">("ALL");
+  const [loadingCorpus, setLoadingCorpus] = useState<boolean>(false);
+  const [ntCorpus, setNtCorpus] = useState<CorpusRow[] | null>(null);
+  const [otCorpus, setOtCorpus] = useState<CorpusRow[] | null>(null);
 
   const [bookData, setBookData] = useState<BookChaptersMap | null>(null);
   const [loadingBook, setLoadingBook] = useState<boolean>(true);
@@ -82,6 +126,7 @@ export function FullBibleReader() {
   const bookCacheRef = useRef<Map<string, BookChaptersMap>>(new Map());
   const xrefCacheRef = useRef<Map<string, OpenBibleBookMap>>(new Map());
   const enCacheRef = useRef<Map<string, Record<string, string>>>(new Map());
+  const verseElRefs = useRef<Record<number, HTMLDivElement | null>>({});
 
   const currentBook = BOOK_BY_CODE.get(bookCode) ?? BIBLE_BOOKS[0];
 
@@ -89,6 +134,67 @@ export function FullBibleReader() {
     if (testamentFilter === "ALL") return BIBLE_BOOKS;
     return BIBLE_BOOKS.filter((b) => b.testament === testamentFilter);
   }, [testamentFilter]);
+
+  // Lazy-load Full-Bible search corpus shards only when global search is opened
+  useEffect(() => {
+    if (!showGlobalSearch) return;
+    let cancelled = false;
+
+    async function ensureCorpus() {
+      const needNT = (searchScope === "ALL" || searchScope === "NT") && !ntCorpus;
+      const needOT = (searchScope === "ALL" || searchScope === "OT") && !otCorpus;
+      if (!needNT && !needOT) return;
+
+      setLoadingCorpus(true);
+      try {
+        if (needNT) {
+          const res = await fetch("/bible/ka/_search-nt.json");
+          if (res.ok) {
+            const rows = (await res.json()) as CorpusRow[];
+            if (!cancelled) setNtCorpus(rows);
+          }
+        }
+        if (needOT) {
+          const res = await fetch("/bible/ka/_search-ot.json");
+          if (res.ok) {
+            const rows = (await res.json()) as CorpusRow[];
+            if (!cancelled) setOtCorpus(rows);
+          }
+        }
+      } finally {
+        if (!cancelled) setLoadingCorpus(false);
+      }
+    }
+
+    ensureCorpus();
+    return () => {
+      cancelled = true;
+    };
+  }, [showGlobalSearch, searchScope, ntCorpus, otCorpus]);
+
+  const globalSearchResult = useMemo(() => {
+    const q = globalQuery.trim().toLowerCase();
+    if (q.length < 2) return { total: 0, items: [] as CorpusRow[] };
+
+    const sources: CorpusRow[][] = [];
+    if ((searchScope === "ALL" || searchScope === "NT") && ntCorpus) sources.push(ntCorpus);
+    if ((searchScope === "ALL" || searchScope === "OT") && otCorpus) sources.push(otCorpus);
+
+    const items: CorpusRow[] = [];
+    let total = 0;
+    for (const rows of sources) {
+      for (let i = 0; i < rows.length; i++) {
+        const row = rows[i];
+        if (row[3].toLowerCase().includes(q)) {
+          total++;
+          if (items.length < 60) {
+            items.push(row);
+          }
+        }
+      }
+    }
+    return { total, items };
+  }, [globalQuery, searchScope, ntCorpus, otCorpus]);
 
   // Load Georgian book shard from /bible/ka/<CODE>.json
   useEffect(() => {
@@ -245,11 +351,29 @@ export function FullBibleReader() {
     );
   }, [bookData, chapterNum, chapterQuery, englishVerses]);
 
+  // Smoothly scroll selected verse into view when jumping from search or cross-ref
+  useEffect(() => {
+    if (!selectedVerse || loadingBook) return;
+    const el = verseElRefs.current[selectedVerse];
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+  }, [selectedVerse, bookCode, chapterNum, loadingBook]);
+
   const activeVerseKey = selectedVerse ? `${bookCode}.${chapterNum}.${selectedVerse}` : null;
   const activeCrossRefs = useMemo(() => {
     if (!activeVerseKey || !crossRefMap) return [];
     return (crossRefMap[activeVerseKey] ?? []).slice(0, 18);
   }, [activeVerseKey, crossRefMap]);
+
+  const bookPatristicNotes = useMemo(() => {
+    return (
+      BIBLE_BOOK_PATRISTIC_LINKS[bookCode] ??
+      (currentBook.testament === "OT"
+        ? DEFAULT_OT_PATRISTIC_NOTES
+        : DEFAULT_NT_PATRISTIC_NOTES)
+    );
+  }, [bookCode, currentBook.testament]);
 
   const currentChapterIdx = chapterNumbers.indexOf(chapterNum);
   const canGoPrev = currentChapterIdx > 0;
@@ -290,13 +414,24 @@ export function FullBibleReader() {
           </h2>
           <p className="mt-1.5 max-w-2xl text-sm text-zinc-400">
             {lang === "ka"
-              ? "წაიკითხე ძველი და ახალი აღთქმის ყველა წიგნი მყისიერად. დააკლიკე ნებისმიერ მუხლს — გვერდით გაიხსნება 338,733 ბიბლიური პარალელი."
-              : "Read all 66 books of the Old and New Testament offline-ready. Click any verse to inspect its live OpenBible cross-references."}
+              ? "წაიკითხე ან მოძებნე 30,478 მუხლში მყისიერად. დააკლიკე ნებისმიერ მუხლს — გვერდით გაიხსნება 338,733 ბიბლიური პარალელი და წმინდა მამების ბმები."
+              : "Read or search across all 30,478 verses offline-ready. Click any verse for live OpenBible cross-references and Patristic links."}
           </p>
         </div>
 
-        {/* Font scale & English parallel toggle */}
+        {/* Action controls: Global Search, EN Parallel, Font Scale */}
         <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setShowGlobalSearch((v) => !v)}
+            className={`rounded-md border px-3 py-1.5 font-mono text-xs transition-colors ${
+              showGlobalSearch
+                ? "border-[#E5A95C] bg-[#E5A95C]/15 text-[#E5A95C]"
+                : "border-white/[0.12] bg-[#18181B] text-zinc-200 hover:border-[#E5A95C]/50 hover:text-white"
+            }`}
+          >
+            {lang === "ka" ? "ძიება 30,478 მუხლში" : "Search 30,478 Verses"}
+          </button>
           <button
             type="button"
             onClick={() => setShowEnglishParallel((v) => !v)}
@@ -331,6 +466,135 @@ export function FullBibleReader() {
           </div>
         </div>
       </div>
+
+      {/* Collapsible Full-Bible 30,478-Verse Search Drawer */}
+      {showGlobalSearch && (
+        <div className="mt-4 rounded-lg border border-[#E5A95C]/30 bg-[#09090B] p-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#E5A95C]">
+              {lang === "ka"
+                ? "მთლიანი ბიბლიის სიმფონია · 66 წიგნი · 30,478 მუხლი"
+                : "FULL-BIBLE CONCORDANCE · 66 BOOKS · 30,478 VERSES"}
+            </span>
+            <div className="flex items-center gap-1">
+              {(
+                [
+                  { id: "ALL", ka: "მთელი ბიბლია", en: "All 66" },
+                  { id: "NT", ka: "ახალი აღთქმა", en: "NT" },
+                  { id: "OT", ka: "ძველი აღთქმა", en: "OT" },
+                ] as const
+              ).map((s) => (
+                <button
+                  key={s.id}
+                  type="button"
+                  onClick={() => setSearchScope(s.id)}
+                  className={`rounded border px-2 py-1 font-mono text-[10px] transition-colors ${
+                    searchScope === s.id
+                      ? "border-[#E5A95C] bg-[#E5A95C]/15 text-[#E5A95C]"
+                      : "border-white/[0.08] bg-[#111113] text-zinc-400 hover:text-white"
+                  }`}
+                >
+                  {lang === "ka" ? s.ka : s.en}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="mt-3 flex flex-col gap-2 sm:flex-row">
+            <input
+              type="search"
+              value={globalQuery}
+              onChange={(e) => setGlobalQuery(e.target.value)}
+              placeholder={
+                lang === "ka"
+                  ? "ჩაწერე ქართული სიტყვა ან ფუძე (მაგ. სიყუარულ, ნათელ, სიტყუა, სამოთხე)..."
+                  : "Type a Georgian word or root (e.g. სიყუარულ, ნათელ, სიტყუა)..."
+              }
+              className="flex-1 rounded-md border border-white/[0.14] bg-[#18181B] px-3.5 py-2 text-sm text-white placeholder:text-zinc-500 outline-none focus:border-[#E5A95C]"
+            />
+            {globalQuery && (
+              <button
+                type="button"
+                onClick={() => setGlobalQuery("")}
+                className="rounded-md border border-white/[0.1] bg-[#18181B] px-3 py-2 font-mono text-xs text-zinc-300 hover:text-white"
+              >
+                {lang === "ka" ? "გასუფთავება" : "Clear"}
+              </button>
+            )}
+          </div>
+
+          {/* Suggested classical Georgian roots */}
+          <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
+            <span className="font-mono text-[10px] text-zinc-500">
+              {lang === "ka" ? "საცდელი ფუძეები:" : "Try:"}
+            </span>
+            {SUGGESTED_SEARCH_ROOTS.map((root) => (
+              <button
+                key={root}
+                type="button"
+                onClick={() => setGlobalQuery(root)}
+                className="rounded-full border border-white/[0.08] bg-[#111113] px-2.5 py-0.5 text-[11px] text-zinc-300 transition-colors hover:border-[#E5A95C]/50 hover:text-[#E5A95C]"
+              >
+                {root}
+              </button>
+            ))}
+          </div>
+
+          {/* Search status & results */}
+          <div className="mt-3">
+            {loadingCorpus ? (
+              <p className="py-2 font-mono text-xs text-zinc-400">
+                {lang === "ka"
+                  ? "30,478 მუხლის კორპუსი იტვირთება (მხოლოდ ერთხელ)..."
+                  : "Loading 30,478-verse corpus (cached once)..."}
+              </p>
+            ) : globalQuery.trim().length >= 2 ? (
+              <>
+                <p className="mb-2 font-mono text-[11px] text-zinc-400">
+                  {lang === "ka"
+                    ? `ნაპოვნია ${globalSearchResult.total.toLocaleString()} მუხლი${
+                        globalSearchResult.total > 60 ? " (ნაჩვენებია პირველი 60)" : ""
+                      }`
+                    : `Found ${globalSearchResult.total.toLocaleString()} verses${
+                        globalSearchResult.total > 60 ? " (showing first 60)" : ""
+                      }`}
+                </p>
+                {globalSearchResult.items.length > 0 && (
+                  <div className="max-h-[280px] space-y-1.5 overflow-y-auto pr-1">
+                    {globalSearchResult.items.map(([bIdx, chap, vNum, text]) => {
+                      const bMeta = BIBLE_BOOKS[bIdx];
+                      if (!bMeta) return null;
+                      return (
+                        <button
+                          key={`${bIdx}-${chap}-${vNum}`}
+                          type="button"
+                          onClick={() => {
+                            jumpTo(bMeta.code, chap, vNum);
+                            setShowGlobalSearch(false);
+                          }}
+                          className="block w-full rounded-md border border-white/[0.06] bg-[#111113] px-3 py-2 text-left transition-colors hover:border-[#E5A95C]/50 hover:bg-[#18181B]"
+                        >
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="font-mono text-[11px] font-medium text-[#E5A95C]">
+                              {lang === "ka" ? bMeta.ka : bMeta.en} {chap}:{vNum}
+                            </span>
+                            <span className="font-mono text-[10px] text-zinc-500">
+                              {lang === "ka" ? "გახსნა →" : "Open →"}
+                            </span>
+                          </div>
+                          <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-zinc-300">
+                            {highlightMatch(text, globalQuery)}
+                          </p>
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+              </>
+            ) : null}
+          </div>
+        </div>
+      )}
 
       {/* Quick iconic bookmarks */}
       <div className="mt-4 flex flex-wrap items-center gap-1.5">
@@ -448,13 +712,13 @@ export function FullBibleReader() {
             type="search"
             value={chapterQuery}
             onChange={(e) => setChapterQuery(e.target.value)}
-            placeholder={lang === "ka" ? "ძიება თავში..." : "Filter chapter..."}
+            placeholder={lang === "ka" ? "ფილტრი თავში..." : "Filter chapter..."}
             className="w-full rounded-md border border-white/[0.12] bg-[#18181B] px-3 py-2 text-xs text-white placeholder:text-zinc-500 outline-none focus:border-[#E5A95C]"
           />
         </div>
       </div>
 
-      {/* Main Split: Verses Reader (left 8 cols) + Live Cross-References Inspector (right 4 cols) */}
+      {/* Main Split: Verses Reader (left 8 cols) + Live Cross-References & Patristic Sidebar (right 4 cols) */}
       <div className="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-12">
         {/* Verses Column */}
         <div className="rounded-lg border border-white/[0.08] bg-[#09090B] p-4 md:p-6 lg:col-span-8">
@@ -505,6 +769,9 @@ export function FullBibleReader() {
                 return (
                   <div
                     key={v.num}
+                    ref={(el) => {
+                      verseElRefs.current[v.num] = el;
+                    }}
                     onClick={() => setSelectedVerse(v.num)}
                     role="button"
                     tabIndex={0}
@@ -529,7 +796,7 @@ export function FullBibleReader() {
                           style={{ fontSize: `${fontScale}rem`, lineHeight: 1.75 }}
                           className="text-zinc-100"
                         >
-                          {v.text}
+                          {chapterQuery ? highlightMatch(v.text, chapterQuery) : v.text}
                         </p>
                         {showEnglishParallel && enText && (
                           <p
@@ -601,64 +868,138 @@ export function FullBibleReader() {
           </div>
         </div>
 
-        {/* Live Cross-References Sidebar */}
+        {/* Right Sidebar: Tabbed Live Cross-References + Patristic & Atlas Links */}
         <aside className="rounded-lg border border-white/[0.08] bg-[#09090B] p-4 md:p-5 lg:col-span-4">
-          <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#E5A95C]">
-            {lang === "ka" ? "ცოცხალი პარალელები · OpenBible" : "LIVE CROSS-REFERENCES · OPENBIBLE"}
-          </p>
-          <h4 className="mt-1 font-serif text-lg text-white">
-            {selectedVerse
-              ? `${lang === "ka" ? currentBook.ka : currentBook.en} ${chapterNum}:${selectedVerse}`
-              : lang === "ka"
-              ? "აირჩიე მუხლი"
-              : "Select a verse"}
-          </h4>
-          <p className="mt-1 text-xs text-zinc-400">
-            {lang === "ka"
-              ? "დააკლიკე ნებისმიერ პარალელს — მკითხველი პირდაპირ იმ წიგნსა და მუხლზე გადავა."
-              : "Click any parallel to jump directly to that book, chapter, and verse."}
-          </p>
-
-          <div className="mt-4 max-h-[540px] space-y-2 overflow-y-auto pr-1">
-            {loadingCrossRefs ? (
-              <p className="py-4 font-mono text-xs text-zinc-500">
-                {lang === "ka" ? "პარალელები იტვირთება..." : "Loading cross-references..."}
-              </p>
-            ) : activeCrossRefs.length === 0 ? (
-              <div className="rounded-md border border-white/[0.06] bg-[#111113] p-4 text-xs text-zinc-400">
-                {lang === "ka"
-                  ? "ამ მუხლზე OpenBible ბაზაში პირდაპირი პარალელი არ არის — სცადე სხვა მუხლი (მაგ. იოანე 1:1 ან დაბადება 1:1)."
-                  : "No direct cross-references recorded for this verse. Try John 1:1 or Genesis 1:1."}
-              </div>
-            ) : (
-              activeCrossRefs.map((entry) => {
-                const target = parseRefTarget(entry.to);
-                const label = formatCrossRefLabel(entry.to, lang);
-                return (
-                  <button
-                    key={entry.to}
-                    type="button"
-                    onClick={() => {
-                      if (target) {
-                        jumpTo(target.code, target.chapter, target.verse);
-                      }
-                    }}
-                    className="flex w-full items-center justify-between rounded-md border border-white/[0.08] bg-[#111113] px-3 py-2.5 text-left transition-colors hover:border-[#E5A95C]/50 hover:bg-[#18181B]"
-                  >
-                    <div>
-                      <div className="text-xs font-medium text-zinc-100">{label}</div>
-                      <div className="mt-0.5 font-mono text-[10px] text-zinc-500">
-                        {entry.to}
-                      </div>
-                    </div>
-                    <span className="rounded bg-[#E5A95C]/10 px-2 py-0.5 font-mono text-[10px] tabular-nums text-[#E5A95C]">
-                      ★ {entry.votes}
-                    </span>
-                  </button>
-                );
-              })
-            )}
+          <div className="mb-3 flex gap-1 rounded-md border border-white/[0.08] bg-[#111113] p-1">
+            <button
+              type="button"
+              onClick={() => setSidebarTab("xrefs")}
+              className={`flex-1 rounded px-2 py-1.5 font-mono text-[11px] transition-colors ${
+                sidebarTab === "xrefs"
+                  ? "bg-[#E5A95C]/15 text-[#E5A95C]"
+                  : "text-zinc-400 hover:text-white"
+              }`}
+            >
+              {lang === "ka" ? "პარალელები" : "Cross-Refs"}
+            </button>
+            <button
+              type="button"
+              onClick={() => setSidebarTab("fathers")}
+              className={`flex-1 rounded px-2 py-1.5 font-mono text-[11px] transition-colors ${
+                sidebarTab === "fathers"
+                  ? "bg-[#E5A95C]/15 text-[#E5A95C]"
+                  : "text-zinc-400 hover:text-white"
+              }`}
+            >
+              {lang === "ka" ? "მამები და ატლასი" : "Fathers & Atlas"}
+            </button>
           </div>
+
+          {sidebarTab === "xrefs" ? (
+            <>
+              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#E5A95C]">
+                {lang === "ka" ? "ცოცხალი პარალელები · OpenBible" : "LIVE CROSS-REFERENCES · OPENBIBLE"}
+              </p>
+              <h4 className="mt-1 font-serif text-lg text-white">
+                {selectedVerse
+                  ? `${lang === "ka" ? currentBook.ka : currentBook.en} ${chapterNum}:${selectedVerse}`
+                  : lang === "ka"
+                  ? "აირჩიე მუხლი"
+                  : "Select a verse"}
+              </h4>
+              <p className="mt-1 text-xs text-zinc-400">
+                {lang === "ka"
+                  ? "დააკლიკე ნებისმიერ პარალელს — მკითხველი პირდაპირ იმ წიგნსა და მუხლზე გადავა."
+                  : "Click any parallel to jump directly to that book, chapter, and verse."}
+              </p>
+
+              <div className="mt-4 max-h-[500px] space-y-2 overflow-y-auto pr-1">
+                {loadingCrossRefs ? (
+                  <p className="py-4 font-mono text-xs text-zinc-500">
+                    {lang === "ka" ? "პარალელები იტვირთება..." : "Loading cross-references..."}
+                  </p>
+                ) : activeCrossRefs.length === 0 ? (
+                  <div className="rounded-md border border-white/[0.06] bg-[#111113] p-4 text-xs text-zinc-400">
+                    {lang === "ka"
+                      ? "ამ მუხლზე OpenBible ბაზაში პირდაპირი პარალელი არ არის — სცადე სხვა მუხლი (მაგ. იოანე 1:1 ან დაბადება 1:1)."
+                      : "No direct cross-references recorded for this verse. Try John 1:1 or Genesis 1:1."}
+                  </div>
+                ) : (
+                  activeCrossRefs.map((entry) => {
+                    const target = parseRefTarget(entry.to);
+                    const label = formatCrossRefLabel(entry.to, lang);
+                    return (
+                      <button
+                        key={entry.to}
+                        type="button"
+                        onClick={() => {
+                          if (target) {
+                            jumpTo(target.code, target.chapter, target.verse);
+                          }
+                        }}
+                        className="flex w-full items-center justify-between rounded-md border border-white/[0.08] bg-[#111113] px-3 py-2.5 text-left transition-colors hover:border-[#E5A95C]/50 hover:bg-[#18181B]"
+                      >
+                        <div>
+                          <div className="text-xs font-medium text-zinc-100">{label}</div>
+                          <div className="mt-0.5 font-mono text-[10px] text-zinc-500">
+                            {entry.to}
+                          </div>
+                        </div>
+                        <span className="rounded bg-[#E5A95C]/10 px-2 py-0.5 font-mono text-[10px] tabular-nums text-[#E5A95C]">
+                          ★ {entry.votes}
+                        </span>
+                      </button>
+                    );
+                  })
+                )}
+              </div>
+            </>
+          ) : (
+            <>
+              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#E5A95C]">
+                {lang === "ka" ? "პატრისტიკა და აზროვნების ატლასი" : "PATRISTICS & ATLAS LINKS"}
+              </p>
+              <h4 className="mt-1 font-serif text-lg text-white">
+                {lang === "ka" ? currentBook.ka : currentBook.en}
+              </h4>
+              <p className="mt-1 text-xs text-zinc-400">
+                {lang === "ka"
+                  ? "როგორ კითხულობდნენ ამ წიგნს წმინდა მამები, ქართველი მოაზროვნეები და ფილოსოფოსები."
+                  : "How Church Fathers, Georgian scholars, and philosophers interpreted this book."}
+              </p>
+
+              <div className="mt-4 max-h-[500px] space-y-3 overflow-y-auto pr-1">
+                {bookPatristicNotes.map((note) => (
+                  <div
+                    key={`${note.nodeId}-${note.authorEn}`}
+                    className="rounded-md border border-white/[0.08] bg-[#111113] p-3.5"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-xs font-medium text-white">
+                        {lang === "ka" ? note.authorKa : note.authorEn}
+                      </span>
+                      <span className="font-mono text-[10px] text-[#E5A95C]">
+                        {note.century}
+                      </span>
+                    </div>
+                    <p className="mt-2 text-xs leading-relaxed text-zinc-300">
+                      {lang === "ka" ? note.ka : note.en}
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setLens("atlas");
+                        selectNode(note.nodeId);
+                      }}
+                      className="mt-2.5 inline-flex items-center gap-1 font-mono text-[11px] text-[#E5A95C] hover:underline"
+                    >
+                      {lang === "ka" ? "ატლასზე გახსნა →" : "Open in Atlas →"}
+                    </button>
+                  </div>
+                ))}
+              </div>
+            </>
+          )}
         </aside>
       </div>
     </section>

@@ -3,6 +3,11 @@ import path from "path";
 import { describe, expect, it } from "vitest";
 import { NODE_BY_ID } from "@/data/knowledge";
 import {
+  BIBLE_BOOK_PATRISTIC_LINKS,
+  DEFAULT_NT_PATRISTIC_NOTES,
+  DEFAULT_OT_PATRISTIC_NOTES,
+} from "@/data/knowledge/bible-book-patristic-links";
+import {
   BEATITUDES_LIST,
   DESERT_SAYINGS,
   GREAT_FEASTS,
@@ -551,5 +556,20 @@ describe("Living Christian Tradition & Culture Content Integrity", () => {
       expect(typeof bookJson["1"]?.["1"]).toBe("string");
       expect(bookJson["1"]["1"].length).toBeGreaterThan(10);
     }
+
+    const otCorpus = JSON.parse(
+      fs.readFileSync(path.join(bibleDir, "_search-ot.json"), "utf8")
+    ) as unknown[];
+    const ntCorpus = JSON.parse(
+      fs.readFileSync(path.join(bibleDir, "_search-nt.json"), "utf8")
+    ) as unknown[];
+    expect(otCorpus.length + ntCorpus.length).toBeGreaterThanOrEqual(30000);
+
+    const patristicNodeIds = [
+      ...Object.values(BIBLE_BOOK_PATRISTIC_LINKS).flatMap((list) => list.map((n) => n.nodeId)),
+      ...DEFAULT_OT_PATRISTIC_NOTES.map((n) => n.nodeId),
+      ...DEFAULT_NT_PATRISTIC_NOTES.map((n) => n.nodeId),
+    ];
+    expect(patristicNodeIds.filter((id) => !NODE_BY_ID[id])).toEqual([]);
   });
 });

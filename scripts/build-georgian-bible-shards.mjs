@@ -39,6 +39,8 @@ const chapterRegex = /<chapter\s+number="(\d+)">([\s\S]*?)<\/chapter>/g;
 const verseRegex = /<verse\s+number="(\d+)">([\s\S]*?)<\/verse>/g;
 
 const indexBooks = [];
+const otCorpusRows = [];
+const ntCorpusRows = [];
 let totalChapters = 0;
 let totalVerses = 0;
 
@@ -50,7 +52,9 @@ while ((bookMatch = bookRegex.exec(xml)) !== null) {
     console.warn(`Skipping unexpected book number: ${bookNum}`);
     continue;
   }
-  const code = BOOK_CODES_66[bookNum - 1];
+  const bookIdx = bookNum - 1;
+  const code = BOOK_CODES_66[bookIdx];
+  const isOT = bookNum <= 39;
   const chaptersObj = {};
   let bookChapters = 0;
   let bookVerses = 0;
@@ -59,6 +63,7 @@ while ((bookMatch = bookRegex.exec(xml)) !== null) {
   let chapMatch;
   while ((chapMatch = chapterRegex.exec(bookBody)) !== null) {
     const chapNum = chapMatch[1];
+    const chapNumInt = Number(chapNum);
     const chapBody = chapMatch[2];
     const versesObj = {};
 
@@ -69,6 +74,7 @@ while ((bookMatch = bookRegex.exec(xml)) !== null) {
       const text = decodeXmlEntities(verseMatch[2]);
       if (text) {
         versesObj[verseNum] = text;
+        (isOT ? otCorpusRows : ntCorpusRows).push([bookIdx, chapNumInt, Number(verseNum), text]);
         bookVerses++;
       }
     }
@@ -112,8 +118,18 @@ fs.writeFileSync(
   "utf8"
 );
 
+const oldCorpusPath = path.join(OUT_DIR, "_corpus.json");
+if (fs.existsSync(oldCorpusPath)) fs.unlinkSync(oldCorpusPath);
+
+const otPath = path.join(OUT_DIR, "_search-ot.json");
+const ntPath = path.join(OUT_DIR, "_search-nt.json");
+fs.writeFileSync(otPath, JSON.stringify(otCorpusRows), "utf8");
+fs.writeFileSync(ntPath, JSON.stringify(ntCorpusRows), "utf8");
+const otKb = Math.round(fs.statSync(otPath).size / 1024);
+const ntKb = Math.round(fs.statSync(ntPath).size / 1024);
+
 console.log(
-  `Built ${indexBooks.length} books, ${totalChapters} chapters, ${totalVerses} verses -> ${OUT_DIR}`
+  `Built ${indexBooks.length} books, ${totalChapters} chapters, ${totalVerses} verses -> ${OUT_DIR} (OT: ${otKb} KB, NT: ${ntKb} KB)`
 );
 
 for (const sample of ["GEN", "PSA", "MAT", "JHN", "REV"]) {
