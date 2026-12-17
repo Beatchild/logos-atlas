@@ -85,6 +85,11 @@ import {
   GOLDEN_QUOTES_TREASURY,
   INTERTESTAMENTAL_BRIDGE,
 } from "@/data/knowledge/bridge-power-treasury";
+import {
+  CIVILIZATION_PILLARS,
+  CURATED_MASTERPIECES,
+  VINE_AND_ECOLOGY_CARDS,
+} from "@/data/knowledge/civilization-vine-canon";
 
 describe("Living Christian Tradition & Culture Content Integrity", () => {
   it("contains complete canonical counts for Liturgy, Creed, Feasts, Beatitudes, Mysteries, and Desert Sayings", () => {
@@ -314,5 +319,17 @@ describe("Living Christian Tradition & Culture Content Integrity", () => {
         (img) => !fs.existsSync(path.join(publicDir, img.replace(/^\//, "")))
       )
     ).toEqual([]);
+  });
+
+  it("validates Vine/Ecology, Civilization Pillars, and 12 Curated Masterpieces datasets", () => {
+    expect(VINE_AND_ECOLOGY_CARDS.length).toBe(6);
+    expect(CIVILIZATION_PILLARS.length).toBe(3);
+    expect(CURATED_MASTERPIECES.length).toBe(12);
+    const ids = [
+      ...VINE_AND_ECOLOGY_CARDS.map((x) => x.relatedNodeId),
+      ...CIVILIZATION_PILLARS.map((x) => x.relatedNodeId),
+      ...CURATED_MASTERPIECES.map((x) => x.relatedNodeId),
+    ];
+    expect(ids.filter((id) => !NODE_BY_ID[id])).toEqual([]);
   });
 });

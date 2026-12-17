@@ -19,6 +19,7 @@ import { BiblicalPeopleSection } from "./LivingReferenceViews";
 import { TeacherHubAndFamilyStoriesSection } from "./GeorgiaArtClassroomViews";
 import { GuessAuthorAndApostlesSection } from "./ExhibitionAndLibraryViews";
 import { GoldenQuotesTreasurySection } from "./BridgePowerTreasuryViews";
+import { MasterpiecesWatchlistSection } from "./CivilizationVineCanonViews";
 
 interface SimpleStory {
   id: string;
@@ -1044,6 +1045,7 @@ export function SimpleAtlasView() {
             <StudyTracksAndGlossarySection />
             <TeacherHubAndFamilyStoriesSection />
             <GoldenQuotesTreasurySection />
+            <MasterpiecesWatchlistSection />
             <HardQuestionsSection />
             <FamilyDialoguesSection />
             <BeginnerRoadmapAndFaq section="all" />

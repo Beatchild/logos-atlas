@@ -30,6 +30,7 @@ import {
   IiifManuscriptShowcase,
 } from "@/components/simple/IIIFAndMultilingualSection";
 import { ReversePerspectiveDemo } from "@/components/simple/OpticsNotationConnectionLab";
+import { VineAndEcologySection } from "@/components/simple/CivilizationVineCanonViews";
 
 type ArtifactGroup = "map" | "manuscripts" | "cathedral" | "archaeology";
 
@@ -86,6 +87,7 @@ export function ArtifactsView() {
             <GeorgianGospelsMarginaliaSection />
             <IiifManuscriptShowcase />
             <AssyrianFathersSection />
+            <VineAndEcologySection />
             <PalimpsestLab />
             <AlphabetsLab />
             <PreservedInGeorgian />
