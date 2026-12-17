@@ -8,6 +8,7 @@ import {
   AnimatedManuscriptCorridorSvg,
 } from "./AnimatedSacredVisuals";
 import { AnimatedWorldGeoAtlas } from "./AnimatedWorldGeoAtlas";
+import { MuseumPlateHotspotInspector } from "./MuseumPlateHotspotInspector";
 import { GeoTimeMap } from "./GeoTimeMap";
 import { PalimpsestLab } from "./PalimpsestLab";
 import { CathedralXRay } from "./CathedralXRay";
@@ -131,6 +132,7 @@ export function ArtifactsView() {
         {group === "cathedral" && (
           <div className="space-y-6">
             <AnimatedChurchCrossSection />
+            <MuseumPlateHotspotInspector />
             <CathedralXRay />
             <ReversePerspectiveDemo />
             <IconographyDecoderSection />

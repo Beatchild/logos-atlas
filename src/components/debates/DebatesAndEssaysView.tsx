@@ -25,6 +25,10 @@ import { VirtuesHealingMapSection } from "@/components/simple/CovenantsVirtuesPi
 import { TenMythsVsRealitySection } from "@/components/simple/MythsColorsParablesViews";
 import { FaithAndSciencePioneersSection } from "@/components/simple/HolyLandHoursScienceViews";
 import { LifeEthicsGuideSection } from "@/components/simple/EthicsInstitutionsKidsViews";
+import {
+  NodeSideBySideComparator,
+  ThinkerDuelSimulator,
+} from "./ThinkerDuelAndComparator";
 
 type SubTab = "debates" | "stories" | "concepts" | "essays";
 
@@ -254,6 +258,8 @@ export function DebatesAndEssaysView() {
           <CosmologyEvolution />
           <FaithAndSciencePioneersSection />
           <LifeEthicsGuideSection />
+          <ThinkerDuelSimulator />
+          <NodeSideBySideComparator />
           </div>
         )}
 

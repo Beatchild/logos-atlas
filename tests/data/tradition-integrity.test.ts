@@ -141,6 +141,8 @@ import {
 } from "@/data/knowledge/ethics-institutions-kids-stories";
 import { WORLD_GEO_CENTERS } from "@/components/artifacts/AnimatedWorldGeoAtlas";
 import { GEORGIAN_CHANT_PRESETS } from "@/components/studio/GeorgianPolyphonyStudio";
+import { THINKER_DUELS } from "@/components/debates/ThinkerDuelAndComparator";
+import { MUSEUM_HOTSPOT_PLATES } from "@/components/artifacts/MuseumPlateHotspotInspector";
 
 describe("Living Christian Tradition & Culture Content Integrity", () => {
   it("contains complete canonical counts for Liturgy, Creed, Feasts, Beatitudes, Mysteries, and Desert Sayings", () => {
@@ -500,6 +502,16 @@ describe("Living Christian Tradition & Culture Content Integrity", () => {
     expect(WORLD_GEO_CENTERS.length).toBe(12);
     expect(GEORGIAN_CHANT_PRESETS.length).toBe(3);
     const ids = WORLD_GEO_CENTERS.map((c) => c.nodeId);
+    expect(ids.filter((id) => !NODE_BY_ID[id])).toEqual([]);
+  });
+
+  it("validates 5 Thinker Duels and 4 Museum Hotspot Plates", () => {
+    expect(THINKER_DUELS.length).toBe(5);
+    expect(MUSEUM_HOTSPOT_PLATES.length).toBe(4);
+    const ids = [
+      ...THINKER_DUELS.flatMap((d) => [d.leftNodeId, d.rightNodeId]),
+      ...MUSEUM_HOTSPOT_PLATES.map((p) => p.relatedNodeId),
+    ];
     expect(ids.filter((id) => !NODE_BY_ID[id])).toEqual([]);
   });
 });
