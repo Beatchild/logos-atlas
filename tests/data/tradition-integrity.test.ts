@@ -22,6 +22,7 @@ import {
   detectOldGeorgianWordsInChapter,
   OLD_GEORGIAN_GLOSSARY,
 } from "@/data/knowledge/old-georgian-glossary";
+import { BIBLE_LIFE_TOPICS_24 } from "@/data/knowledge/bible-life-topics-24";
 import {
   BIBLE_BOOK_PATRISTIC_LINKS,
   DEFAULT_NT_PATRISTIC_NOTES,
@@ -653,5 +654,12 @@ describe("Living Christian Tradition & Culture Content Integrity", () => {
       { num: 1, text: "დასაბამად ქმნნა ღმერთმან ცაჲ და ქუეყანაჲ." },
     ]);
     expect(detected.length).toBeGreaterThanOrEqual(2);
+
+    expect(BIBLE_LIFE_TOPICS_24.length).toBe(24);
+    const validBookCodes = new Set(BIBLE_BOOKS.map((b) => b.code));
+    const badTopicCodes = BIBLE_LIFE_TOPICS_24.flatMap((t) => t.refs.map((r) => r.bookCode)).filter(
+      (code) => !validBookCodes.has(code)
+    );
+    expect(badTopicCodes).toEqual([]);
   });
 });

@@ -15,6 +15,10 @@ import {
 } from "@/data/knowledge/bible-verse-commentaries";
 import { detectOldGeorgianWordsInChapter } from "@/data/knowledge/old-georgian-glossary";
 import {
+  BIBLE_LIFE_TOPICS_24,
+  type LifeTopicGroup,
+} from "@/data/knowledge/bible-life-topics-24";
+import {
   BIBLE_BOOK_PATRISTIC_LINKS,
   DEFAULT_NT_PATRISTIC_NOTES,
   DEFAULT_OT_PATRISTIC_NOTES,
@@ -132,9 +136,11 @@ export function FullBibleReader() {
   const [isSpeaking, setIsSpeaking] = useState<boolean>(false);
   const [sidebarTab, setSidebarTab] = useState<"commentary" | "xrefs" | "fathers" | "notes">("commentary");
 
-  // 365-Day Reading Plan state (localStorage persisted)
+  // 365-Day Reading Plan & Drawers state
   const [showReadingPlan, setShowReadingPlan] = useState<boolean>(false);
   const [showOriginalLexicon, setShowOriginalLexicon] = useState<boolean>(false);
+  const [showLifeTopics, setShowLifeTopics] = useState<boolean>(false);
+  const [lifeTopicGroup, setLifeTopicGroup] = useState<"all" | LifeTopicGroup>("all");
   const [completedDays, setCompletedDays] = useState<number[]>([]);
   const [activePlanDay, setActivePlanDay] = useState<number>(1);
 
@@ -167,6 +173,27 @@ export function FullBibleReader() {
 
   const currentBook = BOOK_BY_CODE.get(bookCode) ?? BIBLE_BOOKS[0];
   const readingPlan = useMemo(() => getBibleReadingPlan365(), []);
+
+  // Deterministic Daily Scripture Reading rotating across all 42 deeply commented chapters
+  const dailyChapterReading = useMemo(() => {
+    const keys = Object.keys(ALL_CHAPTER_COMMENTARIES);
+    const daySeed = Math.floor(Date.now() / 86_400_000);
+    const key = keys[daySeed % keys.length] ?? "JHN.1";
+    const [cCode, cChapStr] = key.split(".");
+    const cChap = Number(cChapStr) || 1;
+    const bMeta = BOOK_BY_CODE.get(cCode) ?? BIBLE_BOOKS[0];
+    return {
+      code: cCode,
+      chapter: cChap,
+      labelKa: `${bMeta.ka} ${cChap}`,
+      labelEn: `${bMeta.en} ${cChap}`,
+    };
+  }, []);
+
+  const visibleLifeTopics = useMemo(() => {
+    if (lifeTopicGroup === "all") return BIBLE_LIFE_TOPICS_24;
+    return BIBLE_LIFE_TOPICS_24.filter((t) => t.group === lifeTopicGroup);
+  }, [lifeTopicGroup]);
 
   // Hydrate personal notes & 365-day plan from localStorage
   useEffect(() => {
@@ -650,6 +677,17 @@ export function FullBibleReader() {
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
+            onClick={() => setShowLifeTopics((v) => !v)}
+            className={`rounded-md border px-3 py-1.5 font-mono text-xs transition-colors ${
+              showLifeTopics
+                ? "border-[#E5A95C] bg-[#E5A95C]/15 text-[#E5A95C]"
+                : "border-white/[0.12] bg-[#18181B] text-zinc-200 hover:border-[#E5A95C]/50 hover:text-white"
+            }`}
+          >
+            {lang === "ka" ? "რა წავიკითხო, როცა..." : "What to Read When..."}
+          </button>
+          <button
+            type="button"
             onClick={() => setShowGlobalSearch((v) => !v)}
             className={`rounded-md border px-3 py-1.5 font-mono text-xs transition-colors ${
               showGlobalSearch
@@ -717,6 +755,84 @@ export function FullBibleReader() {
           </div>
         </div>
       </div>
+
+      {/* Collapsible 24 Life Situations Navigator ("What to Read When...") */}
+      {showLifeTopics && (
+        <div className="mt-4 rounded-lg border border-[#E5A95C]/30 bg-[#09090B] p-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#E5A95C]">
+                {lang === "ka"
+                  ? "ბიბლიური თემატური ნავიგატორი · 24 ცხოვრებისეული მდგომარეობა"
+                  : "LIVING BIBLE NAVIGATOR · 24 LIFE SITUATIONS"}
+              </span>
+              <p className="mt-0.5 text-xs text-zinc-400">
+                {lang === "ka"
+                  ? "აირჩიე შენი დღევანდელი განწყობა ან კითხვა — ნებისმიერ მუხლზე დაკლიკებით პირდაპირ გაიხსნება ტექსტი და განმარტება."
+                  : "Pick what you are facing today—click any verse chip to open that exact passage and its commentary."}
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-1">
+              {(
+                [
+                  { id: "all", ka: "ყველა (24)", en: "All (24)" },
+                  { id: "peace", ka: "სიმშვიდე", en: "Peace" },
+                  { id: "relationships", ka: "ურთიერთობები", en: "Relationships" },
+                  { id: "wisdom", ka: "სიბრძნე", en: "Wisdom" },
+                  { id: "hope", ka: "კრიზისი და იმედი", en: "Hope" },
+                ] as const
+              ).map((g) => (
+                <button
+                  key={g.id}
+                  type="button"
+                  onClick={() => setLifeTopicGroup(g.id)}
+                  className={`rounded border px-2 py-1 font-mono text-[10px] transition-colors ${
+                    lifeTopicGroup === g.id
+                      ? "border-[#E5A95C] bg-[#E5A95C]/15 text-[#E5A95C]"
+                      : "border-white/[0.08] bg-[#111113] text-zinc-400 hover:text-white"
+                  }`}
+                >
+                  {lang === "ka" ? g.ka : g.en}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="mt-3 grid max-h-[420px] grid-cols-1 gap-2.5 overflow-y-auto pr-1 md:grid-cols-2 lg:grid-cols-3">
+            {visibleLifeTopics.map((topic) => (
+              <div
+                key={topic.id}
+                className="flex flex-col justify-between rounded-md border border-white/[0.08] bg-[#111113] p-3"
+              >
+                <div>
+                  <h4 className="text-xs font-semibold text-white">
+                    {lang === "ka" ? topic.titleKa : topic.titleEn}
+                  </h4>
+                  <p className="mt-1 text-[11px] leading-relaxed text-zinc-400">
+                    {lang === "ka" ? topic.noteKa : topic.noteEn}
+                  </p>
+                </div>
+                <div className="mt-2.5 flex flex-wrap gap-1.5 border-t border-white/[0.06] pt-2">
+                  {topic.refs.map((r) => (
+                    <button
+                      key={`${topic.id}-${r.bookCode}-${r.chapter}-${r.verse}`}
+                      type="button"
+                      onClick={() => {
+                        jumpTo(r.bookCode, r.chapter, r.verse);
+                        setSidebarTab("commentary");
+                        setShowLifeTopics(false);
+                      }}
+                      className="rounded border border-[#E5A95C]/35 bg-[#E5A95C]/10 px-2 py-0.5 font-mono text-[10px] text-[#E5A95C] transition-colors hover:bg-[#E5A95C]/20"
+                    >
+                      {lang === "ka" ? r.labelKa : r.labelEn} →
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
 
       {/* Collapsible Original Language Word Bridge (Hebrew / Greek / Old Georgian) */}
       {showOriginalLexicon && (
@@ -1037,10 +1153,22 @@ export function FullBibleReader() {
         </div>
       )}
 
-      {/* Quick iconic bookmarks */}
+      {/* Quick iconic bookmarks + Daily Reading Pill */}
       <div className="mt-4 flex flex-wrap items-center gap-1.5">
-        <span className="mr-1 font-mono text-[10px] uppercase tracking-wider text-zinc-500">
-          {lang === "ka" ? "სწრაფი გადასვლა:" : "Quick jump:"}
+        <button
+          type="button"
+          onClick={() => {
+            jumpTo(dailyChapterReading.code, dailyChapterReading.chapter, 1);
+            setSidebarTab("commentary");
+          }}
+          className="rounded-full border border-[#E5A95C] bg-[#E5A95C]/15 px-3 py-1 font-mono text-[11px] font-medium text-[#E5A95C] transition-colors hover:bg-[#E5A95C]/25"
+        >
+          {lang === "ka"
+            ? `დღის საკითხავი: ${dailyChapterReading.labelKa}`
+            : `Daily Reading: ${dailyChapterReading.labelEn}`}
+        </button>
+        <span className="ml-1 mr-1 font-mono text-[10px] uppercase tracking-wider text-zinc-500">
+          {lang === "ka" ? "სწრაფი:" : "Quick:"}
         </span>
         {QUICK_BOOKMARKS.map((bm) => {
           const isActive = bookCode === bm.code && chapterNum === bm.chapter;
