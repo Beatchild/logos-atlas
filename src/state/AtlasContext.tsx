@@ -219,6 +219,14 @@ export function AtlasProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (!hydratedRef.current || typeof window === "undefined") return;
     if (window.location.pathname !== "/") return;
+    if (simpleMode) {
+      const sp = new URLSearchParams();
+      sp.set("mode", "simple");
+      if (lang !== "ka") sp.set("lang", lang);
+      if (theme !== "light") sp.set("theme", theme);
+      window.history.replaceState(null, "", `${window.location.pathname}?${sp.toString()}`);
+      return;
+    }
     const query = buildAtlasUrlQuery({
       node: selectedNodeId ?? undefined,
       lens,
@@ -231,7 +239,7 @@ export function AtlasProvider({ children }: { children: React.ReactNode }) {
     });
     const nextUrl = `${window.location.pathname}${query}`;
     window.history.replaceState(null, "", nextUrl);
-  }, [selectedNodeId, lens, canon, lang, theme, engine, shortestPath]);
+  }, [simpleMode, selectedNodeId, lens, canon, lang, theme, engine, shortestPath]);
 
   // Persist Fog-of-War explored nodes
   useEffect(() => {

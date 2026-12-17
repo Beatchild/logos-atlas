@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { KNOWLEDGE_GRAPH } from "@/data/knowledge";
+import openBibleSample from "@/data/openbible-sample.json";
 import { BIBLE_BOOKS } from "@/domain/bibleBooks";
 import { normalizeOsisRef } from "@/domain/versification";
 import { useAtlas } from "@/state/AtlasContext";
@@ -129,17 +130,37 @@ export function ReadingPrismView() {
   useEffect(() => {
     let cancelled = false;
     setLoadingRefs(true);
+    const buildStaticFallback = (): CrossRefApiResponse => {
+      const sample = openBibleSample as Record<string, Array<{ to: string; votes: number }>>;
+      const mapped = normalizeOsisRef(activeRef, canon);
+      const list = sample[activeRef] ?? sample[mapped.mtRef] ?? sample[mapped.lxxRef] ?? [];
+      return {
+        query: activeRef,
+        canonicalRef: mapped.canonicalRef,
+        lxxRef: mapped.lxxRef,
+        mtRef: mapped.mtRef,
+        canon,
+        count: list.length,
+        crossReferences: list,
+        dataset: {
+          source: "OpenBible.info Curated Sample (CC-BY 4.0)",
+          books: 14,
+          verses: Object.keys(sample).length,
+          crossReferences: Object.values(sample).reduce((s, arr) => s + arr.length, 0),
+        },
+      };
+    };
     fetch(`/api/crossrefs/${encodeURIComponent(activeRef)}?canon=${canon}`)
       .then((res) => (res.ok ? res.json() : null))
       .then((data: CrossRefApiResponse | null) => {
         if (!cancelled) {
-          setCrossRefData(data);
+          setCrossRefData(data ?? buildStaticFallback());
           setLoadingRefs(false);
         }
       })
       .catch(() => {
         if (!cancelled) {
-          setCrossRefData(null);
+          setCrossRefData(buildStaticFallback());
           setLoadingRefs(false);
         }
       });
