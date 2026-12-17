@@ -24,6 +24,7 @@ import { CivilizationPillarsSection } from "@/components/simple/CivilizationVine
 import { VirtuesHealingMapSection } from "@/components/simple/CovenantsVirtuesPilgrimageViews";
 import { TenMythsVsRealitySection } from "@/components/simple/MythsColorsParablesViews";
 import { FaithAndSciencePioneersSection } from "@/components/simple/HolyLandHoursScienceViews";
+import { LifeEthicsGuideSection } from "@/components/simple/EthicsInstitutionsKidsViews";
 
 type SubTab = "debates" | "stories" | "concepts" | "essays";
 
@@ -252,6 +253,7 @@ export function DebatesAndEssaysView() {
           <DesertPsychologyBridge />
           <CosmologyEvolution />
           <FaithAndSciencePioneersSection />
+          <LifeEthicsGuideSection />
           </div>
         )}
 

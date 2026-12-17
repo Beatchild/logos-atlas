@@ -7,6 +7,7 @@ import {
   AnimatedIdeaJourneyPlayer,
   DailyDiscoveryStrip,
 } from "./AnimatedDiscoveryAndTours";
+import { KidsFiveMinStoriesSection } from "./EthicsInstitutionsKidsViews";
 import { KNOWLEDGE_GRAPH } from "@/data/knowledge";
 import { NODE_ARTWORKS } from "@/data/knowledge/node-artworks";
 import { useAtlas } from "@/state/AtlasContext";
@@ -813,6 +814,7 @@ export function SimpleAtlasView() {
         {/* Clean Numbered Horizontal Era Index */}
         <DailyDiscoveryStrip />
         <AnimatedIdeaJourneyPlayer />
+        <KidsFiveMinStoriesSection />
 
         <section id="simple-eras" className="scroll-mt-8 border-b border-[var(--border-hairline)] pb-6">
           <div className="mb-3 flex items-center justify-between">

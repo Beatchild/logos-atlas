@@ -46,6 +46,11 @@ import {
   GeorgianStatecraftSection,
   SacredArchitectureStylesSection,
 } from "@/components/simple/GenresArchitectureStatecraftViews";
+import {
+  GeorgianSpiritualPoetrySection,
+  GeorgianTenRegionsSection,
+} from "@/components/simple/GeorgiaRegionsNumbersPoetryViews";
+import { ChristianInstitutionsSection } from "@/components/simple/EthicsInstitutionsKidsViews";
 
 type ArtifactGroup = "map" | "manuscripts" | "cathedral" | "archaeology";
 
@@ -99,6 +104,7 @@ export function ArtifactsView() {
             <PilgrimageRoutesSection />
             <AnimatedManuscriptCorridorSvg />
             <GeorgiansInHolyLandSection />
+            <GeorgianTenRegionsSection />
             <ManuscriptRoutesLab />
           </div>
         )}
@@ -111,6 +117,7 @@ export function ArtifactsView() {
             <IiifManuscriptShowcase />
             <AssyrianFathersSection />
             <GeorgianStatecraftSection />
+            <GeorgianSpiritualPoetrySection />
             <VineAndEcologySection />
             <PalimpsestLab />
             <GeorgianScriptsLabSection />
@@ -136,6 +143,7 @@ export function ArtifactsView() {
         {group === "archaeology" && (
           <div className="space-y-6">
             <ArchaeologyAndFresco />
+            <ChristianInstitutionsSection />
             <GlobalWorldsAndDialogueSection />
             <ForgottenWorldsAndMonastery />
             <DiscoveryMapAndQrPosterSection />

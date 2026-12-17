@@ -20,6 +20,7 @@ import { TwelveParablesTwistsSection } from "@/components/simple/MythsColorsPara
 import { LivingPsalterSection } from "@/components/simple/PsalterIconographyScriptsViews";
 import { BiblicalGenresGuideSection } from "@/components/simple/GenresArchitectureStatecraftViews";
 import { TenBiblicalDialoguesSection } from "@/components/simple/DialoguesAndCompassViews";
+import { BiblicalNumbersAndMountainsSection } from "@/components/simple/GeorgiaRegionsNumbersPoetryViews";
 
 interface CrossRefApiEntry {
   to: string;
@@ -246,6 +247,7 @@ export function ReadingPrismView() {
             { id: "reading-dialogues", label: lang === "ka" ? "10 დიალოგი" : "10 Dialogues" },
             { id: "reading-psalter", label: lang === "ka" ? "ფსალმუნთა სარკე" : "Living Psalter" },
             { id: "reading-genres", label: lang === "ka" ? "8 ჟანრი" : "8 Genres" },
+            { id: "reading-numbers", label: lang === "ka" ? "რიცხვები და მთები" : "Numbers & Mountains" },
             { id: "reading-books-77", label: lang === "ka" ? "77 წიგნი" : "77 Books" },
           ]}
         />
@@ -629,6 +631,11 @@ export function ReadingPrismView() {
         {/* How to Read the 8 Literary Genres of the Bible */}
         <div id="reading-genres" className="scroll-mt-8">
           <BiblicalGenresGuideSection />
+        </div>
+
+        {/* Biblical Symbolic Numbers & 8 Sacred Mountains */}
+        <div id="reading-numbers" className="scroll-mt-8">
+          <BiblicalNumbersAndMountainsSection />
         </div>
 
         {/* The 7 Great Covenants of Scripture */}

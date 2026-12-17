@@ -128,6 +128,17 @@ import {
   LITURGICAL_YEAR_COMPASS,
   TEN_BIBLICAL_DIALOGUES,
 } from "@/data/knowledge/dialogues-and-year-compass";
+import {
+  BIBLICAL_SACRED_MOUNTAINS,
+  BIBLICAL_SACRED_NUMBERS,
+  GEORGIAN_10_REGIONS,
+  GEORGIAN_SPIRITUAL_POETRY,
+} from "@/data/knowledge/georgia-regions-numbers-poetry";
+import {
+  CHRISTIAN_INSTITUTIONS_BIRTH,
+  KIDS_5MIN_STORIES,
+  LIFE_ETHICS_GUIDE,
+} from "@/data/knowledge/ethics-institutions-kids-stories";
 
 describe("Living Christian Tradition & Culture Content Integrity", () => {
   it("contains complete canonical counts for Liturgy, Creed, Feasts, Beatitudes, Mysteries, and Desert Sayings", () => {
@@ -459,6 +470,26 @@ describe("Living Christian Tradition & Culture Content Integrity", () => {
     const ids = [
       ...TEN_BIBLICAL_DIALOGUES.map((x) => x.relatedNodeId),
       ...LITURGICAL_YEAR_COMPASS.map((x) => x.relatedNodeId),
+    ];
+    expect(ids.filter((id) => !NODE_BY_ID[id])).toEqual([]);
+  });
+
+  it("validates 10 Georgian Regions, Sacred Numbers & Mountains, Spiritual Poetry, Life Ethics, Institutions, and 10 Kids Stories", () => {
+    expect(GEORGIAN_10_REGIONS.length).toBe(10);
+    expect(BIBLICAL_SACRED_NUMBERS.length).toBe(6);
+    expect(BIBLICAL_SACRED_MOUNTAINS.length).toBe(8);
+    expect(GEORGIAN_SPIRITUAL_POETRY.length).toBe(7);
+    expect(LIFE_ETHICS_GUIDE.length).toBe(8);
+    expect(CHRISTIAN_INSTITUTIONS_BIRTH.length).toBe(6);
+    expect(KIDS_5MIN_STORIES.length).toBe(10);
+    const ids = [
+      ...GEORGIAN_10_REGIONS.map((x) => x.relatedNodeId),
+      ...BIBLICAL_SACRED_NUMBERS.map((x) => x.relatedNodeId),
+      ...BIBLICAL_SACRED_MOUNTAINS.map((x) => x.relatedNodeId),
+      ...GEORGIAN_SPIRITUAL_POETRY.map((x) => x.relatedNodeId),
+      ...LIFE_ETHICS_GUIDE.map((x) => x.relatedNodeId),
+      ...CHRISTIAN_INSTITUTIONS_BIRTH.map((x) => x.relatedNodeId),
+      ...KIDS_5MIN_STORIES.map((x) => x.relatedNodeId),
     ];
     expect(ids.filter((id) => !NODE_BY_ID[id])).toEqual([]);
   });
