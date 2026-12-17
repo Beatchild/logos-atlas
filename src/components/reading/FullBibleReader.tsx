@@ -6,6 +6,8 @@ import {
   formatDayRangeLabel,
   getBibleReadingPlan365,
 } from "@/domain/bibleReadingPlan";
+import { downloadVersePosterPng } from "@/domain/versePosterExport";
+import { BIBLE_ORIGINAL_LEXICON } from "@/data/knowledge/bible-original-lexicon";
 import {
   BIBLE_BOOK_PATRISTIC_LINKS,
   DEFAULT_NT_PATRISTIC_NOTES,
@@ -125,6 +127,7 @@ export function FullBibleReader() {
 
   // 365-Day Reading Plan state (localStorage persisted)
   const [showReadingPlan, setShowReadingPlan] = useState<boolean>(false);
+  const [showOriginalLexicon, setShowOriginalLexicon] = useState<boolean>(false);
   const [completedDays, setCompletedDays] = useState<number[]>([]);
   const [activePlanDay, setActivePlanDay] = useState<number>(1);
 
@@ -600,6 +603,17 @@ export function FullBibleReader() {
           </button>
           <button
             type="button"
+            onClick={() => setShowOriginalLexicon((v) => !v)}
+            className={`rounded-md border px-3 py-1.5 font-mono text-xs transition-colors ${
+              showOriginalLexicon
+                ? "border-[#E5A95C] bg-[#E5A95C]/15 text-[#E5A95C]"
+                : "border-white/[0.12] bg-[#18181B] text-zinc-200 hover:border-[#E5A95C]/50 hover:text-white"
+            }`}
+          >
+            {lang === "ka" ? "ორიგინალი (GR/HE)" : "Original (GR/HE)"}
+          </button>
+          <button
+            type="button"
             onClick={() => setShowEnglishParallel((v) => !v)}
             className={`rounded-md border px-3 py-1.5 font-mono text-xs transition-colors ${
               showEnglishParallel
@@ -632,6 +646,92 @@ export function FullBibleReader() {
           </div>
         </div>
       </div>
+
+      {/* Collapsible Original Language Word Bridge (Hebrew / Greek / Old Georgian) */}
+      {showOriginalLexicon && (
+        <div className="mt-4 rounded-lg border border-[#E5A95C]/30 bg-[#09090B] p-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#E5A95C]">
+                {lang === "ka"
+                  ? "ებრაული · ბერძნული · ძველი ქართული · 12 ფუძე-ცნება"
+                  : "HEBREW · GREEK · CLASSICAL GEORGIAN · 12 KEY TERMS"}
+              </span>
+              <p className="mt-0.5 text-xs text-zinc-400">
+                {lang === "ka"
+                  ? "დააკლიკე „ძიება ბიბლიაში →“ და ნახე ამ ფუძის ყველა მუხლი 30,478-მუხლიან ბაზაში."
+                  : "Click 'Search in Bible →' to find every occurrence across all 30,478 verses."}
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-3 grid grid-cols-1 gap-2.5 md:grid-cols-2 lg:grid-cols-3">
+            {BIBLE_ORIGINAL_LEXICON.map((term) => {
+              const matchedInActive = selectedVerseText
+                .toLowerCase()
+                .includes(term.georgianRoot.toLowerCase());
+              return (
+                <div
+                  key={term.id}
+                  className={`rounded-md border p-3 ${
+                    matchedInActive
+                      ? "border-[#E5A95C]/70 bg-[#E5A95C]/[0.08]"
+                      : "border-white/[0.08] bg-[#111113]"
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-semibold text-white">
+                      {lang === "ka" ? term.kaTitle : term.enTitle}
+                    </span>
+                    {matchedInActive && (
+                      <span className="rounded bg-[#E5A95C]/20 px-1.5 py-0.5 font-mono text-[9px] text-[#E5A95C]">
+                        {lang === "ka" ? "ამ მუხლშია" : "In verse"}
+                      </span>
+                    )}
+                  </div>
+                  <div className="mt-1.5 flex flex-wrap gap-1.5 font-mono text-[10px]">
+                    <span className="rounded bg-white/[0.04] px-1.5 py-0.5 text-zinc-300">
+                      HE: {term.hebrew}
+                    </span>
+                    <span className="rounded bg-white/[0.04] px-1.5 py-0.5 text-zinc-300">
+                      GR: {term.greek}
+                    </span>
+                    <span className="rounded bg-[#E5A95C]/10 px-1.5 py-0.5 text-[#E5A95C]">
+                      KA: {term.oldGeorgian}
+                    </span>
+                  </div>
+                  <p className="mt-2 text-[11px] leading-relaxed text-zinc-400">
+                    {lang === "ka" ? term.meaningKa : term.meaningEn}
+                  </p>
+                  <div className="mt-2.5 flex items-center justify-between gap-2 border-t border-white/[0.06] pt-2">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setGlobalQuery(term.georgianRoot);
+                        setShowGlobalSearch(true);
+                        setShowOriginalLexicon(false);
+                      }}
+                      className="font-mono text-[10px] text-[#E5A95C] hover:underline"
+                    >
+                      {lang === "ka" ? "ძიება ბიბლიაში →" : "Search Bible →"}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setLens("atlas");
+                        selectNode(term.nodeId);
+                      }}
+                      className="font-mono text-[10px] text-zinc-400 hover:text-white"
+                    >
+                      {lang === "ka" ? "ატლასზე →" : "Atlas →"}
+                    </button>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
 
       {/* Collapsible 365-Day Bible Reading Plan Drawer */}
       {showReadingPlan && currentPlanEntry && (
@@ -1105,6 +1205,24 @@ export function FullBibleReader() {
                             ↗ {refCount}
                           </span>
                         )}
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            downloadVersePosterPng({
+                              bookTitle: lang === "ka" ? currentBook.ka : currentBook.en,
+                              chapter: chapterNum,
+                              verse: v.num,
+                              text: v.text,
+                              englishText: showEnglishParallel ? enText : undefined,
+                              lang,
+                            });
+                          }}
+                          title={lang === "ka" ? "მუხლის PNG პოსტერის შენახვა" : "Save verse as PNG poster"}
+                          className="rounded border border-white/[0.08] bg-[#18181B] px-2 py-0.5 font-mono text-[10px] text-zinc-400 opacity-0 transition-opacity hover:border-[#E5A95C]/50 hover:text-[#E5A95C] group-hover:opacity-100 focus:opacity-100"
+                        >
+                          PNG ↓
+                        </button>
                         <button
                           type="button"
                           onClick={(e) => {

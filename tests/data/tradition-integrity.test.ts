@@ -3,6 +3,7 @@ import path from "path";
 import { describe, expect, it } from "vitest";
 import { NODE_BY_ID } from "@/data/knowledge";
 import { formatDayRangeLabel, getBibleReadingPlan365 } from "@/domain/bibleReadingPlan";
+import { BIBLE_ORIGINAL_LEXICON } from "@/data/knowledge/bible-original-lexicon";
 import {
   BIBLE_BOOK_PATRISTIC_LINKS,
   DEFAULT_NT_PATRISTIC_NOTES,
@@ -581,5 +582,8 @@ describe("Living Christian Tradition & Culture Content Integrity", () => {
     expect(uniqueBooks.size).toBe(66);
     expect(formatDayRangeLabel(plan[0], "ka")).toContain("დაბადება");
     expect(formatDayRangeLabel(plan[364], "ka")).toContain("გამოცხადება");
+
+    expect(BIBLE_ORIGINAL_LEXICON.length).toBe(12);
+    expect(BIBLE_ORIGINAL_LEXICON.map((t) => t.nodeId).filter((id) => !NODE_BY_ID[id])).toEqual([]);
   });
 });
