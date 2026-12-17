@@ -65,6 +65,11 @@ import {
   THINKER_DESKS,
   TWELVE_APOSTLES,
 } from "@/data/knowledge/exhibition-library-apostles";
+import {
+  COUNCIL_SIMULATIONS,
+  GLOBAL_WORLDS_AND_INNOVATION,
+  MANUSCRIPT_FRAGMENTS,
+} from "@/data/knowledge/councils-restorer-global";
 
 describe("Living Christian Tradition & Culture Content Integrity", () => {
   it("contains complete canonical counts for Liturgy, Creed, Feasts, Beatitudes, Mysteries, and Desert Sayings", () => {
@@ -230,5 +235,18 @@ describe("Living Christian Tradition & Culture Content Integrity", () => {
       (img) => !fs.existsSync(path.join(publicDir, img.replace(/^\//, "")))
     );
     expect(missing).toEqual([]);
+  });
+
+  it("validates Council Simulator, Manuscript Restorer, and Global Forgotten Worlds datasets", () => {
+    expect(COUNCIL_SIMULATIONS.length).toBe(3);
+    expect(MANUSCRIPT_FRAGMENTS.length).toBe(6);
+    expect(GLOBAL_WORLDS_AND_INNOVATION.length).toBe(6);
+
+    const allIds = [
+      ...COUNCIL_SIMULATIONS.map((x) => x.relatedNodeId),
+      ...MANUSCRIPT_FRAGMENTS.map((x) => x.relatedNodeId),
+      ...GLOBAL_WORLDS_AND_INNOVATION.map((x) => x.relatedNodeId),
+    ];
+    expect(allIds.filter((id) => !NODE_BY_ID[id])).toEqual([]);
   });
 });

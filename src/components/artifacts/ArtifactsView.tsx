@@ -21,6 +21,10 @@ import {
   MasterpieceXRaySection,
   SacredGeoMapSection,
 } from "@/components/simple/GeorgiaArtClassroomViews";
+import {
+  GlobalWorldsAndDialogueSection,
+  ManuscriptRestorerSection,
+} from "@/components/simple/CouncilSimulatorAndRestorer";
 
 type ArtifactGroup = "map" | "manuscripts" | "cathedral" | "archaeology";
 
@@ -73,6 +77,7 @@ export function ArtifactsView() {
         {group === "manuscripts" && (
           <div className="space-y-6">
             <ArchivalPlateZoom />
+            <ManuscriptRestorerSection />
             <GeorgianGospelsMarginaliaSection />
             <AssyrianFathersSection />
             <PalimpsestLab />
@@ -94,6 +99,7 @@ export function ArtifactsView() {
         {group === "archaeology" && (
           <div className="space-y-6">
             <ArchaeologyAndFresco />
+            <GlobalWorldsAndDialogueSection />
             <ForgottenWorldsAndMonastery />
             <DiscoveryMapAndQrPosterSection />
             <OpenDataAndEmbedPanel />

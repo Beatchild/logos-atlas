@@ -16,6 +16,7 @@ import { SyncChronicleSection } from "@/components/simple/MonumentalExpansionVie
 import { AiEthicsGeorgianLitCompassSection } from "@/components/simple/ScriptureEthicsViews";
 import { ProphetsAndAutocephalySection } from "@/components/simple/GeorgiaArtClassroomViews";
 import { DeskLibraryGraphSection, LightExhibitionSection } from "@/components/simple/ExhibitionAndLibraryViews";
+import { CouncilSimulatorSection } from "@/components/simple/CouncilSimulatorAndRestorer";
 
 type SubTab = "debates" | "stories" | "concepts" | "essays";
 
@@ -69,6 +70,7 @@ export function DebatesAndEssaysView() {
           <div className="space-y-8">
             <ScrollytellingView />
             <EcumenicalCouncilsSection />
+            <CouncilSimulatorSection />
             <SyncChronicleSection />
             <ProphetsAndAutocephalySection />
             <CultureEchoesSection />
