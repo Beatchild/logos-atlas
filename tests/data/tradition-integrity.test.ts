@@ -12,6 +12,9 @@ import { MASTER_TIMELINE_2000 } from "@/data/knowledge/timeline-2000-years";
 import { GEORGIA_25_SACRED_SITES } from "@/data/knowledge/georgia-25-sacred-sites";
 import { SACRED_ART_30_MASTERPIECES } from "@/data/knowledge/sacred-art-30-masterpieces";
 import { LOGOS_MASTERY_QUIZ_20 } from "@/data/knowledge/logos-mastery-quiz-30";
+import { BIBLE_BOOKS } from "@/domain/bibleBooks";
+import { BIBLE_66_COMMENTARIES } from "@/data/knowledge/bible-66-commentaries";
+import { CHAPTER_COMMENTARIES, VERSE_COMMENTARIES } from "@/data/knowledge/bible-verse-commentaries";
 import {
   BIBLE_BOOK_PATRISTIC_LINKS,
   DEFAULT_NT_PATRISTIC_NOTES,
@@ -631,5 +634,12 @@ describe("Living Christian Tradition & Culture Content Integrity", () => {
     expect(LOGOS_MASTERY_QUIZ_20.length).toBe(15);
     expect(new Set(LOGOS_MASTERY_QUIZ_20.map((q) => q.id)).size).toBe(15);
     expect(LOGOS_MASTERY_QUIZ_20.map((q) => q.nodeId).filter((id) => !NODE_BY_ID[id])).toEqual([]);
+
+    const missingBookCommentaries = BIBLE_BOOKS.map((b) => b.code).filter(
+      (code) => !BIBLE_66_COMMENTARIES[code]
+    );
+    expect(missingBookCommentaries).toEqual([]);
+    expect(Object.keys(CHAPTER_COMMENTARIES).length).toBeGreaterThanOrEqual(12);
+    expect(Object.keys(VERSE_COMMENTARIES).length).toBeGreaterThanOrEqual(15);
   });
 });

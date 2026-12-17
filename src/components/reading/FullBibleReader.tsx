@@ -8,6 +8,11 @@ import {
 } from "@/domain/bibleReadingPlan";
 import { downloadVersePosterPng } from "@/domain/versePosterExport";
 import { BIBLE_ORIGINAL_LEXICON } from "@/data/knowledge/bible-original-lexicon";
+import { BIBLE_66_COMMENTARIES } from "@/data/knowledge/bible-66-commentaries";
+import {
+  CHAPTER_COMMENTARIES,
+  VERSE_COMMENTARIES,
+} from "@/data/knowledge/bible-verse-commentaries";
 import {
   BIBLE_BOOK_PATRISTIC_LINKS,
   DEFAULT_NT_PATRISTIC_NOTES,
@@ -124,7 +129,7 @@ export function FullBibleReader() {
   const [showEnglishParallel, setShowEnglishParallel] = useState<boolean>(false);
   const [copiedVerse, setCopiedVerse] = useState<number | null>(null);
   const [isSpeaking, setIsSpeaking] = useState<boolean>(false);
-  const [sidebarTab, setSidebarTab] = useState<"xrefs" | "fathers" | "notes">("xrefs");
+  const [sidebarTab, setSidebarTab] = useState<"commentary" | "xrefs" | "fathers" | "notes">("commentary");
 
   // 365-Day Reading Plan state (localStorage persisted)
   const [showReadingPlan, setShowReadingPlan] = useState<boolean>(false);
@@ -519,6 +524,9 @@ export function FullBibleReader() {
   }, [selectedVerse, bookCode, chapterNum, loadingBook]);
 
   const activeVerseKey = selectedVerse ? `${bookCode}.${chapterNum}.${selectedVerse}` : null;
+  const activeBookCommentary = BIBLE_66_COMMENTARIES[bookCode] ?? null;
+  const activeChapterCommentary = CHAPTER_COMMENTARIES[`${bookCode}.${chapterNum}`] ?? null;
+  const activeVerseCommentary = activeVerseKey ? VERSE_COMMENTARIES[activeVerseKey] ?? null : null;
   const activeCrossRefs = useMemo(() => {
     if (!activeVerseKey || !crossRefMap) return [];
     return (crossRefMap[activeVerseKey] ?? []).slice(0, 18);
@@ -1193,6 +1201,30 @@ export function FullBibleReader() {
             </div>
           </div>
 
+          {/* Concise Plain-Georgian Book & Chapter Context Strip */}
+          {(activeChapterCommentary || activeBookCommentary) && (
+            <div className="mb-4 rounded-md border border-[#E5A95C]/25 bg-[#111113] px-3.5 py-2.5">
+              <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#E5A95C]">
+                {activeChapterCommentary
+                  ? lang === "ka"
+                    ? `თავის მოკლე განმარტება · ${activeChapterCommentary.titleKa}`
+                    : `CHAPTER GUIDE · ${activeChapterCommentary.titleEn}`
+                  : lang === "ka"
+                  ? `წიგნის გასაღები · ${activeBookCommentary?.authorEraKa ?? ""}`
+                  : `BOOK GUIDE · ${activeBookCommentary?.authorEraEn ?? ""}`}
+              </div>
+              <p className="mt-1 text-xs leading-relaxed text-zinc-300">
+                {activeChapterCommentary
+                  ? lang === "ka"
+                    ? activeChapterCommentary.summaryKa
+                    : activeChapterCommentary.summaryEn
+                  : lang === "ka"
+                  ? activeBookCommentary?.themeKa
+                  : activeBookCommentary?.themeEn}
+              </p>
+            </div>
+          )}
+
           {loadingBook ? (
             <div className="space-y-3 py-8">
               {[1, 2, 3, 4, 5].map((i) => (
@@ -1255,6 +1287,19 @@ export function FullBibleReader() {
                         )}
                       </div>
                       <div className="flex shrink-0 items-center gap-1.5">
+                        {VERSE_COMMENTARIES[`${bookCode}.${chapterNum}.${v.num}`] && (
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setSelectedVerse(v.num);
+                              setSidebarTab("commentary");
+                            }}
+                            className="rounded border border-[#E5A95C]/45 bg-[#E5A95C]/15 px-1.5 py-0.5 font-mono text-[9.5px] text-[#E5A95C] hover:bg-[#E5A95C]/25"
+                          >
+                            {lang === "ka" ? "განმარტება" : "Note"}
+                          </button>
+                        )}
                         <button
                           type="button"
                           onClick={(e) => {
@@ -1348,13 +1393,24 @@ export function FullBibleReader() {
           </div>
         </div>
 
-        {/* Right Sidebar: Tabbed Live Cross-References + Patristic & Atlas Links */}
+        {/* Right Sidebar: Tabbed Commentary + Live Cross-References + Patristic & Notes */}
         <aside className="rounded-lg border border-white/[0.08] bg-[#09090B] p-4 md:p-5 lg:col-span-4">
-          <div className="mb-3 flex gap-1 rounded-md border border-white/[0.08] bg-[#111113] p-1">
+          <div className="mb-3 grid grid-cols-2 gap-1 rounded-md border border-white/[0.08] bg-[#111113] p-1 sm:grid-cols-4 lg:grid-cols-2">
+            <button
+              type="button"
+              onClick={() => setSidebarTab("commentary")}
+              className={`rounded px-2 py-1.5 font-mono text-[11px] transition-colors ${
+                sidebarTab === "commentary"
+                  ? "bg-[#E5A95C]/15 text-[#E5A95C]"
+                  : "text-zinc-400 hover:text-white"
+              }`}
+            >
+              {lang === "ka" ? "განმარტება" : "Commentary"}
+            </button>
             <button
               type="button"
               onClick={() => setSidebarTab("xrefs")}
-              className={`flex-1 rounded px-2 py-1.5 font-mono text-[11px] transition-colors ${
+              className={`rounded px-2 py-1.5 font-mono text-[11px] transition-colors ${
                 sidebarTab === "xrefs"
                   ? "bg-[#E5A95C]/15 text-[#E5A95C]"
                   : "text-zinc-400 hover:text-white"
@@ -1365,7 +1421,7 @@ export function FullBibleReader() {
             <button
               type="button"
               onClick={() => setSidebarTab("fathers")}
-              className={`flex-1 rounded px-2 py-1.5 font-mono text-[11px] transition-colors ${
+              className={`rounded px-2 py-1.5 font-mono text-[11px] transition-colors ${
                 sidebarTab === "fathers"
                   ? "bg-[#E5A95C]/15 text-[#E5A95C]"
                   : "text-zinc-400 hover:text-white"
@@ -1376,7 +1432,7 @@ export function FullBibleReader() {
             <button
               type="button"
               onClick={() => setSidebarTab("notes")}
-              className={`flex-1 rounded px-2 py-1.5 font-mono text-[11px] transition-colors ${
+              className={`rounded px-2 py-1.5 font-mono text-[11px] transition-colors ${
                 sidebarTab === "notes"
                   ? "bg-[#E5A95C]/15 text-[#E5A95C]"
                   : "text-zinc-400 hover:text-white"
@@ -1388,7 +1444,93 @@ export function FullBibleReader() {
             </button>
           </div>
 
-          {sidebarTab === "xrefs" ? (
+          {sidebarTab === "commentary" ? (
+            <div className="max-h-[560px] space-y-3 overflow-y-auto pr-1">
+              {/* 1. Selected Verse Deep Commentary (when available) */}
+              {activeVerseCommentary && (
+                <div className="rounded-md border border-[#E5A95C]/50 bg-[#E5A95C]/[0.07] p-3.5">
+                  <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#E5A95C]">
+                    {lang === "ka"
+                      ? `მუხლის განმარტება · ${currentBook.ka} ${chapterNum}:${selectedVerse}`
+                      : `VERSE COMMENTARY · ${currentBook.en} ${chapterNum}:${selectedVerse}`}
+                  </div>
+                  <p className="mt-1.5 text-xs font-medium leading-relaxed text-white">
+                    {lang === "ka" ? activeVerseCommentary.plainKa : activeVerseCommentary.plainEn}
+                  </p>
+                  <p className="mt-2 border-t border-white/[0.08] pt-2 text-xs leading-relaxed text-zinc-300">
+                    {lang === "ka" ? activeVerseCommentary.depthKa : activeVerseCommentary.depthEn}
+                  </p>
+                </div>
+              )}
+
+              {/* 2. Chapter Deep Commentary (when available) */}
+              {activeChapterCommentary && (
+                <div className="rounded-md border border-white/[0.1] bg-[#111113] p-3.5">
+                  <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#E5A95C]">
+                    {lang === "ka" ? `თავი ${chapterNum} · დეტალური ახსნა` : `CHAPTER ${chapterNum} GUIDE`}
+                  </div>
+                  <h4 className="mt-1 font-serif text-sm font-medium text-white">
+                    {lang === "ka" ? activeChapterCommentary.titleKa : activeChapterCommentary.titleEn}
+                  </h4>
+                  <p className="mt-1.5 text-xs leading-relaxed text-zinc-300">
+                    {lang === "ka" ? activeChapterCommentary.summaryKa : activeChapterCommentary.summaryEn}
+                  </p>
+                  <div className="mt-2.5 rounded border border-white/[0.06] bg-[#09090B] p-2.5">
+                    <div className="font-mono text-[9.5px] uppercase tracking-wider text-zinc-500">
+                      {lang === "ka" ? "ძველი ქართული სიტყვები" : "TEXT & TRANSLATION NOTE"}
+                    </div>
+                    <p className="mt-1 text-[11px] leading-relaxed text-zinc-300">
+                      {lang === "ka"
+                        ? activeChapterCommentary.oldGeorgianNoteKa
+                        : activeChapterCommentary.oldGeorgianNoteEn}
+                    </p>
+                  </div>
+                  <p className="mt-2.5 border-l-2 border-[#E5A95C]/60 pl-2.5 text-xs leading-relaxed text-zinc-200">
+                    {lang === "ka" ? activeChapterCommentary.takeawayKa : activeChapterCommentary.takeawayEn}
+                  </p>
+                </div>
+              )}
+
+              {/* 3. Book-Level Commentary (Available for ALL 66 Books) */}
+              {activeBookCommentary && (
+                <div className="rounded-md border border-white/[0.08] bg-[#111113] p-3.5">
+                  <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-400">
+                    {lang === "ka"
+                      ? `წიგნის განმარტება · ${activeBookCommentary.authorEraKa}`
+                      : `BOOK OVERVIEW · ${activeBookCommentary.authorEraEn}`}
+                  </div>
+                  <h4 className="mt-1 font-serif text-base text-white">
+                    {lang === "ka" ? currentBook.ka : currentBook.en}
+                  </h4>
+                  <p className="mt-1.5 text-xs leading-relaxed text-zinc-200">
+                    {lang === "ka" ? activeBookCommentary.themeKa : activeBookCommentary.themeEn}
+                  </p>
+                  <div className="mt-2.5 rounded border border-white/[0.06] bg-[#09090B] p-2.5">
+                    <div className="font-mono text-[9.5px] uppercase tracking-wider text-[#E5A95C]">
+                      {lang === "ka" ? "როგორ წავიკითხოთ (გასაღები)" : "HOW TO READ THIS BOOK"}
+                    </div>
+                    <p className="mt-1 text-xs leading-relaxed text-zinc-300">
+                      {lang === "ka"
+                        ? activeBookCommentary.readingKeyKa
+                        : activeBookCommentary.readingKeyEn}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const t = parseRefTarget(activeBookCommentary.anchorRef);
+                      if (t) jumpTo(t.code, t.chapter, t.verse);
+                    }}
+                    className="mt-2.5 inline-flex items-center gap-1 font-mono text-[11px] text-[#E5A95C] hover:underline"
+                  >
+                    {lang === "ka"
+                      ? `საყრდენი მუხლი (${activeBookCommentary.anchorRef}) →`
+                      : `Anchor Verse (${activeBookCommentary.anchorRef}) →`}
+                  </button>
+                </div>
+              )}
+            </div>
+          ) : sidebarTab === "xrefs" ? (
             <>
               <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#E5A95C]">
                 {lang === "ka" ? "ცოცხალი პარალელები · OpenBible" : "LIVE CROSS-REFERENCES · OPENBIBLE"}
