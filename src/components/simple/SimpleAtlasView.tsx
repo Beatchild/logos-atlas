@@ -28,6 +28,10 @@ import { GuessAuthorAndApostlesSection } from "./ExhibitionAndLibraryViews";
 import { GoldenQuotesTreasurySection } from "./BridgePowerTreasuryViews";
 import { MasterpiecesWatchlistSection } from "./CivilizationVineCanonViews";
 import { Encyclopedia100View } from "./Encyclopedia100View";
+import {
+  Georgia25SacredSitesView,
+  MasterTimeline2000View,
+} from "./Timeline2000AndSacred25Views";
 
 interface SimpleStory {
   id: string;
@@ -1129,6 +1133,12 @@ export function SimpleAtlasView() {
 
         {/* Grand 100-Concept Theology, Philosophy & Georgian Culture Encyclopedia */}
         <Encyclopedia100View />
+
+        {/* 2,000-Year Parallel World & Georgia Master Timeline */}
+        <MasterTimeline2000View />
+
+        {/* 25 Great Sacred Monasteries & Diaspora Spiritual Centers */}
+        <Georgia25SacredSitesView />
       </div>
     </div>
   );

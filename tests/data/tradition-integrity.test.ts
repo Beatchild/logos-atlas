@@ -8,6 +8,8 @@ import { GEORGIAN_SACRED_CLASSICS } from "@/data/knowledge/georgian-hagiography-
 import { GEORGIAN_GOSPEL_MANUSCRIPTS } from "@/data/knowledge/georgian-gospel-manuscripts";
 import { ENCYCLOPEDIA_100 } from "@/data/knowledge/encyclopedia-100";
 import { PRAYER_HYMN_TREASURY } from "@/data/knowledge/prayer-hymn-treasury-24";
+import { MASTER_TIMELINE_2000 } from "@/data/knowledge/timeline-2000-years";
+import { GEORGIA_25_SACRED_SITES } from "@/data/knowledge/georgia-25-sacred-sites";
 import {
   BIBLE_BOOK_PATRISTIC_LINKS,
   DEFAULT_NT_PATRISTIC_NOTES,
@@ -609,5 +611,13 @@ describe("Living Christian Tradition & Culture Content Integrity", () => {
     expect(PRAYER_HYMN_TREASURY.length).toBe(16);
     expect(new Set(PRAYER_HYMN_TREASURY.map((p) => p.id)).size).toBe(16);
     expect(PRAYER_HYMN_TREASURY.map((p) => p.nodeId).filter((id) => !NODE_BY_ID[id])).toEqual([]);
+
+    expect(MASTER_TIMELINE_2000.length).toBe(60);
+    expect(new Set(MASTER_TIMELINE_2000.map((e) => e.id)).size).toBe(60);
+    expect(MASTER_TIMELINE_2000.map((e) => e.nodeId).filter((id) => !NODE_BY_ID[id])).toEqual([]);
+
+    expect(GEORGIA_25_SACRED_SITES.length).toBe(25);
+    expect(new Set(GEORGIA_25_SACRED_SITES.map((s) => s.id)).size).toBe(25);
+    expect(GEORGIA_25_SACRED_SITES.map((s) => s.nodeId).filter((id) => !NODE_BY_ID[id])).toEqual([]);
   });
 });
