@@ -23,6 +23,7 @@ import { TenBiblicalDialoguesSection } from "@/components/simple/DialoguesAndCom
 import { BiblicalNumbersAndMountainsSection } from "@/components/simple/GeorgiaRegionsNumbersPoetryViews";
 import { BibleCrossRefArcVisualizer } from "./BibleCrossRefArcVisualizer";
 import { FullBibleReader } from "./FullBibleReader";
+import { GeorgianClassicsReader } from "./GeorgianClassicsReader";
 
 interface CrossRefApiEntry {
   to: string;
@@ -245,6 +246,7 @@ export function ReadingPrismView() {
           label={lang === "ka" ? "სარჩევი" : "Jump to"}
           items={[
             { id: "reading-full-bible", label: lang === "ka" ? "ბიბლიის სრული ტექსტი" : "Full Bible Reader" },
+            { id: "reading-georgian-classics", label: lang === "ka" ? "ქართული ჰაგიოგრაფია" : "Georgian Classics" },
             { id: "reading-prism-top", label: lang === "ka" ? "პრიზმა და 338K პარალელი" : "Prism & 338K Refs" },
             { id: "reading-arc", label: lang === "ka" ? "338K ცისარტყელის რკალი" : "338K Arc Map" },
             { id: "reading-parables", label: lang === "ka" ? "12 იგავი" : "12 Parables" },
@@ -257,6 +259,9 @@ export function ReadingPrismView() {
         />
         {/* Full Georgian Bible Reader (66 Books · 1,185 Chapters · 30,478 Verses + 338K Cross-Refs) */}
         <FullBibleReader />
+
+        {/* Georgian Hagiography & Sacred Classics Reader (V-XIII c.) */}
+        <GeorgianClassicsReader />
 
         {/* Top Passage Switcher */}
         <div id="reading-prism-top" className="scroll-mt-8 flex flex-col justify-between gap-4 border-b border-[var(--border-hairline)] pb-4 md:flex-row md:items-end">

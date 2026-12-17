@@ -123,6 +123,7 @@ export function FullBibleReader() {
   const [fontScale, setFontScale] = useState<number>(1);
   const [showEnglishParallel, setShowEnglishParallel] = useState<boolean>(false);
   const [copiedVerse, setCopiedVerse] = useState<number | null>(null);
+  const [isSpeaking, setIsSpeaking] = useState<boolean>(false);
   const [sidebarTab, setSidebarTab] = useState<"xrefs" | "fathers" | "notes">("xrefs");
 
   // 365-Day Reading Plan state (localStorage persisted)
@@ -156,6 +157,7 @@ export function FullBibleReader() {
   const xrefCacheRef = useRef<Map<string, OpenBibleBookMap>>(new Map());
   const enCacheRef = useRef<Map<string, Record<string, string>>>(new Map());
   const verseElRefs = useRef<Record<number, HTMLDivElement | null>>({});
+  const speechStopRef = useRef<boolean>(false);
 
   const currentBook = BOOK_BY_CODE.get(bookCode) ?? BIBLE_BOOKS[0];
   const readingPlan = useMemo(() => getBibleReadingPlan365(), []);
@@ -535,7 +537,63 @@ export function FullBibleReader() {
   const canGoPrev = currentChapterIdx > 0;
   const canGoNext = currentChapterIdx >= 0 && currentChapterIdx < chapterNumbers.length - 1;
 
+  function stopAudioReading() {
+    speechStopRef.current = true;
+    if (typeof window !== "undefined" && "speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+    }
+    setIsSpeaking(false);
+  }
+
+  function startAudioReading() {
+    if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
+    if (versesList.length === 0) return;
+
+    window.speechSynthesis.cancel();
+    speechStopRef.current = false;
+    setIsSpeaking(true);
+
+    const startIdx = Math.max(
+      0,
+      versesList.findIndex((v) => v.num === (selectedVerse ?? versesList[0].num))
+    );
+    const queue = versesList.slice(startIdx);
+    const useEnglish = showEnglishParallel && Boolean(englishVerses);
+
+    const speakAt = (idx: number) => {
+      if (speechStopRef.current || idx >= queue.length) {
+        setIsSpeaking(false);
+        return;
+      }
+      const item = queue[idx];
+      setSelectedVerse(item.num);
+      const spokenText =
+        useEnglish && englishVerses?.[String(item.num)]
+          ? englishVerses[String(item.num)]
+          : item.text;
+      const utter = new SpeechSynthesisUtterance(spokenText);
+      utter.lang = useEnglish ? "en-US" : "ka-GE";
+      utter.rate = 0.95;
+      utter.onend = () => speakAt(idx + 1);
+      utter.onerror = () => setIsSpeaking(false);
+      window.speechSynthesis.speak(utter);
+    };
+
+    speakAt(0);
+  }
+
+  // Stop speech when switching book/chapter or unmounting
+  useEffect(() => {
+    return () => {
+      speechStopRef.current = true;
+      if (typeof window !== "undefined" && "speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+    };
+  }, [bookCode, chapterNum]);
+
   function jumpTo(code: string, chapter: number, verse: number | null = 1) {
+    stopAudioReading();
     setBookCode(code);
     setChapterNum(chapter);
     setSelectedVerse(verse);
@@ -1109,11 +1167,30 @@ export function FullBibleReader() {
                 · {versesList.length} {lang === "ka" ? "მუხლი" : "verses"}
               </p>
             </div>
-            {showEnglishParallel && loadingEnglish && (
-              <span className="font-mono text-[11px] text-zinc-500">
-                {lang === "ka" ? "EN იტვირთება..." : "Loading EN..."}
-              </span>
-            )}
+            <div className="flex items-center gap-2">
+              {showEnglishParallel && loadingEnglish && (
+                <span className="font-mono text-[11px] text-zinc-500">
+                  {lang === "ka" ? "EN იტვირთება..." : "Loading EN..."}
+                </span>
+              )}
+              <button
+                type="button"
+                onClick={isSpeaking ? stopAudioReading : startAudioReading}
+                className={`rounded-md border px-2.5 py-1 font-mono text-[11px] transition-colors ${
+                  isSpeaking
+                    ? "border-[#E5A95C] bg-[#E5A95C]/15 text-[#E5A95C]"
+                    : "border-white/[0.1] bg-[#18181B] text-zinc-300 hover:border-[#E5A95C]/50 hover:text-white"
+                }`}
+              >
+                {isSpeaking
+                  ? lang === "ka"
+                    ? "■ გაჩერება"
+                    : "■ Stop Audio"
+                  : lang === "ka"
+                  ? "▶ ხმამაღლა"
+                  : "▶ Listen"}
+              </button>
+            </div>
           </div>
 
           {loadingBook ? (

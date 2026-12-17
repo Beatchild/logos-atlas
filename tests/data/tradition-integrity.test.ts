@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import { NODE_BY_ID } from "@/data/knowledge";
 import { formatDayRangeLabel, getBibleReadingPlan365 } from "@/domain/bibleReadingPlan";
 import { BIBLE_ORIGINAL_LEXICON } from "@/data/knowledge/bible-original-lexicon";
+import { GEORGIAN_SACRED_CLASSICS } from "@/data/knowledge/georgian-hagiography-reader";
 import {
   BIBLE_BOOK_PATRISTIC_LINKS,
   DEFAULT_NT_PATRISTIC_NOTES,
@@ -585,5 +586,10 @@ describe("Living Christian Tradition & Culture Content Integrity", () => {
 
     expect(BIBLE_ORIGINAL_LEXICON.length).toBe(12);
     expect(BIBLE_ORIGINAL_LEXICON.map((t) => t.nodeId).filter((id) => !NODE_BY_ID[id])).toEqual([]);
+
+    expect(GEORGIAN_SACRED_CLASSICS.length).toBe(6);
+    expect(
+      GEORGIAN_SACRED_CLASSICS.map((w) => w.relatedNodeId).filter((id) => !NODE_BY_ID[id])
+    ).toEqual([]);
   });
 });
