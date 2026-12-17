@@ -3,6 +3,11 @@
 import React, { useMemo, useState } from "react";
 import { useAtlas } from "@/state/AtlasContext";
 import { UI_STRINGS } from "@/data/ui-strings";
+import { BIBLE_77_BOOKS } from "@/data/knowledge/bible-77-passports";
+import { ASSYRIAN_FATHERS, CHRISTIAN_GLOSSARY, ECUMENICAL_COUNCILS } from "@/data/knowledge/christian-grand-expansion";
+import { GEORGIAN_MONUMENTS } from "@/data/knowledge/monumental-expansion";
+import { BIBLICAL_CHARACTERS, SACRED_SYMBOLS_GUIDE } from "@/data/knowledge/bible-people-symbols-harmony";
+import { TWELVE_APOSTLES } from "@/data/knowledge/exhibition-library-apostles";
 
 export function CommandPalette() {
   const {
@@ -19,6 +24,7 @@ export function CommandPalette() {
     setPathBarOpen,
     toggleTheme,
     selectNode,
+    setSimpleMode,
   } = useAtlas();
 
   const [query, setQuery] = useState("");
@@ -95,6 +101,53 @@ export function CommandPalette() {
       n.original.toLowerCase().includes(q) ||
       n.code.toLowerCase().includes(q)
   );
+
+  // Universal Encyclopedia Search (77 Bible Books, Glossary, Councils, Assyrian Fathers, Monuments, People, Symbols, Apostles)
+  const matchedEncyclopedia = useMemo(() => {
+    if (q.length < 2) return [];
+    const hits: Array<{ id: string; title: string; sub: string; tag: string; nodeId: string; lens?: "atlas" | "reading" | "debates" | "artifacts" }> = [];
+    for (const b of BIBLE_77_BOOKS) {
+      if (`${b.ka.name} ${b.en.name} ${b.ka.summary} ${b.en.summary}`.toLowerCase().includes(q)) {
+        hits.push({ id: `book-${b.id}`, title: b[lang].name, sub: b[lang].summary, tag: isKa ? "ბიბლია" : "BIBLE", nodeId: b.relatedNodeId, lens: "reading" });
+      }
+    }
+    for (const g of CHRISTIAN_GLOSSARY) {
+      if (`${g.ka.term} ${g.en.term} ${g.original} ${g.ka.plain}`.toLowerCase().includes(q)) {
+        hits.push({ id: `gl-${g.id}`, title: g[lang].term, sub: g[lang].plain, tag: isKa ? "ლექსიკონი" : "TERM", nodeId: g.relatedNodeId });
+      }
+    }
+    for (const c of ECUMENICAL_COUNCILS) {
+      if (`${c.ka.name} ${c.en.name} ${c.ka.question} ${c.year}`.toLowerCase().includes(q)) {
+        hits.push({ id: `cn-${c.number}`, title: `${c[lang].name} (${c.year})`, sub: c[lang].decision, tag: isKa ? "კრება" : "COUNCIL", nodeId: c.relatedNodeId, lens: "debates" });
+      }
+    }
+    for (const f of ASSYRIAN_FATHERS) {
+      if (`${f.ka.name} ${f.en.name} ${f.ka.monastery}`.toLowerCase().includes(q)) {
+        hits.push({ id: `af-${f.id}`, title: f[lang].name, sub: f[lang].monastery, tag: isKa ? "ასურელი მამა" : "FATHER", nodeId: f.relatedNodeId, lens: "artifacts" });
+      }
+    }
+    for (const m of GEORGIAN_MONUMENTS) {
+      if (`${m.ka.name} ${m.en.name} ${m.ka.location}`.toLowerCase().includes(q)) {
+        hits.push({ id: `mn-${m.id}`, title: m[lang].name, sub: `${m.century} · ${m[lang].location}`, tag: isKa ? "ტაძარი" : "MONUMENT", nodeId: m.relatedNodeId, lens: "artifacts" });
+      }
+    }
+    for (const p of BIBLICAL_CHARACTERS) {
+      if (`${p.ka.name} ${p.en.name} ${p.ka.role}`.toLowerCase().includes(q)) {
+        hits.push({ id: `ch-${p.id}`, title: p[lang].name, sub: p[lang].role, tag: isKa ? "პერსონაჟი" : "FIGURE", nodeId: p.relatedNodeId });
+      }
+    }
+    for (const a of TWELVE_APOSTLES) {
+      if (`${a.ka.name} ${a.en.name} ${a.ka.missionRegion}`.toLowerCase().includes(q)) {
+        hits.push({ id: `ap-${a.number}`, title: a[lang].name, sub: a[lang].missionRegion, tag: isKa ? "მოციქული" : "APOSTLE", nodeId: a.relatedNodeId });
+      }
+    }
+    for (const s of SACRED_SYMBOLS_GUIDE) {
+      if (`${s.ka.name} ${s.en.name} ${s.ka.meaning}`.toLowerCase().includes(q)) {
+        hits.push({ id: `sy-${s.id}`, title: `${s.glyph} ${s[lang].name}`, sub: s[lang].meaning, tag: isKa ? "სიმბოლო" : "SYMBOL", nodeId: s.relatedNodeId, lens: "artifacts" });
+      }
+    }
+    return hits.slice(0, 10);
+  }, [q, lang, isKa]);
 
   const close = () => {
     setCmdOpen(false);
@@ -181,7 +234,36 @@ export function CommandPalette() {
             </>
           )}
 
-          {matchedActions.length === 0 && matchedNodes.length === 0 && (
+          {matchedEncyclopedia.length > 0 && (
+            <>
+              <div className="font-mono-num px-2.5 pt-3 pb-1 text-[10px] tracking-[0.06em] text-[var(--accent-bright)] uppercase">
+                {isKa ? "ენციკლოპედია (წიგნები, კრებები, ტაძრები, სიმბოლოები)" : "ENCYCLOPEDIA (BOOKS, COUNCILS, MONUMENTS, SYMBOLS)"}
+              </div>
+              {matchedEncyclopedia.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => {
+                    close();
+                    setSimpleMode(false);
+                    setLens("atlas");
+                    selectNode(item.nodeId);
+                  }}
+                  className="flex w-full cursor-pointer items-center justify-between gap-3 rounded-lg px-2.5 py-2 text-left transition-colors hover:bg-[var(--bg-elevated)]"
+                >
+                  <div className="min-w-0">
+                    <div className="truncate text-[13px] font-medium text-[var(--text-primary)]">{item.title}</div>
+                    <div className="truncate text-[11.5px] text-[var(--text-muted)]">{item.sub}</div>
+                  </div>
+                  <span className="font-mono-num shrink-0 rounded-[4px] border border-[var(--border-hairline)] px-1.5 py-0.5 text-[9.5px] text-[var(--accent-bright)]">
+                    {item.tag}
+                  </span>
+                </button>
+              ))}
+            </>
+          )}
+
+          {matchedActions.length === 0 && matchedNodes.length === 0 && matchedEncyclopedia.length === 0 && (
             <div className="py-8 text-center text-[13px] text-[var(--text-muted)]">{ui.cmd.noResults}</div>
           )}
         </div>

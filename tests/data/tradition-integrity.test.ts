@@ -90,6 +90,10 @@ import {
   CURATED_MASTERPIECES,
   VINE_AND_ECOLOGY_CARDS,
 } from "@/data/knowledge/civilization-vine-canon";
+import {
+  SEVEN_IAM_SAYINGS,
+  SEVEN_SIGNS_JOHN,
+} from "@/data/knowledge/johannine-signs-iam";
 
 describe("Living Christian Tradition & Culture Content Integrity", () => {
   it("contains complete canonical counts for Liturgy, Creed, Feasts, Beatitudes, Mysteries, and Desert Sayings", () => {
@@ -329,6 +333,16 @@ describe("Living Christian Tradition & Culture Content Integrity", () => {
       ...VINE_AND_ECOLOGY_CARDS.map((x) => x.relatedNodeId),
       ...CIVILIZATION_PILLARS.map((x) => x.relatedNodeId),
       ...CURATED_MASTERPIECES.map((x) => x.relatedNodeId),
+    ];
+    expect(ids.filter((id) => !NODE_BY_ID[id])).toEqual([]);
+  });
+
+  it("validates the 7 Signs and 7 'I AM' Sayings of John's Gospel", () => {
+    expect(SEVEN_SIGNS_JOHN.length).toBe(7);
+    expect(SEVEN_IAM_SAYINGS.length).toBe(7);
+    const ids = [
+      ...SEVEN_SIGNS_JOHN.map((x) => x.relatedNodeId),
+      ...SEVEN_IAM_SAYINGS.map((x) => x.relatedNodeId),
     ];
     expect(ids.filter((id) => !NODE_BY_ID[id])).toEqual([]);
   });

@@ -13,6 +13,7 @@ import { Bible77PassportsSection } from "@/components/simple/MonumentalExpansion
 import { GospelHarmonySection } from "@/components/simple/LivingReferenceViews";
 import { ChapterReaderTensionNatureSection } from "@/components/simple/ScriptureEthicsViews";
 import { BridgeAndBiblicalRibbonSection } from "@/components/simple/BridgePowerTreasuryViews";
+import { JohannineSignsAndIAmSection } from "@/components/simple/JohannineSignsAndIAm";
 
 interface CrossRefApiEntry {
   to: string;
@@ -580,6 +581,9 @@ export function ReadingPrismView() {
 
         {/* Comparative Stylometry Lab (#20) */}
         <StylometryLab />
+
+        {/* Seven Signs & Seven 'I AM' Sayings of John */}
+        <JohannineSignsAndIAmSection />
 
         {/* Verse-by-Verse Chapter Reader, Tension Layer & Biblical Nature */}
         <ChapterReaderTensionNatureSection />
