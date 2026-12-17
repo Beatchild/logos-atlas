@@ -9,6 +9,7 @@ import {
   TWELVE_APOSTLES,
   type GuessQuoteItem,
 } from "@/data/knowledge/exhibition-library-apostles";
+import { SILENCE_EXHIBITION_ROOMS } from "@/data/knowledge/optics-notation-silence";
 import { useAtlas } from "@/state/AtlasContext";
 
 /**
@@ -17,24 +18,59 @@ import { useAtlas } from "@/state/AtlasContext";
  */
 export function LightExhibitionSection() {
   const { lang, setLens, selectNode } = useAtlas();
+  const [exhibition, setExhibition] = useState<"light" | "silence">("light");
   const [roomIdx, setRoomIdx] = useState(0);
-  const room = LIGHT_EXHIBITION_ROOMS[roomIdx] ?? LIGHT_EXHIBITION_ROOMS[0];
+  const rooms = exhibition === "light" ? LIGHT_EXHIBITION_ROOMS : SILENCE_EXHIBITION_ROOMS;
+  const room = rooms[roomIdx] ?? rooms[0];
   const loc = room[lang];
 
   return (
     <section className="rounded-[6px] border border-[var(--accent-border)] bg-[var(--bg-surface)] p-5 md:p-6">
       <div className="mb-4 flex flex-col justify-between gap-3 border-b border-[var(--border-hairline)] pb-4 md:flex-row md:items-end">
         <div>
-          <div className="font-mono-num text-[10.5px] tracking-[0.08em] text-[var(--accent-bright)] uppercase">
-            {lang === "ka" ? "2026 წლის ციფრული გამოფენა · 7 სამუზეუმო დარბაზი" : "ANNUAL DIGITAL EXHIBITION 2026 · 7 GALLERY ROOMS"}
+          <div className="mb-2 inline-flex gap-1 rounded-[7px] bg-[var(--bg-elevated)] p-1">
+            <button
+              type="button"
+              onClick={() => {
+                setExhibition("light");
+                setRoomIdx(0);
+              }}
+              className={`cursor-pointer rounded-[5px] px-2.5 py-1 text-[11px] transition ${
+                exhibition === "light"
+                  ? "bg-[var(--bg-surface)] font-semibold text-[var(--text-primary)]"
+                  : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+              }`}
+            >
+              {lang === "ka" ? "გამოფენა I · სინათლის ისტორია" : "Exhibition I · History of Light"}
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setExhibition("silence");
+                setRoomIdx(0);
+              }}
+              className={`cursor-pointer rounded-[5px] px-2.5 py-1 text-[11px] transition ${
+                exhibition === "silence"
+                  ? "bg-[var(--bg-surface)] font-semibold text-[var(--text-primary)]"
+                  : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+              }`}
+            >
+              {lang === "ka" ? "გამოფენა II · სიჩუმის ფილოსოფია" : "Exhibition II · Philosophy of Silence"}
+            </button>
           </div>
-          <h2 className="font-display mt-1 text-[25px] font-semibold text-[var(--text-primary)]">
-            {lang === "ka" ? "სინათლის ისტორია: დაბადებიდან დიდ აფეთქებამდე" : "The History of Light: From Genesis to the Big Bang"}
+          <h2 className="font-display text-[25px] font-semibold text-[var(--text-primary)]">
+            {exhibition === "light"
+              ? lang === "ka"
+                ? "სინათლის ისტორია: დაბადებიდან დიდ აფეთქებამდე"
+                : "The History of Light: From Genesis to the Big Bang"
+              : lang === "ka"
+                ? "სიჩუმის ფილოსოფია: ელიადან უდაბნომდე და ტარკოვსკიმდე"
+                : "The Philosophy of Silence: From Elijah to the Desert & Tarkovsky"}
           </h2>
         </div>
 
         <div className="inline-flex flex-wrap gap-1 rounded-[7px] bg-[var(--bg-elevated)] p-1">
-          {LIGHT_EXHIBITION_ROOMS.map((r, idx) => (
+          {rooms.map((r, idx) => (
             <button
               key={r.roomNumber}
               type="button"
@@ -64,7 +100,7 @@ export function LightExhibitionSection() {
         <div className="flex flex-col justify-between">
           <div>
             <div className="font-mono-num text-[11px] text-[var(--accent-bright)]">
-              {room.roomNumber} / 07 · {room.era}
+              {room.roomNumber} / 0{rooms.length} · {room.era}
             </div>
             <h3 className="font-display mt-1 text-[23px] font-semibold text-[var(--text-primary)]">
               {loc.title}
@@ -90,8 +126,8 @@ export function LightExhibitionSection() {
               </button>
               <button
                 type="button"
-                disabled={roomIdx === LIGHT_EXHIBITION_ROOMS.length - 1}
-                onClick={() => setRoomIdx((i) => Math.min(LIGHT_EXHIBITION_ROOMS.length - 1, i + 1))}
+                disabled={roomIdx === rooms.length - 1}
+                onClick={() => setRoomIdx((i) => Math.min(rooms.length - 1, i + 1))}
                 className="cursor-pointer rounded-[6px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3 py-1 font-mono-num text-[11px] text-[var(--text-primary)] disabled:opacity-40"
               >
                 {lang === "ka" ? "შემდეგი დარბაზი" : "Next"} →

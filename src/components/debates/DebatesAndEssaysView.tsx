@@ -17,6 +17,7 @@ import { AiEthicsGeorgianLitCompassSection } from "@/components/simple/Scripture
 import { ProphetsAndAutocephalySection } from "@/components/simple/GeorgiaArtClassroomViews";
 import { DeskLibraryGraphSection, LightExhibitionSection } from "@/components/simple/ExhibitionAndLibraryViews";
 import { CouncilSimulatorSection } from "@/components/simple/CouncilSimulatorAndRestorer";
+import { DrawYourConnectionLab } from "@/components/simple/OpticsNotationConnectionLab";
 
 type SubTab = "debates" | "stories" | "concepts" | "essays";
 
@@ -166,6 +167,7 @@ export function DebatesAndEssaysView() {
               );
             })}
           </div>
+          <DrawYourConnectionLab />
           <DeskLibraryGraphSection />
           <DeepDossiersIndex />
           </div>

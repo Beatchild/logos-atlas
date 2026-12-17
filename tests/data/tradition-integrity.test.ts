@@ -74,6 +74,10 @@ import {
   GLOBAL_6_LANGUAGE_BRIDGE,
   IIIF_MANUSCRIPT_ARCHIVE,
 } from "@/data/knowledge/global-iiif-multilingual";
+import {
+  MUSIC_NOTATION_STAGES,
+  SILENCE_EXHIBITION_ROOMS,
+} from "@/data/knowledge/optics-notation-silence";
 
 describe("Living Christian Tradition & Culture Content Integrity", () => {
   it("contains complete canonical counts for Liturgy, Creed, Feasts, Beatitudes, Mysteries, and Desert Sayings", () => {
@@ -263,5 +267,21 @@ describe("Living Christian Tradition & Culture Content Integrity", () => {
     expect(fs.existsSync(path.join(openBiblePublic, "GEN.json"))).toBe(true);
     expect(fs.existsSync(path.join(openBiblePublic, "JHN.json"))).toBe(true);
     expect(fs.existsSync(path.join(openBiblePublic, "REV.json"))).toBe(true);
+  });
+
+  it("validates Music Notation Evolution and Silence Exhibition II datasets", () => {
+    expect(MUSIC_NOTATION_STAGES.length).toBe(4);
+    expect(SILENCE_EXHIBITION_ROOMS.length).toBe(4);
+    const ids = [
+      ...MUSIC_NOTATION_STAGES.map((x) => x.relatedNodeId),
+      ...SILENCE_EXHIBITION_ROOMS.map((x) => x.relatedNodeId),
+    ];
+    expect(ids.filter((id) => !NODE_BY_ID[id])).toEqual([]);
+    const publicDir = path.resolve(process.cwd(), "public");
+    expect(
+      SILENCE_EXHIBITION_ROOMS.map((r) => r.image).filter(
+        (img) => !fs.existsSync(path.join(publicDir, img.replace(/^\//, "")))
+      )
+    ).toEqual([]);
   });
 });

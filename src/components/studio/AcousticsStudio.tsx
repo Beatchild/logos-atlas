@@ -8,6 +8,7 @@ import {
   type VoiceKey,
 } from "@/domain/acousticsEngine";
 import { useAtlas } from "@/state/AtlasContext";
+import { MusicNotationEvolution } from "@/components/simple/OpticsNotationConnectionLab";
 
 interface RealRecording {
   id: string;
@@ -409,6 +410,8 @@ export function AcousticsStudio() {
           ))}
         </div>
       </div>
+
+      <MusicNotationEvolution />
     </section>
   );
 }

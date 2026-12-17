@@ -29,6 +29,7 @@ import {
   GlobalMultilingualBridgeSection,
   IiifManuscriptShowcase,
 } from "@/components/simple/IIIFAndMultilingualSection";
+import { ReversePerspectiveDemo } from "@/components/simple/OpticsNotationConnectionLab";
 
 type ArtifactGroup = "map" | "manuscripts" | "cathedral" | "archaeology";
 
@@ -94,6 +95,7 @@ export function ArtifactsView() {
         {group === "cathedral" && (
           <div className="space-y-6">
             <CathedralXRay />
+            <ReversePerspectiveDemo />
             <MasterpieceXRaySection />
             <GeorgianMonumentsSection />
             <SacredSymbolsFieldGuideSection />
