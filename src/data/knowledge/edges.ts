@@ -319,6 +319,16 @@ const RAW_EDGES: RawEdge[] = [
   ["turing", "baudrillard", "tension", 2, "ტიურინგის „იმიტაციის თამაში“ და ბოდრიარის „სიმულაკრი“ ერთ წერტილში იკვეთება: როცა ციფრული იმიტაცია ადამიანურ ყოფნას ჰგავს.", "Turing's Imitation Game and Baudrillard's Simulacrum intersect where digital mimicry blurs human presence."],
   ["gregory-nyssa", "turing", "philosophy", 2, "კაპადოკიური „პიროვნება“ (Hypostasis — განუმეორებელი თავისუფლება) XXI საუკუნის AI-ს ეპოქაში ადამიანური ანთროპოლოგიის მთავარი კრიტერიუმია.", "Cappadocian personhood (unrepeatable freedom) offers a vital anthropological compass in the age of AI."],
   ["mamardashvili", "turing", "philosophy", 2, "მამარდაშვილის თეზისი, რომ ცნობიერება ალგორითმი კი არა ცოცხალი ძალისხმევაა, პირდაპირ პასუხობს ტიურინგის კითხვას.", "Mamardashvili's insight that consciousness is living effort rather than algorithm speaks directly to Turing's test."],
+
+  // Expanded Georgian Global Canon (Peter the Iberian, Sulkhan-Saba, Ilia Chavchavadze, Grigol Peradze)
+  ["st-nino", "peter-iberian", "patristic", 2, "წმ. ნინოს გაქრისტიანებული ქართლიდან ერთ საუკუნეში პეტრე იბერმა იერუსალიმში უძველესი ქართული მონასტერი დააარსა.", "A century after St. Nino, Peter the Iberian planted Georgia's oldest monastery in Jerusalem."],
+  ["peter-iberian", "dionysius", "philosophy", 3, "შალვა ნუცუბიძისა და ერნესტ ჰონიგმანის თეორიით, პეტრე იბერი ფსევდო-დიონისე არეოპაგელის თხზულებათა სავარაუდო ავტორია.", "Nutsubidze and Honigmann famously linked Peter the Iberian to the authorship of the Corpus Areopagiticum."],
+  ["proverbs", "sulkhan-saba", "typology", 2, "სულხან-საბას „სიბრძნე სიცრუისა“ ბიბლიური იგავებისა და აღმოსავლურ-ევროპული სიბრძნის ცოცხალი სინთეზია.", "Sulkhan-Saba's Book of Wisdom and Lies weaves Biblical proverbs with Georgian and European wit."],
+  ["rustaveli", "sulkhan-saba", "philosophy", 2, "რუსთაველის ჰუმანიზმი XVII–XVIII საუკუნეებში სულხან-საბას ევროპულ დიალოგსა და ლექსიკონში გაგრძელდა.", "Rustaveli's humanism flowed into Sulkhan-Saba's European diplomacy and Georgian dictionary."],
+  ["grigol-khandzteli", "ilia-chavchavadze", "patristic", 3, "ხანძთელის „ქართული ენა და წიგნი“ XIX საუკუნეში ილია ჭავჭავაძის „მამული, ენა, სარწმუნოების“ ფორმულად გაცოცხლდა.", "Grigol of Khandzta's vision of language and culture re-emerged in Ilia Chavchavadze's national revival."],
+  ["ilia-chavchavadze", "mamardashvili", "philosophy", 3, "ილიას სამოქალაქო სიმამაცე და მამარდაშვილის „საკუთარი თავით ფიქრი“ თანამედროვე ქართული თავისუფლების ორი ბურჯია.", "Ilia's civic courage and Mamardashvili's independent thought form twin pillars of modern Georgian freedom."],
+  ["giorgi-mtatsmindeli", "grigol-peradze", "patristic", 3, "გრიგოლ ფერაძემ XX საუკუნეში ევროპას ხელახლა აღმოუჩინა ათონისა და სინას უძველესი ქართული ხელნაწერები.", "Grigol Peradze rediscovered Georgia's ancient Athos and Sinai manuscript treasures for 20th-century Europe."],
+  ["grigol-peradze", "levinas", "philosophy", 3, "გრიგოლ ფერაძის თავგანწირვა აუშვიცში სხვა ადამიანის გადასარჩენად ლევინასის „სხვისი სახის“ უმაღლესი ცხოვრებისეული დასტურია.", "Grigol Peradze's sacrifice at Auschwitz embodies Levinas's ethic of unconditional responsibility for the Other."],
 ];
 
 export const EDGES: AtlasEdge[] = RAW_EDGES.map(([source, target, type, strength, ka, en], idx) => ({

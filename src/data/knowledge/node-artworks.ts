@@ -358,6 +358,42 @@ const TURING_PORTRAIT: NodeArtworkPlate = {
   creditEn: "Royal Society Archive · Public Domain",
 };
 
+const JERUSALEM_CROSS: NodeArtworkPlate = {
+  src: "/plates/jerusalem-cross.jpg",
+  objectPosition: "center 38%",
+  titleKa: "იერუსალიმის ჯვრის ქართული მონასტერი",
+  titleEn: "Georgian Monastery of the Cross, Jerusalem",
+  creditKa: "იერუსალიმი · Public Domain",
+  creditEn: "Jerusalem · Public Domain",
+};
+
+const SULKHAN_SABA_PORTRAIT: NodeArtworkPlate = {
+  src: "/plates/sulkhan-saba.jpg",
+  objectPosition: "center 20%",
+  titleKa: "სულხან-საბა ორბელიანი (1658–1725)",
+  titleEn: "Sulkhan-Saba Orbeliani (1658–1725)",
+  creditKa: "ქართული საარქივო პორტრეტი · Public Domain",
+  creditEn: "Georgian Archival Portrait · Public Domain",
+};
+
+const ILIA_PORTRAIT: NodeArtworkPlate = {
+  src: "/plates/ilia-chavchavadze.jpg",
+  objectPosition: "center 18%",
+  titleKa: "ილია ჭავჭავაძე (1837–1907)",
+  titleEn: "Ilia Chavchavadze (1837–1907)",
+  creditKa: "XIX ს. საარქივო ფოტოპორტრეტი · Public Domain",
+  creditEn: "19th c. Archival Photograph · Public Domain",
+};
+
+const SINAI_MONASTERY: NodeArtworkPlate = {
+  src: "/plates/sinai-monastery.jpg",
+  objectPosition: "center 40%",
+  titleKa: "სინას მთის წმ. ეკატერინეს მონასტერი",
+  titleEn: "St. Catherine's Monastery, Mount Sinai",
+  creditKa: "სინას მთა · Public Domain",
+  creditEn: "Mount Sinai · Public Domain",
+};
+
 export const NODE_ARTWORKS: Record<string, NodeArtworkPlate> = {
   // Exact Historical Portraits, Busts & Icons
   socrates: SOCRATES_BUST,
@@ -437,6 +473,10 @@ export const NODE_ARTWORKS: Record<string, NodeArtworkPlate> = {
   petritsi: GELATI_MONASTERY,
   "arsen-ikaltoeli": GELATI_MONASTERY,
   rustaveli: RUSTAVELI_FRESCO,
+  "peter-iberian": JERUSALEM_CROSS,
+  "sulkhan-saba": SULKHAN_SABA_PORTRAIT,
+  "ilia-chavchavadze": ILIA_PORTRAIT,
+  "grigol-peradze": SINAI_MONASTERY,
 
   // Medieval & Modern Philosophy, Science, Art
   hildegard: HILDEGARD_MINIATURE,

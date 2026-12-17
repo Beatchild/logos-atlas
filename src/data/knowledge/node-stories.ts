@@ -2356,4 +2356,108 @@ export const NODE_STORY_PROFILES: Record<string, NodeStoryProfile> = {
         "'Black Mountain School' — the 11th-century Georgian translation bridge between Byzantium and Gelati.",
     },
   },
+  "peter-iberian": {
+    ka: {
+      whoStory:
+        "პეტრე იბერი V საუკუნის ქართველი უფლისწული იყო, რომელიც კონსტანტინოპოლის სამეფო კარზე იზრდებოდა, მაგრამ ფუფუნება დატოვა და იერუსალიმში უძველესი ქართული მონასტერი დააარსა.",
+      bigIdea:
+        "პეტრე იბერმა ჯერ კიდევ 430 წელს წმინდა მიწაზე ქართული განათლებისა და სტუმართმოყვარეობის კერა შექმნა — და ბევრი მეცნიერის აზრით, სწორედ ის დგას დიონისე არეოპაგელის მსოფლიოში ცნობილი წიგნების უკან.",
+      whyToday:
+        "გვახსენებს, რომ ქართული კულტურა V საუკუნიდანვე მსოფლიო ცივილიზაციის გულში — იერუსალიმში — ცოცხლობდა.",
+      funFact:
+        "1952 წელს არქეოლოგებმა იერუსალიმთან იპოვეს პეტრე იბერის მონასტრის 430 წლის იატაკის მოზაიკა — ყველაზე ძველი დათარიღებული ქართული ასომთავრული წარწერა მსოფლიოში!",
+      termExplained:
+        "„ბირ ელ-ყუტი“ — პეტრე იბერის მონასტერი იერუსალიმთან, სადაც უძველესი ქართული წარწერა აღმოაჩინეს.",
+    },
+    en: {
+      whoStory:
+        "Peter the Iberian was a 5th-century Georgian royal prince raised in Constantinople who gave up luxury to found Georgia's oldest monastery near Jerusalem.",
+      bigIdea:
+        "In 430 AD he built a thriving Georgian center of hospitality and philosophy in the Holy Land — and many scholars link him to the globally influential Areopagite writings.",
+      whyToday:
+        "Shows Georgia's presence at the very heart of world civilization from the 5th century onward.",
+      funFact:
+        "In 1952, archaeologists uncovered his monastery's 430 AD floor mosaic — the oldest dated Georgian inscription ever found!",
+      termExplained:
+        "'Bir el-Qutt' — Peter the Iberian's monastery near Jerusalem.",
+    },
+  },
+  "sulkhan-saba": {
+    ka: {
+      whoStory:
+        "სულხან-საბა ორბელიანი XVII–XVIII საუკუნეების უდიდესი ქართველი მწერალი, ბერი და დიპლომატი იყო, რომელმაც მომავალი მეფის აღსაზრდელად ცნობილი „სიბრძნე სიცრუისა“ დაწერა.",
+      bigIdea:
+        "სულხან-საბას იგავები ბავშვებსაც და უფროსებსაც სიცილითა და ჭკუით ასწავლის სიმართლეს, მეგობრობასა და ადამიანობას — ხოლო მისი „სიტყვის კონა“ პირველი ქართული ლექსიკონია.",
+      whyToday:
+        "1714 წელს მან პარიზში ლუი XIV-სთან და რომში პაპთან იმოგზაურა — ეს იყო საქართველოს ევროპული გზის ერთ-ერთი ყველაზე გაბედული ნაბიჯი.",
+      funFact:
+        "სულხან-საბამ თავის ლექსიკონზე 30 წელზე მეტხანს იმუშავა და ათასობით მივიწყებული ქართული სიტყვა გადაარჩინა!",
+      termExplained:
+        "„სიტყვის კონა“ — სულხან-საბას პირველი ქართული განმარტებითი ლექსიკონი.",
+    },
+    en: {
+      whoStory:
+        "Sulkhan-Saba Orbeliani (1658–1725) was a Georgian writer, monk, lexicographer, and diplomat who wrote 'A Book of Wisdom and Lies' to educate a young prince.",
+      bigIdea:
+        "Through playful fables he taught honesty, friendship, and wisdom — while compiling Georgia's very first explanatory dictionary.",
+      whyToday:
+        "His 1714 diplomatic journey to Paris and Rome stands as a landmark of Georgia's European horizon.",
+      funFact:
+        "He spent over 30 years gathering thousands of endangered Georgian words into his 'Bouquet of Words'!",
+      termExplained:
+        "'Sitkvis Kona' ('Bouquet of Words') — the first Georgian dictionary.",
+    },
+  },
+  "ilia-chavchavadze": {
+    ka: {
+      whoStory:
+        "ილია ჭავჭავაძე XIX საუკუნის უდიდესი ქართველი მოაზროვნე და მწერალი იყო, რომელმაც სკოლების, გაზეთების, ბანკისა და თეატრის შექმნით თანამედროვე საქართველოს საფუძველი ჩაუყარა.",
+      bigIdea:
+        "„მოძრაობა და მარტო მოძრაობა არის ქვეყნის ღონისა და სიცოცხლის მიმცემი“ — ილია გვასწავლის, რომ სამშობლოს სიყვარული სადღეგრძელო კი არა, ყოველდღიური შრომა და სიმართლის თქმაა.",
+      whyToday:
+        "ილიას სამი საყრდენი („მამული, ენა, სარწმუნოება“) და „წერა-კითხვის გამავრცელებელი საზოგადოება“ დღესაც თავისუფალი საზოგადოების მოდელია.",
+      funFact:
+        "ილიას დაფუძნებულმა „წერა-კითხვის გამავრცელებელმა საზოგადოებამ“ საქართველოში პირველი საჯარო ბიბლიოთეკები და სკოლები გახსნა!",
+      termExplained:
+        "„ივერია“ — ილია ჭავჭავაძის გაზეთი, რომელმაც თანამედროვე ქართული საზოგადოებრივი აზრი შექმნა.",
+    },
+    en: {
+      whoStory:
+        "Ilia Chavchavadze (1837–1907) was the architect of modern Georgian civic life — founding schools, newspapers, libraries, and theater.",
+      bigIdea:
+        "Love of country isn't empty boasting; it is daily honesty, public education, and standing up for human dignity.",
+      whyToday:
+        "His Society for the Spreading of Literacy remains a shining model of citizen-led education.",
+      funFact:
+        "Ilia's literacy society opened Georgia's earliest modern public libraries and village schools!",
+      termExplained:
+        "'Iveria' — the iconic newspaper Ilia edited for decades to awaken civic thought.",
+    },
+  },
+  "grigol-peradze": {
+    ka: {
+      whoStory:
+        "წმინდა გრიგოლ ფერაძე XX საუკუნის გამორჩეული ქართველი მეცნიერი, ვარშავის უნივერსიტეტის პროფესორი და 16 ენის მცოდნე იყო, რომელმაც ევროპისა და პალესტინის არქივებში დაკარგული უძველესი ქართული ხელნაწერები იპოვა.",
+      bigIdea:
+        "1942 წელს აუშვიცის ბანაკში, როცა მრავალშვილიან ებრაელ მამას სიკვდილით დასჯა მიუსაჯეს, გრიგოლ ფერაძე წინ გამოვიდა და მის ნაცვლად საკუთარი სიცოცხლე დათმო.",
+      whyToday:
+        "აჩვენებს, რომ უმაღლესი მეცნიერება და უმაღლესი ადამიანური სიყვარული ერთ ადამიანში შეიძლება ცხოვრობდეს.",
+      funFact:
+        "ვარშავის უნივერსიტეტში დღემდე არსებობს გრიგოლ ფერაძის სახელობის პრემია და ქართული კვლევების ცენტრი!",
+      termExplained:
+        "„პატროლოგია“ — წმინდა მამების აზროვნებისა და უძველესი ხელნაწერების მეცნიერება, რომლის მსოფლიო ოსტატიც გრიგოლ ფერაძე იყო.",
+    },
+    en: {
+      whoStory:
+        "St. Grigol Peradze (1899–1942) was a brilliant Georgian scholar, Warsaw University professor fluent in 16 languages, and discoverer of lost Georgian manuscripts.",
+      bigIdea:
+        "In 1942 at Auschwitz, he voluntarily stepped forward to take the place of a father of a large family — giving his life so another could live.",
+      whyToday:
+        "A luminous witness uniting world-class scholarship with supreme human courage.",
+      funFact:
+        "Warsaw University still awards the prestigious Grigol Peradze Prize in honor of his life and scholarship!",
+      termExplained:
+        "'Patrology' — the scholarly study of the Church Fathers and ancient manuscripts.",
+    },
+  },
 };

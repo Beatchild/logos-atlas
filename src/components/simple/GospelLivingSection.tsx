@@ -10,6 +10,7 @@ import {
 } from "@/data/knowledge/gospel-living-guide";
 import { NODE_BY_ID } from "@/data/knowledge";
 import { NODE_ARTWORKS } from "@/data/knowledge/node-artworks";
+import { EverydayIdiomsGrid } from "./LivingCultureSection";
 import { useAtlas } from "@/state/AtlasContext";
 
 const PARABLE_PLATES: Record<string, { src: string; pos: string; captionKa: string; captionEn: string }> = {
@@ -59,7 +60,7 @@ const PARABLE_PLATES: Record<string, { src: string; pos: string; captionKa: stri
 
 export function GospelLivingExplorer() {
   const { lang, setSimpleMode, setLens, selectNode } = useAtlas();
-  const [sub, setSub] = useState<"parables" | "phrases" | "prayer">("parables");
+  const [sub, setSub] = useState<"parables" | "phrases" | "idioms" | "prayer">("parables");
   const [activeParableId, setActiveParableId] = useState<string>(GOSPEL_PARABLES[0].id);
 
   const activeParable =
@@ -84,17 +85,22 @@ export function GospelLivingExplorer() {
               ? lang === "ka"
                 ? "10 ცნობილი ფრაზა, რომელსაც ხშირად კონტექსტის გარეშე და არასწორად ვიგებთ."
                 : "Ten famous biblical phrases frequently misunderstood out of context."
-              : lang === "ka"
-                ? "„მამაო ჩვენო“ — 7 ფრაზის სიღრმე ორიგინალი ბერძნული სიტყვებითა და მამების ხედვით."
-                : "The Lord's Prayer — seven lines unpacked through Greek roots and the Church Fathers."}
+              : sub === "idioms"
+                ? lang === "ka"
+                  ? "ყოველდღიური გამოთქმები, რომლებიც ბიბლიიდან მოდის და მსოფლიო ენის ნაწილად იქცა."
+                  : "Everyday phrases we use constantly that originated in Scripture."
+                : lang === "ka"
+                  ? "„მამაო ჩვენო“ — 7 ფრაზის სიღრმე ორიგინალი ბერძნული სიტყვებითა და მამების ხედვით."
+                  : "The Lord's Prayer — seven lines unpacked through Greek roots and the Church Fathers."}
         </p>
 
-        <div className="inline-flex shrink-0 gap-1 rounded-[7px] bg-[var(--bg-elevated)] p-1">
+        <div className="inline-flex shrink-0 flex-wrap gap-1 rounded-[7px] bg-[var(--bg-elevated)] p-1">
           {(
             [
               ["parables", lang === "ka" ? "7 იგავი" : "7 Parables"],
-              ["phrases", lang === "ka" ? "10 ფრაზა კონტექსტში" : "10 Phrases"],
-              ["prayer", lang === "ka" ? "მამაო ჩვენო · 7" : "Lord's Prayer"],
+              ["phrases", lang === "ka" ? "კონტექსტში" : "In Context"],
+              ["idioms", lang === "ka" ? "ყოველდღიური ფრაზები" : "Everyday Idioms"],
+              ["prayer", lang === "ka" ? "მამაო ჩვენო" : "Lord's Prayer"],
             ] as const
           ).map(([id, label]) => (
             <button
@@ -262,6 +268,9 @@ export function GospelLivingExplorer() {
           })}
         </div>
       )}
+
+      {/* 2b. Everyday Biblical Idioms */}
+      {sub === "idioms" && <EverydayIdiomsGrid />}
 
       {/* 3. The Lord's Prayer — 7 Lines Unpacked */}
       {sub === "prayer" && (

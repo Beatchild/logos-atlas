@@ -10,6 +10,7 @@ import { DesertPsychologyBridge } from "./DesertPsychologyBridge";
 import { CosmologyEvolution } from "./CosmologyEvolution";
 import { DeepDossiersIndex } from "./DeepDossiersIndex";
 import { ScrollytellingView } from "./ScrollytellingView";
+import { CultureEchoesSection, EmotionsPsychologySection } from "@/components/simple/LivingCultureSection";
 
 type SubTab = "debates" | "stories" | "concepts" | "essays";
 
@@ -58,10 +59,11 @@ export function DebatesAndEssaysView() {
           </div>
         </div>
 
-        {/* Visual Storytelling + 2,000-Year River */}
+        {/* Visual Storytelling, Cinema & Literature Echoes, + 2,000-Year River */}
         {subTab === "stories" && (
           <div className="space-y-8">
             <ScrollytellingView />
+            <CultureEchoesSection />
             <ChurchRiverTree />
           </div>
         )}
@@ -216,6 +218,7 @@ export function DebatesAndEssaysView() {
               );
             })}
           </div>
+          <EmotionsPsychologySection />
           <DesertPsychologyBridge />
           <CosmologyEvolution />
           </div>
