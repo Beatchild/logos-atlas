@@ -29,6 +29,7 @@ import {
   NodeSideBySideComparator,
   ThinkerDuelSimulator,
 } from "./ThinkerDuelAndComparator";
+import { ThinkersDirectory1000 } from "./ThinkersDirectory1000";
 
 type SubTab = "debates" | "stories" | "concepts" | "essays";
 
@@ -260,6 +261,7 @@ export function DebatesAndEssaysView() {
           <LifeEthicsGuideSection />
           <ThinkerDuelSimulator />
           <NodeSideBySideComparator />
+          <ThinkersDirectory1000 />
           </div>
         )}
 

@@ -143,6 +143,7 @@ import { WORLD_GEO_CENTERS } from "@/components/artifacts/AnimatedWorldGeoAtlas"
 import { GEORGIAN_CHANT_PRESETS } from "@/components/studio/GeorgianPolyphonyStudio";
 import { THINKER_DUELS } from "@/components/debates/ThinkerDuelAndComparator";
 import { MUSEUM_HOTSPOT_PLATES } from "@/components/artifacts/MuseumPlateHotspotInspector";
+import { ALL_DIRECTORY_THINKERS } from "@/data/thinkers-archive";
 
 describe("Living Christian Tradition & Culture Content Integrity", () => {
   it("contains complete canonical counts for Liturgy, Creed, Feasts, Beatitudes, Mysteries, and Desert Sayings", () => {
@@ -513,5 +514,15 @@ describe("Living Christian Tradition & Culture Content Integrity", () => {
       ...MUSEUM_HOTSPOT_PLATES.map((p) => p.relatedNodeId),
     ];
     expect(ids.filter((id) => !NODE_BY_ID[id])).toEqual([]);
+  });
+
+  it("validates Grand Prosopography Directory (300+ unique verified thinkers linked to Atlas nodes)", () => {
+    expect(ALL_DIRECTORY_THINKERS.length).toBeGreaterThanOrEqual(300);
+    const idSet = new Set(ALL_DIRECTORY_THINKERS.map((t) => t.id));
+    expect(idSet.size).toBe(ALL_DIRECTORY_THINKERS.length);
+    const badLinks = ALL_DIRECTORY_THINKERS.map((t) => t.linkedNodeId).filter(
+      (id) => !NODE_BY_ID[id]
+    );
+    expect(badLinks).toEqual([]);
   });
 });

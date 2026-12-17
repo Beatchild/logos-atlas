@@ -1,0 +1,81 @@
+import { ALL_NODES } from "../knowledge";
+import { BIBLICAL_PATRISTIC_MEDIEVAL_TUPLES } from "./biblical-patristic-medieval";
+import { GEORGIAN_ARCHIVE_TUPLES } from "./georgian-and-caucasus";
+import { MODERN_SCIENCE_ART_TUPLES } from "./modern-science-art-philosophy";
+import { expandTuples, type DirectoryThinker, type ThinkerField } from "./types";
+
+function inferField(era: string, id: string): ThinkerField {
+  if (
+    [
+      "st-nino",
+      "peter-iberian",
+      "grigol-khandzteli",
+      "ioane-zosime",
+      "ekvtime-mtatsmindeli",
+      "giorgi-mtatsmindeli",
+      "ephrem-mtsire",
+      "david-builder",
+      "arsen-ikaltoeli",
+      "petritsi",
+      "rustaveli",
+      "sulkhan-saba",
+      "guramishvili",
+      "ilia-chavchavadze",
+      "vazha-pshavela",
+      "ekvtime-takaishvili",
+      "grigol-peradze",
+      "mamardashvili",
+    ].includes(id)
+  ) {
+    return "georgia";
+  }
+  if (["kepler", "galileo", "newton", "faraday", "mendel", "cantor", "lemaitre", "turing", "pythagoras"].includes(id)) {
+    return "science";
+  }
+  if (["bach", "arvo-part", "tarkovsky", "andrei-rublev", "hildegard"].includes(id)) {
+    return "art-music";
+  }
+  if (["dante", "dostoevsky", "tolstoy", "tolkien", "cs-lewis", "chesterton"].includes(id)) {
+    return "literature";
+  }
+  if (era === "antiquity" || ["kant", "nietzsche", "heidegger", "arendt", "levinas", "ricoeur", "baudrillard", "kierkegaard", "berdyaev", "pascal"].includes(id)) {
+    return "philosophy";
+  }
+  return "theology";
+}
+
+const CORE_DIRECTORY_THINKERS: DirectoryThinker[] = ALL_NODES.map((n) => ({
+  id: n.id,
+  year: n.year,
+  yearNum: n.yearNum,
+  era: n.era,
+  field: inferField(n.era, n.id),
+  linkedNodeId: n.id,
+  isCore: true,
+  ka: { name: n.ka.name, role: n.ka.subtitle },
+  en: { name: n.en.name, role: n.en.subtitle },
+}));
+
+const ARCHIVE_SHARDS: DirectoryThinker[] = [
+  ...expandTuples(GEORGIAN_ARCHIVE_TUPLES),
+  ...expandTuples(BIBLICAL_PATRISTIC_MEDIEVAL_TUPLES),
+  ...expandTuples(MODERN_SCIENCE_ART_TUPLES),
+];
+
+const seen = new Set<string>(CORE_DIRECTORY_THINKERS.map((t) => t.id));
+const dedupedArchive = ARCHIVE_SHARDS.filter((t) => {
+  if (seen.has(t.id)) return false;
+  seen.add(t.id);
+  return true;
+});
+
+/**
+ * Combined Prosopography Directory (124 Core Atlas Nodes + Verified Historical Archive Shards).
+ * Designed to scale cleanly to 1,000+ thinkers across 3,500 years.
+ */
+export const ALL_DIRECTORY_THINKERS: DirectoryThinker[] = [
+  ...CORE_DIRECTORY_THINKERS,
+  ...dedupedArchive,
+].sort((a, b) => a.yearNum - b.yearNum);
+
+export const DIRECTORY_TARGET_COUNT = 1000;
