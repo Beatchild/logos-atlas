@@ -229,7 +229,7 @@ button:active:not(:disabled) {
   white-space: nowrap;
   cursor: pointer;
 }
-.btn-ed-chip:hover:not(:disabled) {
+.btn-ed-chip:hover:not(:disabled):not([data-active="true"]) {
   border-color: var(--border-hover);
   color: var(--text-primary);
 }
@@ -237,6 +237,9 @@ button:active:not(:disabled) {
   border-color: var(--chrome-active-bg);
   background: var(--chrome-active-bg);
   color: var(--chrome-active-ink);
+}
+.btn-ed-chip[data-active="true"]:hover:not(:disabled) {
+  opacity: 0.9;
 }
 
 button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible {
