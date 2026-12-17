@@ -59,6 +59,12 @@ import {
   SACRED_MAP_PINS,
   TEACHER_LESSON_PLANS,
 } from "@/data/knowledge/georgia-art-classroom";
+import {
+  GUESS_QUOTE_GAME,
+  LIGHT_EXHIBITION_ROOMS,
+  THINKER_DESKS,
+  TWELVE_APOSTLES,
+} from "@/data/knowledge/exhibition-library-apostles";
 
 describe("Living Christian Tradition & Culture Content Integrity", () => {
   it("contains complete canonical counts for Liturgy, Creed, Feasts, Beatitudes, Mysteries, and Desert Sayings", () => {
@@ -203,5 +209,26 @@ describe("Living Christian Tradition & Culture Content Integrity", () => {
       (img) => !fs.existsSync(path.join(publicDir, img.replace(/^\//, "")))
     );
     expect(missingPlates).toEqual([]);
+  });
+
+  it("validates 2026 Light Exhibition, Thinker Desks, Quote Challenge, and 12 Apostles datasets", () => {
+    expect(LIGHT_EXHIBITION_ROOMS.length).toBe(7);
+    expect(THINKER_DESKS.length).toBe(12);
+    expect(GUESS_QUOTE_GAME.length).toBe(8);
+    expect(TWELVE_APOSTLES.length).toBe(12);
+
+    const allIds = [
+      ...LIGHT_EXHIBITION_ROOMS.map((x) => x.relatedNodeId),
+      ...THINKER_DESKS.map((x) => x.nodeId),
+      ...GUESS_QUOTE_GAME.map((x) => x.relatedNodeId),
+      ...TWELVE_APOSTLES.map((x) => x.relatedNodeId),
+    ];
+    expect(allIds.filter((id) => !NODE_BY_ID[id])).toEqual([]);
+
+    const publicDir = path.resolve(process.cwd(), "public");
+    const missing = LIGHT_EXHIBITION_ROOMS.map((r) => r.image).filter(
+      (img) => !fs.existsSync(path.join(publicDir, img.replace(/^\//, "")))
+    );
+    expect(missing).toEqual([]);
   });
 });

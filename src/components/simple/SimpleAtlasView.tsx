@@ -17,6 +17,7 @@ import { ChristianTraditionSection } from "./ChristianTraditionSection";
 import { StudyTracksAndGlossarySection } from "./GrandChristianExpansion";
 import { BiblicalPeopleSection } from "./LivingReferenceViews";
 import { TeacherHubAndFamilyStoriesSection } from "./GeorgiaArtClassroomViews";
+import { GuessAuthorAndApostlesSection } from "./ExhibitionAndLibraryViews";
 
 interface SimpleStory {
   id: string;
@@ -1031,6 +1032,7 @@ export function SimpleAtlasView() {
           </div>
         </section>
             <BiblicalPeopleSection />
+            <GuessAuthorAndApostlesSection />
             <GeorgianMasterpiecesSection />
           </div>
         )}

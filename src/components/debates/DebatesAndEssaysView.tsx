@@ -15,6 +15,7 @@ import { EcumenicalCouncilsSection } from "@/components/simple/GrandChristianExp
 import { SyncChronicleSection } from "@/components/simple/MonumentalExpansionViews";
 import { AiEthicsGeorgianLitCompassSection } from "@/components/simple/ScriptureEthicsViews";
 import { ProphetsAndAutocephalySection } from "@/components/simple/GeorgiaArtClassroomViews";
+import { DeskLibraryGraphSection, LightExhibitionSection } from "@/components/simple/ExhibitionAndLibraryViews";
 
 type SubTab = "debates" | "stories" | "concepts" | "essays";
 
@@ -163,6 +164,7 @@ export function DebatesAndEssaysView() {
               );
             })}
           </div>
+          <DeskLibraryGraphSection />
           <DeepDossiersIndex />
           </div>
         )}
@@ -232,8 +234,10 @@ export function DebatesAndEssaysView() {
           </div>
         )}
 
-        {/* 3 Visual Essays (Curated Interactive Narratives) */}
+        {/* 3 Visual Essays + 2026 Annual Curated Digital Exhibition */}
         {subTab === "essays" && (
+          <div className="space-y-8">
+            <LightExhibitionSection />
           <div className="grid gap-6 lg:grid-cols-[290px_1fr]">
             <div className="space-y-2.5">
               {KNOWLEDGE_GRAPH.essays.map((essay) => {
@@ -340,6 +344,7 @@ export function DebatesAndEssaysView() {
                 </article>
               );
             })()}
+          </div>
           </div>
         )}
       </div>
