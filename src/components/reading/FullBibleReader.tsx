@@ -105,7 +105,7 @@ function highlightMatch(text: string, query: string): React.ReactNode {
   return (
     <>
       {text.slice(0, idx)}
-      <mark className="rounded bg-[#E5A95C]/25 px-0.5 text-[#F6C885]">
+      <mark className="rounded-sm bg-[#E5A95C]/25 text-[#F6C885]">
         {text.slice(idx, idx + q.length)}
       </mark>
       {text.slice(idx + q.length)}

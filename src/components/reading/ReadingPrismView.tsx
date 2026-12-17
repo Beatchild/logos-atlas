@@ -24,6 +24,7 @@ import { BiblicalNumbersAndMountainsSection } from "@/components/simple/GeorgiaR
 import { BibleCrossRefArcVisualizer } from "./BibleCrossRefArcVisualizer";
 import { FullBibleReader } from "./FullBibleReader";
 import { GeorgianClassicsReader } from "./GeorgianClassicsReader";
+import { GeorgianManuscriptsGallery } from "./GeorgianManuscriptsGallery";
 
 interface CrossRefApiEntry {
   to: string;
@@ -247,6 +248,7 @@ export function ReadingPrismView() {
           items={[
             { id: "reading-full-bible", label: lang === "ka" ? "ბიბლიის სრული ტექსტი" : "Full Bible Reader" },
             { id: "reading-georgian-classics", label: lang === "ka" ? "ქართული ჰაგიოგრაფია" : "Georgian Classics" },
+            { id: "reading-georgian-manuscripts", label: lang === "ka" ? "8 ქართული ოთხთავი" : "8 Georgian Gospels" },
             { id: "reading-prism-top", label: lang === "ka" ? "პრიზმა და 338K პარალელი" : "Prism & 338K Refs" },
             { id: "reading-arc", label: lang === "ka" ? "338K ცისარტყელის რკალი" : "338K Arc Map" },
             { id: "reading-parables", label: lang === "ka" ? "12 იგავი" : "12 Parables" },
@@ -262,6 +264,9 @@ export function ReadingPrismView() {
 
         {/* Georgian Hagiography & Sacred Classics Reader (V-XIII c.) */}
         <GeorgianClassicsReader />
+
+        {/* 8 Historic Georgian Illuminated Gospels & Oshki Bible Gallery */}
+        <GeorgianManuscriptsGallery />
 
         {/* Top Passage Switcher */}
         <div id="reading-prism-top" className="scroll-mt-8 flex flex-col justify-between gap-4 border-b border-[var(--border-hairline)] pb-4 md:flex-row md:items-end">

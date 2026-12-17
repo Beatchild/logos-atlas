@@ -5,6 +5,7 @@ import { NODE_BY_ID } from "@/data/knowledge";
 import { formatDayRangeLabel, getBibleReadingPlan365 } from "@/domain/bibleReadingPlan";
 import { BIBLE_ORIGINAL_LEXICON } from "@/data/knowledge/bible-original-lexicon";
 import { GEORGIAN_SACRED_CLASSICS } from "@/data/knowledge/georgian-hagiography-reader";
+import { GEORGIAN_GOSPEL_MANUSCRIPTS } from "@/data/knowledge/georgian-gospel-manuscripts";
 import {
   BIBLE_BOOK_PATRISTIC_LINKS,
   DEFAULT_NT_PATRISTIC_NOTES,
@@ -590,6 +591,11 @@ describe("Living Christian Tradition & Culture Content Integrity", () => {
     expect(GEORGIAN_SACRED_CLASSICS.length).toBe(6);
     expect(
       GEORGIAN_SACRED_CLASSICS.map((w) => w.relatedNodeId).filter((id) => !NODE_BY_ID[id])
+    ).toEqual([]);
+
+    expect(GEORGIAN_GOSPEL_MANUSCRIPTS.length).toBe(8);
+    expect(
+      GEORGIAN_GOSPEL_MANUSCRIPTS.map((m) => m.relatedNodeId).filter((id) => !NODE_BY_ID[id])
     ).toEqual([]);
   });
 });
