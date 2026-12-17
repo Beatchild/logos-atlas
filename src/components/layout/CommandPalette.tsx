@@ -8,6 +8,14 @@ import { ASSYRIAN_FATHERS, CHRISTIAN_GLOSSARY, ECUMENICAL_COUNCILS } from "@/dat
 import { GEORGIAN_MONUMENTS } from "@/data/knowledge/monumental-expansion";
 import { BIBLICAL_CHARACTERS, SACRED_SYMBOLS_GUIDE } from "@/data/knowledge/bible-people-symbols-harmony";
 import { TWELVE_APOSTLES } from "@/data/knowledge/exhibition-library-apostles";
+import { ALL_DIRECTORY_THINKERS } from "@/data/thinkers-archive";
+import { ENCYCLOPEDIA_100 } from "@/data/knowledge/encyclopedia-100";
+import { MASTER_TIMELINE_2000 } from "@/data/knowledge/timeline-2000-years";
+import { GEORGIA_25_SACRED_SITES } from "@/data/knowledge/georgia-25-sacred-sites";
+import { SACRED_ART_30_MASTERPIECES } from "@/data/knowledge/sacred-art-30-masterpieces";
+import { BIBLE_LIFE_TOPICS_24 } from "@/data/knowledge/bible-life-topics-24";
+import { PRAYER_HYMN_TREASURY } from "@/data/knowledge/prayer-hymn-treasury-24";
+import { GEORGIAN_SACRED_CLASSICS } from "@/data/knowledge/georgian-hagiography-reader";
 
 export function CommandPalette() {
   const {
@@ -33,6 +41,16 @@ export function CommandPalette() {
 
   const actions = useMemo(
     () => [
+      {
+        id: "open-full-bible",
+        title: isKa ? "ბიბლიის სრული მკითხველი (66 წიგნი · 30,478 მუხლი)" : "Full Georgian Bible Reader (66 Books · 30,478 Verses)",
+        sub: isKa ? "განმარტებები, 338,733 პარალელი, 365-დღიანი გეგმა და ძიება" : "Commentaries, 338,733 cross-refs, 365-day plan & full search",
+        code: "BIBLE",
+        run: () => {
+          setSimpleMode(false);
+          setLens("reading");
+        },
+      },
       {
         id: "switch-engine",
         title: isKa ? "გადართე გალაქტიკაზე (60 FPS) / წრიულ ატლასზე" : "Toggle Galaxy 60 FPS / Circos Atlas",
@@ -82,30 +100,56 @@ export function CommandPalette() {
         run: () => toggleTheme(),
       },
     ],
-    [engine, isKa, runShortestPath, setEngine, setLens, setPathBarOpen, toggleKnockout, toggleTheme]
+    [engine, isKa, runShortestPath, setEngine, setLens, setPathBarOpen, setSimpleMode, toggleKnockout, toggleTheme]
   );
-
-  if (!cmdOpen) return null;
 
   const q = query.trim().toLowerCase();
-  const matchedActions = actions.filter(
-    (a) => !q || a.title.toLowerCase().includes(q) || a.sub.toLowerCase().includes(q)
-  );
-  const matchedNodes = visibleNodes.filter(
-    (n) =>
-      !q ||
-      n.ka.name.toLowerCase().includes(q) ||
-      n.en.name.toLowerCase().includes(q) ||
-      n.ka.subtitle.toLowerCase().includes(q) ||
-      n.en.subtitle.toLowerCase().includes(q) ||
-      n.original.toLowerCase().includes(q) ||
-      n.code.toLowerCase().includes(q)
-  );
 
-  // Universal Encyclopedia Search (77 Bible Books, Glossary, Councils, Assyrian Fathers, Monuments, People, Symbols, Apostles)
+  // Universal Encyclopedia Search (1,009 Thinkers, 100 Concepts, 77 Books, 60 Timeline, 30 Art, 25 Sacred Sites, 24 Life Topics, 16 Prayers, 12 Georgian Classics)
   const matchedEncyclopedia = useMemo(() => {
-    if (q.length < 2) return [];
+    if (!cmdOpen || q.length < 2) return [];
     const hits: Array<{ id: string; title: string; sub: string; tag: string; nodeId: string; lens?: "atlas" | "reading" | "debates" | "artifacts" }> = [];
+    for (const e of ENCYCLOPEDIA_100) {
+      if (`${e.ka} ${e.en} ${e.original} ${e.defKa} ${e.defEn}`.toLowerCase().includes(q)) {
+        hits.push({ id: `enc-${e.id}`, title: `${isKa ? e.ka : e.en} (${e.original})`, sub: isKa ? e.defKa : e.defEn, tag: isKa ? "ენციკლოპედია" : "CONCEPT", nodeId: e.nodeId });
+      }
+    }
+    for (const t of BIBLE_LIFE_TOPICS_24) {
+      if (`${t.titleKa} ${t.titleEn} ${t.noteKa} ${t.noteEn}`.toLowerCase().includes(q)) {
+        hits.push({ id: `life-${t.id}`, title: isKa ? t.titleKa : t.titleEn, sub: isKa ? t.noteKa : t.noteEn, tag: isKa ? "რა წავიკითხო" : "LIFE TOPIC", nodeId: "matthew-sermon", lens: "reading" });
+      }
+    }
+    for (const p of PRAYER_HYMN_TREASURY) {
+      if (`${p.titleKa} ${p.titleEn} ${p.originKa} ${p.textKa}`.toLowerCase().includes(q)) {
+        hits.push({ id: `pr-${p.id}`, title: isKa ? p.titleKa : p.titleEn, sub: isKa ? p.originKa : p.originEn, tag: isKa ? "ლოცვანი" : "PRAYER", nodeId: p.nodeId, lens: "reading" });
+      }
+    }
+    for (const gc of GEORGIAN_SACRED_CLASSICS) {
+      if (`${gc.titleKa} ${gc.titleEn} ${gc.authorKa} ${gc.authorEn}`.toLowerCase().includes(q)) {
+        hits.push({ id: `gc-${gc.id}`, title: isKa ? gc.titleKa : gc.titleEn, sub: `${isKa ? gc.authorKa : gc.authorEn} · ${gc.year}`, tag: isKa ? "ჰაგიოგრაფია" : "CLASSIC", nodeId: gc.relatedNodeId, lens: "reading" });
+      }
+    }
+    for (const s of GEORGIA_25_SACRED_SITES) {
+      if (`${s.nameKa} ${s.nameEn} ${s.regionKa} ${s.summaryKa}`.toLowerCase().includes(q)) {
+        hits.push({ id: `site-${s.id}`, title: isKa ? s.nameKa : s.nameEn, sub: `${s.century} · ${isKa ? s.regionKa : s.regionEn}`, tag: isKa ? "მონასტერი" : "SACRED SITE", nodeId: s.nodeId });
+      }
+    }
+    for (const art of SACRED_ART_30_MASTERPIECES) {
+      if (`${art.titleKa} ${art.titleEn} ${art.creatorKa} ${art.creatorEn}`.toLowerCase().includes(q)) {
+        hits.push({ id: `art-${art.id}`, title: isKa ? art.titleKa : art.titleEn, sub: `${isKa ? art.creatorKa : art.creatorEn} · ${art.year}`, tag: isKa ? "შედევრი" : "MASTERPIECE", nodeId: art.nodeId });
+      }
+    }
+    for (const ev of MASTER_TIMELINE_2000) {
+      if (`${ev.titleKa} ${ev.titleEn} ${ev.year} ${ev.descKa}`.toLowerCase().includes(q)) {
+        hits.push({ id: `tl-${ev.id}`, title: `${ev.year} · ${isKa ? ev.titleKa : ev.titleEn}`, sub: isKa ? ev.descKa : ev.descEn, tag: isKa ? "ქრონიკა" : "TIMELINE", nodeId: ev.nodeId });
+      }
+    }
+    for (const th of ALL_DIRECTORY_THINKERS) {
+      if (`${th.ka.name} ${th.en.name} ${th.ka.role} ${th.en.role}`.toLowerCase().includes(q)) {
+        hits.push({ id: `th-${th.id}`, title: th[lang].name, sub: `${th.year} · ${th[lang].role}`, tag: isKa ? "1000+ ბაზა" : "THINKER", nodeId: th.linkedNodeId });
+        if (hits.length >= 24) break;
+      }
+    }
     for (const b of BIBLE_77_BOOKS) {
       if (`${b.ka.name} ${b.en.name} ${b.ka.summary} ${b.en.summary}`.toLowerCase().includes(q)) {
         hits.push({ id: `book-${b.id}`, title: b[lang].name, sub: b[lang].summary, tag: isKa ? "ბიბლია" : "BIBLE", nodeId: b.relatedNodeId, lens: "reading" });
@@ -146,8 +190,24 @@ export function CommandPalette() {
         hits.push({ id: `sy-${s.id}`, title: `${s.glyph} ${s[lang].name}`, sub: s[lang].meaning, tag: isKa ? "სიმბოლო" : "SYMBOL", nodeId: s.relatedNodeId, lens: "artifacts" });
       }
     }
-    return hits.slice(0, 10);
-  }, [q, lang, isKa]);
+    return hits.slice(0, 16);
+  }, [cmdOpen, q, lang, isKa]);
+
+  if (!cmdOpen) return null;
+
+  const matchedActions = actions.filter(
+    (a) => !q || a.title.toLowerCase().includes(q) || a.sub.toLowerCase().includes(q)
+  );
+  const matchedNodes = visibleNodes.filter(
+    (n) =>
+      !q ||
+      n.ka.name.toLowerCase().includes(q) ||
+      n.en.name.toLowerCase().includes(q) ||
+      n.ka.subtitle.toLowerCase().includes(q) ||
+      n.en.subtitle.toLowerCase().includes(q) ||
+      n.original.toLowerCase().includes(q) ||
+      n.code.toLowerCase().includes(q)
+  );
 
   const close = () => {
     setCmdOpen(false);
