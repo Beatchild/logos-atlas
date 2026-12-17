@@ -14,7 +14,14 @@ import { SACRED_ART_30_MASTERPIECES } from "@/data/knowledge/sacred-art-30-maste
 import { LOGOS_MASTERY_QUIZ_20 } from "@/data/knowledge/logos-mastery-quiz-30";
 import { BIBLE_BOOKS } from "@/domain/bibleBooks";
 import { BIBLE_66_COMMENTARIES } from "@/data/knowledge/bible-66-commentaries";
-import { CHAPTER_COMMENTARIES, VERSE_COMMENTARIES } from "@/data/knowledge/bible-verse-commentaries";
+import {
+  ALL_CHAPTER_COMMENTARIES,
+  ALL_VERSE_COMMENTARIES,
+} from "@/data/knowledge/bible-verse-commentaries";
+import {
+  detectOldGeorgianWordsInChapter,
+  OLD_GEORGIAN_GLOSSARY,
+} from "@/data/knowledge/old-georgian-glossary";
 import {
   BIBLE_BOOK_PATRISTIC_LINKS,
   DEFAULT_NT_PATRISTIC_NOTES,
@@ -639,7 +646,12 @@ describe("Living Christian Tradition & Culture Content Integrity", () => {
       (code) => !BIBLE_66_COMMENTARIES[code]
     );
     expect(missingBookCommentaries).toEqual([]);
-    expect(Object.keys(CHAPTER_COMMENTARIES).length).toBeGreaterThanOrEqual(12);
-    expect(Object.keys(VERSE_COMMENTARIES).length).toBeGreaterThanOrEqual(15);
+    expect(Object.keys(ALL_CHAPTER_COMMENTARIES).length).toBeGreaterThanOrEqual(40);
+    expect(Object.keys(ALL_VERSE_COMMENTARIES).length).toBeGreaterThanOrEqual(45);
+    expect(OLD_GEORGIAN_GLOSSARY.length).toBeGreaterThanOrEqual(55);
+    const detected = detectOldGeorgianWordsInChapter([
+      { num: 1, text: "დასაბამად ქმნნა ღმერთმან ცაჲ და ქუეყანაჲ." },
+    ]);
+    expect(detected.length).toBeGreaterThanOrEqual(2);
   });
 });

@@ -1,3 +1,8 @@
+import {
+  EXTRA_CHAPTER_COMMENTARIES,
+  EXTRA_VERSE_COMMENTARIES,
+} from "./bible-chapter-commentaries-expansion";
+
 export interface ChapterCommentary {
   key: string; // e.g. "GEN.1"
   titleKa: string;
@@ -331,4 +336,14 @@ export const VERSE_COMMENTARIES: Record<string, VerseCommentary> = {
     depthKa: "ბიბლიის საბოლოო იმედი: ადამიანის არცერთი ცრემლი არ არის დავიწყებული — ისტორია სრულდება სრული განკურნებით.",
     depthEn: "The Bible's final promise: no human tear is forgotten, and history ends in complete restoration.",
   },
+};
+
+export const ALL_CHAPTER_COMMENTARIES: Record<string, ChapterCommentary> = {
+  ...CHAPTER_COMMENTARIES,
+  ...EXTRA_CHAPTER_COMMENTARIES,
+};
+
+export const ALL_VERSE_COMMENTARIES: Record<string, VerseCommentary> = {
+  ...VERSE_COMMENTARIES,
+  ...EXTRA_VERSE_COMMENTARIES,
 };

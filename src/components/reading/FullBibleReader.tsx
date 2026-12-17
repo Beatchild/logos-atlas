@@ -10,9 +10,10 @@ import { downloadVersePosterPng } from "@/domain/versePosterExport";
 import { BIBLE_ORIGINAL_LEXICON } from "@/data/knowledge/bible-original-lexicon";
 import { BIBLE_66_COMMENTARIES } from "@/data/knowledge/bible-66-commentaries";
 import {
-  CHAPTER_COMMENTARIES,
-  VERSE_COMMENTARIES,
+  ALL_CHAPTER_COMMENTARIES,
+  ALL_VERSE_COMMENTARIES,
 } from "@/data/knowledge/bible-verse-commentaries";
+import { detectOldGeorgianWordsInChapter } from "@/data/knowledge/old-georgian-glossary";
 import {
   BIBLE_BOOK_PATRISTIC_LINKS,
   DEFAULT_NT_PATRISTIC_NOTES,
@@ -525,8 +526,12 @@ export function FullBibleReader() {
 
   const activeVerseKey = selectedVerse ? `${bookCode}.${chapterNum}.${selectedVerse}` : null;
   const activeBookCommentary = BIBLE_66_COMMENTARIES[bookCode] ?? null;
-  const activeChapterCommentary = CHAPTER_COMMENTARIES[`${bookCode}.${chapterNum}`] ?? null;
-  const activeVerseCommentary = activeVerseKey ? VERSE_COMMENTARIES[activeVerseKey] ?? null : null;
+  const activeChapterCommentary = ALL_CHAPTER_COMMENTARIES[`${bookCode}.${chapterNum}`] ?? null;
+  const activeVerseCommentary = activeVerseKey ? ALL_VERSE_COMMENTARIES[activeVerseKey] ?? null : null;
+  const chapterOldGeorgianWords = useMemo(
+    () => detectOldGeorgianWordsInChapter(versesList, 10),
+    [versesList]
+  );
   const activeCrossRefs = useMemo(() => {
     if (!activeVerseKey || !crossRefMap) return [];
     return (crossRefMap[activeVerseKey] ?? []).slice(0, 18);
@@ -1287,7 +1292,7 @@ export function FullBibleReader() {
                         )}
                       </div>
                       <div className="flex shrink-0 items-center gap-1.5">
-                        {VERSE_COMMENTARIES[`${bookCode}.${chapterNum}.${v.num}`] && (
+                        {ALL_VERSE_COMMENTARIES[`${bookCode}.${chapterNum}.${v.num}`] && (
                           <button
                             type="button"
                             onClick={(e) => {
@@ -1527,6 +1532,29 @@ export function FullBibleReader() {
                       ? `საყრდენი მუხლი (${activeBookCommentary.anchorRef}) →`
                       : `Anchor Verse (${activeBookCommentary.anchorRef}) →`}
                   </button>
+                </div>
+              )}
+              {/* 4. Auto-Detected Old Georgian -> Modern Georgian Glossary for This Chapter */}
+              {chapterOldGeorgianWords.length > 0 && (
+                <div className="rounded-md border border-white/[0.08] bg-[#111113] p-3.5">
+                  <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#E5A95C]">
+                    {lang === "ka"
+                      ? `ძველი ქართული სიტყვები ამ თავში (${chapterOldGeorgianWords.length})`
+                      : `OLD GEORGIAN GLOSSARY IN THIS CHAPTER (${chapterOldGeorgianWords.length})`}
+                  </div>
+                  <div className="mt-2 space-y-1.5">
+                    {chapterOldGeorgianWords.map((w) => (
+                      <div
+                        key={w.stem}
+                        className="flex items-baseline justify-between gap-2 border-b border-white/[0.05] pb-1 text-[11px] last:border-b-0 last:pb-0"
+                      >
+                        <span className="font-serif font-medium text-[#E5A95C]">{w.oldKa}</span>
+                        <span className="text-right text-zinc-300">
+                          {lang === "ka" ? w.modernKa : w.en}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               )}
             </div>
