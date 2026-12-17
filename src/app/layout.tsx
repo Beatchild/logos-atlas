@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PwaRegistrar } from "@/components/layout/PwaRegistrar";
 import "./globals.css";
 
 const SITE_URL =
@@ -98,7 +99,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           dangerouslySetInnerHTML={{ __html: JSON.stringify(STRUCTURED_DATA) }}
         />
       </head>
-      <body className="h-full overflow-hidden antialiased">{children}</body>
+      <body className="h-full overflow-hidden antialiased">
+        <PwaRegistrar />
+        {children}
+      </body>
     </html>
   );
 }

@@ -15,6 +15,7 @@ import {
 import { FamilyDialoguesSection, HardQuestionsSection } from "./LivingCultureSection";
 import { ChristianTraditionSection } from "./ChristianTraditionSection";
 import { StudyTracksAndGlossarySection } from "./GrandChristianExpansion";
+import { BiblicalPeopleSection } from "./LivingReferenceViews";
 
 interface SimpleStory {
   id: string;
@@ -1028,6 +1029,7 @@ export function SimpleAtlasView() {
             </article>
           </div>
         </section>
+            <BiblicalPeopleSection />
             <GeorgianMasterpiecesSection />
           </div>
         )}

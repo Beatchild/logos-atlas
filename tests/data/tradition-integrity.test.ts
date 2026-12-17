@@ -32,6 +32,11 @@ import {
   SYNC_CHRONICLE,
   WOMEN_SAINTS_THINKERS,
 } from "@/data/knowledge/monumental-expansion";
+import {
+  BIBLICAL_CHARACTERS,
+  GOSPEL_HARMONY_EVENTS,
+  SACRED_SYMBOLS_GUIDE,
+} from "@/data/knowledge/bible-people-symbols-harmony";
 
 describe("Living Christian Tradition & Culture Content Integrity", () => {
   it("contains complete canonical counts for Liturgy, Creed, Feasts, Beatitudes, Mysteries, and Desert Sayings", () => {
@@ -111,5 +116,23 @@ describe("Living Christian Tradition & Culture Content Integrity", () => {
     ];
     const missingImages = images.filter((img) => !fs.existsSync(path.join(publicDir, img.replace(/^\//, ""))));
     expect(missingImages).toEqual([]);
+  });
+
+  it("contains complete living reference datasets (24 Biblical Characters, 20 Sacred Symbols, 20 Gospel Harmony events, and Offline PWA sw.js)", () => {
+    expect(BIBLICAL_CHARACTERS.length).toBe(24);
+    expect(BIBLICAL_CHARACTERS.filter((c) => c.testament === "ot").length).toBe(12);
+    expect(BIBLICAL_CHARACTERS.filter((c) => c.testament === "nt").length).toBe(12);
+    expect(SACRED_SYMBOLS_GUIDE.length).toBe(20);
+    expect(GOSPEL_HARMONY_EVENTS.length).toBe(20);
+
+    const allIds = [
+      ...BIBLICAL_CHARACTERS.map((x) => x.relatedNodeId),
+      ...SACRED_SYMBOLS_GUIDE.map((x) => x.relatedNodeId),
+      ...GOSPEL_HARMONY_EVENTS.map((x) => x.relatedNodeId),
+    ];
+    expect(allIds.filter((id) => !NODE_BY_ID[id])).toEqual([]);
+
+    const swPath = path.resolve(process.cwd(), "public", "sw.js");
+    expect(fs.existsSync(swPath)).toBe(true);
   });
 });
