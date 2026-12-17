@@ -139,6 +139,8 @@ import {
   KIDS_5MIN_STORIES,
   LIFE_ETHICS_GUIDE,
 } from "@/data/knowledge/ethics-institutions-kids-stories";
+import { WORLD_GEO_CENTERS } from "@/components/artifacts/AnimatedWorldGeoAtlas";
+import { GEORGIAN_CHANT_PRESETS } from "@/components/studio/GeorgianPolyphonyStudio";
 
 describe("Living Christian Tradition & Culture Content Integrity", () => {
   it("contains complete canonical counts for Liturgy, Creed, Feasts, Beatitudes, Mysteries, and Desert Sayings", () => {
@@ -491,6 +493,13 @@ describe("Living Christian Tradition & Culture Content Integrity", () => {
       ...CHRISTIAN_INSTITUTIONS_BIRTH.map((x) => x.relatedNodeId),
       ...KIDS_5MIN_STORIES.map((x) => x.relatedNodeId),
     ];
+    expect(ids.filter((id) => !NODE_BY_ID[id])).toEqual([]);
+  });
+
+  it("validates 12 World Geo-Atlas Centers and 3 Georgian Polyphony Chant Presets", () => {
+    expect(WORLD_GEO_CENTERS.length).toBe(12);
+    expect(GEORGIAN_CHANT_PRESETS.length).toBe(3);
+    const ids = WORLD_GEO_CENTERS.map((c) => c.nodeId);
     expect(ids.filter((id) => !NODE_BY_ID[id])).toEqual([]);
   });
 });

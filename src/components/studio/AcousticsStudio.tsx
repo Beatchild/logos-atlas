@@ -9,6 +9,7 @@ import {
 } from "@/domain/acousticsEngine";
 import { useAtlas } from "@/state/AtlasContext";
 import { MusicNotationEvolution } from "@/components/simple/OpticsNotationConnectionLab";
+import { GeorgianPolyphonyStudio } from "./GeorgianPolyphonyStudio";
 
 interface RealRecording {
   id: string;
@@ -409,6 +410,10 @@ export function AcousticsStudio() {
             </div>
           ))}
         </div>
+      </div>
+
+      <div className="mt-6">
+        <GeorgianPolyphonyStudio />
       </div>
 
       <MusicNotationEvolution />

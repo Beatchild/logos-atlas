@@ -21,6 +21,7 @@ import { LivingPsalterSection } from "@/components/simple/PsalterIconographyScri
 import { BiblicalGenresGuideSection } from "@/components/simple/GenresArchitectureStatecraftViews";
 import { TenBiblicalDialoguesSection } from "@/components/simple/DialoguesAndCompassViews";
 import { BiblicalNumbersAndMountainsSection } from "@/components/simple/GeorgiaRegionsNumbersPoetryViews";
+import { BibleCrossRefArcVisualizer } from "./BibleCrossRefArcVisualizer";
 
 interface CrossRefApiEntry {
   to: string;
@@ -243,6 +244,7 @@ export function ReadingPrismView() {
           label={lang === "ka" ? "სარჩევი" : "Jump to"}
           items={[
             { id: "reading-prism-top", label: lang === "ka" ? "პრიზმა და 338K პარალელი" : "Prism & 338K Refs" },
+            { id: "reading-arc", label: lang === "ka" ? "338K ცისარტყელის რკალი" : "338K Arc Map" },
             { id: "reading-parables", label: lang === "ka" ? "12 იგავი" : "12 Parables" },
             { id: "reading-dialogues", label: lang === "ka" ? "10 დიალოგი" : "10 Dialogues" },
             { id: "reading-psalter", label: lang === "ka" ? "ფსალმუნთა სარკე" : "Living Psalter" },
@@ -597,6 +599,11 @@ export function ReadingPrismView() {
             ))}
           </div>
         </section>
+
+        {/* Live Full-Bible Cross-Reference Arc Visualizer (338,733 OpenBible Links) */}
+        <div id="reading-arc" className="scroll-mt-8">
+          <BibleCrossRefArcVisualizer />
+        </div>
 
         {/* Perseus / Scaife Original Word Morphology Inspector */}
         <LexicalWordInspector />

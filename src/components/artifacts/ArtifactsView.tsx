@@ -7,6 +7,7 @@ import {
   AnimatedChurchCrossSection,
   AnimatedManuscriptCorridorSvg,
 } from "./AnimatedSacredVisuals";
+import { AnimatedWorldGeoAtlas } from "./AnimatedWorldGeoAtlas";
 import { GeoTimeMap } from "./GeoTimeMap";
 import { PalimpsestLab } from "./PalimpsestLab";
 import { CathedralXRay } from "./CathedralXRay";
@@ -99,6 +100,7 @@ export function ArtifactsView() {
 
         {group === "map" && (
           <div className="space-y-6">
+            <AnimatedWorldGeoAtlas />
             <GeoTimeMap />
             <SacredGeoMapSection />
             <PilgrimageRoutesSection />
