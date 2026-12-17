@@ -23,6 +23,7 @@ import {
   OLD_GEORGIAN_GLOSSARY,
 } from "@/data/knowledge/old-georgian-glossary";
 import { BIBLE_LIFE_TOPICS_24 } from "@/data/knowledge/bible-life-topics-24";
+import { MINI_COURSES_7DAY } from "@/data/knowledge/mini-courses-7day";
 import {
   BIBLE_BOOK_PATRISTIC_LINKS,
   DEFAULT_NT_PATRISTIC_NOTES,
@@ -605,7 +606,7 @@ describe("Living Christian Tradition & Culture Content Integrity", () => {
     expect(BIBLE_ORIGINAL_LEXICON.length).toBe(12);
     expect(BIBLE_ORIGINAL_LEXICON.map((t) => t.nodeId).filter((id) => !NODE_BY_ID[id])).toEqual([]);
 
-    expect(GEORGIAN_SACRED_CLASSICS.length).toBe(6);
+    expect(GEORGIAN_SACRED_CLASSICS.length).toBe(12);
     expect(
       GEORGIAN_SACRED_CLASSICS.map((w) => w.relatedNodeId).filter((id) => !NODE_BY_ID[id])
     ).toEqual([]);
@@ -661,5 +662,12 @@ describe("Living Christian Tradition & Culture Content Integrity", () => {
       (code) => !validBookCodes.has(code)
     );
     expect(badTopicCodes).toEqual([]);
+
+    expect(MINI_COURSES_7DAY.length).toBe(3);
+    const badCourseNodes = MINI_COURSES_7DAY.flatMap((c) => c.days)
+      .filter((d) => d.actionType === "atlas")
+      .map((d) => d.targetId)
+      .filter((id) => !NODE_BY_ID[id]);
+    expect(badCourseNodes).toEqual([]);
   });
 });

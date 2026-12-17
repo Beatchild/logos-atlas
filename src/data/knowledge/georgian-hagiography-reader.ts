@@ -149,4 +149,136 @@ export const GEORGIAN_SACRED_CLASSICS: GeorgianClassicWork[] = [
     bibleEchoRef: "1CO.13.8",
     relatedNodeId: "petritsi",
   },
+  {
+    id: "evstati-mtskheteli",
+    year: "VI ს. (c. 545)",
+    authorKa: "უცნობი ქართველი ავტორი",
+    authorEn: "Anonymous Georgian Author",
+    titleKa: "ევსტათი მცხეთელის მარტვილობა",
+    titleEn: "Martyrdom of Eustathius of Mtskheta",
+    placeKa: "მცხეთა · თბილისი",
+    placeEn: "Mtskheta · Tbilisi",
+    originalOldKa:
+      "„არა იძულებითა ვიქმენ ქრისტეანე, არამედ წმიდათა წიგნთა სმენითა და თავისუფლითა ნებითა ჩემითა.“",
+    modernKa:
+      "სპარსელი ხელოსანი გვირობანდაკი მცხეთაში სახარებისა და ქრისტიანული თემის გაცნობის შემდეგ თავისუფალი ნებით ინათლება და იცავს სინდისის თავისუფლებას.",
+    english:
+      "A Persian artisan in 6th-century Mtskheta freely embraces Christianity after listening to Scripture—offering a clear early summary of the Bible's story.",
+    insightKa:
+      "ძეგლი შეიცავს VI საუკუნის უიშვიათეს ქართულ კატეხიზმოს — მთელი ძველი და ახალი აღთქმის მოკლე, ცოცხალ გადმოცემას.",
+    insightEn:
+      "Contains a priceless 6th-century Georgian catechetical summary of both Old and New Testaments.",
+    bibleEchoRef: "ACT.10.34",
+    relatedNodeId: "st-nino",
+  },
+  {
+    id: "serapion-zarzmeli",
+    year: "X ს.",
+    authorKa: "ბასილი ზარზმელი",
+    authorEn: "Basil of Zarzma",
+    titleKa: "სერაპიონ ზარზმელის ცხოვრება",
+    titleEn: "Life of Serapion of Zarzma",
+    placeKa: "სამცხე · ზარზმა",
+    placeEn: "Samtskhe · Zarzma",
+    originalOldKa:
+      "„და აღაშენეს მონასტერი წმიდაჲ უდაბნოსა შინა, და იქმნა ადგილი იგი ნავსაყუდელ სულთა მაშურალთა.“",
+    modernKa:
+      "კლარჯეთის სკოლის მოწაფეები სამცხეში, ველურ მთებში აარსებენ ზარზმის მონასტერს, რომელიც გაჭირვებულთა და მაძიებელთა თავშესაფრად იქცევა.",
+    english:
+      "Disciples of the Klarjeti school found Zarzma Monastery in the rugged mountains of Samtskhe as a refuge of hospitality and learning.",
+    insightKa:
+      "აჩვენებს, როგორ ქმნიდნენ ქართველი ბერები უდაბნოში საზოგადოებრივ ერთობას, გზებს, ბაღებსა და ბიბლიოთეკებს.",
+    insightEn:
+      "Illustrates how Georgian monks transformed wilderness into thriving communities of mercy and culture.",
+    bibleEchoRef: "MAT.11.28",
+    relatedNodeId: "giorgi-mtatsmindeli",
+  },
+  {
+    id: "sulkhan-saba",
+    year: "XVII–XVIII სს.",
+    authorKa: "სულხან-საბა ორბელიანი",
+    authorEn: "Sulkhan-Saba Orbeliani",
+    titleKa: "სიბრძნე სიცრუისა და ლექსიკონი ქართული",
+    titleEn: "Wisdom of Lies & Georgian Dictionary",
+    placeKa: "ქართლი · ევროპა",
+    placeEn: "Kartli · Europe",
+    originalOldKa:
+      "„მეფესა სიმართლე და სიბრძნე ჰშვენის, ხოლო სიბრძნე იგავითა უმჯობესად შევა გულსა კაცისასა.“",
+    modernKa:
+      "იგავ-არაკების საშუალებით სულხან-საბა ადამიანურ ხასიათს, სამართლიანობას, მეგობრობასა და განათლების ძალას გვასწავლის, ხოლო „სიტყვის კონით“ ქართულ ენას უკვდავყოფს.",
+    english:
+      "Through sparkling fables and Georgia's first encyclopedic dictionary, Sulkhan-Saba united Christian humanism with European enlightenment.",
+    insightKa:
+      "სულხან-საბა ქართული ენისა და ევროპული დიალოგის ხიდია — მისი „სიტყვის კონა“ დღემდე ძველი ქართული სიტყვების მთავარი გასაღებია.",
+    insightEn:
+      "Sulkhan-Saba's dictionary remains the indispensable key to classical Georgian biblical and literary vocabulary.",
+    bibleEchoRef: "PRO.1.5",
+    relatedNodeId: "sulkhan-saba",
+  },
+  {
+    id: "davit-guramishvili",
+    year: "1787 წ.",
+    authorKa: "დავით გურამიშვილი",
+    authorEn: "Davit Guramishvili",
+    titleKa: "დავითიანი · სწავლა მოსწავლეთა",
+    titleEn: "Davitiani · Counsel to Learners",
+    placeKa: "ქართლი · უკრაინა (მირგოროდი)",
+    placeEn: "Kartli · Myrhorod, Ukraine",
+    originalOldKa:
+      "„სწავლა სიკვდიმდე შენია, მუდამ შენთანა მყოფელი... ისმინე სწავლის მძებნელო, მოჰყევ დავითის მცნებასა.“",
+    modernKa:
+      "ემიგრაციაში დაწერილი სულიერი ავტობიოგრაფია და პედაგოგიური პოემა, რომელიც ცოდნის სიყვარულს, შრომასა და უფლის წინაშე სიმართლეს უგალობს.",
+    english:
+      "Written in exile, this spiritual autobiography and hymn to lifelong learning declares: 'Wisdom stays with you until death.'",
+    insightKa:
+      "გურამიშვილი აერთიანებს ფსალმუნთა სინანულს, ქართულ ხალხურ მელოდიასა და განათლებისადმი უდიდეს პატივისცემას.",
+    insightEn:
+      "Fuses Psalmic repentance, Georgian lyrical cadence, and a passionate call to lifelong learning.",
+    bibleEchoRef: "PRO.4.7",
+    relatedNodeId: "guramishvili",
+  },
+  {
+    id: "ilia-gandegili",
+    year: "1883 წ.",
+    authorKa: "წმ. ილია მართალი (ჭავჭავაძე)",
+    authorEn: "St. Ilia Chavchavadze",
+    titleKa: "განდეგილი და მამაო ჩვენო",
+    titleEn: "The Hermit & Our Father",
+    placeKa: "თბილისი · ყაზბეგი",
+    placeEn: "Tbilisi · Kazbegi",
+    originalOldKa:
+      "„არა მხოლოდ განმარტოებითა, არამედ ქვეყნისა და მოყვასისა სიყვარულითა იზომება სულისა სიძლიერე.“",
+    modernKa:
+      "ილია ჭავჭავაძე სვამს უღრმეს ქრისტიანულ კითხვას: რა არის ნამდვილი სიწმინდე — სამყაროსგან გაქცევა თუ ადამიანთა შორის ცოცხალი სიყვარული და პასუხისმგებლობა?",
+    english:
+      "Ilia probes the deepest spiritual question: is holiness fleeing the world, or loving and serving humanity in the midst of life?",
+    insightKa:
+      "წმ. ილია მართალმა სახარებისეული მოწყალება თანამედროვე ქართულ სამოქალაქო ეთიკად აქცია.",
+    insightEn:
+      "St. Ilia transformed Gospel compassion into modern Georgian civic responsibility and enlightenment.",
+    bibleEchoRef: "MAT.5.14",
+    relatedNodeId: "ilia-chavchavadze",
+  },
+  {
+    id: "vazha-stumar-maspindzeli",
+    year: "1893 წ.",
+    authorKa: "ვაჟა-ფშაველა",
+    authorEn: "Vazha-Pshavela",
+    titleKa: "სტუმარ-მასპინძელი",
+    titleEn: "Host and Guest",
+    placeKa: "ჩარგალი · ფშავი",
+    placeEn: "Chargali · Pshavi",
+    originalOldKa:
+      "„დღეს სტუმარია ეგ ჩემი, თუნდ ზღვა ემართოს სისხლისა!“",
+    modernKa:
+      "ჯოყოლა და ზვიადაური — ორი მოსისხლე მტერი — სტუმართმოყვარეობისა და ადამიანური ღირსების სახელით ამსხვრევენ თემის შურისძიების წესს.",
+    english:
+      "Jokola and Zviadauri shatter blood-feud hatred through radical hospitality—echoing the Gospel command to love the enemy.",
+    insightKa:
+      "ვაჟა-ფშაველამ მთის ადათში ჩამარხული სახარებისეული ფილოქსენია (უცხოს სიყვარული) მსოფლიო ლიტერატურის მწვერვალზე აიყვანა.",
+    insightEn:
+      "Vazha elevated ancient Georgian hospitality into a universal poetic monument to Gospel mercy.",
+    bibleEchoRef: "HEB.13.2",
+    relatedNodeId: "vazha-pshavela",
+  },
 ];

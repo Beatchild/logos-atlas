@@ -38,6 +38,7 @@ import {
 } from "./SacredArt30AndQuiz30Views";
 import { CoreIdeasVisualExplainer } from "./CoreIdeasVisualExplainer";
 import { IdeasGenealogyStoryboard } from "./IdeasGenealogyStoryboard";
+import { MiniCourses7DayView } from "./MiniCourses7DayView";
 
 interface SimpleStory {
   id: string;
@@ -644,7 +645,7 @@ export function SimpleAtlasView() {
     { id: "stories", ka: "ამბები", en: "Stories" },
     { id: "encyclopedia", ka: "ენციკლოპედია და ქრონიკა", en: "Encyclopedia & Timeline" },
     { id: "museum", ka: "მუზეუმი და ვიქტორინა", en: "Museum & Quiz" },
-    { id: "roadmap", ka: "მარშრუტი", en: "Roadmap" },
+    { id: "roadmap", ka: "კურსები და მარშრუტი", en: "Courses & Roadmap" },
   ] as const;
 
   const scrollRef = useRef<HTMLDivElement | null>(null);
@@ -1156,6 +1157,7 @@ export function SimpleAtlasView() {
         {/* Chapter 4: 5-Step Reading Roadmap, Curated Study Tracks, Glossary, Hard Questions & Eternal Questions */}
         {chapter === "roadmap" && (
           <div className="space-y-10">
+            <MiniCourses7DayView />
             <StudyTracksAndGlossarySection />
             <TeacherHubAndFamilyStoriesSection />
             <GoldenQuotesTreasurySection />

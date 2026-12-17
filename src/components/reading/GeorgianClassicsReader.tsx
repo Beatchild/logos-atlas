@@ -11,6 +11,12 @@ const CLASSIC_PLATES: Record<string, string> = {
   "ioane-zosime": "/plates/sinai-monastery.jpg",
   "galobani-sinanulisani": "/plates/gelati-monastery.jpg",
   vepkhistqaosani: "/plates/rustaveli-fresco.jpg",
+  "evstati-mtskheteli": "/plates/bolnisi-sioni.jpg",
+  "serapion-zarzmeli": "/plates/alaverdi-monastery.jpg",
+  "sulkhan-saba": "/plates/sulkhan-saba.jpg",
+  "davit-guramishvili": "/plates/gelati-gospels.jpg",
+  "ilia-gandegili": "/plates/ilia-chavchavadze.jpg",
+  "vazha-stumar-maspindzeli": "/plates/kintsvisi-archangel.jpg",
 };
 
 export function GeorgianClassicsReader() {
@@ -28,8 +34,8 @@ export function GeorgianClassicsReader() {
       <div className="border-b border-white/[0.08] pb-4">
         <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#E5A95C]">
           {lang === "ka"
-            ? "ქართული სასულიერო ლიტერატურა · V–XIII სს. · 6 საეტაპო ძეგლი"
-            : "GEORGIAN SACRED CLASSICS · 5TH–13TH C. · 6 LANDMARK TEXTS"}
+            ? "ქართული სასულიერო ლიტერატურა · V–XIX სს. · 12 საეტაპო ძეგლი"
+            : "GEORGIAN SACRED CLASSICS · 5TH–19TH C. · 12 LANDMARK TEXTS"}
         </p>
         <h2 className="mt-1.5 font-serif text-2xl font-medium tracking-tight text-white md:text-3xl">
           {lang === "ka"
