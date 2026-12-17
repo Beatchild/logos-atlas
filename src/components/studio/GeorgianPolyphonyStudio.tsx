@@ -75,6 +75,63 @@ export const GEORGIAN_CHANT_PRESETS: GeorgianChantPreset[] = [
       { bassHz: 146.83, midHz: 220.0, topHz: 293.66, label: "D–A–D" },
     ],
   },
+  {
+    id: "qriste-aghsdga",
+    ka: {
+      title: "„ქრისტე აღსდგა“ — სააღდგომო ტროპარი",
+      school: "გელათისა და სვეტიცხოვლის ტრადიცია",
+      note: "სადღესასწაულო აღმავალი ჰარმონია, რომელიც სიხარულის ღია კვინტასა და ოქტავაში იხსნება.",
+    },
+    en: {
+      title: "'Qriste Aghsdga' — Paschal Troparion",
+      school: "Gelati & Svetitskhoveli Tradition",
+      note: "Radiant ascending Paschal harmony resolving into triumphant open fifths and octaves.",
+    },
+    chords: [
+      { bassHz: 146.83, midHz: 220.0, topHz: 293.66, label: "D–A–D" },
+      { bassHz: 164.81, midHz: 246.94, topHz: 329.63, label: "E–B–E" },
+      { bassHz: 174.61, midHz: 261.63, topHz: 349.23, label: "F–C–F" },
+      { bassHz: 196.0, midHz: 293.66, topHz: 392.0, label: "G–D–G (ზეიმი)" },
+    ],
+  },
+  {
+    id: "mravalzhamier-gelati",
+    ka: {
+      title: "„მრავალჟამიერ“ — საეკლესიო კურთხევა",
+      school: "ქართლ-კახური საეკლესიო სკოლა",
+      note: "მრავალსაუკუნოვანი კურთხევის საგალობელი, სადაც ბანი უძრავ ფუნდამენტს ქმნის ზედა ორი ხმისთვის.",
+    },
+    en: {
+      title: "'Mravalzhamier' — Liturgical Blessing",
+      school: "East Georgian Ecclesiastical School",
+      note: "Centuries-old liturgical blessing where a steady pedal bass anchors two soaring upper voices.",
+    },
+    chords: [
+      { bassHz: 130.81, midHz: 196.0, topHz: 261.63, label: "C–G–C" },
+      { bassHz: 130.81, midHz: 220.0, topHz: 293.66, label: "C–A–D" },
+      { bassHz: 146.83, midHz: 220.0, topHz: 329.63, label: "D–A–E" },
+      { bassHz: 130.81, midHz: 196.0, topHz: 261.63, label: "C–G–C (კურთხევა)" },
+    ],
+  },
+  {
+    id: "ghirs-ars-martvili",
+    ka: {
+      title: "„ღირს არს ჭეშმარიტად“ — მარტვილის კილო",
+      school: "მარტვილის (დასავლეთ საქართველოს) სკოლა",
+      note: "სამი ხმის რბილი გადახლართვა და მჭვრეტელობითი სიმშვიდე ღვთისმშობლის სადიდებელში.",
+    },
+    en: {
+      title: "'Ghirs Ars' — Martvili Chant Mode",
+      school: "Martvili (West Georgian) School",
+      note: "Gentle braiding of three contemplative voices in the ancient hymn to the Theotokos.",
+    },
+    chords: [
+      { bassHz: 146.83, midHz: 196.0, topHz: 293.66, label: "D–G–D" },
+      { bassHz: 164.81, midHz: 220.0, topHz: 329.63, label: "E–A–E" },
+      { bassHz: 146.83, midHz: 220.0, topHz: 293.66, label: "D–A–D" },
+      { bassHz: 130.81, midHz: 196.0, topHz: 261.63, label: "C–G–C" },
+    ],
+  },
 ];
 
 /**

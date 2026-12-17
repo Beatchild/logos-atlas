@@ -39,6 +39,7 @@ import {
 import { CoreIdeasVisualExplainer } from "./CoreIdeasVisualExplainer";
 import { IdeasGenealogyStoryboard } from "./IdeasGenealogyStoryboard";
 import { MiniCourses7DayView } from "./MiniCourses7DayView";
+import { LivingVerseMomentCard } from "./LivingVerseMomentCard";
 
 interface SimpleStory {
   id: string;
@@ -769,6 +770,9 @@ export function SimpleAtlasView() {
             );
           })}
         </div>
+
+        {/* Interactive Verse & Commentary of the Moment Strip */}
+        <LivingVerseMomentCard />
 
         {/* Quiet Single-Row Daily Encounter Strip (Rotates Across All 94 Nodes Daily) */}
         {dailyNode && (
