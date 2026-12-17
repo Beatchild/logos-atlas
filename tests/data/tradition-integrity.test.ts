@@ -516,8 +516,8 @@ describe("Living Christian Tradition & Culture Content Integrity", () => {
     expect(ids.filter((id) => !NODE_BY_ID[id])).toEqual([]);
   });
 
-  it("validates Grand Prosopography Directory (640+ unique verified thinkers linked to Atlas nodes)", () => {
-    expect(ALL_DIRECTORY_THINKERS.length).toBeGreaterThanOrEqual(640);
+  it("validates Grand Prosopography Directory (1,000+ unique verified thinkers linked to Atlas nodes)", () => {
+    expect(ALL_DIRECTORY_THINKERS.length).toBeGreaterThanOrEqual(1000);
     const idSet = new Set(ALL_DIRECTORY_THINKERS.map((t) => t.id));
     expect(idSet.size).toBe(ALL_DIRECTORY_THINKERS.length);
     const badLinks = ALL_DIRECTORY_THINKERS.map((t) => t.linkedNodeId).filter(

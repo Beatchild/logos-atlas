@@ -6,6 +6,10 @@ import { WAVE2_ANTIQUITY_PATRISTIC } from "./wave2-antiquity-patristic";
 import { WAVE2_GEORGIA_SLAVIC_EAST } from "./wave2-georgia-slavic-east";
 import { WAVE2_MEDIEVAL_RENAISSANCE } from "./wave2-medieval-renaissance";
 import { WAVE2_MODERN_WORLD } from "./wave2-modern-world";
+import { WAVE3_ANTIQUITY_SCRIPTURE_EAST } from "./wave3-antiquity-scripture-east";
+import { WAVE3_GEORGIA_HERITAGE } from "./wave3-georgia-byzantine-medieval";
+import { WAVE3_LITERATURE_PHILOSOPHY_ETHICS } from "./wave3-literature-philosophy-ethics";
+import { WAVE3_SCIENCE_ART_MUSIC } from "./wave3-science-art-music";
 import { expandTuples, type DirectoryThinker, type ThinkerField } from "./types";
 
 function inferField(era: string, id: string): ThinkerField {
@@ -68,6 +72,10 @@ const ARCHIVE_SHARDS: DirectoryThinker[] = [
   ...expandTuples(WAVE2_MEDIEVAL_RENAISSANCE),
   ...expandTuples(WAVE2_GEORGIA_SLAVIC_EAST),
   ...expandTuples(WAVE2_MODERN_WORLD),
+  ...expandTuples(WAVE3_ANTIQUITY_SCRIPTURE_EAST),
+  ...expandTuples(WAVE3_GEORGIA_HERITAGE),
+  ...expandTuples(WAVE3_SCIENCE_ART_MUSIC),
+  ...expandTuples(WAVE3_LITERATURE_PHILOSOPHY_ETHICS),
 ];
 
 const seen = new Set<string>(CORE_DIRECTORY_THINKERS.map((t) => t.id));
