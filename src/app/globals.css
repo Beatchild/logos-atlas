@@ -52,6 +52,7 @@
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
   --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   --topbar-h: 56px;
   --drawer-w: 440px;
 }
@@ -314,6 +315,55 @@ g[role="button"]:focus {
   padding: 0 4px;
   border-bottom: 1.5px solid var(--accent);
   cursor: pointer;
+}
+
+/* Editorial Motion Primitives (compositor-only transform + opacity, zero AI slop) */
+@keyframes editorial-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.994);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.editorial-enter {
+  animation: editorial-enter 220ms var(--ease) both;
+}
+
+@keyframes calligraphy-glyph {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.calligraphy-glyph {
+  display: inline-block;
+  animation: calligraphy-glyph 200ms var(--ease) both;
+}
+
+.tactile-press {
+  transition: transform 150ms var(--ease), border-color 150ms ease, color 150ms ease, background-color 150ms ease;
+}
+
+.tactile-press:active {
+  transform: scale(0.985);
+}
+
+@media (hover: hover) {
+  .tactile-card {
+    transition: border-color 180ms ease, transform 200ms var(--ease);
+  }
+  .tactile-card:hover {
+    border-color: var(--border-hover);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

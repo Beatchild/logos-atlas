@@ -2,6 +2,7 @@
 
 import React, { useMemo, useState } from "react";
 import { useAtlas } from "@/state/AtlasContext";
+import { AnimatedCounter } from "@/components/ui/EditorialMotion";
 import {
   GEORGIAN_META_BY_CHAR,
   GEORGIAN_SCRIPT_SPECIMENS,
@@ -58,7 +59,10 @@ export function LivingPsalterSection() {
       </div>
 
       {/* Focused Psalm Card */}
-      <article className="rounded-[8px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5 md:p-6">
+      <article
+        key={current.id}
+        className="editorial-enter rounded-[8px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5 md:p-6"
+      >
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-hairline)] pb-3">
           <div className="flex flex-wrap items-center gap-2">
             <span className="font-mono-num rounded-[4px] border border-[var(--border-hairline)] bg-[var(--bg-elevated)] px-2 py-0.5 text-[11px] font-semibold text-[var(--accent-bright)]">
@@ -169,7 +173,10 @@ export function IconographyDecoderSection() {
         </div>
 
         {/* Right: Decoded Detail Plate */}
-        <article className="flex flex-col justify-between rounded-[8px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5 md:p-6">
+        <article
+          key={active.number}
+          className="editorial-enter flex flex-col justify-between rounded-[8px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5 md:p-6"
+        >
           <div className="space-y-4">
             <div className="flex items-center justify-between gap-2 border-b border-[var(--border-hairline)] pb-3">
               <div>
@@ -337,7 +344,7 @@ export function GeorgianScriptsLabSection() {
                 {lang === "ka" ? "ასო-ციფრთა ჯამი" : "Isopsephy Sum"}
               </div>
               <div className="font-mono-num text-[20px] font-semibold tabular-nums text-[var(--accent-bright)]">
-                {isopsephySum.toLocaleString()}
+                <AnimatedCounter value={isopsephySum} />
               </div>
             </div>
             <button
@@ -362,7 +369,17 @@ export function GeorgianScriptsLabSection() {
               <span>V ს. / 5th c.</span>
             </div>
             <div className="mt-2.5 break-words text-[20px] leading-[1.6] tracking-[0.04em] text-[var(--text-primary)]">
-              {asomtavruli || "—"}
+              {asomtavruli
+                ? Array.from(asomtavruli).map((ch, idx) => (
+                    <span
+                      key={`${selectedSpecimenId}-${idx}-${ch}`}
+                      className={idx < 18 ? "calligraphy-glyph" : undefined}
+                      style={idx < 18 ? { animationDelay: `${Math.min(idx * 16, 220)}ms` } : undefined}
+                    >
+                      {ch === " " ? "\u00A0" : ch}
+                    </span>
+                  ))
+                : "—"}
             </div>
           </div>
 

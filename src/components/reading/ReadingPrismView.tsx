@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { KNOWLEDGE_GRAPH } from "@/data/knowledge";
+import { QuickJumpBar, ScrollProgressHairline } from "@/components/ui/EditorialMotion";
 import openBibleSample from "@/data/openbible-sample.json";
 import { BIBLE_BOOKS, extractBookCode, normalizeBookCodeInRef } from "@/domain/bibleBooks";
 import { normalizeOsisRef } from "@/domain/versification";
@@ -227,11 +228,27 @@ export function ReadingPrismView() {
     }
   };
 
+  const scrollRef = useRef<HTMLDivElement | null>(null);
+
   return (
-    <div className="h-full w-full flex-1 overflow-y-auto px-5 py-6 pb-24 md:px-10 md:py-7">
-      <div className="mx-auto max-w-[1060px] space-y-6">
+    <div
+      ref={scrollRef}
+      className="h-full w-full flex-1 overflow-y-auto px-5 pb-24 md:px-10"
+    >
+      <ScrollProgressHairline containerRef={scrollRef} />
+      <div className="mx-auto max-w-[1060px] space-y-6 pt-6 md:pt-7">
+        <QuickJumpBar
+          label={lang === "ka" ? "სარჩევი" : "Jump to"}
+          items={[
+            { id: "reading-prism-top", label: lang === "ka" ? "პრიზმა და 338K პარალელი" : "Prism & 338K Refs" },
+            { id: "reading-parables", label: lang === "ka" ? "12 იგავი" : "12 Parables" },
+            { id: "reading-psalter", label: lang === "ka" ? "ფსალმუნთა სარკე" : "Living Psalter" },
+            { id: "reading-genres", label: lang === "ka" ? "8 ჟანრი" : "8 Genres" },
+            { id: "reading-books-77", label: lang === "ka" ? "77 წიგნი" : "77 Books" },
+          ]}
+        />
         {/* Top Passage Switcher */}
-        <div className="flex flex-col justify-between gap-4 border-b border-[var(--border-hairline)] pb-4 md:flex-row md:items-end">
+        <div id="reading-prism-top" className="scroll-mt-8 flex flex-col justify-between gap-4 border-b border-[var(--border-hairline)] pb-4 md:flex-row md:items-end">
           <div>
             <div className="font-mono-num text-[10.5px] tracking-[0.08em] text-[var(--accent-bright)] uppercase">
               {lang === "ka"
@@ -593,13 +610,19 @@ export function ReadingPrismView() {
         <ChapterReaderTensionNatureSection />
 
         {/* Twelve Great Parables & Surprising Plot Twists */}
-        <TwelveParablesTwistsSection />
+        <div id="reading-parables" className="scroll-mt-8">
+          <TwelveParablesTwistsSection />
+        </div>
 
         {/* The Living Psalter — 12 Psalms for 12 Human States */}
-        <LivingPsalterSection />
+        <div id="reading-psalter" className="scroll-mt-8">
+          <LivingPsalterSection />
+        </div>
 
         {/* How to Read the 8 Literary Genres of the Bible */}
-        <BiblicalGenresGuideSection />
+        <div id="reading-genres" className="scroll-mt-8">
+          <BiblicalGenresGuideSection />
+        </div>
 
         {/* The 7 Great Covenants of Scripture */}
         <SevenCovenantsSection />
@@ -611,7 +634,9 @@ export function ReadingPrismView() {
         <GospelHarmonySection />
 
         {/* Complete 77-Book Orthodox Septuagint / 66-Book Bible Passports */}
-        <Bible77PassportsSection />
+        <div id="reading-books-77" className="scroll-mt-8">
+          <Bible77PassportsSection />
+        </div>
         </>
         )}
       </div>

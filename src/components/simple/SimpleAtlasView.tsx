@@ -1,7 +1,12 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import type { EraId } from "@/domain/types";
+import { ScrollProgressHairline } from "@/components/ui/EditorialMotion";
+import {
+  AnimatedIdeaJourneyPlayer,
+  DailyDiscoveryStrip,
+} from "./AnimatedDiscoveryAndTours";
 import { KNOWLEDGE_GRAPH } from "@/data/knowledge";
 import { NODE_ARTWORKS } from "@/data/knowledge/node-artworks";
 import { useAtlas } from "@/state/AtlasContext";
@@ -625,9 +630,15 @@ export function SimpleAtlasView() {
     { id: "roadmap", ka: "მარშრუტი", en: "Roadmap" },
   ] as const;
 
+  const scrollRef = useRef<HTMLDivElement | null>(null);
+
   return (
-    <div className="h-full w-full flex-1 overflow-y-auto bg-[var(--bg-canvas)] px-5 py-6 pb-16 md:px-10 md:py-7">
-      <div className="mx-auto max-w-[1060px] space-y-6">
+    <div
+      ref={scrollRef}
+      className="h-full w-full flex-1 overflow-y-auto bg-[var(--bg-canvas)] px-5 pb-16 md:px-10"
+    >
+      <ScrollProgressHairline containerRef={scrollRef} />
+      <div className="mx-auto max-w-[1060px] space-y-6 pt-6 md:pt-7">
         {/* Compact Single-Row Editorial Header + Segmented Chapter Switcher (Fits 12 Theses Above Fold!) */}
         <section className="flex flex-col justify-between gap-4 border-b border-[var(--border-hairline)] pb-4 lg:flex-row lg:items-end">
           <div>
@@ -800,6 +811,9 @@ export function SimpleAtlasView() {
         </section>
 
         {/* Clean Numbered Horizontal Era Index */}
+        <DailyDiscoveryStrip />
+        <AnimatedIdeaJourneyPlayer />
+
         <section id="simple-eras" className="scroll-mt-8 border-b border-[var(--border-hairline)] pb-6">
           <div className="mb-3 flex items-center justify-between">
             <h2 className="font-display text-[20px] font-semibold text-[var(--text-primary)]">

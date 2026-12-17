@@ -123,6 +123,7 @@ import {
   GEORGIAN_STATECRAFT_PILLARS,
   SACRED_ARCHITECTURE_STYLES,
 } from "@/data/knowledge/genres-architecture-statecraft";
+import { ANIMATED_IDEA_JOURNEYS } from "@/components/simple/AnimatedDiscoveryAndTours";
 
 describe("Living Christian Tradition & Culture Content Integrity", () => {
   it("contains complete canonical counts for Liturgy, Creed, Feasts, Beatitudes, Mysteries, and Desert Sayings", () => {
@@ -439,5 +440,12 @@ describe("Living Christian Tradition & Culture Content Integrity", () => {
       ...GEORGIAN_STATECRAFT_PILLARS.map((x) => x.relatedNodeId),
     ];
     expect(ids.filter((id) => !NODE_BY_ID[id])).toEqual([]);
+  });
+
+  it("validates all 4 Animated Idea Journeys and their 20 stop node IDs", () => {
+    expect(ANIMATED_IDEA_JOURNEYS.length).toBe(4);
+    const stopIds = ANIMATED_IDEA_JOURNEYS.flatMap((j) => j.stops.map((s) => s.nodeId));
+    expect(stopIds.length).toBe(20);
+    expect(stopIds.filter((id) => !NODE_BY_ID[id])).toEqual([]);
   });
 });

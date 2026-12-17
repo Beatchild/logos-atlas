@@ -1,7 +1,12 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { useAtlas } from "@/state/AtlasContext";
+import { ScrollProgressHairline } from "@/components/ui/EditorialMotion";
+import {
+  AnimatedChurchCrossSection,
+  AnimatedManuscriptCorridorSvg,
+} from "./AnimatedSacredVisuals";
 import { GeoTimeMap } from "./GeoTimeMap";
 import { PalimpsestLab } from "./PalimpsestLab";
 import { CathedralXRay } from "./CathedralXRay";
@@ -47,6 +52,7 @@ type ArtifactGroup = "map" | "manuscripts" | "cathedral" | "archaeology";
 export function ArtifactsView() {
   const { lang } = useAtlas();
   const [group, setGroup] = useState<ArtifactGroup>("map");
+  const scrollRef = useRef<HTMLDivElement | null>(null);
 
   const groups: Array<{ id: ArtifactGroup; ka: string; en: string }> = [
     { id: "map", ka: "გეორუკა და გზები", en: "Geo-Map & Routes" },
@@ -56,8 +62,12 @@ export function ArtifactsView() {
   ];
 
   return (
-    <div className="h-full w-full flex-1 overflow-y-auto px-5 py-6 pb-24 md:px-10 md:py-7">
-      <div className="mx-auto max-w-[1060px] space-y-6">
+    <div
+      ref={scrollRef}
+      className="h-full w-full flex-1 overflow-y-auto px-5 pb-24 md:px-10"
+    >
+      <ScrollProgressHairline containerRef={scrollRef} />
+      <div className="mx-auto max-w-[1060px] space-y-6 pt-6 md:pt-7">
         {/* Clean Single-Row Group Switcher (4 groups instead of 11 tabs) */}
         <div className="flex flex-col justify-between gap-3 border-b border-[var(--border-hairline)] pb-4 lg:flex-row lg:items-end">
           <h1 className="font-display text-[28px] leading-[1.1] font-semibold tracking-[-0.02em] text-[var(--text-primary)] md:text-[32px]">
@@ -87,6 +97,7 @@ export function ArtifactsView() {
             <GeoTimeMap />
             <SacredGeoMapSection />
             <PilgrimageRoutesSection />
+            <AnimatedManuscriptCorridorSvg />
             <GeorgiansInHolyLandSection />
             <ManuscriptRoutesLab />
           </div>
@@ -110,6 +121,7 @@ export function ArtifactsView() {
 
         {group === "cathedral" && (
           <div className="space-y-6">
+            <AnimatedChurchCrossSection />
             <CathedralXRay />
             <ReversePerspectiveDemo />
             <IconographyDecoderSection />
