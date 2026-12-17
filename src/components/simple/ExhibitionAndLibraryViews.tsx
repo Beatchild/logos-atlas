@@ -10,6 +10,7 @@ import {
   type GuessQuoteItem,
 } from "@/data/knowledge/exhibition-library-apostles";
 import { SILENCE_EXHIBITION_ROOMS } from "@/data/knowledge/optics-notation-silence";
+import { DESERT_CITY_EXHIBITION_ROOMS } from "@/data/knowledge/bridge-power-treasury";
 import { useAtlas } from "@/state/AtlasContext";
 
 /**
@@ -18,9 +19,14 @@ import { useAtlas } from "@/state/AtlasContext";
  */
 export function LightExhibitionSection() {
   const { lang, setLens, selectNode } = useAtlas();
-  const [exhibition, setExhibition] = useState<"light" | "silence">("light");
+  const [exhibition, setExhibition] = useState<"light" | "silence" | "desert-city">("light");
   const [roomIdx, setRoomIdx] = useState(0);
-  const rooms = exhibition === "light" ? LIGHT_EXHIBITION_ROOMS : SILENCE_EXHIBITION_ROOMS;
+  const rooms =
+    exhibition === "light"
+      ? LIGHT_EXHIBITION_ROOMS
+      : exhibition === "silence"
+        ? SILENCE_EXHIBITION_ROOMS
+        : DESERT_CITY_EXHIBITION_ROOMS;
   const room = rooms[roomIdx] ?? rooms[0];
   const loc = room[lang];
 
@@ -57,15 +63,33 @@ export function LightExhibitionSection() {
             >
               {lang === "ka" ? "გამოფენა II · სიჩუმის ფილოსოფია" : "Exhibition II · Philosophy of Silence"}
             </button>
+            <button
+              type="button"
+              onClick={() => {
+                setExhibition("desert-city");
+                setRoomIdx(0);
+              }}
+              className={`cursor-pointer rounded-[5px] px-2.5 py-1 text-[11px] transition ${
+                exhibition === "desert-city"
+                  ? "bg-[var(--bg-surface)] font-semibold text-[var(--text-primary)]"
+                  : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+              }`}
+            >
+              {lang === "ka" ? "გამოფენა III · უდაბნო და ქალაქი" : "Exhibition III · Desert & City"}
+            </button>
           </div>
           <h2 className="font-display text-[25px] font-semibold text-[var(--text-primary)]">
             {exhibition === "light"
               ? lang === "ka"
                 ? "სინათლის ისტორია: დაბადებიდან დიდ აფეთქებამდე"
                 : "The History of Light: From Genesis to the Big Bang"
-              : lang === "ka"
-                ? "სიჩუმის ფილოსოფია: ელიადან უდაბნომდე და ტარკოვსკიმდე"
-                : "The Philosophy of Silence: From Elijah to the Desert & Tarkovsky"}
+              : exhibition === "silence"
+                ? lang === "ka"
+                  ? "სიჩუმის ფილოსოფია: ელიადან უდაბნომდე და ტარკოვსკიმდე"
+                  : "The Philosophy of Silence: From Elijah to the Desert & Tarkovsky"
+                : lang === "ka"
+                  ? "უდაბნო და ქალაქი: სიჩუმესა და საზოგადოებას შორის"
+                  : "Desert & City: Between Stillness and the Public Square"}
           </h2>
         </div>
 

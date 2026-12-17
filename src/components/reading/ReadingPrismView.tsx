@@ -12,6 +12,7 @@ import { LexicalWordInspector } from "./LexicalWordInspector";
 import { Bible77PassportsSection } from "@/components/simple/MonumentalExpansionViews";
 import { GospelHarmonySection } from "@/components/simple/LivingReferenceViews";
 import { ChapterReaderTensionNatureSection } from "@/components/simple/ScriptureEthicsViews";
+import { BridgeAndBiblicalRibbonSection } from "@/components/simple/BridgePowerTreasuryViews";
 
 interface CrossRefApiEntry {
   to: string;
@@ -582,6 +583,9 @@ export function ReadingPrismView() {
 
         {/* Verse-by-Verse Chapter Reader, Tension Layer & Biblical Nature */}
         <ChapterReaderTensionNatureSection />
+
+        {/* Biblical Eras Ribbon (2000 BC - 100 AD) & 400-Year Intertestamental Bridge */}
+        <BridgeAndBiblicalRibbonSection />
 
         {/* Four-Gospel Parallel Harmony Table (20 Events) */}
         <GospelHarmonySection />

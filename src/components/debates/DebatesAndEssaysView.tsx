@@ -18,6 +18,7 @@ import { ProphetsAndAutocephalySection } from "@/components/simple/GeorgiaArtCla
 import { DeskLibraryGraphSection, LightExhibitionSection } from "@/components/simple/ExhibitionAndLibraryViews";
 import { CouncilSimulatorSection } from "@/components/simple/CouncilSimulatorAndRestorer";
 import { DrawYourConnectionLab } from "@/components/simple/OpticsNotationConnectionLab";
+import { ChurchAndPowerSection } from "@/components/simple/BridgePowerTreasuryViews";
 
 type SubTab = "debates" | "stories" | "concepts" | "essays";
 
@@ -74,6 +75,7 @@ export function DebatesAndEssaysView() {
             <CouncilSimulatorSection />
             <SyncChronicleSection />
             <ProphetsAndAutocephalySection />
+            <ChurchAndPowerSection />
             <CultureEchoesSection />
             <ChurchRiverTree />
           </div>

@@ -78,6 +78,13 @@ import {
   MUSIC_NOTATION_STAGES,
   SILENCE_EXHIBITION_ROOMS,
 } from "@/data/knowledge/optics-notation-silence";
+import {
+  BIBLICAL_ERAS_RIBBON,
+  CHURCH_AND_POWER_MODELS,
+  DESERT_CITY_EXHIBITION_ROOMS,
+  GOLDEN_QUOTES_TREASURY,
+  INTERTESTAMENTAL_BRIDGE,
+} from "@/data/knowledge/bridge-power-treasury";
 
 describe("Living Christian Tradition & Culture Content Integrity", () => {
   it("contains complete canonical counts for Liturgy, Creed, Feasts, Beatitudes, Mysteries, and Desert Sayings", () => {
@@ -280,6 +287,30 @@ describe("Living Christian Tradition & Culture Content Integrity", () => {
     const publicDir = path.resolve(process.cwd(), "public");
     expect(
       SILENCE_EXHIBITION_ROOMS.map((r) => r.image).filter(
+        (img) => !fs.existsSync(path.join(publicDir, img.replace(/^\//, "")))
+      )
+    ).toEqual([]);
+  });
+
+  it("validates Intertestamental Bridge, Biblical Ribbon, Church & Power, Desert & City Exhibition III, and 30 Golden Quotes", () => {
+    expect(INTERTESTAMENTAL_BRIDGE.length).toBe(6);
+    expect(BIBLICAL_ERAS_RIBBON.length).toBe(8);
+    expect(CHURCH_AND_POWER_MODELS.length).toBe(5);
+    expect(DESERT_CITY_EXHIBITION_ROOMS.length).toBe(4);
+    expect(GOLDEN_QUOTES_TREASURY.length).toBe(30);
+
+    const ids = [
+      ...INTERTESTAMENTAL_BRIDGE.map((x) => x.relatedNodeId),
+      ...BIBLICAL_ERAS_RIBBON.map((x) => x.relatedNodeId),
+      ...CHURCH_AND_POWER_MODELS.map((x) => x.relatedNodeId),
+      ...DESERT_CITY_EXHIBITION_ROOMS.map((x) => x.relatedNodeId),
+      ...GOLDEN_QUOTES_TREASURY.map((x) => x.relatedNodeId),
+    ];
+    expect(ids.filter((id) => !NODE_BY_ID[id])).toEqual([]);
+
+    const publicDir = path.resolve(process.cwd(), "public");
+    expect(
+      DESERT_CITY_EXHIBITION_ROOMS.map((r) => r.image).filter(
         (img) => !fs.existsSync(path.join(publicDir, img.replace(/^\//, "")))
       )
     ).toEqual([]);
