@@ -30,6 +30,7 @@ import {
   ThinkerDuelSimulator,
 } from "./ThinkerDuelAndComparator";
 import { ThinkersDirectory1000 } from "./ThinkersDirectory1000";
+import { ConceptDnaGraphStudio } from "./ConceptDnaGraphStudio";
 
 type SubTab = "debates" | "stories" | "concepts" | "essays";
 
@@ -101,6 +102,7 @@ export function DebatesAndEssaysView() {
         {/* 13 Great Historical & Contemporary Debates + Deep Connection Dossiers */}
         {subTab === "debates" && (
           <div className="space-y-8">
+          <ConceptDnaGraphStudio />
           <div className="space-y-5">
             {KNOWLEDGE_GRAPH.debates.map((d) => {
               const loc = d[lang];
