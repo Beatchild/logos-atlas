@@ -9,10 +9,10 @@ import { LOGOS_MASTERY_QUIZ_20 } from "@/data/knowledge/logos-mastery-quiz-30";
 import { useAtlas } from "@/state/AtlasContext";
 
 const DISC_TABS: Array<{ id: "all" | MasterpieceDiscipline; ka: string; en: string }> = [
-  { id: "all", ka: "ყველა (30)", en: "All (30)" },
-  { id: "art", ka: "ხატწერა და ფრესკა (10)", en: "Icons & Frescoes (10)" },
-  { id: "architecture", ka: "არქიტექტურა (10)", en: "Architecture (10)" },
-  { id: "music", ka: "მუსიკა და კინო (10)", en: "Music & Cinema (10)" },
+  { id: "all", ka: "ყველა (50)", en: "All (50)" },
+  { id: "art", ka: "ხატწერა და ფრესკა (17)", en: "Icons & Frescoes (17)" },
+  { id: "architecture", ka: "არქიტექტურა (16)", en: "Architecture (16)" },
+  { id: "music", ka: "მუსიკა, ლიტერატურა და კინო (17)", en: "Music, Lit & Cinema (17)" },
 ];
 
 const MASTERPIECE_IMAGES: Record<string, string> = {

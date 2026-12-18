@@ -43,6 +43,7 @@ import { LivingVerseMomentCard } from "./LivingVerseMomentCard";
 import { PersonalJourneyDashboard } from "./PersonalJourneyDashboard";
 import { GreatDebatesAndQuestionsView } from "./GreatDebatesAndQuestionsView";
 import { AcademyFlashcardsView } from "./AcademyFlashcardsView";
+import { CouncilsAndProphetsView } from "./CouncilsAndProphetsView";
 
 interface SimpleStory {
   id: string;
@@ -1265,11 +1266,12 @@ export function SimpleAtlasView() {
           </div>
         )}
 
-        {/* Chapter 5: Grand 100-Concept Encyclopedia & 2,000-Year Master Timeline */}
+        {/* Chapter 5: Grand 100-Concept Encyclopedia, 2,000-Year Master Timeline, 19 Councils & 32 Prophets/Apostles */}
         {chapter === "encyclopedia" && (
-          <div className="space-y-8">
+          <div className="space-y-10">
             <Encyclopedia100View />
             <MasterTimeline2000View />
+            <CouncilsAndProphetsView />
           </div>
         )}
 

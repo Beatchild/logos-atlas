@@ -21,6 +21,7 @@ import { LITURGICAL_12_FEASTS_AND_PASCHA } from "@/data/knowledge/liturgical-12-
 import { EXISTENTIAL_QUESTIONS_20, GREAT_DEBATES_12 } from "@/data/knowledge/great-debates-and-questions";
 import { GEORGIAN_ARCHITECTURE_EVOLUTION } from "@/data/knowledge/georgian-architecture-evolution";
 import { MINI_COURSES_7DAY } from "@/data/knowledge/mini-courses-7day";
+import { HISTORIC_COUNCILS_19, PROPHETS_AND_APOSTLES_32 } from "@/data/knowledge/councils-and-prophets-corpus";
 
 export function CommandPalette() {
   const {
@@ -182,6 +183,16 @@ export function CommandPalette() {
     for (const mc of MINI_COURSES_7DAY) {
       if (`${mc.titleKa} ${mc.titleEn} ${mc.subtitleKa}`.toLowerCase().includes(q)) {
         hits.push({ id: `mc-${mc.id}`, title: isKa ? mc.titleKa : mc.titleEn, sub: isKa ? mc.subtitleKa : mc.subtitleEn, tag: isKa ? "7-დღიანი კურსი" : "COURSE", nodeId: "st-nino" });
+      }
+    }
+    for (const cn of HISTORIC_COUNCILS_19) {
+      if (`${cn.titleKa} ${cn.titleEn} ${cn.placeKa} ${cn.decisionKa}`.toLowerCase().includes(q)) {
+        hits.push({ id: `cn-${cn.id}`, title: `${cn.year} · ${isKa ? cn.titleKa : cn.titleEn}`, sub: isKa ? cn.decisionKa : cn.decisionEn, tag: isKa ? "საეკლესიო კრება" : "COUNCIL", nodeId: cn.nodeId });
+      }
+    }
+    for (const pa of PROPHETS_AND_APOSTLES_32) {
+      if (`${pa.nameKa} ${pa.nameEn} ${pa.meaningKa} ${pa.messageKa}`.toLowerCase().includes(q)) {
+        hits.push({ id: `pa-${pa.id}`, title: isKa ? pa.nameKa : pa.nameEn, sub: isKa ? pa.messageKa : pa.messageEn, tag: isKa ? "წინასწარმეტყველი / მოციქული" : "PROPHET / APOSTLE", nodeId: pa.nodeId });
       }
     }
     for (const th of ALL_DIRECTORY_THINKERS) {

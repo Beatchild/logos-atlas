@@ -78,6 +78,10 @@ import {
   GREAT_DEBATES_12,
 } from "@/data/knowledge/great-debates-and-questions";
 import {
+  HISTORIC_COUNCILS_19,
+  PROPHETS_AND_APOSTLES_32,
+} from "@/data/knowledge/councils-and-prophets-corpus";
+import {
   AI_ERA_ANTHROPOLOGY,
   BIBLICAL_NATURE_PLACES,
   CHAPTER_READER_PACKS,
@@ -677,11 +681,19 @@ describe("Living Christian Tradition & Culture Content Integrity", () => {
       GEORGIAN_ARCHITECTURE_EVOLUTION.map((a) => a.nodeId).filter((id) => !NODE_BY_ID[id])
     ).toEqual([]);
 
-    expect(SACRED_ART_30_MASTERPIECES.length).toBe(30);
-    expect(new Set(SACRED_ART_30_MASTERPIECES.map((m) => m.id)).size).toBe(30);
+    expect(SACRED_ART_30_MASTERPIECES.length).toBe(50);
+    expect(new Set(SACRED_ART_30_MASTERPIECES.map((m) => m.id)).size).toBe(50);
     expect(
       SACRED_ART_30_MASTERPIECES.map((m) => m.nodeId).filter((id) => !NODE_BY_ID[id])
     ).toEqual([]);
+
+    expect(HISTORIC_COUNCILS_19.length).toBe(19);
+    expect(new Set(HISTORIC_COUNCILS_19.map((c) => c.id)).size).toBe(19);
+    expect(HISTORIC_COUNCILS_19.map((c) => c.nodeId).filter((id) => !NODE_BY_ID[id])).toEqual([]);
+
+    expect(PROPHETS_AND_APOSTLES_32.length).toBe(32);
+    expect(new Set(PROPHETS_AND_APOSTLES_32.map((p) => p.id)).size).toBe(32);
+    expect(PROPHETS_AND_APOSTLES_32.map((p) => p.nodeId).filter((id) => !NODE_BY_ID[id])).toEqual([]);
 
     expect(LOGOS_MASTERY_QUIZ_20.length).toBe(50);
     expect(new Set(LOGOS_MASTERY_QUIZ_20.map((q) => q.id)).size).toBe(50);
