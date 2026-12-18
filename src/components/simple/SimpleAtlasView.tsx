@@ -45,6 +45,7 @@ import { PersonalStudyNotebookView } from "./PersonalStudyNotebookView";
 import { GreatDebatesAndQuestionsView } from "./GreatDebatesAndQuestionsView";
 import { AcademyFlashcardsView } from "./AcademyFlashcardsView";
 import { EducatorAndShareStudioView } from "./EducatorAndShareStudioView";
+import { QuoteArena100View } from "./QuoteArena100View";
 import { CouncilsAndProphetsView } from "./CouncilsAndProphetsView";
 import { WomenOfFaithAndCultureView } from "./WomenOfFaithAndCultureView";
 import { RustaveliAndBiblicalCitiesView } from "./RustaveliAndBiblicalCitiesView";
@@ -1288,6 +1289,7 @@ export function SimpleAtlasView() {
           <div className="space-y-8">
             <SacredArt30GalleryView />
             <Georgia25SacredSitesView />
+            <QuoteArena100View />
             <LogosMasteryQuiz30View />
           </div>
         )}
