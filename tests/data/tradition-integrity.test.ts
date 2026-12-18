@@ -27,6 +27,7 @@ import { MINI_COURSES_7DAY } from "@/data/knowledge/mini-courses-7day";
 import { PATRISTIC_ANTHOLOGY_60 } from "@/data/knowledge/patristic-anthology-60";
 import { WOMEN_OF_FAITH_30 } from "@/data/knowledge/women-of-faith-30";
 import { HISTORICAL_JOURNEYS_5 } from "@/data/knowledge/historical-journeys-5";
+import { toMkhedruli } from "@/components/artifacts/GeorgianScriptConverterLab";
 import {
   BIBLE_BOOK_PATRISTIC_LINKS,
   DEFAULT_NT_PATRISTIC_NOTES,
@@ -636,7 +637,10 @@ describe("Living Christian Tradition & Culture Content Integrity", () => {
       GEORGIAN_SACRED_CLASSICS.map((w) => w.relatedNodeId).filter((id) => !NODE_BY_ID[id])
     ).toEqual([]);
 
-    expect(GEORGIAN_GOSPEL_MANUSCRIPTS.length).toBe(8);
+    expect(GEORGIAN_GOSPEL_MANUSCRIPTS.length).toBe(16);
+    expect(new Set(GEORGIAN_GOSPEL_MANUSCRIPTS.map((m) => m.id)).size).toBe(16);
+    expect(toMkhedruli(toAsomtavruli("მშვიდობა"))).toBe("მშვიდობა");
+    expect(toMkhedruli(toNuskhuri("მშვიდობა"))).toBe("მშვიდობა");
     expect(
       GEORGIAN_GOSPEL_MANUSCRIPTS.map((m) => m.relatedNodeId).filter((id) => !NODE_BY_ID[id])
     ).toEqual([]);

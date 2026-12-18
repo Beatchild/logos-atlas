@@ -9,6 +9,7 @@ import {
 } from "./AnimatedSacredVisuals";
 import { AnimatedWorldGeoAtlas } from "./AnimatedWorldGeoAtlas";
 import { HistoricalJourneysMapView } from "./HistoricalJourneysMapView";
+import { GeorgianScriptConverterLab } from "./GeorgianScriptConverterLab";
 import { MuseumPlateHotspotInspector } from "./MuseumPlateHotspotInspector";
 import { GeoTimeMap } from "./GeoTimeMap";
 import { PalimpsestLab } from "./PalimpsestLab";
@@ -116,6 +117,7 @@ export function ArtifactsView() {
 
         {group === "manuscripts" && (
           <div className="space-y-6">
+            <GeorgianScriptConverterLab />
             <ArchivalPlateZoom />
             <ManuscriptRestorerSection />
             <GeorgianGospelsMarginaliaSection />

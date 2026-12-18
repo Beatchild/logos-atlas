@@ -307,7 +307,7 @@ export function ReadingPrismView() {
           items={[
             { id: "reading-full-bible", label: lang === "ka" ? "ბიბლიის სრული ტექსტი" : "Full Bible Reader" },
             { id: "reading-georgian-classics", label: lang === "ka" ? "ქართული ჰაგიოგრაფია" : "Georgian Classics" },
-            { id: "reading-georgian-manuscripts", label: lang === "ka" ? "8 ქართული ოთხთავი" : "8 Georgian Gospels" },
+            { id: "reading-georgian-manuscripts", label: lang === "ka" ? "16 ხელნაწერი" : "16 Manuscripts" },
             { id: "reading-prayer-treasury", label: lang === "ka" ? "ლოცვანი და ჰიმნები" : "Prayer Treasury" },
             { id: "reading-patristic-anthology", label: lang === "ka" ? "პატრისტიკა (60)" : "Patristics (60)" },
             { id: "reading-prism-top", label: lang === "ka" ? "პრიზმა და 338K პარალელი" : "Prism & 338K Refs" },

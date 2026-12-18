@@ -25,6 +25,7 @@ import { HISTORIC_COUNCILS_19, PROPHETS_AND_APOSTLES_32 } from "@/data/knowledge
 import { PATRISTIC_ANTHOLOGY_60 } from "@/data/knowledge/patristic-anthology-60";
 import { WOMEN_OF_FAITH_30 } from "@/data/knowledge/women-of-faith-30";
 import { HISTORICAL_JOURNEYS_5 } from "@/data/knowledge/historical-journeys-5";
+import { GEORGIAN_GOSPEL_MANUSCRIPTS } from "@/data/knowledge/georgian-gospel-manuscripts";
 
 export function CommandPalette() {
   const {
@@ -216,6 +217,11 @@ export function CommandPalette() {
         if (`${st.placeKa} ${st.placeEn} ${st.titleKa} ${st.titleEn}`.toLowerCase().includes(q)) {
           hits.push({ id: `jst-${st.id}`, title: `${isKa ? st.placeKa : st.placeEn} — ${isKa ? st.titleKa : st.titleEn}`, sub: isKa ? jr.titleKa : jr.titleEn, tag: isKa ? "გაჩერება" : "STOP", nodeId: st.nodeId, lens: "artifacts" });
         }
+      }
+    }
+    for (const ms of GEORGIAN_GOSPEL_MANUSCRIPTS) {
+      if (`${ms.titleKa} ${ms.titleEn} ${ms.originKa} ${ms.breakthroughKa}`.toLowerCase().includes(q)) {
+        hits.push({ id: `ms-${ms.id}`, title: `${isKa ? ms.titleKa : ms.titleEn} (${ms.year})`, sub: isKa ? ms.breakthroughKa : ms.breakthroughEn, tag: isKa ? "ხელნაწერი" : "CODEX", nodeId: ms.relatedNodeId, lens: "reading" });
       }
     }
     for (const th of ALL_DIRECTORY_THINKERS) {
