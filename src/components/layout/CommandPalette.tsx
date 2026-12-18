@@ -22,6 +22,7 @@ import { EXISTENTIAL_QUESTIONS_20, GREAT_DEBATES_12 } from "@/data/knowledge/gre
 import { GEORGIAN_ARCHITECTURE_EVOLUTION } from "@/data/knowledge/georgian-architecture-evolution";
 import { MINI_COURSES_7DAY } from "@/data/knowledge/mini-courses-7day";
 import { HISTORIC_COUNCILS_19, PROPHETS_AND_APOSTLES_32 } from "@/data/knowledge/councils-and-prophets-corpus";
+import { PATRISTIC_ANTHOLOGY_60 } from "@/data/knowledge/patristic-anthology-60";
 
 export function CommandPalette() {
   const {
@@ -193,6 +194,11 @@ export function CommandPalette() {
     for (const pa of PROPHETS_AND_APOSTLES_32) {
       if (`${pa.nameKa} ${pa.nameEn} ${pa.meaningKa} ${pa.messageKa}`.toLowerCase().includes(q)) {
         hits.push({ id: `pa-${pa.id}`, title: isKa ? pa.nameKa : pa.nameEn, sub: isKa ? pa.messageKa : pa.messageEn, tag: isKa ? "წინასწარმეტყველი / მოციქული" : "PROPHET / APOSTLE", nodeId: pa.nodeId });
+      }
+    }
+    for (const pt of PATRISTIC_ANTHOLOGY_60) {
+      if (`${pt.authorKa} ${pt.authorEn} ${pt.workKa} ${pt.workEn} ${pt.quoteKa} ${pt.quoteEn}`.toLowerCase().includes(q)) {
+        hits.push({ id: `pat-${pt.id}`, title: `${isKa ? pt.authorKa : pt.authorEn} · ${isKa ? pt.workKa : pt.workEn}`, sub: isKa ? pt.quoteKa : pt.quoteEn, tag: isKa ? "პატრისტიკა" : "PATRISTICS", nodeId: pt.nodeId, lens: "reading" });
       }
     }
     for (const th of ALL_DIRECTORY_THINKERS) {

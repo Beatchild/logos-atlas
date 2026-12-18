@@ -24,6 +24,7 @@ import {
 } from "@/data/knowledge/old-georgian-glossary";
 import { BIBLE_LIFE_TOPICS_24 } from "@/data/knowledge/bible-life-topics-24";
 import { MINI_COURSES_7DAY } from "@/data/knowledge/mini-courses-7day";
+import { PATRISTIC_ANTHOLOGY_60 } from "@/data/knowledge/patristic-anthology-60";
 import {
   BIBLE_BOOK_PATRISTIC_LINKS,
   DEFAULT_NT_PATRISTIC_NOTES,
@@ -694,6 +695,10 @@ describe("Living Christian Tradition & Culture Content Integrity", () => {
     expect(PROPHETS_AND_APOSTLES_32.length).toBe(32);
     expect(new Set(PROPHETS_AND_APOSTLES_32.map((p) => p.id)).size).toBe(32);
     expect(PROPHETS_AND_APOSTLES_32.map((p) => p.nodeId).filter((id) => !NODE_BY_ID[id])).toEqual([]);
+
+    expect(PATRISTIC_ANTHOLOGY_60.length).toBe(60);
+    expect(new Set(PATRISTIC_ANTHOLOGY_60.map((p) => p.id)).size).toBe(60);
+    expect(PATRISTIC_ANTHOLOGY_60.map((p) => p.nodeId).filter((id) => !NODE_BY_ID[id])).toEqual([]);
 
     expect(LOGOS_MASTERY_QUIZ_20.length).toBe(50);
     expect(new Set(LOGOS_MASTERY_QUIZ_20.map((q) => q.id)).size).toBe(50);

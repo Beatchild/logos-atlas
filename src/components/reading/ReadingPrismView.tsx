@@ -26,6 +26,7 @@ import { FullBibleReader } from "./FullBibleReader";
 import { GeorgianClassicsReader } from "./GeorgianClassicsReader";
 import { GeorgianManuscriptsGallery } from "./GeorgianManuscriptsGallery";
 import { PrayerHymnTreasuryView } from "./PrayerHymnTreasuryView";
+import { PatristicAnthologyView } from "./PatristicAnthologyView";
 
 interface CrossRefApiEntry {
   to: string;
@@ -308,6 +309,7 @@ export function ReadingPrismView() {
             { id: "reading-georgian-classics", label: lang === "ka" ? "ქართული ჰაგიოგრაფია" : "Georgian Classics" },
             { id: "reading-georgian-manuscripts", label: lang === "ka" ? "8 ქართული ოთხთავი" : "8 Georgian Gospels" },
             { id: "reading-prayer-treasury", label: lang === "ka" ? "ლოცვანი და ჰიმნები" : "Prayer Treasury" },
+            { id: "reading-patristic-anthology", label: lang === "ka" ? "პატრისტიკა (60)" : "Patristics (60)" },
             { id: "reading-prism-top", label: lang === "ka" ? "პრიზმა და 338K პარალელი" : "Prism & 338K Refs" },
             { id: "reading-arc", label: lang === "ka" ? "338K ცისარტყელის რკალი" : "338K Arc Map" },
             { id: "reading-parables", label: lang === "ka" ? "12 იგავი" : "12 Parables" },
@@ -327,8 +329,11 @@ export function ReadingPrismView() {
         {/* 8 Historic Georgian Illuminated Gospels & Oshki Bible Gallery */}
         <GeorgianManuscriptsGallery />
 
-        {/* 16 Foundational Christian Prayers & Georgian Hymns Treasury */}
+        {/* 40 Foundational Christian Prayers & Georgian Hymns Treasury */}
         <PrayerHymnTreasuryView />
+
+        {/* 60 Primary-Source Patristic & Georgian Anthology */}
+        <PatristicAnthologyView />
 
         {/* Top Passage Switcher */}
         <div id="reading-prism-top" className="scroll-mt-8 flex flex-col justify-between gap-4 border-b border-[var(--border-hairline)] pb-4 md:flex-row md:items-end">
