@@ -1,6 +1,12 @@
 "use client";
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
+import {
+  applyLocalStudyState,
+  collectLocalStudyState,
+  decodeSyncCode,
+  encodeSyncCode,
+} from "@/domain/syncCode";
 import { useAtlas } from "@/state/AtlasContext";
 
 interface JourneyStats {
@@ -21,6 +27,47 @@ interface BackupPayload {
 export function PersonalJourneyDashboard() {
   const { lang, setSimpleMode, setLens } = useAtlas();
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const [syncOpen, setSyncOpen] = useState<boolean>(false);
+  const [syncInput, setSyncInput] = useState<string>("");
+
+  function handleCopySyncCode() {
+    const code = encodeSyncCode(collectLocalStudyState());
+    if (typeof navigator !== "undefined" && navigator.clipboard) {
+      navigator.clipboard.writeText(code).catch(() => {});
+    }
+    setStatusMsg({
+      kind: "success",
+      text:
+        lang === "ka"
+          ? "სინქრონიზაციის კოდი დაკოპირდა — ჩასვი მეორე მოწყობილობაზე."
+          : "Sync code copied—paste it on your other device.",
+    });
+  }
+
+  function handleApplySyncCode() {
+    const decoded = decodeSyncCode(syncInput);
+    if (!decoded) {
+      setStatusMsg({
+        kind: "error",
+        text:
+          lang === "ka"
+            ? "არასწორი სინქრონიზაციის კოდი (უნდა იწყებოდეს LOGOS9-)."
+            : "Invalid sync code (must start with LOGOS9-).",
+      });
+      return;
+    }
+    const count = applyLocalStudyState(decoded.data);
+    readStats();
+    setSyncInput("");
+    setSyncOpen(false);
+    setStatusMsg({
+      kind: "success",
+      text:
+        lang === "ka"
+          ? `სინქრონიზაცია დასრულდა (${count} მოდული აღდგა).`
+          : `Synced successfully (${count} modules restored).`,
+    });
+  }
   const [statusMsg, setStatusMsg] = useState<{
     kind: "success" | "error";
     text: string;
@@ -192,6 +239,13 @@ export function PersonalJourneyDashboard() {
             className="hidden"
             aria-label={lang === "ka" ? "სარეზერვო ასლის აღდგენა" : "Restore backup"}
           />
+          <button
+            type="button"
+            onClick={() => setSyncOpen((v) => !v)}
+            className="btn-ed-ghost"
+          >
+            {lang === "ka" ? "მოწყობილობის კოდი" : "Sync Code"}
+          </button>
           <button type="button" onClick={exportPersonalBackup} className="btn-ed-ghost">
             {lang === "ka" ? "ასლის შენახვა" : "Export backup"}
           </button>
@@ -214,6 +268,24 @@ export function PersonalJourneyDashboard() {
           </button>
         </div>
       </div>
+
+      {syncOpen && (
+        <div className="mt-4 flex flex-col gap-3 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4 sm:flex-row sm:items-center">
+          <button type="button" onClick={handleCopySyncCode} className="btn-ed-secondary shrink-0">
+            {lang === "ka" ? "ჩემი კოდის კოპირება" : "Copy My Sync Code"}
+          </button>
+          <input
+            type="text"
+            value={syncInput}
+            onChange={(e) => setSyncInput(e.target.value)}
+            placeholder={lang === "ka" ? "ჩასვი LOGOS9-... კოდი სხვა მოწყობილობიდან" : "Paste LOGOS9-... code"}
+            className="flex-1 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-4 py-1.5 font-mono-num text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] outline-none focus:border-[var(--accent)]"
+          />
+          <button type="button" onClick={handleApplySyncCode} className="btn-ed-primary shrink-0">
+            {lang === "ka" ? "აღდგენა" : "Apply"}
+          </button>
+        </div>
+      )}
 
       {statusMsg && (
         <div

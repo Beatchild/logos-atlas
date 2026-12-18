@@ -62,8 +62,8 @@ const STRUCTURED_DATA = {
       "@type": "Dataset",
       name: "Logos Atlas Curated Knowledge Graph & 338,733 Biblical Cross-References",
       description:
-        "90 curated historical nodes spanning 1400 BC to 2026 AD paired with 338,733 OpenBible.info scriptural cross-references and Orthodox 77-book Septuagint / 66-book Masoretic Psalm versification.",
-      license: "https://creativecommons.org/licenses/by/4.0/",
+        "66-book Georgian Bible, 657+ chapter commentaries, 338,733 OpenBible cross-references, 1,000+ thinkers, 100 sacred masterpieces, 60 patristic sources, 50 Georgian classics, 50 sacred sites, and 24 Georgian polyphonic chants.",
+      license: "https://creativecommons.org/licenses/by-sa/4.0/",
       distribution: [
         {
           "@type": "DataDownload",
@@ -82,7 +82,7 @@ const STRUCTURED_DATA = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ka" data-theme="light" suppressHydrationWarning>
+    <html lang="ka" data-theme="dark" suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
