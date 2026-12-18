@@ -48,21 +48,21 @@ export function MasterTimeline2000View() {
   return (
     <section
       id="master-timeline-2000"
-      className="rounded-xl border border-white/[0.08] bg-[#111113] p-5 md:p-7"
+      className="border-t border-[var(--border-hairline)] pt-8"
     >
-      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-white/[0.08] pb-4">
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[var(--border-hairline)] pb-5">
         <div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#E5A95C]">
+          <p className="text-[11px] font-medium uppercase tracking-[0.06em] text-[var(--accent)]">
             {lang === "ka"
               ? "2,000-წლიანი სინქრონული ქრონოლოგია · 33 AD – 2026 · 60 მოვლენა"
-              : "2,000-YEAR SYNCHRONIZED TIMELINE · 33 AD – 2026 · 60 MILESTONES"}
+              : "2,000-Year Synchronized Timeline · 33 AD – 2026 · 60 Milestones"}
           </p>
-          <h2 className="mt-1.5 font-serif text-2xl font-medium tracking-tight text-white md:text-3xl">
+          <h2 className="mt-1.5 font-serif text-2xl font-medium tracking-[-0.02em] text-[var(--text-primary)] md:text-3xl">
             {lang === "ka"
               ? "მსოფლიო და საქართველო: ქრისტიანული ისტორიის ქრონიკა"
               : "World & Georgia: 2,000 Years of Christian History"}
           </h2>
-          <p className="mt-1.5 max-w-2xl text-sm text-zinc-400">
+          <p className="mt-1.5 max-w-2xl text-[14px] leading-relaxed text-[var(--text-secondary)]">
             {lang === "ka"
               ? "ნახე პარალელურად, რა ხდებოდა მსოფლიო კრებებზე, ევროპასა და საქართველოში სულთმოფენობიდან დღემდე."
               : "Explore parallel milestones across the global Church and Georgia from Pentecost to the digital era."}
@@ -74,7 +74,7 @@ export function MasterTimeline2000View() {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder={lang === "ka" ? "ძიება ქრონოლოგიაში..." : "Search timeline..."}
-          className="w-full rounded-md border border-white/[0.12] bg-[#09090B] px-3.5 py-2 text-xs text-white placeholder:text-zinc-500 outline-none focus:border-[#E5A95C] sm:w-60"
+          className="w-full rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-4 py-2 text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] outline-none focus:border-[var(--accent)] sm:w-60"
         />
       </div>
 
@@ -85,19 +85,16 @@ export function MasterTimeline2000View() {
             <button
               key={b.id}
               type="button"
+              data-active={era === b.id ? "true" : "false"}
               onClick={() => setEra(b.id)}
-              className={`rounded-full border px-2.5 py-1 font-mono text-[11px] transition-colors ${
-                era === b.id
-                  ? "border-[#E5A95C] bg-[#E5A95C]/15 text-[#E5A95C]"
-                  : "border-white/[0.08] bg-[#18181B] text-zinc-300 hover:border-white/20 hover:text-white"
-              }`}
+              className="btn-ed-chip"
             >
               {lang === "ka" ? b.ka : b.en}
             </button>
           ))}
         </div>
 
-        <div className="flex items-center gap-1 rounded-md border border-white/[0.08] bg-[#09090B] p-1">
+        <div className="flex items-center gap-1.5">
           {(
             [
               { id: "all", ka: "ორივე", en: "Both" },
@@ -108,12 +105,9 @@ export function MasterTimeline2000View() {
             <button
               key={t.id}
               type="button"
+              data-active={track === t.id ? "true" : "false"}
               onClick={() => setTrack(t.id)}
-              className={`rounded px-2.5 py-1 font-mono text-[11px] transition-colors ${
-                track === t.id
-                  ? "bg-[#E5A95C]/15 text-[#E5A95C]"
-                  : "text-zinc-400 hover:text-white"
-              }`}
+              className="btn-ed-chip"
             >
               {lang === "ka" ? t.ka : t.en}
             </button>
@@ -121,25 +115,19 @@ export function MasterTimeline2000View() {
         </div>
       </div>
 
-      {/* Timeline List */}
-      <div className="mt-5 max-h-[520px] space-y-2 overflow-y-auto pr-1">
+      {/* Clean Hairline Timeline List */}
+      <div className="mt-5 max-h-[540px] divide-y divide-[var(--border-hairline)] overflow-y-auto pr-2">
         {filtered.map((ev) => (
           <div
             key={ev.id}
-            className="flex flex-col justify-between gap-2 rounded-lg border border-white/[0.08] bg-[#09090B] p-3.5 transition-colors hover:border-white/[0.18] sm:flex-row sm:items-center"
+            className="flex flex-col justify-between gap-2.5 py-4 sm:flex-row sm:items-center"
           >
-            <div className="flex items-start gap-3">
-              <div className="min-w-[84px] shrink-0">
-                <div className="font-mono text-xs font-semibold tabular-nums text-[#E5A95C]">
+            <div className="flex items-start gap-4">
+              <div className="min-w-[92px] shrink-0">
+                <div className="font-mono-num text-xs font-medium text-[var(--accent)]">
                   {ev.year}
                 </div>
-                <span
-                  className={`mt-1 inline-block rounded px-1.5 py-0.5 font-mono text-[9px] uppercase ${
-                    ev.track === "georgia"
-                      ? "bg-[#E5A95C]/15 text-[#E5A95C]"
-                      : "bg-white/[0.06] text-zinc-400"
-                  }`}
-                >
+                <span className="mt-0.5 block text-[11px] text-[var(--text-muted)]">
                   {ev.track === "georgia"
                     ? lang === "ka"
                       ? "საქართველო"
@@ -150,10 +138,10 @@ export function MasterTimeline2000View() {
                 </span>
               </div>
               <div>
-                <h3 className="text-sm font-medium text-white">
+                <h3 className="font-serif text-[16px] font-medium text-[var(--text-primary)]">
                   {lang === "ka" ? ev.titleKa : ev.titleEn}
                 </h3>
-                <p className="mt-1 text-xs leading-relaxed text-zinc-400">
+                <p className="mt-1 text-[13px] leading-relaxed text-[var(--text-secondary)]">
                   {lang === "ka" ? ev.descKa : ev.descEn}
                 </p>
               </div>
@@ -165,9 +153,9 @@ export function MasterTimeline2000View() {
                 setLens("atlas");
                 selectNode(ev.nodeId);
               }}
-              className="shrink-0 self-start rounded border border-white/[0.1] bg-[#18181B] px-2.5 py-1 font-mono text-[10px] text-zinc-300 transition-colors hover:border-[#E5A95C]/50 hover:text-[#E5A95C] sm:self-center"
+              className="btn-ed-ghost shrink-0 self-start sm:self-center"
             >
-              {lang === "ka" ? "ატლასზე →" : "Atlas →"}
+              {lang === "ka" ? "ატლასში" : "Atlas"}
             </button>
           </div>
         ))}

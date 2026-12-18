@@ -16,6 +16,11 @@ import { SACRED_ART_30_MASTERPIECES } from "@/data/knowledge/sacred-art-30-maste
 import { BIBLE_LIFE_TOPICS_24 } from "@/data/knowledge/bible-life-topics-24";
 import { PRAYER_HYMN_TREASURY } from "@/data/knowledge/prayer-hymn-treasury-24";
 import { GEORGIAN_SACRED_CLASSICS } from "@/data/knowledge/georgian-hagiography-reader";
+import { GOSPEL_MIRACLES_37, GOSPEL_PARABLES_40 } from "@/data/knowledge/gospel-parables-miracles";
+import { LITURGICAL_12_FEASTS_AND_PASCHA } from "@/data/knowledge/liturgical-12-feasts-lent";
+import { EXISTENTIAL_QUESTIONS_20, GREAT_DEBATES_12 } from "@/data/knowledge/great-debates-and-questions";
+import { GEORGIAN_ARCHITECTURE_EVOLUTION } from "@/data/knowledge/georgian-architecture-evolution";
+import { MINI_COURSES_7DAY } from "@/data/knowledge/mini-courses-7day";
 
 export function CommandPalette() {
   const {
@@ -142,6 +147,41 @@ export function CommandPalette() {
     for (const ev of MASTER_TIMELINE_2000) {
       if (`${ev.titleKa} ${ev.titleEn} ${ev.year} ${ev.descKa}`.toLowerCase().includes(q)) {
         hits.push({ id: `tl-${ev.id}`, title: `${ev.year} · ${isKa ? ev.titleKa : ev.titleEn}`, sub: isKa ? ev.descKa : ev.descEn, tag: isKa ? "ქრონიკა" : "TIMELINE", nodeId: ev.nodeId });
+      }
+    }
+    for (const par of GOSPEL_PARABLES_40) {
+      if (`${par.titleKa} ${par.titleEn} ${par.themeKa} ${par.meaningKa}`.toLowerCase().includes(q)) {
+        hits.push({ id: `par-${par.id}`, title: isKa ? par.titleKa : par.titleEn, sub: isKa ? par.meaningKa : par.meaningEn, tag: isKa ? "იგავი" : "PARABLE", nodeId: "luke", lens: "reading" });
+      }
+    }
+    for (const mir of GOSPEL_MIRACLES_37) {
+      if (`${mir.titleKa} ${mir.titleEn} ${mir.meaningKa}`.toLowerCase().includes(q)) {
+        hits.push({ id: `mir-${mir.id}`, title: isKa ? mir.titleKa : mir.titleEn, sub: isKa ? mir.meaningKa : mir.meaningEn, tag: isKa ? "სასწაული" : "MIRACLE", nodeId: "luke", lens: "reading" });
+      }
+    }
+    for (const f of LITURGICAL_12_FEASTS_AND_PASCHA) {
+      if (`${f.titleKa} ${f.titleEn} ${f.dateKa} ${f.meaningKa}`.toLowerCase().includes(q)) {
+        hits.push({ id: `feast-${f.id}`, title: isKa ? f.titleKa : f.titleEn, sub: `${isKa ? f.dateKa : f.dateEn} · ${isKa ? f.meaningKa : f.meaningEn}`, tag: isKa ? "დღესასწაული" : "FEAST", nodeId: f.nodeId, lens: "reading" });
+      }
+    }
+    for (const d of GREAT_DEBATES_12) {
+      if (`${d.titleKa} ${d.titleEn} ${d.questionKa} ${d.synthesisKa}`.toLowerCase().includes(q)) {
+        hits.push({ id: `deb-${d.id}`, title: isKa ? d.titleKa : d.titleEn, sub: isKa ? d.questionKa : d.questionEn, tag: isKa ? "დებატი" : "DEBATE", nodeId: d.nodeAId });
+      }
+    }
+    for (const eq of EXISTENTIAL_QUESTIONS_20) {
+      if (`${eq.questionKa} ${eq.questionEn} ${eq.georgianVoiceKa}`.toLowerCase().includes(q)) {
+        hits.push({ id: `eq-${eq.id}`, title: isKa ? eq.questionKa : eq.questionEn, sub: isKa ? eq.bibleVoiceKa : eq.bibleVoiceEn, tag: isKa ? "კითხვა" : "QUESTION", nodeId: eq.georgianNodeId });
+      }
+    }
+    for (const ar of GEORGIAN_ARCHITECTURE_EVOLUTION) {
+      if (`${ar.monumentKa} ${ar.monumentEn} ${ar.typeKa} ${ar.innovationKa}`.toLowerCase().includes(q)) {
+        hits.push({ id: `arch-${ar.id}`, title: isKa ? ar.monumentKa : ar.monumentEn, sub: `${ar.year} · ${isKa ? ar.typeKa : ar.typeEn}`, tag: isKa ? "ხუროთმოძღვრება" : "ARCHITECTURE", nodeId: ar.nodeId });
+      }
+    }
+    for (const mc of MINI_COURSES_7DAY) {
+      if (`${mc.titleKa} ${mc.titleEn} ${mc.subtitleKa}`.toLowerCase().includes(q)) {
+        hits.push({ id: `mc-${mc.id}`, title: isKa ? mc.titleKa : mc.titleEn, sub: isKa ? mc.subtitleKa : mc.subtitleEn, tag: isKa ? "7-დღიანი კურსი" : "COURSE", nodeId: "st-nino" });
       }
     }
     for (const th of ALL_DIRECTORY_THINKERS) {
