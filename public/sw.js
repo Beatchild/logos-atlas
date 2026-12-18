@@ -1,4 +1,5 @@
-const CACHE_NAME = "logos-atlas-offline-v2";
+const SHELL_CACHE = "logos-atlas-offline-v12";
+const BIBLE_CACHE = "logos-bible-offline-v12";
 const CORE_SHELL = [
   "/",
   "/simple",
@@ -12,7 +13,7 @@ const CORE_SHELL = [
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_SHELL)).catch(() => {})
+    caches.open(SHELL_CACHE).then((cache) => cache.addAll(CORE_SHELL)).catch(() => {})
   );
   self.skipWaiting();
 });
@@ -20,7 +21,11 @@ self.addEventListener("install", (event) => {
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+      Promise.all(
+        keys
+          .filter((k) => k !== SHELL_CACHE && k !== BIBLE_CACHE)
+          .map((k) => caches.delete(k))
+      )
     )
   );
   self.clients.claim();
@@ -32,19 +37,21 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  // Cache-first for static plates, archival audio, and immutable Bible shards
+  // Cache-first for immutable Bible shards, OpenBible cross-refs, plates, and audio
   if (
+    url.pathname.startsWith("/bible/") ||
+    url.pathname.startsWith("/openbible/") ||
     url.pathname.startsWith("/plates/") ||
-    url.pathname.startsWith("/audio/") ||
-    url.pathname.startsWith("/bible/")
+    url.pathname.startsWith("/audio/")
   ) {
+    const targetCache = url.pathname.startsWith("/bible/") ? BIBLE_CACHE : SHELL_CACHE;
     event.respondWith(
       caches.match(req).then((cached) => {
         if (cached) return cached;
         return fetch(req).then((res) => {
           if (res.ok) {
             const copy = res.clone();
-            caches.open(CACHE_NAME).then((c) => c.put(req, copy));
+            caches.open(targetCache).then((c) => c.put(req, copy));
           }
           return res;
         });
@@ -59,7 +66,7 @@ self.addEventListener("fetch", (event) => {
       .then((res) => {
         if (res.ok) {
           const copy = res.clone();
-          caches.open(CACHE_NAME).then((c) => c.put(req, copy));
+          caches.open(SHELL_CACHE).then((c) => c.put(req, copy));
         }
         return res;
       })

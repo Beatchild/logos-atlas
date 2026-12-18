@@ -23,6 +23,7 @@ import { TenBiblicalDialoguesSection } from "@/components/simple/DialoguesAndCom
 import { BiblicalNumbersAndMountainsSection } from "@/components/simple/GeorgiaRegionsNumbersPoetryViews";
 import { BibleCrossRefArcVisualizer } from "./BibleCrossRefArcVisualizer";
 import { FullBibleReader } from "./FullBibleReader";
+import { SanctuaryAndOfflineBar } from "./SanctuaryAndOfflineBar";
 import { SideBySideBibleStudio } from "./SideBySideBibleStudio";
 import { BibleConcordanceStudio } from "./BibleConcordanceStudio";
 import { GeorgianClassicsReader } from "./GeorgianClassicsReader";
@@ -326,6 +327,9 @@ export function ReadingPrismView() {
             { id: "reading-books-77", label: lang === "ka" ? "77 წიგნი" : "77 Books" },
           ]}
         />
+        {/* Sanctuary Distraction-Free Reader + Offline-First 66-Book PWA Cache Manager (v12.0) */}
+        <SanctuaryAndOfflineBar />
+
         {/* Full Georgian Bible Reader (66 Books · 1,185 Chapters · 30,478 Verses + 338K Cross-Refs) */}
         <FullBibleReader />
 
