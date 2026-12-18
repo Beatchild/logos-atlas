@@ -155,6 +155,19 @@ export function CommandPalette() {
         },
       },
       {
+        id: "open-museum-exhibitions",
+        title: isKa ? "3 სრულეკრანიანი მუზეუმური გამოფენა + აუდიო-გიდი" : "3 Full-Screen Museum Exhibitions + Audio Guide",
+        sub: isKa ? "საქართველოს სინათლე · წმინდა არქიტექტურა · ლოგოსის სახეები" : "Georgian Light · Sacred Architecture · Faces of the Logos",
+        code: "MUSE",
+        run: () => {
+          setSimpleMode(false);
+          setLens("artifacts");
+          window.setTimeout(() => {
+            document.getElementById("artifacts-museum-exhibitions")?.scrollIntoView({ behavior: "smooth" });
+          }, 180);
+        },
+      },
+      {
         id: "open-georgia-pilgrimage",
         title: isKa ? "საქართველოს 12 მხარის სულიერი ატლასი და 6 მარშრუტი" : "Georgia 12-Region Sacred Atlas & 6 Pilgrimage Routes",
         sub: isKa ? "12 მხარე + 4 უცხოეთის კერა + 1–3-დღიანი მარშრუტების დამგეგმავი" : "12 regions + 4 diaspora centers + 1–3 day route planner",

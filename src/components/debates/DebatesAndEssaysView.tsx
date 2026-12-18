@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import { KNOWLEDGE_GRAPH, NODE_BY_ID } from "@/data/knowledge";
 import { ScrollProgressHairline } from "@/components/ui/EditorialMotion";
 import { NODE_ARTWORKS } from "@/data/knowledge/node-artworks";
@@ -30,8 +31,14 @@ import {
   ThinkerDuelSimulator,
 } from "./ThinkerDuelAndComparator";
 import { ThinkersDirectory1000 } from "./ThinkersDirectory1000";
-import { ConceptDnaGraphStudio } from "./ConceptDnaGraphStudio";
-import { EraComparatorAndPlaylistsView } from "./EraComparatorAndPlaylistsView";
+const ConceptDnaGraphStudio = dynamic(
+  () => import("./ConceptDnaGraphStudio").then((m) => m.ConceptDnaGraphStudio),
+  { ssr: false }
+);
+const EraComparatorAndPlaylistsView = dynamic(
+  () => import("./EraComparatorAndPlaylistsView").then((m) => m.EraComparatorAndPlaylistsView),
+  { ssr: false }
+);
 
 type SubTab = "debates" | "stories" | "concepts" | "essays";
 

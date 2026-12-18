@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import { useAtlas } from "@/state/AtlasContext";
 import { ScrollProgressHairline } from "@/components/ui/EditorialMotion";
 import {
@@ -9,7 +10,14 @@ import {
 } from "./AnimatedSacredVisuals";
 import { AnimatedWorldGeoAtlas } from "./AnimatedWorldGeoAtlas";
 import { HistoricalJourneysMapView } from "./HistoricalJourneysMapView";
-import { GeorgiaPilgrimagePlannerView } from "./GeorgiaPilgrimagePlannerView";
+const GeorgiaPilgrimagePlannerView = dynamic(
+  () => import("./GeorgiaPilgrimagePlannerView").then((m) => m.GeorgiaPilgrimagePlannerView),
+  { ssr: false }
+);
+const MuseumExhibitionsView = dynamic(
+  () => import("./MuseumExhibitionsView").then((m) => m.MuseumExhibitionsView),
+  { ssr: false }
+);
 import { GeorgianScriptConverterLab } from "./GeorgianScriptConverterLab";
 import { OpenKnowledgeDataPortal } from "./OpenKnowledgeDataPortal";
 import { MuseumPlateHotspotInspector } from "./MuseumPlateHotspotInspector";
@@ -105,6 +113,7 @@ export function ArtifactsView() {
 
         {group === "map" && (
           <div className="space-y-6">
+            <MuseumExhibitionsView />
             <GeorgiaPilgrimagePlannerView />
             <HistoricalJourneysMapView />
             <AnimatedWorldGeoAtlas />

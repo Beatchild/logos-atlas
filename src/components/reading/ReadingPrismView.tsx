@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import { KNOWLEDGE_GRAPH } from "@/data/knowledge";
 import { QuickJumpBar, ScrollProgressHairline } from "@/components/ui/EditorialMotion";
 import openBibleSample from "@/data/openbible-sample.json";
@@ -24,9 +25,18 @@ import { BiblicalNumbersAndMountainsSection } from "@/components/simple/GeorgiaR
 import { BibleCrossRefArcVisualizer } from "./BibleCrossRefArcVisualizer";
 import { FullBibleReader } from "./FullBibleReader";
 import { SanctuaryAndOfflineBar } from "./SanctuaryAndOfflineBar";
-import { SideBySideBibleStudio } from "./SideBySideBibleStudio";
-import { BibleConcordanceStudio } from "./BibleConcordanceStudio";
-import { TrilingualInterlinearLab } from "./TrilingualInterlinearLab";
+const SideBySideBibleStudio = dynamic(
+  () => import("./SideBySideBibleStudio").then((m) => m.SideBySideBibleStudio),
+  { ssr: false }
+);
+const BibleConcordanceStudio = dynamic(
+  () => import("./BibleConcordanceStudio").then((m) => m.BibleConcordanceStudio),
+  { ssr: false }
+);
+const TrilingualInterlinearLab = dynamic(
+  () => import("./TrilingualInterlinearLab").then((m) => m.TrilingualInterlinearLab),
+  { ssr: false }
+);
 import { GeorgianClassicsReader } from "./GeorgianClassicsReader";
 import { GeorgianManuscriptsGallery } from "./GeorgianManuscriptsGallery";
 import { PrayerHymnTreasuryView } from "./PrayerHymnTreasuryView";
