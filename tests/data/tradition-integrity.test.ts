@@ -28,6 +28,8 @@ import { PATRISTIC_ANTHOLOGY_60 } from "@/data/knowledge/patristic-anthology-60"
 import { WOMEN_OF_FAITH_30 } from "@/data/knowledge/women-of-faith-30";
 import { HISTORICAL_JOURNEYS_5 } from "@/data/knowledge/historical-journeys-5";
 import { toMkhedruli } from "@/components/artifacts/GeorgianScriptConverterLab";
+import { RUSTAVELI_40_STANZAS } from "@/data/knowledge/rustaveli-40-atlas";
+import { BIBLICAL_CITIES_50 } from "@/data/knowledge/biblical-cities-50";
 import {
   BIBLE_BOOK_PATRISTIC_LINKS,
   DEFAULT_NT_PATRISTIC_NOTES,
@@ -717,6 +719,14 @@ describe("Living Christian Tradition & Culture Content Integrity", () => {
     const allJourneyStops = HISTORICAL_JOURNEYS_5.flatMap((r) => r.stops);
     expect(allJourneyStops.length).toBe(32);
     expect(allJourneyStops.map((s) => s.nodeId).filter((id) => !NODE_BY_ID[id])).toEqual([]);
+
+    expect(RUSTAVELI_40_STANZAS.length).toBe(40);
+    expect(new Set(RUSTAVELI_40_STANZAS.map((r) => r.id)).size).toBe(40);
+    expect(RUSTAVELI_40_STANZAS.map((r) => r.nodeId).filter((id) => !NODE_BY_ID[id])).toEqual([]);
+
+    expect(BIBLICAL_CITIES_50.length).toBe(50);
+    expect(new Set(BIBLICAL_CITIES_50.map((c) => c.id)).size).toBe(50);
+    expect(BIBLICAL_CITIES_50.map((c) => c.nodeId).filter((id) => !NODE_BY_ID[id])).toEqual([]);
 
     expect(LOGOS_MASTERY_QUIZ_20.length).toBe(50);
     expect(new Set(LOGOS_MASTERY_QUIZ_20.map((q) => q.id)).size).toBe(50);

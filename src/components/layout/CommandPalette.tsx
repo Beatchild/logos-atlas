@@ -26,6 +26,8 @@ import { PATRISTIC_ANTHOLOGY_60 } from "@/data/knowledge/patristic-anthology-60"
 import { WOMEN_OF_FAITH_30 } from "@/data/knowledge/women-of-faith-30";
 import { HISTORICAL_JOURNEYS_5 } from "@/data/knowledge/historical-journeys-5";
 import { GEORGIAN_GOSPEL_MANUSCRIPTS } from "@/data/knowledge/georgian-gospel-manuscripts";
+import { RUSTAVELI_40_STANZAS } from "@/data/knowledge/rustaveli-40-atlas";
+import { BIBLICAL_CITIES_50 } from "@/data/knowledge/biblical-cities-50";
 
 export function CommandPalette() {
   const {
@@ -222,6 +224,16 @@ export function CommandPalette() {
     for (const ms of GEORGIAN_GOSPEL_MANUSCRIPTS) {
       if (`${ms.titleKa} ${ms.titleEn} ${ms.originKa} ${ms.breakthroughKa}`.toLowerCase().includes(q)) {
         hits.push({ id: `ms-${ms.id}`, title: `${isKa ? ms.titleKa : ms.titleEn} (${ms.year})`, sub: isKa ? ms.breakthroughKa : ms.breakthroughEn, tag: isKa ? "ხელნაწერი" : "CODEX", nodeId: ms.relatedNodeId, lens: "reading" });
+      }
+    }
+    for (const rs of RUSTAVELI_40_STANZAS) {
+      if (`${rs.quoteKa} ${rs.quoteEn} ${rs.echoSourceKa} ${rs.insightKa}`.toLowerCase().includes(q)) {
+        hits.push({ id: `rus-${rs.id}`, title: `${rs.stanzaRef} · ${isKa ? rs.quoteKa : rs.quoteEn}`, sub: isKa ? rs.echoSourceKa : rs.echoSourceEn, tag: isKa ? "რუსთაველი" : "RUSTAVELI", nodeId: rs.nodeId });
+      }
+    }
+    for (const ct of BIBLICAL_CITIES_50) {
+      if (`${ct.nameKa} ${ct.nameEn} ${ct.summaryKa} ${ct.archaeologyKa}`.toLowerCase().includes(q)) {
+        hits.push({ id: `city-${ct.id}`, title: isKa ? ct.nameKa : ct.nameEn, sub: `${ct.keyRef} · ${isKa ? ct.summaryKa : ct.summaryEn}`, tag: isKa ? "ბიბლიური ქალაქი" : "CITY", nodeId: ct.nodeId });
       }
     }
     for (const th of ALL_DIRECTORY_THINKERS) {
