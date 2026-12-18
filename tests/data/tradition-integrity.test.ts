@@ -755,7 +755,16 @@ describe("Living Christian Tradition & Culture Content Integrity", () => {
       (code) => !BIBLE_66_COMMENTARIES[code]
     );
     expect(missingBookCommentaries).toEqual([]);
-    expect(Object.keys(ALL_CHAPTER_COMMENTARIES).length).toBeGreaterThanOrEqual(250);
+    expect(Object.keys(ALL_CHAPTER_COMMENTARIES).length).toBeGreaterThanOrEqual(500);
+    // Verify 100% of 150 Psalms + 100% of 4 Gospels (89 chapters) are covered
+    for (let i = 1; i <= 150; i++) {
+      expect(ALL_CHAPTER_COMMENTARIES[`PSA.${i}`]).toBeDefined();
+    }
+    for (const [book, max] of [["MAT", 28], ["MRK", 16], ["LUK", 24], ["JHN", 21]] as const) {
+      for (let i = 1; i <= max; i++) {
+        expect(ALL_CHAPTER_COMMENTARIES[`${book}.${i}`]).toBeDefined();
+      }
+    }
     expect(Object.keys(ALL_VERSE_COMMENTARIES).length).toBeGreaterThanOrEqual(45);
     expect(OLD_GEORGIAN_GLOSSARY.length).toBeGreaterThanOrEqual(55);
     const detected = detectOldGeorgianWordsInChapter([

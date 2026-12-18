@@ -4,6 +4,8 @@ import {
 } from "./bible-chapter-commentaries-expansion";
 import { CHAPTER_COMMENTARIES_150_EXPANSION } from "./bible-chapters-150-expansion";
 import { CHAPTER_COMMENTARIES_250_EXPANSION } from "./bible-chapters-250-expansion";
+import { PSALMS_COMPLETE_150_EXPANSION } from "./bible-psalms-complete-150";
+import { NT_COMPLETE_EXPANSION } from "./bible-nt-complete-expansion";
 
 export interface ChapterCommentary {
   key: string; // e.g. "GEN.1"
@@ -341,6 +343,8 @@ export const VERSE_COMMENTARIES: Record<string, VerseCommentary> = {
 };
 
 export const ALL_CHAPTER_COMMENTARIES: Record<string, ChapterCommentary> = {
+  ...PSALMS_COMPLETE_150_EXPANSION,
+  ...NT_COMPLETE_EXPANSION,
   ...CHAPTER_COMMENTARIES_250_EXPANSION,
   ...CHAPTER_COMMENTARIES_150_EXPANSION,
   ...CHAPTER_COMMENTARIES,
