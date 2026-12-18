@@ -738,8 +738,8 @@ describe("Living Christian Tradition & Culture Content Integrity", () => {
     expect(new Set(LESSON_PLANS_20.map((l) => l.id)).size).toBe(20);
     expect(LESSON_PLANS_20.map((l) => l.nodeId).filter((id) => !NODE_BY_ID[id])).toEqual([]);
 
-    expect(LOGOS_MASTERY_QUIZ_20.length).toBe(50);
-    expect(new Set(LOGOS_MASTERY_QUIZ_20.map((q) => q.id)).size).toBe(50);
+    expect(LOGOS_MASTERY_QUIZ_20.length).toBe(100);
+    expect(new Set(LOGOS_MASTERY_QUIZ_20.map((q) => q.id)).size).toBe(100);
     expect(LOGOS_MASTERY_QUIZ_20.map((q) => q.nodeId).filter((id) => !NODE_BY_ID[id])).toEqual([]);
 
     expect(MINI_COURSES_7DAY.length).toBe(10);
