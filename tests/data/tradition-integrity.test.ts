@@ -25,6 +25,7 @@ import {
 import { BIBLE_LIFE_TOPICS_24 } from "@/data/knowledge/bible-life-topics-24";
 import { MINI_COURSES_7DAY } from "@/data/knowledge/mini-courses-7day";
 import { PATRISTIC_ANTHOLOGY_60 } from "@/data/knowledge/patristic-anthology-60";
+import { WOMEN_OF_FAITH_30 } from "@/data/knowledge/women-of-faith-30";
 import {
   BIBLE_BOOK_PATRISTIC_LINKS,
   DEFAULT_NT_PATRISTIC_NOTES,
@@ -699,6 +700,13 @@ describe("Living Christian Tradition & Culture Content Integrity", () => {
     expect(PATRISTIC_ANTHOLOGY_60.length).toBe(60);
     expect(new Set(PATRISTIC_ANTHOLOGY_60.map((p) => p.id)).size).toBe(60);
     expect(PATRISTIC_ANTHOLOGY_60.map((p) => p.nodeId).filter((id) => !NODE_BY_ID[id])).toEqual([]);
+
+    expect(WOMEN_OF_FAITH_30.length).toBe(30);
+    expect(new Set(WOMEN_OF_FAITH_30.map((w) => w.id)).size).toBe(30);
+    expect(WOMEN_OF_FAITH_30.filter((w) => w.sphere === "scripture").length).toBe(10);
+    expect(WOMEN_OF_FAITH_30.filter((w) => w.sphere === "church").length).toBe(10);
+    expect(WOMEN_OF_FAITH_30.filter((w) => w.sphere === "georgia").length).toBe(10);
+    expect(WOMEN_OF_FAITH_30.map((w) => w.nodeId).filter((id) => !NODE_BY_ID[id])).toEqual([]);
 
     expect(LOGOS_MASTERY_QUIZ_20.length).toBe(50);
     expect(new Set(LOGOS_MASTERY_QUIZ_20.map((q) => q.id)).size).toBe(50);

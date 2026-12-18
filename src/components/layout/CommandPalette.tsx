@@ -23,6 +23,7 @@ import { GEORGIAN_ARCHITECTURE_EVOLUTION } from "@/data/knowledge/georgian-archi
 import { MINI_COURSES_7DAY } from "@/data/knowledge/mini-courses-7day";
 import { HISTORIC_COUNCILS_19, PROPHETS_AND_APOSTLES_32 } from "@/data/knowledge/councils-and-prophets-corpus";
 import { PATRISTIC_ANTHOLOGY_60 } from "@/data/knowledge/patristic-anthology-60";
+import { WOMEN_OF_FAITH_30 } from "@/data/knowledge/women-of-faith-30";
 
 export function CommandPalette() {
   const {
@@ -199,6 +200,11 @@ export function CommandPalette() {
     for (const pt of PATRISTIC_ANTHOLOGY_60) {
       if (`${pt.authorKa} ${pt.authorEn} ${pt.workKa} ${pt.workEn} ${pt.quoteKa} ${pt.quoteEn}`.toLowerCase().includes(q)) {
         hits.push({ id: `pat-${pt.id}`, title: `${isKa ? pt.authorKa : pt.authorEn} · ${isKa ? pt.workKa : pt.workEn}`, sub: isKa ? pt.quoteKa : pt.quoteEn, tag: isKa ? "პატრისტიკა" : "PATRISTICS", nodeId: pt.nodeId, lens: "reading" });
+      }
+    }
+    for (const wm of WOMEN_OF_FAITH_30) {
+      if (`${wm.nameKa} ${wm.nameEn} ${wm.roleKa} ${wm.legacyKa} ${wm.quoteKa}`.toLowerCase().includes(q)) {
+        hits.push({ id: `wm-${wm.id}`, title: isKa ? wm.nameKa : wm.nameEn, sub: `${wm.era} · ${isKa ? wm.roleKa : wm.roleEn}`, tag: isKa ? "ქალი მოღვაწე" : "WOMEN", nodeId: wm.nodeId });
       }
     }
     for (const th of ALL_DIRECTORY_THINKERS) {

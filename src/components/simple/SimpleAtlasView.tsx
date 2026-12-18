@@ -44,6 +44,7 @@ import { PersonalJourneyDashboard } from "./PersonalJourneyDashboard";
 import { GreatDebatesAndQuestionsView } from "./GreatDebatesAndQuestionsView";
 import { AcademyFlashcardsView } from "./AcademyFlashcardsView";
 import { CouncilsAndProphetsView } from "./CouncilsAndProphetsView";
+import { WomenOfFaithAndCultureView } from "./WomenOfFaithAndCultureView";
 
 interface SimpleStory {
   id: string;
@@ -1272,6 +1273,7 @@ export function SimpleAtlasView() {
             <Encyclopedia100View />
             <MasterTimeline2000View />
             <CouncilsAndProphetsView />
+            <WomenOfFaithAndCultureView />
           </div>
         )}
 
