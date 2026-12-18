@@ -51,20 +51,20 @@ export function SacredArt30GalleryView() {
   return (
     <section
       id="sacred-art-30"
-      className="rounded-xl border border-white/[0.08] bg-[#111113] p-5 md:p-7"
+      className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5 md:p-7"
     >
-      <div className="border-b border-white/[0.08] pb-4">
-        <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#E5A95C]">
+      <div className="border-b border-[var(--border-hairline)] pb-4">
+        <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--accent)]">
           {lang === "ka"
             ? "წმინდა ხელოვნების კანონი · 30 შედევრი · VI–XXI სს."
             : "CANON OF SACRED ART · 30 MASTERPIECES · 6TH–21ST C."}
         </p>
-        <h2 className="mt-1.5 font-serif text-2xl font-medium tracking-tight text-white md:text-3xl">
+        <h2 className="mt-1.5 font-serif text-2xl font-medium tracking-tight text-[var(--text-primary)] md:text-3xl">
           {lang === "ka"
             ? "ხატწერის, არქიტექტურისა და სასულიერო მუსიკის 30 შედევრი"
             : "30 Masterpieces of Sacred Art, Architecture & Music"}
         </h2>
-        <p className="mt-1.5 max-w-2xl text-sm text-zinc-400">
+        <p className="mt-1.5 max-w-2xl text-sm text-[var(--text-muted)]">
           {lang === "ka"
             ? "სინას პანტოკრატორიდან, ყინწვისის ანგელოზიდან და სვეტიცხოვლიდან — ბახის „მათეს ვნებანამდე“, ტარკოვსკიმდე და არვო პერტამდე."
             : "From the Sinai Pantocrator, Kintsvisi Angel, and Svetitskhoveli to Bach's St. Matthew Passion, Tarkovsky, and Arvo Pärt."}
@@ -79,8 +79,8 @@ export function SacredArt30GalleryView() {
             onClick={() => setDisc(t.id)}
             className={`rounded-full border px-3 py-1 font-mono text-[11px] transition-colors ${
               disc === t.id
-                ? "border-[#E5A95C] bg-[#E5A95C]/15 text-[#E5A95C]"
-                : "border-white/[0.08] bg-[#18181B] text-zinc-300 hover:border-white/20 hover:text-white"
+                ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
+                : "border-[var(--border-hairline)] bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:border-[var(--border-hover)] hover:text-[var(--text-primary)]"
             }`}
           >
             {lang === "ka" ? t.ka : t.en}
@@ -94,10 +94,10 @@ export function SacredArt30GalleryView() {
           {featuredPlates.map((item) => (
             <article
               key={item.id}
-              className="group flex flex-col justify-between overflow-hidden rounded-lg border border-white/[0.08] bg-[#09090B] transition-colors hover:border-[#E5A95C]/40"
+              className="group flex flex-col justify-between overflow-hidden rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] transition-colors hover:border-[var(--accent-border)]"
             >
               <div>
-                <div className="relative h-40 w-full overflow-hidden border-b border-white/[0.06] bg-[#111113]">
+                <div className="relative h-40 w-full overflow-hidden border-b border-[var(--border-hairline)] bg-[var(--bg-surface)]">
                   <img
                     src={MASTERPIECE_IMAGES[item.id]}
                     alt={lang === "ka" ? item.titleKa : item.titleEn}
@@ -107,30 +107,30 @@ export function SacredArt30GalleryView() {
                 </div>
                 <div className="p-4">
                   <div className="flex items-start justify-between gap-2">
-                    <h3 className="font-serif text-base font-medium text-white">
+                    <h3 className="font-serif text-base font-medium text-[var(--text-primary)]">
                       {lang === "ka" ? item.titleKa : item.titleEn}
                     </h3>
-                    <span className="shrink-0 rounded bg-[#E5A95C]/10 px-2 py-0.5 font-mono text-[10px] text-[#E5A95C]">
+                    <span className="shrink-0 rounded bg-[var(--accent-soft)] px-2 py-0.5 font-mono text-[10px] text-[var(--accent)]">
                       {item.year}
                     </span>
                   </div>
-                  <p className="mt-1 font-mono text-[10px] text-zinc-400">
+                  <p className="mt-1 font-mono text-[10px] text-[var(--text-muted)]">
                     {lang === "ka" ? item.creatorKa : item.creatorEn} ·{" "}
                     {lang === "ka" ? item.placeKa : item.placeEn}
                   </p>
-                  <p className="mt-2 text-xs leading-relaxed text-zinc-300">
+                  <p className="mt-2 text-xs leading-relaxed text-[var(--text-secondary)]">
                     {lang === "ka" ? item.meaningKa : item.meaningEn}
                   </p>
                 </div>
               </div>
-              <div className="flex justify-end border-t border-white/[0.06] px-4 py-2.5">
+              <div className="flex justify-end border-t border-[var(--border-hairline)] px-4 py-2.5">
                 <button
                   type="button"
                   onClick={() => {
                     setLens("atlas");
                     selectNode(item.nodeId);
                   }}
-                  className="font-mono text-[10px] text-[#E5A95C] hover:underline"
+                  className="font-mono text-[10px] text-[var(--accent)] hover:underline"
                 >
                   {lang === "ka" ? "ატლასზე →" : "Atlas →"}
                 </button>
@@ -142,41 +142,41 @@ export function SacredArt30GalleryView() {
 
       {/* Uniform-Height Editorial Index Catalog */}
       {catalogItems.length > 0 && (
-        <div className="mt-6 border-t border-white/[0.08] pt-5">
-          <p className="mb-3 font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-500">
+        <div className="mt-6 border-t border-[var(--border-hairline)] pt-5">
+          <p className="mb-3 font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--text-muted)]">
             {lang === "ka" ? "დამატებითი შედევრების კატალოგი" : "COMPLETE CATALOG INDEX"}
           </p>
           <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
             {catalogItems.map((item) => (
               <article
                 key={item.id}
-                className="flex flex-col justify-between rounded-lg border border-white/[0.08] bg-[#09090B] p-4 transition-colors hover:border-white/[0.18]"
+                className="flex flex-col justify-between rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-4 transition-colors hover:border-[var(--border-hairline)]"
               >
                 <div>
                   <div className="flex items-start justify-between gap-2">
-                    <h3 className="font-serif text-base font-medium text-white">
+                    <h3 className="font-serif text-base font-medium text-[var(--text-primary)]">
                       {lang === "ka" ? item.titleKa : item.titleEn}
                     </h3>
-                    <span className="shrink-0 rounded bg-[#E5A95C]/10 px-2 py-0.5 font-mono text-[10px] text-[#E5A95C]">
+                    <span className="shrink-0 rounded bg-[var(--accent-soft)] px-2 py-0.5 font-mono text-[10px] text-[var(--accent)]">
                       {item.year}
                     </span>
                   </div>
-                  <p className="mt-1 font-mono text-[10px] text-zinc-400">
+                  <p className="mt-1 font-mono text-[10px] text-[var(--text-muted)]">
                     {lang === "ka" ? item.creatorKa : item.creatorEn} ·{" "}
                     {lang === "ka" ? item.placeKa : item.placeEn}
                   </p>
-                  <p className="mt-2 text-xs leading-relaxed text-zinc-300">
+                  <p className="mt-2 text-xs leading-relaxed text-[var(--text-secondary)]">
                     {lang === "ka" ? item.meaningKa : item.meaningEn}
                   </p>
                 </div>
-                <div className="mt-3 flex justify-end border-t border-white/[0.06] pt-2.5">
+                <div className="mt-3 flex justify-end border-t border-[var(--border-hairline)] pt-2.5">
                   <button
                     type="button"
                     onClick={() => {
                       setLens("atlas");
                       selectNode(item.nodeId);
                     }}
-                    className="font-mono text-[10px] text-[#E5A95C] hover:underline"
+                    className="font-mono text-[10px] text-[var(--accent)] hover:underline"
                   >
                     {lang === "ka" ? "ატლასზე →" : "Atlas →"}
                   </button>

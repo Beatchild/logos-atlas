@@ -819,21 +819,21 @@ export function FullBibleReader() {
 
       {/* Collapsible 66-Book Visual Bookshelf Matrix */}
       {showBookshelf && (
-        <div className="mt-4 rounded-lg border border-[#E5A95C]/30 bg-[#09090B] p-4">
+        <div className="mt-4 rounded-lg border border-[var(--accent-border)] bg-[var(--bg-canvas)] p-4">
           <div className="mb-3 flex items-center justify-between gap-2">
-            <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#E5A95C]">
+            <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--accent)]">
               {lang === "ka"
                 ? "ბიბლიის 66 წიგნის ვიზუალური რუკა · 8 თარო"
                 : "66-BOOK VISUAL BIBLE BOOKSHELF · 8 SHELVES"}
             </span>
-            <span className="font-mono text-[10px] text-zinc-500">
+            <span className="font-mono text-[10px] text-[var(--text-muted)]">
               {lang === "ka" ? "დააკლიკე ნებისმიერ წიგნს" : "Click any book to open"}
             </span>
           </div>
           <div className="max-h-[420px] space-y-3 overflow-y-auto pr-1">
             {BOOKSHELF_GROUPS.map((shelf) => (
               <div key={shelf.id}>
-                <div className="mb-1.5 font-mono text-[10px] uppercase tracking-wider text-zinc-400">
+                <div className="mb-1.5 font-mono text-[10px] uppercase tracking-wider text-[var(--text-muted)]">
                   {lang === "ka" ? shelf.ka : shelf.en}
                 </div>
                 <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
@@ -852,8 +852,8 @@ export function FullBibleReader() {
                         }}
                         className={`rounded-md border px-2.5 py-2 text-left transition-colors ${
                           isCurrent
-                            ? "border-[#E5A95C] bg-[#E5A95C]/15 text-[#E5A95C]"
-                            : "border-white/[0.08] bg-[#111113] text-zinc-200 hover:border-[#E5A95C]/50 hover:bg-[#18181B]"
+                            ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
+                            : "border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--accent-border)] hover:bg-[var(--bg-elevated)]"
                         }`}
                       >
                         <div className="font-mono text-[9.5px] opacity-65">{code}</div>
@@ -872,15 +872,15 @@ export function FullBibleReader() {
 
       {/* Collapsible 4-Gospel Harmony Matrix: 40 Parables & 37 Miracles */}
       {showGospelHarmony && (
-        <div className="mt-4 rounded-lg border border-[#E5A95C]/30 bg-[#09090B] p-4">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] pb-3">
+        <div className="mt-4 rounded-lg border border-[var(--accent-border)] bg-[var(--bg-canvas)] p-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-hairline)] pb-3">
             <div>
-              <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#E5A95C]">
+              <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--accent)]">
                 {lang === "ka"
                   ? "ოთხთავის ჰარმონია · 40 იგავი და 37 სასწაული"
                   : "FOUR-GOSPEL HARMONY · 40 PARABLES & 37 MIRACLES"}
               </span>
-              <p className="mt-0.5 text-xs text-zinc-400">
+              <p className="mt-0.5 text-xs text-[var(--text-muted)]">
                 {lang === "ka"
                   ? "დააკლიკე ნებისმიერ სახარების პარალელს (მათე | მარკოზი | ლუკა | იოანე) ტექსტზე მყისიერი გადასვლისთვის."
                   : "Click any Gospel parallel badge (Matthew | Mark | Luke | John) to jump directly to the passage."}
@@ -892,8 +892,8 @@ export function FullBibleReader() {
                 onClick={() => setHarmonyTab("parables")}
                 className={`rounded-md border px-3 py-1 font-mono text-xs transition-colors ${
                   harmonyTab === "parables"
-                    ? "border-[#E5A95C] bg-[#E5A95C]/15 text-[#E5A95C]"
-                    : "border-white/[0.1] bg-[#18181B] text-zinc-300 hover:text-white"
+                    ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
+                    : "border-white/[0.1] bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                 }`}
               >
                 {lang === "ka" ? `იგავები (${GOSPEL_PARABLES_40.length})` : `Parables (${GOSPEL_PARABLES_40.length})`}
@@ -903,8 +903,8 @@ export function FullBibleReader() {
                 onClick={() => setHarmonyTab("miracles")}
                 className={`rounded-md border px-3 py-1 font-mono text-xs transition-colors ${
                   harmonyTab === "miracles"
-                    ? "border-[#E5A95C] bg-[#E5A95C]/15 text-[#E5A95C]"
-                    : "border-white/[0.1] bg-[#18181B] text-zinc-300 hover:text-white"
+                    ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
+                    : "border-white/[0.1] bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                 }`}
               >
                 {lang === "ka" ? `სასწაულები (${GOSPEL_MIRACLES_37.length})` : `Miracles (${GOSPEL_MIRACLES_37.length})`}
@@ -914,7 +914,7 @@ export function FullBibleReader() {
                 value={harmonySearch}
                 onChange={(e) => setHarmonySearch(e.target.value)}
                 placeholder={lang === "ka" ? "გაფილტრე..." : "Filter..."}
-                className="w-40 rounded-md border border-white/[0.12] bg-[#111113] px-2.5 py-1 text-xs text-white placeholder:text-zinc-500 focus:border-[#E5A95C] focus:outline-none"
+                className="w-40 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-1 text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus:outline-none"
               />
             </div>
           </div>
@@ -936,8 +936,8 @@ export function FullBibleReader() {
                   onClick={() => setMiracleCategory(cat)}
                   className={`rounded border px-2 py-0.5 font-mono text-[10.5px] transition-colors ${
                     miracleCategory === cat
-                      ? "border-[#E5A95C] bg-[#E5A95C]/15 text-[#E5A95C]"
-                      : "border-white/[0.08] bg-[#111113] text-zinc-400 hover:text-zinc-200"
+                      ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
+                      : "border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-muted)] hover:text-[var(--text-primary)]"
                   }`}
                 >
                   {lang === "ka" ? ka : en}
@@ -962,7 +962,7 @@ export function FullBibleReader() {
               return (
                 <div
                   key={item.id}
-                  className="flex flex-col justify-between rounded-lg border border-white/[0.08] bg-[#111113] p-3"
+                  className="flex flex-col justify-between rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3"
                 >
                   <div>
                     <div className="flex items-start justify-between gap-2">
@@ -973,21 +973,21 @@ export function FullBibleReader() {
                           setSidebarTab("commentary");
                           setShowGospelHarmony(false);
                         }}
-                        className="text-left font-serif text-sm font-medium text-white hover:text-[#E5A95C]"
+                        className="text-left font-serif text-sm font-medium text-[var(--text-primary)] hover:text-[var(--accent)]"
                       >
                         {lang === "ka" ? item.titleKa : item.titleEn}
                       </button>
                       {"themeKa" in item && (
-                        <span className="shrink-0 rounded bg-[#E5A95C]/10 px-1.5 py-0.5 font-mono text-[9.5px] text-[#E5A95C]">
+                        <span className="shrink-0 rounded bg-[var(--accent-soft)] px-1.5 py-0.5 font-mono text-[9.5px] text-[var(--accent)]">
                           {lang === "ka" ? item.themeKa : item.themeEn}
                         </span>
                       )}
                     </div>
-                    <p className="mt-1 text-xs leading-relaxed text-zinc-400">
+                    <p className="mt-1 text-xs leading-relaxed text-[var(--text-muted)]">
                       {lang === "ka" ? item.meaningKa : item.meaningEn}
                     </p>
                   </div>
-                  <div className="mt-2.5 flex flex-wrap gap-1.5 border-t border-white/[0.06] pt-2">
+                  <div className="mt-2.5 flex flex-wrap gap-1.5 border-t border-[var(--border-hairline)] pt-2">
                     {parallelEntries.map(([gCode, gLabel, refRange]) => {
                       const [chapStr, versePart] = refRange.split(":");
                       const cNum = Number(chapStr) || item.jump.chapter;
@@ -1001,7 +1001,7 @@ export function FullBibleReader() {
                             setSidebarTab("commentary");
                             setShowGospelHarmony(false);
                           }}
-                          className="rounded border border-white/[0.1] bg-[#18181B] px-2 py-0.5 font-mono text-[10px] text-zinc-200 transition-colors hover:border-[#E5A95C] hover:text-[#E5A95C]"
+                          className="rounded border border-white/[0.1] bg-[var(--bg-elevated)] px-2 py-0.5 font-mono text-[10px] text-[var(--text-primary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
                         >
                           {gLabel} {refRange} →
                         </button>
@@ -1017,15 +1017,15 @@ export function FullBibleReader() {
 
       {/* Collapsible 24 Life Situations Navigator ("What to Read When...") */}
       {showLifeTopics && (
-        <div className="mt-4 rounded-lg border border-[#E5A95C]/30 bg-[#09090B] p-4">
+        <div className="mt-4 rounded-lg border border-[var(--accent-border)] bg-[var(--bg-canvas)] p-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#E5A95C]">
+              <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--accent)]">
                 {lang === "ka"
                   ? "ბიბლიური თემატური ნავიგატორი · 24 ცხოვრებისეული მდგომარეობა"
                   : "LIVING BIBLE NAVIGATOR · 24 LIFE SITUATIONS"}
               </span>
-              <p className="mt-0.5 text-xs text-zinc-400">
+              <p className="mt-0.5 text-xs text-[var(--text-muted)]">
                 {lang === "ka"
                   ? "აირჩიე შენი დღევანდელი განწყობა ან კითხვა — ნებისმიერ მუხლზე დაკლიკებით პირდაპირ გაიხსნება ტექსტი და განმარტება."
                   : "Pick what you are facing today—click any verse chip to open that exact passage and its commentary."}
@@ -1047,8 +1047,8 @@ export function FullBibleReader() {
                   onClick={() => setLifeTopicGroup(g.id)}
                   className={`rounded border px-2 py-1 font-mono text-[10px] transition-colors ${
                     lifeTopicGroup === g.id
-                      ? "border-[#E5A95C] bg-[#E5A95C]/15 text-[#E5A95C]"
-                      : "border-white/[0.08] bg-[#111113] text-zinc-400 hover:text-white"
+                      ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
+                      : "border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-muted)] hover:text-[var(--text-primary)]"
                   }`}
                 >
                   {lang === "ka" ? g.ka : g.en}
@@ -1061,17 +1061,17 @@ export function FullBibleReader() {
             {visibleLifeTopics.map((topic) => (
               <div
                 key={topic.id}
-                className="flex flex-col justify-between rounded-md border border-white/[0.08] bg-[#111113] p-3"
+                className="flex flex-col justify-between rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3"
               >
                 <div>
-                  <h4 className="text-xs font-semibold text-white">
+                  <h4 className="text-xs font-semibold text-[var(--text-primary)]">
                     {lang === "ka" ? topic.titleKa : topic.titleEn}
                   </h4>
-                  <p className="mt-1 text-[11px] leading-relaxed text-zinc-400">
+                  <p className="mt-1 text-[11px] leading-relaxed text-[var(--text-muted)]">
                     {lang === "ka" ? topic.noteKa : topic.noteEn}
                   </p>
                 </div>
-                <div className="mt-2.5 flex flex-wrap gap-1.5 border-t border-white/[0.06] pt-2">
+                <div className="mt-2.5 flex flex-wrap gap-1.5 border-t border-[var(--border-hairline)] pt-2">
                   {topic.refs.map((r) => (
                     <button
                       key={`${topic.id}-${r.bookCode}-${r.chapter}-${r.verse}`}
@@ -1081,7 +1081,7 @@ export function FullBibleReader() {
                         setSidebarTab("commentary");
                         setShowLifeTopics(false);
                       }}
-                      className="rounded border border-[#E5A95C]/35 bg-[#E5A95C]/10 px-2 py-0.5 font-mono text-[10px] text-[#E5A95C] transition-colors hover:bg-[#E5A95C]/20"
+                      className="rounded border border-[var(--accent-border)] bg-[var(--accent-soft)] px-2 py-0.5 font-mono text-[10px] text-[var(--accent)] transition-colors hover:bg-[var(--accent-soft)]"
                     >
                       {lang === "ka" ? r.labelKa : r.labelEn} →
                     </button>
@@ -1095,15 +1095,15 @@ export function FullBibleReader() {
 
       {/* Collapsible Original Language Word Bridge (Hebrew / Greek / Old Georgian) */}
       {showOriginalLexicon && (
-        <div className="mt-4 rounded-lg border border-[#E5A95C]/30 bg-[#09090B] p-4">
+        <div className="mt-4 rounded-lg border border-[var(--accent-border)] bg-[var(--bg-canvas)] p-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#E5A95C]">
+              <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--accent)]">
                 {lang === "ka"
                   ? "ებრაული · ბერძნული · ძველი ქართული · 12 ფუძე-ცნება"
                   : "HEBREW · GREEK · CLASSICAL GEORGIAN · 12 KEY TERMS"}
               </span>
-              <p className="mt-0.5 text-xs text-zinc-400">
+              <p className="mt-0.5 text-xs text-[var(--text-muted)]">
                 {lang === "ka"
                   ? "დააკლიკე „ძიება ბიბლიაში →“ და ნახე ამ ფუძის ყველა მუხლი 30,478-მუხლიან ბაზაში."
                   : "Click 'Search in Bible →' to find every occurrence across all 30,478 verses."}
@@ -1121,35 +1121,35 @@ export function FullBibleReader() {
                   key={term.id}
                   className={`rounded-md border p-3 ${
                     matchedInActive
-                      ? "border-[#E5A95C]/70 bg-[#E5A95C]/[0.08]"
-                      : "border-white/[0.08] bg-[#111113]"
+                      ? "border-[var(--accent-border)] bg-[var(--accent-soft)]"
+                      : "border-[var(--border-hairline)] bg-[var(--bg-surface)]"
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-semibold text-white">
+                    <span className="text-xs font-semibold text-[var(--text-primary)]">
                       {lang === "ka" ? term.kaTitle : term.enTitle}
                     </span>
                     {matchedInActive && (
-                      <span className="rounded bg-[#E5A95C]/20 px-1.5 py-0.5 font-mono text-[9px] text-[#E5A95C]">
+                      <span className="rounded bg-[var(--accent-soft)] px-1.5 py-0.5 font-mono text-[9px] text-[var(--accent)]">
                         {lang === "ka" ? "ამ მუხლშია" : "In verse"}
                       </span>
                     )}
                   </div>
                   <div className="mt-1.5 flex flex-wrap gap-1.5 font-mono text-[10px]">
-                    <span className="rounded bg-white/[0.04] px-1.5 py-0.5 text-zinc-300">
+                    <span className="rounded bg-[var(--bg-elevated)] px-1.5 py-0.5 text-[var(--text-secondary)]">
                       HE: {term.hebrew}
                     </span>
-                    <span className="rounded bg-white/[0.04] px-1.5 py-0.5 text-zinc-300">
+                    <span className="rounded bg-[var(--bg-elevated)] px-1.5 py-0.5 text-[var(--text-secondary)]">
                       GR: {term.greek}
                     </span>
-                    <span className="rounded bg-[#E5A95C]/10 px-1.5 py-0.5 text-[#E5A95C]">
+                    <span className="rounded bg-[var(--accent-soft)] px-1.5 py-0.5 text-[var(--accent)]">
                       KA: {term.oldGeorgian}
                     </span>
                   </div>
-                  <p className="mt-2 text-[11px] leading-relaxed text-zinc-400">
+                  <p className="mt-2 text-[11px] leading-relaxed text-[var(--text-muted)]">
                     {lang === "ka" ? term.meaningKa : term.meaningEn}
                   </p>
-                  <div className="mt-2.5 flex items-center justify-between gap-2 border-t border-white/[0.06] pt-2">
+                  <div className="mt-2.5 flex items-center justify-between gap-2 border-t border-[var(--border-hairline)] pt-2">
                     <button
                       type="button"
                       onClick={() => {
@@ -1157,7 +1157,7 @@ export function FullBibleReader() {
                         setShowGlobalSearch(true);
                         setShowOriginalLexicon(false);
                       }}
-                      className="font-mono text-[10px] text-[#E5A95C] hover:underline"
+                      className="font-mono text-[10px] text-[var(--accent)] hover:underline"
                     >
                       {lang === "ka" ? "ძიება ბიბლიაში →" : "Search Bible →"}
                     </button>
@@ -1167,7 +1167,7 @@ export function FullBibleReader() {
                         setLens("atlas");
                         selectNode(term.nodeId);
                       }}
-                      className="font-mono text-[10px] text-zinc-400 hover:text-white"
+                      className="font-mono text-[10px] text-[var(--text-muted)] hover:text-[var(--text-primary)]"
                     >
                       {lang === "ka" ? "ატლასზე →" : "Atlas →"}
                     </button>
@@ -1181,15 +1181,15 @@ export function FullBibleReader() {
 
       {/* Collapsible 365-Day Bible Reading Plan Drawer */}
       {showReadingPlan && currentPlanEntry && (
-        <div className="mt-4 rounded-lg border border-[#E5A95C]/30 bg-[#09090B] p-4">
+        <div className="mt-4 rounded-lg border border-[var(--accent-border)] bg-[var(--bg-canvas)] p-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#E5A95C]">
+              <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--accent)]">
                 {lang === "ka"
                   ? "ბიბლია 1 წელიწადში · 365 დღე · 66 წიგნი"
                   : "BIBLE IN ONE YEAR · 365 DAYS · 66 BOOKS"}
               </span>
-              <p className="mt-0.5 text-xs text-zinc-400">
+              <p className="mt-0.5 text-xs text-[var(--text-muted)]">
                 {lang === "ka"
                   ? `შესრულებულია ${completedDays.length} / 365 დღე (${planPercent}%) — პროგრესი ავტომატურად ინახება ამ ბრაუზერში.`
                   : `Completed ${completedDays.length} / 365 days (${planPercent}%) — saved automatically in this browser.`}
@@ -1200,7 +1200,7 @@ export function FullBibleReader() {
                 type="button"
                 disabled={activePlanDay <= 1}
                 onClick={() => setActivePlanDay((d) => Math.max(1, d - 1))}
-                className="rounded border border-white/[0.1] bg-[#18181B] px-2.5 py-1 font-mono text-xs text-zinc-300 hover:text-white disabled:opacity-30"
+                className="rounded border border-white/[0.1] bg-[var(--bg-elevated)] px-2.5 py-1 font-mono text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] disabled:opacity-30"
               >
                 ←
               </button>
@@ -1208,10 +1208,10 @@ export function FullBibleReader() {
                 aria-label={lang === "ka" ? "აირჩიე დღე" : "Select plan day"}
                 value={activePlanDay}
                 onChange={(e) => setActivePlanDay(Number(e.target.value))}
-                className="rounded border border-white/[0.12] bg-[#18181B] px-2.5 py-1 font-mono text-xs tabular-nums text-white outline-none focus:border-[#E5A95C]"
+                className="rounded border border-[var(--border-hairline)] bg-[var(--bg-elevated)] px-2.5 py-1 font-mono text-xs tabular-nums text-[var(--text-primary)] outline-none focus:border-[var(--accent)]"
               >
                 {readingPlan.map((d) => (
-                  <option key={d.day} value={d.day} className="bg-[#111113] text-white">
+                  <option key={d.day} value={d.day} className="bg-[var(--bg-surface)] text-[var(--text-primary)]">
                     {completedDays.includes(d.day) ? "✓ " : ""}
                     {lang === "ka" ? `დღე ${d.day}` : `Day ${d.day}`} · {formatDayRangeLabel(d, lang)}
                   </option>
@@ -1221,7 +1221,7 @@ export function FullBibleReader() {
                 type="button"
                 disabled={activePlanDay >= 365}
                 onClick={() => setActivePlanDay((d) => Math.min(365, d + 1))}
-                className="rounded border border-white/[0.1] bg-[#18181B] px-2.5 py-1 font-mono text-xs text-zinc-300 hover:text-white disabled:opacity-30"
+                className="rounded border border-white/[0.1] bg-[var(--bg-elevated)] px-2.5 py-1 font-mono text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] disabled:opacity-30"
               >
                 →
               </button>
@@ -1229,7 +1229,7 @@ export function FullBibleReader() {
           </div>
 
           {/* Progress Bar */}
-          <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-white/[0.06]">
+          <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-[var(--bg-elevated)]">
             <div
               className="h-full bg-[#E5A95C] transition-all duration-300"
               style={{ width: `${planPercent}%` }}
@@ -1237,12 +1237,12 @@ export function FullBibleReader() {
           </div>
 
           {/* Active Day Card */}
-          <div className="mt-3.5 flex flex-wrap items-center justify-between gap-3 rounded-md border border-white/[0.08] bg-[#111113] p-3.5">
+          <div className="mt-3.5 flex flex-wrap items-center justify-between gap-3 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3.5">
             <div>
-              <div className="font-mono text-xs text-[#E5A95C]">
+              <div className="font-mono text-xs text-[var(--accent)]">
                 {lang === "ka" ? `დღე ${currentPlanEntry.day} / 365` : `Day ${currentPlanEntry.day} / 365`}
               </div>
-              <div className="mt-0.5 font-serif text-base text-white">
+              <div className="mt-0.5 font-serif text-base text-[var(--text-primary)]">
                 {formatDayRangeLabel(currentPlanEntry, lang)}
               </div>
               <div className="mt-2 flex flex-wrap gap-1.5">
@@ -1254,7 +1254,7 @@ export function FullBibleReader() {
                       jumpTo(ch.bookCode, ch.chapter, 1);
                       setShowReadingPlan(false);
                     }}
-                    className="rounded border border-white/[0.1] bg-[#18181B] px-2.5 py-1 font-mono text-[11px] text-zinc-200 transition-colors hover:border-[#E5A95C]/60 hover:text-[#E5A95C]"
+                    className="rounded border border-white/[0.1] bg-[var(--bg-elevated)] px-2.5 py-1 font-mono text-[11px] text-[var(--text-primary)] transition-colors hover:border-[var(--accent-border)] hover:text-[var(--accent)]"
                   >
                     {lang === "ka" ? ch.bookKa : ch.bookEn} {ch.chapter} →
                   </button>
@@ -1267,8 +1267,8 @@ export function FullBibleReader() {
               onClick={() => togglePlanDayDone(currentPlanEntry.day)}
               className={`rounded-md border px-3.5 py-2 font-mono text-xs font-medium transition-colors ${
                 completedDays.includes(currentPlanEntry.day)
-                  ? "border-[#E5A95C] bg-[#E5A95C]/20 text-[#E5A95C]"
-                  : "border-white/[0.14] bg-[#18181B] text-zinc-200 hover:border-[#E5A95C]/60 hover:text-white"
+                  ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
+                  : "border-[var(--border-hairline)] bg-[var(--bg-elevated)] text-[var(--text-primary)] hover:border-[var(--accent-border)] hover:text-[var(--text-primary)]"
               }`}
             >
               {completedDays.includes(currentPlanEntry.day)
@@ -1285,9 +1285,9 @@ export function FullBibleReader() {
 
       {/* Collapsible Full-Bible 30,478-Verse Search Drawer */}
       {showGlobalSearch && (
-        <div className="mt-4 rounded-lg border border-[#E5A95C]/30 bg-[#09090B] p-4">
+        <div className="mt-4 rounded-lg border border-[var(--accent-border)] bg-[var(--bg-canvas)] p-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#E5A95C]">
+            <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--accent)]">
               {lang === "ka"
                 ? "მთლიანი ბიბლიის სიმფონია · 66 წიგნი · 30,478 მუხლი"
                 : "FULL-BIBLE CONCORDANCE · 66 BOOKS · 30,478 VERSES"}
@@ -1306,8 +1306,8 @@ export function FullBibleReader() {
                   onClick={() => setSearchScope(s.id)}
                   className={`rounded border px-2 py-1 font-mono text-[10px] transition-colors ${
                     searchScope === s.id
-                      ? "border-[#E5A95C] bg-[#E5A95C]/15 text-[#E5A95C]"
-                      : "border-white/[0.08] bg-[#111113] text-zinc-400 hover:text-white"
+                      ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
+                      : "border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-muted)] hover:text-[var(--text-primary)]"
                   }`}
                 >
                   {lang === "ka" ? s.ka : s.en}
@@ -1326,13 +1326,13 @@ export function FullBibleReader() {
                   ? "ჩაწერე ქართული სიტყვა ან ფუძე (მაგ. სიყუარულ, ნათელ, სიტყუა, სამოთხე)..."
                   : "Type a Georgian word or root (e.g. სიყუარულ, ნათელ, სიტყუა)..."
               }
-              className="flex-1 rounded-md border border-white/[0.14] bg-[#18181B] px-3.5 py-2 text-sm text-white placeholder:text-zinc-500 outline-none focus:border-[#E5A95C]"
+              className="flex-1 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-elevated)] px-3.5 py-2 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] outline-none focus:border-[var(--accent)]"
             />
             {globalQuery && (
               <button
                 type="button"
                 onClick={() => setGlobalQuery("")}
-                className="rounded-md border border-white/[0.1] bg-[#18181B] px-3 py-2 font-mono text-xs text-zinc-300 hover:text-white"
+                className="rounded-md border border-white/[0.1] bg-[var(--bg-elevated)] px-3 py-2 font-mono text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
               >
                 {lang === "ka" ? "გასუფთავება" : "Clear"}
               </button>
@@ -1341,7 +1341,7 @@ export function FullBibleReader() {
 
           {/* Suggested classical Georgian roots */}
           <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
-            <span className="font-mono text-[10px] text-zinc-500">
+            <span className="font-mono text-[10px] text-[var(--text-muted)]">
               {lang === "ka" ? "საცდელი ფუძეები:" : "Try:"}
             </span>
             {SUGGESTED_SEARCH_ROOTS.map((root) => (
@@ -1349,7 +1349,7 @@ export function FullBibleReader() {
                 key={root}
                 type="button"
                 onClick={() => setGlobalQuery(root)}
-                className="rounded-full border border-white/[0.08] bg-[#111113] px-2.5 py-0.5 text-[11px] text-zinc-300 transition-colors hover:border-[#E5A95C]/50 hover:text-[#E5A95C]"
+                className="rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-0.5 text-[11px] text-[var(--text-secondary)] transition-colors hover:border-[var(--accent-border)] hover:text-[var(--accent)]"
               >
                 {root}
               </button>
@@ -1359,14 +1359,14 @@ export function FullBibleReader() {
           {/* Search status & results */}
           <div className="mt-3">
             {loadingCorpus ? (
-              <p className="py-2 font-mono text-xs text-zinc-400">
+              <p className="py-2 font-mono text-xs text-[var(--text-muted)]">
                 {lang === "ka"
                   ? "30,478 მუხლის კორპუსი იტვირთება (მხოლოდ ერთხელ)..."
                   : "Loading 30,478-verse corpus (cached once)..."}
               </p>
             ) : globalQuery.trim().length >= 2 ? (
               <>
-                <p className="mb-2 font-mono text-[11px] text-zinc-400">
+                <p className="mb-2 font-mono text-[11px] text-[var(--text-muted)]">
                   {lang === "ka"
                     ? `ნაპოვნია ${globalSearchResult.total.toLocaleString()} მუხლი${
                         globalSearchResult.total > 60 ? " (ნაჩვენებია პირველი 60)" : ""
@@ -1388,17 +1388,17 @@ export function FullBibleReader() {
                             jumpTo(bMeta.code, chap, vNum);
                             setShowGlobalSearch(false);
                           }}
-                          className="block w-full rounded-md border border-white/[0.06] bg-[#111113] px-3 py-2 text-left transition-colors hover:border-[#E5A95C]/50 hover:bg-[#18181B]"
+                          className="block w-full rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-2 text-left transition-colors hover:border-[var(--accent-border)] hover:bg-[var(--bg-elevated)]"
                         >
                           <div className="flex items-center justify-between gap-2">
-                            <span className="font-mono text-[11px] font-medium text-[#E5A95C]">
+                            <span className="font-mono text-[11px] font-medium text-[var(--accent)]">
                               {lang === "ka" ? bMeta.ka : bMeta.en} {chap}:{vNum}
                             </span>
-                            <span className="font-mono text-[10px] text-zinc-500">
+                            <span className="font-mono text-[10px] text-[var(--text-muted)]">
                               {lang === "ka" ? "გახსნა →" : "Open →"}
                             </span>
                           </div>
-                          <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-zinc-300">
+                          <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[var(--text-secondary)]">
                             {highlightMatch(text, globalQuery)}
                           </p>
                         </button>
@@ -1420,13 +1420,13 @@ export function FullBibleReader() {
             jumpTo(dailyChapterReading.code, dailyChapterReading.chapter, 1);
             setSidebarTab("commentary");
           }}
-          className="rounded-full border border-[#E5A95C] bg-[#E5A95C]/15 px-3 py-1 font-mono text-[11px] font-medium text-[#E5A95C] transition-colors hover:bg-[#E5A95C]/25"
+          className="rounded-full border border-[var(--accent)] bg-[var(--accent-soft)] px-3 py-1 font-mono text-[11px] font-medium text-[var(--accent)] transition-colors hover:bg-[#E5A95C]/25"
         >
           {lang === "ka"
             ? `დღის საკითხავი: ${dailyChapterReading.labelKa}`
             : `Daily Reading: ${dailyChapterReading.labelEn}`}
         </button>
-        <span className="ml-1 mr-1 font-mono text-[10px] uppercase tracking-wider text-zinc-500">
+        <span className="ml-1 mr-1 font-mono text-[10px] uppercase tracking-wider text-[var(--text-muted)]">
           {lang === "ka" ? "სწრაფი:" : "Quick:"}
         </span>
         {QUICK_BOOKMARKS.map((bm) => {
@@ -1438,8 +1438,8 @@ export function FullBibleReader() {
               onClick={() => jumpTo(bm.code, bm.chapter, 1)}
               className={`rounded-full border px-2.5 py-1 text-xs transition-colors ${
                 isActive
-                  ? "border-[#E5A95C] bg-[#E5A95C]/15 text-[#E5A95C]"
-                  : "border-white/[0.08] bg-[#18181B] text-zinc-300 hover:border-white/20 hover:text-white"
+                  ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
+                  : "border-[var(--border-hairline)] bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:border-[var(--border-hover)] hover:text-[var(--text-primary)]"
               }`}
             >
               {lang === "ka" ? bm.ka : bm.en}
@@ -1449,7 +1449,7 @@ export function FullBibleReader() {
       </div>
 
       {/* Controls row: Testament, Book, Chapter, Prev/Next, In-chapter search */}
-      <div className="mt-4 grid grid-cols-1 gap-3 rounded-lg border border-white/[0.08] bg-[#09090B] p-3.5 lg:grid-cols-12">
+      <div className="mt-4 grid grid-cols-1 gap-3 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-3.5 lg:grid-cols-12">
         {/* Testament toggle */}
         <div className="flex items-center gap-1 lg:col-span-3">
           {(
@@ -1472,8 +1472,8 @@ export function FullBibleReader() {
               }}
               className={`flex-1 rounded-md border px-2 py-2 text-xs font-medium transition-colors ${
                 testamentFilter === t.id
-                  ? "border-[#E5A95C]/70 bg-[#E5A95C]/15 text-[#E5A95C]"
-                  : "border-white/[0.08] bg-[#111113] text-zinc-400 hover:text-white"
+                  ? "border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)]"
+                  : "border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-muted)] hover:text-[var(--text-primary)]"
               }`}
             >
               {lang === "ka" ? t.ka : t.en}
@@ -1487,10 +1487,10 @@ export function FullBibleReader() {
             aria-label={lang === "ka" ? "აირჩიე წიგნი" : "Select Bible Book"}
             value={bookCode}
             onChange={(e) => jumpTo(e.target.value, 1, 1)}
-            className="w-full rounded-md border border-white/[0.12] bg-[#18181B] px-3 py-2 text-sm text-white outline-none focus:border-[#E5A95C]"
+            className="w-full rounded-md border border-[var(--border-hairline)] bg-[var(--bg-elevated)] px-3 py-2 text-sm text-[var(--text-primary)] outline-none focus:border-[var(--accent)]"
           >
             {filteredBooks.map((b, idx) => (
-              <option key={b.code} value={b.code} className="bg-[#111113] text-white">
+              <option key={b.code} value={b.code} className="bg-[var(--bg-surface)] text-[var(--text-primary)]">
                 {idx + 1}. {lang === "ka" ? `${b.ka} (${b.en})` : `${b.en} · ${b.ka}`}
               </option>
             ))}
@@ -1503,7 +1503,7 @@ export function FullBibleReader() {
             type="button"
             disabled={!canGoPrev}
             onClick={() => canGoPrev && jumpTo(bookCode, chapterNumbers[currentChapterIdx - 1], 1)}
-            className="rounded-md border border-white/[0.1] bg-[#18181B] px-2.5 py-2 text-xs text-zinc-300 transition-colors hover:border-white/25 hover:text-white disabled:opacity-30"
+            className="rounded-md border border-white/[0.1] bg-[var(--bg-elevated)] px-2.5 py-2 text-xs text-[var(--text-secondary)] transition-colors hover:border-white/25 hover:text-[var(--text-primary)] disabled:opacity-30"
             title={lang === "ka" ? "წინა თავი" : "Previous chapter"}
           >
             ←
@@ -1515,10 +1515,10 @@ export function FullBibleReader() {
               setChapterNum(Number(e.target.value));
               setSelectedVerse(1);
             }}
-            className="flex-1 rounded-md border border-white/[0.12] bg-[#18181B] px-2.5 py-2 font-mono text-sm tabular-nums text-white outline-none focus:border-[#E5A95C]"
+            className="flex-1 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-elevated)] px-2.5 py-2 font-mono text-sm tabular-nums text-[var(--text-primary)] outline-none focus:border-[var(--accent)]"
           >
             {chapterNumbers.map((c) => (
-              <option key={c} value={c} className="bg-[#111113] text-white">
+              <option key={c} value={c} className="bg-[var(--bg-surface)] text-[var(--text-primary)]">
                 {lang === "ka" ? `თავი ${c}` : `Chapter ${c}`}
               </option>
             ))}
@@ -1527,7 +1527,7 @@ export function FullBibleReader() {
             type="button"
             disabled={!canGoNext}
             onClick={() => canGoNext && jumpTo(bookCode, chapterNumbers[currentChapterIdx + 1], 1)}
-            className="rounded-md border border-white/[0.1] bg-[#18181B] px-2.5 py-2 text-xs text-zinc-300 transition-colors hover:border-white/25 hover:text-white disabled:opacity-30"
+            className="rounded-md border border-white/[0.1] bg-[var(--bg-elevated)] px-2.5 py-2 text-xs text-[var(--text-secondary)] transition-colors hover:border-white/25 hover:text-[var(--text-primary)] disabled:opacity-30"
             title={lang === "ka" ? "შემდეგი თავი" : "Next chapter"}
           >
             →
@@ -1541,7 +1541,7 @@ export function FullBibleReader() {
             value={chapterQuery}
             onChange={(e) => setChapterQuery(e.target.value)}
             placeholder={lang === "ka" ? "ფილტრი თავში..." : "Filter chapter..."}
-            className="w-full rounded-md border border-white/[0.12] bg-[#18181B] px-3 py-2 text-xs text-white placeholder:text-zinc-500 outline-none focus:border-[#E5A95C]"
+            className="w-full rounded-md border border-[var(--border-hairline)] bg-[var(--bg-elevated)] px-3 py-2 text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] outline-none focus:border-[var(--accent)]"
           />
         </div>
       </div>
@@ -1549,14 +1549,14 @@ export function FullBibleReader() {
       {/* Main Split: Verses Reader (left 8 cols) + Live Cross-References & Patristic Sidebar (right 4 cols) */}
       <div className="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-12">
         {/* Verses Column */}
-        <div className="rounded-lg border border-white/[0.08] bg-[#09090B] p-4 md:p-6 lg:col-span-8">
-          <div className="mb-4 flex items-center justify-between border-b border-white/[0.06] pb-3">
+        <div className="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-4 md:p-6 lg:col-span-8">
+          <div className="mb-4 flex items-center justify-between border-b border-[var(--border-hairline)] pb-3">
             <div>
-              <h3 className="font-serif text-xl font-medium text-white">
+              <h3 className="font-serif text-xl font-medium text-[var(--text-primary)]">
                 {lang === "ka" ? currentBook.ka : currentBook.en}{" "}
-                <span className="font-mono text-[#E5A95C]">{chapterNum}</span>
+                <span className="font-mono text-[var(--accent)]">{chapterNum}</span>
               </h3>
-              <p className="mt-0.5 font-mono text-[11px] text-zinc-500">
+              <p className="mt-0.5 font-mono text-[11px] text-[var(--text-muted)]">
                 {currentBook.testament === "OT"
                   ? lang === "ka"
                     ? "ძველი აღთქმა"
@@ -1569,7 +1569,7 @@ export function FullBibleReader() {
             </div>
             <div className="flex items-center gap-2">
               {showEnglishParallel && loadingEnglish && (
-                <span className="font-mono text-[11px] text-zinc-500">
+                <span className="font-mono text-[11px] text-[var(--text-muted)]">
                   {lang === "ka" ? "EN იტვირთება..." : "Loading EN..."}
                 </span>
               )}
@@ -1578,8 +1578,8 @@ export function FullBibleReader() {
                 onClick={isSpeaking ? stopAudioReading : startAudioReading}
                 className={`rounded-md border px-2.5 py-1 font-mono text-[11px] transition-colors ${
                   isSpeaking
-                    ? "border-[#E5A95C] bg-[#E5A95C]/15 text-[#E5A95C]"
-                    : "border-white/[0.1] bg-[#18181B] text-zinc-300 hover:border-[#E5A95C]/50 hover:text-white"
+                    ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
+                    : "border-white/[0.1] bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:border-[var(--accent-border)] hover:text-[var(--text-primary)]"
                 }`}
               >
                 {isSpeaking
@@ -1595,8 +1595,8 @@ export function FullBibleReader() {
 
           {/* Concise Plain-Georgian Book & Chapter Context Strip */}
           {(activeChapterCommentary || activeBookCommentary) && (
-            <div className="mb-4 rounded-md border border-[#E5A95C]/25 bg-[#111113] px-3.5 py-2.5">
-              <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#E5A95C]">
+            <div className="mb-4 rounded-md border border-[var(--accent-border)] bg-[var(--bg-surface)] px-3.5 py-2.5">
+              <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--accent)]">
                 {activeChapterCommentary
                   ? lang === "ka"
                     ? `თავის მოკლე განმარტება · ${activeChapterCommentary.titleKa}`
@@ -1605,7 +1605,7 @@ export function FullBibleReader() {
                   ? `წიგნის გასაღები · ${activeBookCommentary?.authorEraKa ?? ""}`
                   : `BOOK GUIDE · ${activeBookCommentary?.authorEraEn ?? ""}`}
               </div>
-              <p className="mt-1 text-xs leading-relaxed text-zinc-300">
+              <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">
                 {activeChapterCommentary
                   ? lang === "ka"
                     ? activeChapterCommentary.summaryKa
@@ -1620,13 +1620,13 @@ export function FullBibleReader() {
           {loadingBook ? (
             <div className="space-y-3 py-8">
               {[1, 2, 3, 4, 5].map((i) => (
-                <div key={i} className="h-5 animate-pulse rounded bg-white/[0.05]" />
+                <div key={i} className="h-5 animate-pulse rounded bg-[var(--bg-elevated)]" />
               ))}
             </div>
           ) : bookError ? (
-            <p className="py-8 text-sm text-zinc-400">{bookError}</p>
+            <p className="py-8 text-sm text-[var(--text-muted)]">{bookError}</p>
           ) : versesList.length === 0 ? (
-            <p className="py-8 text-sm text-zinc-400">
+            <p className="py-8 text-sm text-[var(--text-muted)]">
               {lang === "ka"
                 ? "ამ ფილტრით მუხლი ვერ მოიძებნა."
                 : "No verses match your filter in this chapter."}
@@ -1654,25 +1654,25 @@ export function FullBibleReader() {
                     }}
                     className={`group rounded-md border px-3.5 py-2.5 transition-colors cursor-pointer ${
                       isSelected
-                        ? "border-[#E5A95C]/50 bg-[#E5A95C]/[0.07]"
-                        : "border-transparent hover:border-white/[0.08] hover:bg-white/[0.02]"
+                        ? "border-[var(--accent-border)] bg-[var(--accent-soft)]"
+                        : "border-transparent hover:border-[var(--border-hairline)] hover:bg-white/[0.02]"
                     }`}
                   >
                     <div className="flex items-start gap-3">
-                      <span className="mt-0.5 min-w-[1.75rem] font-mono text-xs font-semibold tabular-nums text-[#E5A95C]">
+                      <span className="mt-0.5 min-w-[1.75rem] font-mono text-xs font-semibold tabular-nums text-[var(--accent)]">
                         {v.num}
                       </span>
                       <div className="flex-1">
                         <p
                           style={{ fontSize: `${fontScale}rem`, lineHeight: 1.75 }}
-                          className="text-zinc-100"
+                          className="text-[var(--text-primary)]"
                         >
                           {chapterQuery ? highlightMatch(v.text, chapterQuery) : v.text}
                         </p>
                         {showEnglishParallel && enText && (
                           <p
                             style={{ fontSize: `${Math.max(0.82, fontScale * 0.88)}rem`, lineHeight: 1.6 }}
-                            className="mt-1.5 border-l border-white/[0.12] pl-3 text-zinc-400"
+                            className="mt-1.5 border-l border-[var(--border-hairline)] pl-3 text-[var(--text-muted)]"
                           >
                             {enText}
                           </p>
@@ -1687,7 +1687,7 @@ export function FullBibleReader() {
                               setSelectedVerse(v.num);
                               setSidebarTab("commentary");
                             }}
-                            className="rounded border border-[#E5A95C]/45 bg-[#E5A95C]/15 px-1.5 py-0.5 font-mono text-[9.5px] text-[#E5A95C] hover:bg-[#E5A95C]/25"
+                            className="rounded border border-[var(--accent-border)] bg-[var(--accent-soft)] px-1.5 py-0.5 font-mono text-[9.5px] text-[var(--accent)] hover:bg-[#E5A95C]/25"
                           >
                             {lang === "ka" ? "განმარტება" : "Note"}
                           </button>
@@ -1701,8 +1701,8 @@ export function FullBibleReader() {
                           title={lang === "ka" ? "სანიშნეში დამატება" : "Bookmark verse"}
                           className={`rounded border px-1.5 py-0.5 font-mono text-[11px] transition-colors ${
                             savedNotes[`${bookCode}.${chapterNum}.${v.num}`]?.bookmarked
-                              ? "border-[#E5A95C]/60 bg-[#E5A95C]/15 text-[#E5A95C]"
-                              : "border-white/[0.08] bg-[#18181B] text-zinc-500 opacity-60 hover:text-[#E5A95C] group-hover:opacity-100"
+                              ? "border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)]"
+                              : "border-[var(--border-hairline)] bg-[var(--bg-elevated)] text-[var(--text-muted)] opacity-60 hover:text-[var(--accent)] group-hover:opacity-100"
                           }`}
                         >
                           ★
@@ -1714,7 +1714,7 @@ export function FullBibleReader() {
                                 ? `${refCount} ბიბლიური პარალელი`
                                 : `${refCount} cross-references`
                             }
-                            className="rounded border border-white/[0.08] bg-[#18181B] px-1.5 py-0.5 font-mono text-[10px] tabular-nums text-zinc-400 group-hover:border-[#E5A95C]/40 group-hover:text-[#E5A95C]"
+                            className="rounded border border-[var(--border-hairline)] bg-[var(--bg-elevated)] px-1.5 py-0.5 font-mono text-[10px] tabular-nums text-[var(--text-muted)] group-hover:border-[var(--accent-border)] group-hover:text-[var(--accent)]"
                           >
                             ↗ {refCount}
                           </span>
@@ -1733,7 +1733,7 @@ export function FullBibleReader() {
                             });
                           }}
                           title={lang === "ka" ? "მუხლის PNG პოსტერის შენახვა" : "Save verse as PNG poster"}
-                          className="rounded border border-white/[0.08] bg-[#18181B] px-2 py-0.5 font-mono text-[10px] text-zinc-400 opacity-0 transition-opacity hover:border-[#E5A95C]/50 hover:text-[#E5A95C] group-hover:opacity-100 focus:opacity-100"
+                          className="rounded border border-[var(--border-hairline)] bg-[var(--bg-elevated)] px-2 py-0.5 font-mono text-[10px] text-[var(--text-muted)] opacity-0 transition-opacity hover:border-[var(--accent-border)] hover:text-[var(--accent)] group-hover:opacity-100 focus:opacity-100"
                         >
                           PNG ↓
                         </button>
@@ -1743,7 +1743,7 @@ export function FullBibleReader() {
                             e.stopPropagation();
                             handleCopyVerse(v.num, v.text);
                           }}
-                          className="rounded border border-white/[0.08] bg-[#18181B] px-2 py-0.5 font-mono text-[10px] text-zinc-400 opacity-0 transition-opacity hover:border-white/25 hover:text-white group-hover:opacity-100 focus:opacity-100"
+                          className="rounded border border-[var(--border-hairline)] bg-[var(--bg-elevated)] px-2 py-0.5 font-mono text-[10px] text-[var(--text-muted)] opacity-0 transition-opacity hover:border-white/25 hover:text-[var(--text-primary)] group-hover:opacity-100 focus:opacity-100"
                         >
                           {copiedVerse === v.num
                             ? lang === "ka"
@@ -1762,23 +1762,23 @@ export function FullBibleReader() {
           )}
 
           {/* Bottom chapter navigation */}
-          <div className="mt-4 flex items-center justify-between border-t border-white/[0.06] pt-3">
+          <div className="mt-4 flex items-center justify-between border-t border-[var(--border-hairline)] pt-3">
             <button
               type="button"
               disabled={!canGoPrev}
               onClick={() => canGoPrev && jumpTo(bookCode, chapterNumbers[currentChapterIdx - 1], 1)}
-              className="rounded-md border border-white/[0.1] bg-[#18181B] px-3 py-1.5 text-xs text-zinc-300 transition-colors hover:border-white/25 hover:text-white disabled:opacity-30"
+              className="rounded-md border border-white/[0.1] bg-[var(--bg-elevated)] px-3 py-1.5 text-xs text-[var(--text-secondary)] transition-colors hover:border-white/25 hover:text-[var(--text-primary)] disabled:opacity-30"
             >
               ← {lang === "ka" ? "წინა თავი" : "Previous Chapter"}
             </button>
-            <span className="font-mono text-[11px] tabular-nums text-zinc-500">
+            <span className="font-mono text-[11px] tabular-nums text-[var(--text-muted)]">
               {chapterNum} / {chapterNumbers[chapterNumbers.length - 1] ?? 1}
             </span>
             <button
               type="button"
               disabled={!canGoNext}
               onClick={() => canGoNext && jumpTo(bookCode, chapterNumbers[currentChapterIdx + 1], 1)}
-              className="rounded-md border border-white/[0.1] bg-[#18181B] px-3 py-1.5 text-xs text-zinc-300 transition-colors hover:border-white/25 hover:text-white disabled:opacity-30"
+              className="rounded-md border border-white/[0.1] bg-[var(--bg-elevated)] px-3 py-1.5 text-xs text-[var(--text-secondary)] transition-colors hover:border-white/25 hover:text-[var(--text-primary)] disabled:opacity-30"
             >
               {lang === "ka" ? "შემდეგი თავი" : "Next Chapter"} →
             </button>
@@ -1786,15 +1786,15 @@ export function FullBibleReader() {
         </div>
 
         {/* Right Sidebar: Tabbed Commentary + Live Cross-References + Patristic & Notes */}
-        <aside className="rounded-lg border border-white/[0.08] bg-[#09090B] p-4 md:p-5 lg:col-span-4">
-          <div className="mb-3 grid grid-cols-2 gap-1 rounded-md border border-white/[0.08] bg-[#111113] p-1 sm:grid-cols-4 lg:grid-cols-2">
+        <aside className="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-4 md:p-5 lg:col-span-4">
+          <div className="mb-3 grid grid-cols-2 gap-1 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-1 sm:grid-cols-4 lg:grid-cols-2">
             <button
               type="button"
               onClick={() => setSidebarTab("commentary")}
               className={`rounded px-2 py-1.5 font-mono text-[11px] transition-colors ${
                 sidebarTab === "commentary"
-                  ? "bg-[#E5A95C]/15 text-[#E5A95C]"
-                  : "text-zinc-400 hover:text-white"
+                  ? "bg-[var(--accent-soft)] text-[var(--accent)]"
+                  : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
               }`}
             >
               {lang === "ka" ? "განმარტება" : "Commentary"}
@@ -1804,8 +1804,8 @@ export function FullBibleReader() {
               onClick={() => setSidebarTab("xrefs")}
               className={`rounded px-2 py-1.5 font-mono text-[11px] transition-colors ${
                 sidebarTab === "xrefs"
-                  ? "bg-[#E5A95C]/15 text-[#E5A95C]"
-                  : "text-zinc-400 hover:text-white"
+                  ? "bg-[var(--accent-soft)] text-[var(--accent)]"
+                  : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
               }`}
             >
               {lang === "ka" ? "პარალელები" : "Cross-Refs"}
@@ -1815,8 +1815,8 @@ export function FullBibleReader() {
               onClick={() => setSidebarTab("fathers")}
               className={`rounded px-2 py-1.5 font-mono text-[11px] transition-colors ${
                 sidebarTab === "fathers"
-                  ? "bg-[#E5A95C]/15 text-[#E5A95C]"
-                  : "text-zinc-400 hover:text-white"
+                  ? "bg-[var(--accent-soft)] text-[var(--accent)]"
+                  : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
               }`}
             >
               {lang === "ka" ? "მამები" : "Fathers"}
@@ -1826,8 +1826,8 @@ export function FullBibleReader() {
               onClick={() => setSidebarTab("notes")}
               className={`rounded px-2 py-1.5 font-mono text-[11px] transition-colors ${
                 sidebarTab === "notes"
-                  ? "bg-[#E5A95C]/15 text-[#E5A95C]"
-                  : "text-zinc-400 hover:text-white"
+                  ? "bg-[var(--accent-soft)] text-[var(--accent)]"
+                  : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
               }`}
             >
               {lang === "ka"
@@ -1840,16 +1840,16 @@ export function FullBibleReader() {
             <div className="max-h-[560px] space-y-3 overflow-y-auto pr-1">
               {/* 1. Selected Verse Deep Commentary (when available) */}
               {activeVerseCommentary && (
-                <div className="rounded-md border border-[#E5A95C]/50 bg-[#E5A95C]/[0.07] p-3.5">
-                  <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#E5A95C]">
+                <div className="rounded-md border border-[var(--accent-border)] bg-[var(--accent-soft)] p-3.5">
+                  <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--accent)]">
                     {lang === "ka"
                       ? `მუხლის განმარტება · ${currentBook.ka} ${chapterNum}:${selectedVerse}`
                       : `VERSE COMMENTARY · ${currentBook.en} ${chapterNum}:${selectedVerse}`}
                   </div>
-                  <p className="mt-1.5 text-xs font-medium leading-relaxed text-white">
+                  <p className="mt-1.5 text-xs font-medium leading-relaxed text-[var(--text-primary)]">
                     {lang === "ka" ? activeVerseCommentary.plainKa : activeVerseCommentary.plainEn}
                   </p>
-                  <p className="mt-2 border-t border-white/[0.08] pt-2 text-xs leading-relaxed text-zinc-300">
+                  <p className="mt-2 border-t border-[var(--border-hairline)] pt-2 text-xs leading-relaxed text-[var(--text-secondary)]">
                     {lang === "ka" ? activeVerseCommentary.depthKa : activeVerseCommentary.depthEn}
                   </p>
                 </div>
@@ -1857,27 +1857,27 @@ export function FullBibleReader() {
 
               {/* 2. Chapter Deep Commentary (when available) */}
               {activeChapterCommentary && (
-                <div className="rounded-md border border-white/[0.1] bg-[#111113] p-3.5">
-                  <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#E5A95C]">
+                <div className="rounded-md border border-white/[0.1] bg-[var(--bg-surface)] p-3.5">
+                  <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--accent)]">
                     {lang === "ka" ? `თავი ${chapterNum} · დეტალური ახსნა` : `CHAPTER ${chapterNum} GUIDE`}
                   </div>
-                  <h4 className="mt-1 font-serif text-sm font-medium text-white">
+                  <h4 className="mt-1 font-serif text-sm font-medium text-[var(--text-primary)]">
                     {lang === "ka" ? activeChapterCommentary.titleKa : activeChapterCommentary.titleEn}
                   </h4>
-                  <p className="mt-1.5 text-xs leading-relaxed text-zinc-300">
+                  <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-secondary)]">
                     {lang === "ka" ? activeChapterCommentary.summaryKa : activeChapterCommentary.summaryEn}
                   </p>
-                  <div className="mt-2.5 rounded border border-white/[0.06] bg-[#09090B] p-2.5">
-                    <div className="font-mono text-[9.5px] uppercase tracking-wider text-zinc-500">
+                  <div className="mt-2.5 rounded border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-2.5">
+                    <div className="font-mono text-[9.5px] uppercase tracking-wider text-[var(--text-muted)]">
                       {lang === "ka" ? "ძველი ქართული სიტყვები" : "TEXT & TRANSLATION NOTE"}
                     </div>
-                    <p className="mt-1 text-[11px] leading-relaxed text-zinc-300">
+                    <p className="mt-1 text-[11px] leading-relaxed text-[var(--text-secondary)]">
                       {lang === "ka"
                         ? activeChapterCommentary.oldGeorgianNoteKa
                         : activeChapterCommentary.oldGeorgianNoteEn}
                     </p>
                   </div>
-                  <p className="mt-2.5 border-l-2 border-[#E5A95C]/60 pl-2.5 text-xs leading-relaxed text-zinc-200">
+                  <p className="mt-2.5 border-l-2 border-[var(--accent-border)] pl-2.5 text-xs leading-relaxed text-[var(--text-primary)]">
                     {lang === "ka" ? activeChapterCommentary.takeawayKa : activeChapterCommentary.takeawayEn}
                   </p>
                 </div>
@@ -1885,23 +1885,23 @@ export function FullBibleReader() {
 
               {/* 3. Book-Level Commentary (Available for ALL 66 Books) */}
               {activeBookCommentary && (
-                <div className="rounded-md border border-white/[0.08] bg-[#111113] p-3.5">
-                  <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-400">
+                <div className="rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3.5">
+                  <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--text-muted)]">
                     {lang === "ka"
                       ? `წიგნის განმარტება · ${activeBookCommentary.authorEraKa}`
                       : `BOOK OVERVIEW · ${activeBookCommentary.authorEraEn}`}
                   </div>
-                  <h4 className="mt-1 font-serif text-base text-white">
+                  <h4 className="mt-1 font-serif text-base text-[var(--text-primary)]">
                     {lang === "ka" ? currentBook.ka : currentBook.en}
                   </h4>
-                  <p className="mt-1.5 text-xs leading-relaxed text-zinc-200">
+                  <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-primary)]">
                     {lang === "ka" ? activeBookCommentary.themeKa : activeBookCommentary.themeEn}
                   </p>
-                  <div className="mt-2.5 rounded border border-white/[0.06] bg-[#09090B] p-2.5">
-                    <div className="font-mono text-[9.5px] uppercase tracking-wider text-[#E5A95C]">
+                  <div className="mt-2.5 rounded border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-2.5">
+                    <div className="font-mono text-[9.5px] uppercase tracking-wider text-[var(--accent)]">
                       {lang === "ka" ? "როგორ წავიკითხოთ (გასაღები)" : "HOW TO READ THIS BOOK"}
                     </div>
-                    <p className="mt-1 text-xs leading-relaxed text-zinc-300">
+                    <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">
                       {lang === "ka"
                         ? activeBookCommentary.readingKeyKa
                         : activeBookCommentary.readingKeyEn}
@@ -1913,7 +1913,7 @@ export function FullBibleReader() {
                       const t = parseRefTarget(activeBookCommentary.anchorRef);
                       if (t) jumpTo(t.code, t.chapter, t.verse);
                     }}
-                    className="mt-2.5 inline-flex items-center gap-1 font-mono text-[11px] text-[#E5A95C] hover:underline"
+                    className="mt-2.5 inline-flex items-center gap-1 font-mono text-[11px] text-[var(--accent)] hover:underline"
                   >
                     {lang === "ka"
                       ? `საყრდენი მუხლი (${activeBookCommentary.anchorRef}) →`
@@ -1923,8 +1923,8 @@ export function FullBibleReader() {
               )}
               {/* 4. Auto-Detected Old Georgian -> Modern Georgian Glossary for This Chapter */}
               {chapterOldGeorgianWords.length > 0 && (
-                <div className="rounded-md border border-white/[0.08] bg-[#111113] p-3.5">
-                  <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#E5A95C]">
+                <div className="rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3.5">
+                  <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--accent)]">
                     {lang === "ka"
                       ? `ძველი ქართული სიტყვები ამ თავში (${chapterOldGeorgianWords.length})`
                       : `OLD GEORGIAN GLOSSARY IN THIS CHAPTER (${chapterOldGeorgianWords.length})`}
@@ -1933,10 +1933,10 @@ export function FullBibleReader() {
                     {chapterOldGeorgianWords.map((w) => (
                       <div
                         key={w.stem}
-                        className="flex items-baseline justify-between gap-2 border-b border-white/[0.05] pb-1 text-[11px] last:border-b-0 last:pb-0"
+                        className="flex items-baseline justify-between gap-2 border-b border-[var(--border-hairline)] pb-1 text-[11px] last:border-b-0 last:pb-0"
                       >
-                        <span className="font-serif font-medium text-[#E5A95C]">{w.oldKa}</span>
-                        <span className="text-right text-zinc-300">
+                        <span className="font-serif font-medium text-[var(--accent)]">{w.oldKa}</span>
+                        <span className="text-right text-[var(--text-secondary)]">
                           {lang === "ka" ? w.modernKa : w.en}
                         </span>
                       </div>
@@ -1947,17 +1947,17 @@ export function FullBibleReader() {
             </div>
           ) : sidebarTab === "xrefs" ? (
             <>
-              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#E5A95C]">
+              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--accent)]">
                 {lang === "ka" ? "ცოცხალი პარალელები · OpenBible" : "LIVE CROSS-REFERENCES · OPENBIBLE"}
               </p>
-              <h4 className="mt-1 font-serif text-lg text-white">
+              <h4 className="mt-1 font-serif text-lg text-[var(--text-primary)]">
                 {selectedVerse
                   ? `${lang === "ka" ? currentBook.ka : currentBook.en} ${chapterNum}:${selectedVerse}`
                   : lang === "ka"
                   ? "აირჩიე მუხლი"
                   : "Select a verse"}
               </h4>
-              <p className="mt-1 text-xs text-zinc-400">
+              <p className="mt-1 text-xs text-[var(--text-muted)]">
                 {lang === "ka"
                   ? "დააკლიკე ნებისმიერ პარალელს — მკითხველი პირდაპირ იმ წიგნსა და მუხლზე გადავა."
                   : "Click any parallel to jump directly to that book, chapter, and verse."}
@@ -1965,11 +1965,11 @@ export function FullBibleReader() {
 
               <div className="mt-4 max-h-[500px] space-y-2 overflow-y-auto pr-1">
                 {loadingCrossRefs ? (
-                  <p className="py-4 font-mono text-xs text-zinc-500">
+                  <p className="py-4 font-mono text-xs text-[var(--text-muted)]">
                     {lang === "ka" ? "პარალელები იტვირთება..." : "Loading cross-references..."}
                   </p>
                 ) : activeCrossRefs.length === 0 ? (
-                  <div className="rounded-md border border-white/[0.06] bg-[#111113] p-4 text-xs text-zinc-400">
+                  <div className="rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4 text-xs text-[var(--text-muted)]">
                     {lang === "ka"
                       ? "ამ მუხლზე OpenBible ბაზაში პირდაპირი პარალელი არ არის — სცადე სხვა მუხლი (მაგ. იოანე 1:1 ან დაბადება 1:1)."
                       : "No direct cross-references recorded for this verse. Try John 1:1 or Genesis 1:1."}
@@ -1987,15 +1987,15 @@ export function FullBibleReader() {
                             jumpTo(target.code, target.chapter, target.verse);
                           }
                         }}
-                        className="flex w-full items-center justify-between rounded-md border border-white/[0.08] bg-[#111113] px-3 py-2.5 text-left transition-colors hover:border-[#E5A95C]/50 hover:bg-[#18181B]"
+                        className="flex w-full items-center justify-between rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-2.5 text-left transition-colors hover:border-[var(--accent-border)] hover:bg-[var(--bg-elevated)]"
                       >
                         <div>
-                          <div className="text-xs font-medium text-zinc-100">{label}</div>
-                          <div className="mt-0.5 font-mono text-[10px] text-zinc-500">
+                          <div className="text-xs font-medium text-[var(--text-primary)]">{label}</div>
+                          <div className="mt-0.5 font-mono text-[10px] text-[var(--text-muted)]">
                             {entry.to}
                           </div>
                         </div>
-                        <span className="rounded bg-[#E5A95C]/10 px-2 py-0.5 font-mono text-[10px] tabular-nums text-[#E5A95C]">
+                        <span className="rounded bg-[var(--accent-soft)] px-2 py-0.5 font-mono text-[10px] tabular-nums text-[var(--accent)]">
                           ★ {entry.votes}
                         </span>
                       </button>
@@ -2006,13 +2006,13 @@ export function FullBibleReader() {
             </>
           ) : sidebarTab === "fathers" ? (
             <>
-              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#E5A95C]">
+              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--accent)]">
                 {lang === "ka" ? "პატრისტიკა და აზროვნების ატლასი" : "PATRISTICS & ATLAS LINKS"}
               </p>
-              <h4 className="mt-1 font-serif text-lg text-white">
+              <h4 className="mt-1 font-serif text-lg text-[var(--text-primary)]">
                 {lang === "ka" ? currentBook.ka : currentBook.en}
               </h4>
-              <p className="mt-1 text-xs text-zinc-400">
+              <p className="mt-1 text-xs text-[var(--text-muted)]">
                 {lang === "ka"
                   ? "როგორ კითხულობდნენ ამ წიგნს წმინდა მამები, ქართველი მოაზროვნეები და ფილოსოფოსები."
                   : "How Church Fathers, Georgian scholars, and philosophers interpreted this book."}
@@ -2022,17 +2022,17 @@ export function FullBibleReader() {
                 {bookPatristicNotes.map((note) => (
                   <div
                     key={`${note.nodeId}-${note.authorEn}`}
-                    className="rounded-md border border-white/[0.08] bg-[#111113] p-3.5"
+                    className="rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3.5"
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-xs font-medium text-white">
+                      <span className="text-xs font-medium text-[var(--text-primary)]">
                         {lang === "ka" ? note.authorKa : note.authorEn}
                       </span>
-                      <span className="font-mono text-[10px] text-[#E5A95C]">
+                      <span className="font-mono text-[10px] text-[var(--accent)]">
                         {note.century}
                       </span>
                     </div>
-                    <p className="mt-2 text-xs leading-relaxed text-zinc-300">
+                    <p className="mt-2 text-xs leading-relaxed text-[var(--text-secondary)]">
                       {lang === "ka" ? note.ka : note.en}
                     </p>
                     <button
@@ -2041,7 +2041,7 @@ export function FullBibleReader() {
                         setLens("atlas");
                         selectNode(note.nodeId);
                       }}
-                      className="mt-2.5 inline-flex items-center gap-1 font-mono text-[11px] text-[#E5A95C] hover:underline"
+                      className="mt-2.5 inline-flex items-center gap-1 font-mono text-[11px] text-[var(--accent)] hover:underline"
                     >
                       {lang === "ka" ? "ატლასზე გახსნა →" : "Open in Atlas →"}
                     </button>
@@ -2052,14 +2052,14 @@ export function FullBibleReader() {
           ) : (
             <>
               <div className="flex items-center justify-between gap-2">
-                <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#E5A95C]">
+                <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--accent)]">
                   {lang === "ka" ? "ჩემი სანიშნეები და შენიშვნები" : "MY BOOKMARKS & NOTES"}
                 </p>
                 {savedNotesList.length > 0 && (
                   <button
                     type="button"
                     onClick={exportNotesMarkdown}
-                    className="rounded border border-white/[0.1] bg-[#18181B] px-2 py-0.5 font-mono text-[10px] text-zinc-300 hover:border-[#E5A95C]/50 hover:text-[#E5A95C]"
+                    className="rounded border border-white/[0.1] bg-[var(--bg-elevated)] px-2 py-0.5 font-mono text-[10px] text-[var(--text-secondary)] hover:border-[var(--accent-border)] hover:text-[var(--accent)]"
                   >
                     .MD ↓
                   </button>
@@ -2068,15 +2068,15 @@ export function FullBibleReader() {
 
               {/* Active verse personal note editor */}
               {selectedVerse && (
-                <div className="mt-3 rounded-md border border-white/[0.08] bg-[#111113] p-3">
+                <div className="mt-3 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3">
                   <div className="flex items-center justify-between">
-                    <span className="font-mono text-xs text-[#E5A95C]">
+                    <span className="font-mono text-xs text-[var(--accent)]">
                       {lang === "ka" ? currentBook.ka : currentBook.en} {chapterNum}:{selectedVerse}
                     </span>
                     <button
                       type="button"
                       onClick={() => toggleBookmark(selectedVerse, selectedVerseText)}
-                      className="font-mono text-[10px] text-zinc-400 hover:text-[#E5A95C]"
+                      className="font-mono text-[10px] text-[var(--text-muted)] hover:text-[var(--accent)]"
                     >
                       {savedNotes[`${bookCode}.${chapterNum}.${selectedVerse}`]?.bookmarked
                         ? lang === "ka"
@@ -2098,7 +2098,7 @@ export function FullBibleReader() {
                         ? "ჩაწერე შენი ფიქრი ან კომენტარი ამ მუხლზე..."
                         : "Write your personal reflection or study note on this verse..."
                     }
-                    className="mt-2 w-full resize-none rounded border border-white/[0.1] bg-[#09090B] p-2 text-xs text-zinc-100 placeholder:text-zinc-500 outline-none focus:border-[#E5A95C]"
+                    className="mt-2 w-full resize-none rounded border border-white/[0.1] bg-[var(--bg-canvas)] p-2 text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] outline-none focus:border-[var(--accent)]"
                   />
                 </div>
               )}
@@ -2106,7 +2106,7 @@ export function FullBibleReader() {
               {/* Saved Bookmarks & Notes list */}
               <div className="mt-3 max-h-[340px] space-y-2 overflow-y-auto pr-1">
                 {savedNotesList.length === 0 ? (
-                  <div className="rounded-md border border-white/[0.06] bg-[#111113] p-4 text-xs text-zinc-400">
+                  <div className="rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4 text-xs text-[var(--text-muted)]">
                     {lang === "ka"
                       ? "ჯერ სანიშნე არ გაქვს. დააკლიკე ★ ნებისმიერ მუხლზე ან ჩაწერე შენიშვნა ზემოთ."
                       : "No bookmarks yet. Click ★ on any verse or add a note above."}
@@ -2120,19 +2120,19 @@ export function FullBibleReader() {
                         key={item.ref}
                         type="button"
                         onClick={() => jumpTo(item.bookCode, item.chapter, item.verse)}
-                        className="block w-full rounded-md border border-white/[0.08] bg-[#111113] p-3 text-left transition-colors hover:border-[#E5A95C]/50 hover:bg-[#18181B]"
+                        className="block w-full rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3 text-left transition-colors hover:border-[var(--accent-border)] hover:bg-[var(--bg-elevated)]"
                       >
                         <div className="flex items-center justify-between gap-2">
-                          <span className="font-mono text-[11px] font-medium text-[#E5A95C]">
+                          <span className="font-mono text-[11px] font-medium text-[var(--accent)]">
                             ★ {title} {item.chapter}:{item.verse}
                           </span>
-                          <span className="font-mono text-[10px] text-zinc-500">→</span>
+                          <span className="font-mono text-[10px] text-[var(--text-muted)]">→</span>
                         </div>
-                        <p className="mt-1 line-clamp-2 text-[11px] text-zinc-400">
+                        <p className="mt-1 line-clamp-2 text-[11px] text-[var(--text-muted)]">
                           „{item.excerpt}“
                         </p>
                         {item.note.trim() && (
-                          <p className="mt-1.5 border-l-2 border-[#E5A95C]/50 pl-2 text-xs text-zinc-200">
+                          <p className="mt-1.5 border-l-2 border-[var(--accent-border)] pl-2 text-xs text-[var(--text-primary)]">
                             {item.note}
                           </p>
                         )}

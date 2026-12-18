@@ -89,20 +89,20 @@ export function IdeasGenealogyStoryboard() {
     GENEALOGY_CHAINS.find((c) => c.id === activeId) ?? GENEALOGY_CHAINS[0];
 
   return (
-    <section className="rounded-xl border border-white/[0.08] bg-[#111113] p-5 md:p-7">
-      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-white/[0.08] pb-4">
+    <section className="border-t border-[var(--border-hairline)] pt-8">
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[var(--border-hairline)] pb-4">
         <div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#E5A95C]">
+          <p className="text-[11px] font-medium uppercase tracking-[0.06em] text-[var(--accent)]">
             {lang === "ka"
               ? "იდეების ვიზუალური გენეალოგია · 2,500-წლიანი ჯაჭვი"
-              : "VISUAL IDEAS GENEALOGY · 2,500-YEAR LINEAGE"}
+              : "Visual Ideas Genealogy · 2,500-Year Lineage"}
           </p>
-          <h2 className="mt-1.5 font-serif text-2xl font-medium tracking-tight text-white md:text-3xl">
+          <h2 className="mt-1.5 font-serif text-2xl font-medium tracking-[-0.02em] text-[var(--text-primary)] md:text-3xl">
             {lang === "ka"
               ? "როგორ მოგზაურობს ერთი იდეა საუკუნეებში"
               : "How One Idea Travels Across Centuries"}
           </h2>
-          <p className="mt-1 text-sm text-zinc-400">
+          <p className="mt-1 text-sm text-[var(--text-secondary)]">
             {lang === "ka" ? chain.subtitleKa : chain.subtitleEn}
           </p>
         </div>
@@ -112,12 +112,9 @@ export function IdeasGenealogyStoryboard() {
             <button
               key={c.id}
               type="button"
+              data-active={c.id === chain.id ? "true" : "false"}
               onClick={() => setActiveId(c.id)}
-              className={`rounded-full border px-3 py-1 font-mono text-[11px] transition-colors ${
-                c.id === chain.id
-                  ? "border-[#E5A95C] bg-[#E5A95C]/15 text-[#E5A95C]"
-                  : "border-white/[0.08] bg-[#18181B] text-zinc-300 hover:border-white/20 hover:text-white"
-              }`}
+              className="btn-ed-chip"
             >
               {lang === "ka" ? c.titleKa : c.titleEn}
             </button>
@@ -129,9 +126,9 @@ export function IdeasGenealogyStoryboard() {
       <div className="relative mt-6">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute top-[62px] right-8 left-8 hidden h-[1px] bg-gradient-to-r from-[#E5A95C]/20 via-[#E5A95C]/60 to-[#E5A95C]/20 lg:block"
+          className="pointer-events-none absolute top-[62px] right-8 left-8 hidden h-[1px] bg-[var(--border-hairline)] lg:block"
         />
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-5">
           {chain.stages.map((st, idx) => (
             <button
               key={`${chain.id}-${st.nodeId}-${idx}`}
@@ -140,29 +137,28 @@ export function IdeasGenealogyStoryboard() {
                 setLens("atlas");
                 selectNode(st.nodeId);
               }}
-              className="group relative flex flex-col overflow-hidden rounded-lg border border-white/[0.08] bg-[#09090B] text-left transition-colors hover:border-[#E5A95C]/60"
+              className="group relative flex cursor-pointer flex-col overflow-hidden rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-left transition-colors hover:border-[var(--accent-border)]"
             >
-              <div className="relative h-28 w-full overflow-hidden border-b border-white/[0.06] bg-[#111113]">
+              <div className="relative h-28 w-full overflow-hidden border-b border-[var(--border-hairline)] bg-[var(--bg-canvas)]">
                 <img
                   src={st.image}
                   alt={lang === "ka" ? st.nameKa : st.nameEn}
                   className="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.05]"
                 />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#09090B]/80 via-transparent to-transparent" />
-                <span className="absolute top-2 left-2 rounded bg-[#09090B]/85 px-1.5 py-0.5 font-mono text-[9.5px] text-[#E5A95C]">
+                <span className="font-mono-num absolute top-2 left-2 rounded bg-[var(--bg-canvas)]/90 px-1.5 py-0.5 text-[10px] font-medium text-[var(--accent)]">
                   0{idx + 1} · {st.year}
                 </span>
               </div>
-              <div className="flex flex-1 flex-col justify-between p-3">
+              <div className="flex flex-1 flex-col justify-between p-3.5">
                 <div>
-                  <h3 className="font-serif text-sm font-medium text-white group-hover:text-[#E5A95C]">
+                  <h3 className="font-serif text-[15px] font-medium text-[var(--text-primary)] group-hover:text-[var(--accent)]">
                     {lang === "ka" ? st.nameKa : st.nameEn}
                   </h3>
-                  <p className="mt-1.5 text-[11.5px] leading-relaxed text-zinc-400">
+                  <p className="mt-1.5 text-[12px] leading-relaxed text-[var(--text-secondary)]">
                     {lang === "ka" ? st.lineKa : st.lineEn}
                   </p>
                 </div>
-                <span className="mt-2.5 font-mono text-[10px] text-[#E5A95C]/80 group-hover:text-[#E5A95C]">
+                <span className="mt-2.5 text-[11.5px] font-medium text-[var(--accent)]">
                   {lang === "ka" ? "ატლასზე →" : "Atlas →"}
                 </span>
               </div>
