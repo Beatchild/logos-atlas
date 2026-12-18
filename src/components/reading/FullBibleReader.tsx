@@ -248,6 +248,21 @@ export function FullBibleReader() {
 
   // Hydrate personal notes & 365-day plan from localStorage
   useEffect(() => {
+    const onJump = (ev: Event) => {
+      const detail = (ev as CustomEvent<{ bookCode?: string; chapter?: number; verse?: number }>).detail;
+      if (!detail?.bookCode) return;
+      if (BOOK_BY_CODE.has(detail.bookCode)) {
+        setBookCode(detail.bookCode);
+        setChapterNum(detail.chapter && detail.chapter > 0 ? detail.chapter : 1);
+        setSelectedVerse(detail.verse && detail.verse > 0 ? detail.verse : 1);
+        setSidebarTab("commentary");
+      }
+    };
+    window.addEventListener("logos-bible-jump", onJump);
+    return () => window.removeEventListener("logos-bible-jump", onJump);
+  }, []);
+
+  useEffect(() => {
     try {
       const rawNotes = localStorage.getItem(NOTES_STORAGE_KEY);
       if (rawNotes) {

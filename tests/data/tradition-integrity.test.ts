@@ -755,23 +755,35 @@ describe("Living Christian Tradition & Culture Content Integrity", () => {
       (code) => !BIBLE_66_COMMENTARIES[code]
     );
     expect(missingBookCommentaries).toEqual([]);
-    expect(Object.keys(ALL_CHAPTER_COMMENTARIES).length).toBeGreaterThanOrEqual(650);
-    // Verify 100% of 150 Psalms + 100% of 4 Gospels + 100% of Genesis, Exodus, Proverbs, Ecclesiastes, Song, Ruth, Jonah
+    expect(Object.keys(ALL_CHAPTER_COMMENTARIES).length).toBeGreaterThanOrEqual(1185);
+    // Verify 100% coverage of key OT & NT books (including newly completed Leviticus, Numbers, Deuteronomy, Isaiah, Jeremiah, Ezekiel, Minor Prophets, Job, Chronicles)
     for (let i = 1; i <= 150; i++) {
       expect(ALL_CHAPTER_COMMENTARIES[`PSA.${i}`]).toBeDefined();
     }
     for (const [book, max] of [
       ["GEN", 50],
       ["EXO", 40],
+      ["LEV", 27],
+      ["NUM", 36],
+      ["DEU", 34],
+      ["JOS", 24],
+      ["JDG", 21],
+      ["RUT", 4],
+      ["JOB", 42],
       ["PRO", 31],
       ["ECC", 12],
       ["SNG", 8],
-      ["RUT", 4],
+      ["ISA", 66],
+      ["JER", 52],
+      ["EZK", 48],
+      ["DAN", 12],
       ["JON", 4],
+      ["MAL", 4],
       ["MAT", 28],
       ["MRK", 16],
       ["LUK", 24],
       ["JHN", 21],
+      ["REV", 22],
     ] as const) {
       for (let i = 1; i <= max; i++) {
         expect(ALL_CHAPTER_COMMENTARIES[`${book}.${i}`]).toBeDefined();
