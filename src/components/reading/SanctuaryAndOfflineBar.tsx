@@ -69,6 +69,14 @@ export function SanctuaryAndOfflineBar() {
   const [lineHeight, setLineHeight] = useState<number>(1.85);
   const [useSerif, setUseSerif] = useState<boolean>(true);
 
+  // Continuous Hands-Free Audio Bible + Sleep Timer (v13.5)
+  const [isListening, setIsListening] = useState<boolean>(false);
+  const [activeVerseIdx, setActiveVerseIdx] = useState<number | null>(null);
+  const [speechRate, setSpeechRate] = useState<number>(1.0);
+  const [sleepMinutes, setSleepMinutes] = useState<number>(0); // 0 = off, 15, 30, 60
+  const [sleepEndsAt, setSleepEndsAt] = useState<number | null>(null);
+  const autoAdvanceRef = React.useRef<boolean>(false);
+
   const refreshCachedCount = useCallback(async () => {
     if (typeof window === "undefined" || !("caches" in window)) return;
     try {
@@ -219,6 +227,82 @@ export function SanctuaryAndOfflineBar() {
   );
 
   const commentary = ALL_CHAPTER_COMMENTARIES[`${bookCode}.${chapterNum}`] ?? null;
+
+  const stopAudio = useCallback(() => {
+    autoAdvanceRef.current = false;
+    setIsListening(false);
+    setActiveVerseIdx(null);
+    setSleepEndsAt(null);
+    if (typeof window !== "undefined" && "speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+    }
+  }, []);
+
+  const speakChapterFrom = useCallback(
+    (startIndex: number) => {
+      if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
+      if (currentVerses.length === 0) return;
+
+      window.speechSynthesis.cancel();
+      autoAdvanceRef.current = true;
+      setIsListening(true);
+
+      const speakNext = (idx: number) => {
+        if (!autoAdvanceRef.current) return;
+        if (sleepEndsAt && Date.now() >= sleepEndsAt) {
+          stopAudio();
+          return;
+        }
+        if (idx >= currentVerses.length) {
+          // Auto-advance to next chapter!
+          const curIdx = availableChapters.indexOf(chapterNum);
+          if (curIdx >= 0 && curIdx < availableChapters.length - 1) {
+            setChapterNum(availableChapters[curIdx + 1]);
+          } else {
+            stopAudio();
+          }
+          return;
+        }
+        setActiveVerseIdx(idx);
+        const utter = new SpeechSynthesisUtterance(currentVerses[idx].text);
+        utter.lang = "ka-GE";
+        utter.rate = speechRate;
+        utter.onend = () => {
+          if (autoAdvanceRef.current) speakNext(idx + 1);
+        };
+        utter.onerror = () => {
+          stopAudio();
+        };
+        window.speechSynthesis.speak(utter);
+      };
+
+      speakNext(startIndex);
+    },
+    [availableChapters, chapterNum, currentVerses, sleepEndsAt, speechRate, stopAudio]
+  );
+
+  // If chapter auto-advanced while listening, continue speaking the new chapter
+  useEffect(() => {
+    if (!open) {
+      stopAudio();
+      return;
+    }
+    if (isListening && autoAdvanceRef.current && !loadingChapter && currentVerses.length > 0) {
+      speakChapterFrom(0);
+    }
+  }, [open, chapterNum, loadingChapter, currentVerses.length, isListening, speakChapterFrom, stopAudio]);
+
+  // Sleep timer enforcement
+  useEffect(() => {
+    if (!isListening || !sleepMinutes) {
+      setSleepEndsAt(null);
+      return;
+    }
+    const endsAt = Date.now() + sleepMinutes * 60_000;
+    setSleepEndsAt(endsAt);
+    const timer = window.setTimeout(() => stopAudio(), sleepMinutes * 60_000);
+    return () => window.clearTimeout(timer);
+  }, [isListening, sleepMinutes, stopAudio]);
 
   // Keyboard shortcuts inside Sanctuary Reader
   useEffect(() => {
@@ -432,6 +516,52 @@ export function SanctuaryAndOfflineBar() {
               </button>
               <button
                 type="button"
+                onClick={() => (isListening ? stopAudio() : speakChapterFrom(0))}
+                className="rounded-full border px-2.5 py-1 text-[11px] font-medium"
+                style={{
+                  borderColor: isListening ? palette.accent : palette.border,
+                  color: isListening ? palette.accent : palette.muted,
+                }}
+              >
+                {isListening
+                  ? lang === "ka"
+                    ? "■ გაჩერება"
+                    : "■ Stop Audio"
+                  : lang === "ka"
+                    ? "▶ მოსმენა"
+                    : "▶ Listen"}
+              </button>
+              <button
+                type="button"
+                onClick={() =>
+                  setSpeechRate((r) => (r >= 1.2 ? 0.85 : Number((r + 0.15).toFixed(2))))
+                }
+                className="rounded-full border px-2 py-1 font-mono text-[10.5px]"
+                style={{ borderColor: palette.border, color: palette.muted }}
+                title="Playback speed"
+              >
+                {speechRate}×
+              </button>
+              <button
+                type="button"
+                onClick={() =>
+                  setSleepMinutes((m) => (m === 0 ? 15 : m === 15 ? 30 : m === 30 ? 60 : 0))
+                }
+                className="rounded-full border px-2 py-1 font-mono text-[10.5px]"
+                style={{
+                  borderColor: sleepMinutes > 0 ? palette.accent : palette.border,
+                  color: sleepMinutes > 0 ? palette.accent : palette.muted,
+                }}
+                title={lang === "ka" ? "ძილის ტაიმერი" : "Sleep Timer"}
+              >
+                {sleepMinutes > 0
+                  ? `${sleepMinutes} ${lang === "ka" ? "წთ" : "m"}`
+                  : lang === "ka"
+                    ? "ტაიმერი"
+                    : "Timer"}
+              </button>
+              <button
+                type="button"
                 onClick={() => setShowNote((v) => !v)}
                 className="rounded-full border px-2.5 py-1 text-[11px]"
                 style={{
@@ -498,8 +628,16 @@ export function SanctuaryAndOfflineBar() {
                       : "'Noto Sans Georgian', sans-serif",
                   }}
                 >
-                  {currentVerses.map((v) => (
-                    <p key={v.num} className="m-0">
+                  {currentVerses.map((v, idx) => (
+                    <p
+                      key={v.num}
+                      className="m-0 rounded-lg px-2 py-1 transition-colors"
+                      style={
+                        activeVerseIdx === idx
+                          ? { backgroundColor: palette.surface, outline: `1px solid ${palette.accent}` }
+                          : undefined
+                      }
+                    >
                       <sup
                         className="mr-2 font-mono text-[0.62em] font-semibold tabular-nums"
                         style={{ color: palette.accent }}

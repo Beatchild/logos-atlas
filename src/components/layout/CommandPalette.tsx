@@ -57,12 +57,85 @@ export function CommandPalette() {
     () => [
       {
         id: "open-full-bible",
-        title: isKa ? "ბიბლიის სრული მკითხველი (66 წიგნი · 30,478 მუხლი)" : "Full Georgian Bible Reader (66 Books · 30,478 Verses)",
-        sub: isKa ? "განმარტებები, 338,733 პარალელი, 365-დღიანი გეგმა და ძიება" : "Commentaries, 338,733 cross-refs, 365-day plan & full search",
+        title: isKa ? "ბიბლიის სრული მკითხველი (66 წიგნი · 1,185/1,185 განმარტება)" : "Full Georgian Bible Reader (66 Books · 1,185 Commentaries)",
+        sub: isKa ? "100% თავების განმარტება, 338,733 პარალელი, 365-დღიანი გეგმა" : "100% chapter commentaries, 338,733 cross-refs, 365-day plan",
         code: "BIBLE",
         run: () => {
           setSimpleMode(false);
           setLens("reading");
+        },
+      },
+      {
+        id: "open-concordance-30k",
+        title: isKa ? "30,478-მუხლიანი სრულტექსტოვანი კონკორდანსი" : "30,478-Verse Full-Text Bible Concordance",
+        sub: isKa ? "სიტყვის ძიება მთელ ბიბლიაში და Top-12 წიგნის სიხშირის ატლასი" : "Instant Georgian word search & per-book frequency chart",
+        code: "30K",
+        run: () => {
+          setSimpleMode(false);
+          setLens("reading");
+          window.setTimeout(() => {
+            document.getElementById("reading-concordance")?.scrollIntoView({ behavior: "smooth" });
+          }, 180);
+        },
+      },
+      {
+        id: "open-sanctuary-offline",
+        title: isKa ? "Sanctuary მკითხველი + ოფლაინ 66-წიგნიანი ბიბლია" : "Sanctuary Full-Screen Reader & Offline 66-Book Bible",
+        sub: isKa ? "ობსიდიანი/სეფია/ქაღალდი · აუდიო ძილის ტაიმერით · PWA ოფლაინი" : "Obsidian/Sepia/Paper · Audio with sleep timer · Offline PWA",
+        code: "PWA",
+        run: () => {
+          setSimpleMode(false);
+          setLens("reading");
+          window.setTimeout(() => {
+            document.getElementById("reading-sanctuary-offline")?.scrollIntoView({ behavior: "smooth" });
+          }, 180);
+        },
+      },
+      {
+        id: "open-concept-dna",
+        title: isKa ? "იდეების დნმ (8 გრაფი) და გავლენის ჯაჭვი (A → B)" : "Concept DNA Graph (8 Threads) & Influence Path (A → B)",
+        sub: isKa ? "3,500-წლიანი იდეების გენეალოგია და უმოკლესი ბილიკი მოაზროვნეებს შორის" : "Trace 8 ideas across 3,500 years or find shortest thinker bridge",
+        code: "DNA",
+        run: () => {
+          setSimpleMode(false);
+          setLens("debates");
+          window.setTimeout(() => {
+            document.getElementById("debates-concept-dna")?.scrollIntoView({ behavior: "smooth" });
+          }, 180);
+        },
+      },
+      {
+        id: "open-ask-atlas",
+        title: isKa ? "კითხე ატლასს — 6 კორპუსის კვლევის ასისტენტი" : "Ask the Atlas — 6-Corpus Grounded Research Assistant",
+        sub: isKa ? "გადამოწმებული პასუხი ბიბლიიდან, მამებიდან, რუსთაველიდან + Markdown" : "Verified multi-corpus dossier with Markdown export",
+        code: "ASK",
+        run: () => {
+          setSimpleMode(true);
+          window.setTimeout(() => {
+            document.getElementById("ask-atlas-studio")?.scrollIntoView({ behavior: "smooth" });
+          }, 180);
+        },
+      },
+      {
+        id: "open-daily-lectionary",
+        title: isKa ? "ცოცხალი დღის ლიტურგიკა (სახარება · სამოციქულო · ფსალმუნი)" : "Real-Time Daily Lectionary & Saints Calendar",
+        sub: isKa ? "დღევანდელი დღესასწაული, დღის საკითხავები და დღის სიტყვა" : "Today's feast/saint, Gospel, Epistle, Psalm & reflection",
+        code: "DAY",
+        run: () => {
+          setSimpleMode(true);
+          window.setTimeout(() => {
+            document.getElementById("daily-lectionary")?.scrollIntoView({ behavior: "smooth" });
+          }, 180);
+        },
+      },
+      {
+        id: "open-polyphony-2",
+        title: isKa ? "ქართული 3-ხმიანი გალობის სტუდია 2.0 (24 საგალობელი)" : "Georgian 3-Voice Polyphony Studio 2.0 (24 Chants)",
+        sub: isKa ? "ცოცხალი პარტიტურა, სოლო ვარჯიში, BPM და ტონალობის ტრანსპოზიცია" : "Live 3-voice score, solo practice, BPM & pitch transpose",
+        code: "CHANT",
+        run: () => {
+          setSimpleMode(false);
+          setLens("studio");
         },
       },
       {
