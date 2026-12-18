@@ -79,6 +79,19 @@ export function CommandPalette() {
         },
       },
       {
+        id: "open-interlinear-25",
+        title: isKa ? "3-ენოვანი ბიბლიური ინტერლინეარი (25 პასაჟი)" : "Trilingual Biblical Interlinear Lab (25 Passages)",
+        sub: isKa ? "ებრაული/ბერძნული · Strong-ის კოდები · ძველქართული · თანამედროვე" : "Hebrew/Greek · Strong's codes · Classical Georgian · Modern",
+        code: "ORIG",
+        run: () => {
+          setSimpleMode(false);
+          setLens("reading");
+          window.setTimeout(() => {
+            document.getElementById("reading-interlinear")?.scrollIntoView({ behavior: "smooth" });
+          }, 180);
+        },
+      },
+      {
         id: "open-sanctuary-offline",
         title: isKa ? "Sanctuary მკითხველი + ოფლაინ 66-წიგნიანი ბიბლია" : "Sanctuary Full-Screen Reader & Offline 66-Book Bible",
         sub: isKa ? "ობსიდიანი/სეფია/ქაღალდი · აუდიო ძილის ტაიმერით · PWA ოფლაინი" : "Obsidian/Sepia/Paper · Audio with sleep timer · Offline PWA",

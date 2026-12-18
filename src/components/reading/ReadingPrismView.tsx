@@ -26,6 +26,7 @@ import { FullBibleReader } from "./FullBibleReader";
 import { SanctuaryAndOfflineBar } from "./SanctuaryAndOfflineBar";
 import { SideBySideBibleStudio } from "./SideBySideBibleStudio";
 import { BibleConcordanceStudio } from "./BibleConcordanceStudio";
+import { TrilingualInterlinearLab } from "./TrilingualInterlinearLab";
 import { GeorgianClassicsReader } from "./GeorgianClassicsReader";
 import { GeorgianManuscriptsGallery } from "./GeorgianManuscriptsGallery";
 import { PrayerHymnTreasuryView } from "./PrayerHymnTreasuryView";
@@ -312,6 +313,7 @@ export function ReadingPrismView() {
             { id: "reading-full-bible", label: lang === "ka" ? "ბიბლიის სრული ტექსტი" : "Full Bible Reader" },
             { id: "reading-side-by-side", label: lang === "ka" ? "გვერდიგვერდ შედარება" : "Side-by-Side" },
             { id: "reading-concordance", label: lang === "ka" ? "30K კონკორდანსი" : "30K Concordance" },
+            { id: "reading-interlinear", label: lang === "ka" ? "3-ენოვანი ინტერლინეარი" : "Interlinear (25)" },
             { id: "reading-georgian-classics", label: lang === "ka" ? "ქართული ჰაგიოგრაფია" : "Georgian Classics" },
             { id: "reading-georgian-manuscripts", label: lang === "ka" ? "16 ხელნაწერი" : "16 Manuscripts" },
             { id: "reading-prayer-treasury", label: lang === "ka" ? "ლოცვანი და ჰიმნები" : "Prayer Treasury" },
@@ -338,6 +340,9 @@ export function ReadingPrismView() {
 
         {/* Full-Text 30,478-Verse Georgian Bible Concordance & Frequency Atlas (v11.0) */}
         <BibleConcordanceStudio />
+
+        {/* 3-Language Biblical Interlinear Laboratory (Hebrew/Greek · Old Georgian · Modern, v14.0) */}
+        <TrilingualInterlinearLab />
 
         {/* Georgian Hagiography & Sacred Classics Reader (V-XIII c.) */}
         <GeorgianClassicsReader />

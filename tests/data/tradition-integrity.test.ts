@@ -196,6 +196,7 @@ import { GEORGIAN_CHANT_PRESETS } from "@/components/studio/GeorgianPolyphonyStu
 import { THINKER_DUELS } from "@/components/debates/ThinkerDuelAndComparator";
 import { MUSEUM_HOTSPOT_PLATES } from "@/components/artifacts/MuseumPlateHotspotInspector";
 import { ALL_DIRECTORY_THINKERS } from "@/data/thinkers-archive";
+import { BIBLE_INTERLINEAR_25 } from "@/data/knowledge/bible-interlinear-25";
 
 describe("Living Christian Tradition & Culture Content Integrity", () => {
   it("contains complete canonical counts for Liturgy, Creed, Feasts, Beatitudes, Mysteries, and Desert Sayings", () => {
@@ -809,5 +810,13 @@ describe("Living Christian Tradition & Culture Content Integrity", () => {
       .map((d) => d.targetId)
       .filter((id) => !NODE_BY_ID[id]);
     expect(badCourseNodes).toEqual([]);
+
+    // Verify 25 Trilingual Interlinear passages (v14.0)
+    expect(BIBLE_INTERLINEAR_25.length).toBe(25);
+    expect(new Set(BIBLE_INTERLINEAR_25.map((p) => p.id)).size).toBe(25);
+    for (const p of BIBLE_INTERLINEAR_25) {
+      expect(validBookCodes.has(p.bookCode)).toBe(true);
+      expect(p.words.length).toBeGreaterThanOrEqual(2);
+    }
   });
 });
