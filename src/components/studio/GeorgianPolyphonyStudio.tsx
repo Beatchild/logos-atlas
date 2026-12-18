@@ -659,6 +659,161 @@ export function GeorgianPolyphonyStudio() {
         />
       </div>
 
+      {/* Live 3-Voice Synchronized Musical Score / Piano Roll (v12.5) */}
+      <div className="mt-3 rounded-[6px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-3">
+        <div className="mb-2 flex flex-wrap items-center justify-between gap-2 font-mono-num text-[10px]">
+          <span className="uppercase tracking-[0.12em] text-[var(--text-muted)]">
+            {lang === "ka"
+              ? "3-ხმიანი ცოცხალი პარტიტურა · დააკლიკე ტაქტს გადასასვლელად"
+              : "LIVE 3-VOICE SCORE · CLICK ANY MEASURE TO JUMP"}
+          </span>
+          <div className="flex items-center gap-3 text-[10px]">
+            <span style={{ color: "var(--accent)" }}>● I {lang === "ka" ? "თქმა" : "Top"}</span>
+            <span style={{ color: "var(--text-primary)" }}>● II {lang === "ka" ? "მოძახილი" : "Mid"}</span>
+            <span style={{ color: "var(--text-muted)" }}>● III {lang === "ka" ? "ბანი" : "Bass"}</span>
+          </div>
+        </div>
+        {(() => {
+          const chords = preset.chords;
+          const allHz = chords.flatMap((c) => [c.topHz, c.midHz, c.bassHz]);
+          const minHz = Math.min(...allHz) * 0.92;
+          const maxHz = Math.max(...allHz) * 1.08;
+          const hzToY = (hz: number) => {
+            const norm = (Math.log2(hz) - Math.log2(minHz)) / Math.max(0.01, Math.log2(maxHz) - Math.log2(minHz));
+            return Math.round(124 - norm * 96);
+          };
+          const colW = 680 / chords.length;
+          const pts = (key: "topHz" | "midHz" | "bassHz") =>
+            chords
+              .map((c, i) => `${Math.round(i * colW + colW / 2)},${hzToY(c[key])}`)
+              .join(" ");
+
+          return (
+            <svg
+              viewBox="0 0 680 148"
+              className="h-[136px] w-full select-none"
+              role="img"
+              aria-label={lang === "ka" ? "3-ხმიანი პარტიტურა" : "3-Voice Polyphonic Score"}
+            >
+              {/* 5 Musical Staff Lines */}
+              {[28, 48, 68, 88, 108].map((y) => (
+                <line
+                  key={y}
+                  x1="12"
+                  y1={y}
+                  x2="668"
+                  y2={y}
+                  stroke="var(--border-hairline)"
+                  strokeWidth={1}
+                />
+              ))}
+
+              {/* Clickable Measure Columns */}
+              {chords.map((c, idx) => {
+                const isCurrent = idx === stepIdx;
+                const x0 = idx * colW;
+                return (
+                  <g
+                    key={`m-${idx}`}
+                    onClick={() => setStepIdx(idx)}
+                    className="cursor-pointer"
+                  >
+                    <rect
+                      x={x0 + 4}
+                      y={10}
+                      width={colW - 8}
+                      height={128}
+                      rx={6}
+                      fill={isCurrent ? "var(--accent-soft)" : "transparent"}
+                      stroke={isCurrent ? "var(--accent-border)" : "transparent"}
+                      strokeWidth={1.2}
+                    />
+                    <text
+                      x={x0 + colW / 2}
+                      y={136}
+                      textAnchor="middle"
+                      fontSize="9.5"
+                      fontFamily="monospace"
+                      fill={isCurrent ? "var(--accent)" : "var(--text-muted)"}
+                    >
+                      {idx + 1}. {c.label}
+                    </text>
+                  </g>
+                );
+              })}
+
+              {/* Voice-Leading Polylines */}
+              {voices.bass && (
+                <polyline
+                  fill="none"
+                  stroke="var(--text-muted)"
+                  strokeWidth={2}
+                  strokeOpacity={0.75}
+                  points={pts("bassHz")}
+                />
+              )}
+              {voices.mid && (
+                <polyline
+                  fill="none"
+                  stroke="var(--text-primary)"
+                  strokeWidth={2}
+                  strokeOpacity={0.8}
+                  points={pts("midHz")}
+                />
+              )}
+              {voices.top && (
+                <polyline
+                  fill="none"
+                  stroke="var(--accent)"
+                  strokeWidth={2.4}
+                  points={pts("topHz")}
+                />
+              )}
+
+              {/* Noteheads */}
+              {chords.map((c, idx) => {
+                const cx = Math.round(idx * colW + colW / 2);
+                const isCurrent = idx === stepIdx;
+                return (
+                  <g key={`n-${idx}`} className="pointer-events-none">
+                    {voices.bass && (
+                      <circle
+                        cx={cx}
+                        cy={hzToY(c.bassHz)}
+                        r={isCurrent ? 6.5 : 4.5}
+                        fill="var(--text-muted)"
+                        stroke="var(--bg-canvas)"
+                        strokeWidth={1.5}
+                      />
+                    )}
+                    {voices.mid && (
+                      <circle
+                        cx={cx}
+                        cy={hzToY(c.midHz)}
+                        r={isCurrent ? 6.5 : 4.5}
+                        fill="var(--text-primary)"
+                        stroke="var(--bg-canvas)"
+                        strokeWidth={1.5}
+                      />
+                    )}
+                    {voices.top && (
+                      <circle
+                        cx={cx}
+                        cy={hzToY(c.topHz)}
+                        r={isCurrent ? 7 : 5}
+                        fill="var(--accent)"
+                        stroke="var(--bg-canvas)"
+                        strokeWidth={1.5}
+                      />
+                    )}
+                  </g>
+                );
+              })}
+            </svg>
+          );
+        })()}
+      </div>
+
       {/* Voice Solo Practice Strip */}
       <div className="mt-3 flex flex-wrap items-center gap-1.5">
         <span className="mr-1 text-[11px] font-medium text-[var(--text-muted)]">
@@ -711,8 +866,8 @@ export function GeorgianPolyphonyStudio() {
           <span>{lang === "ka" ? "ტონალობა" : "Pitch"}</span>
           <input
             type="range"
-            min={-3}
-            max={3}
+            min={-5}
+            max={5}
             step={1}
             value={transpose}
             onChange={(e) => setTranspose(Number(e.target.value))}
@@ -763,7 +918,7 @@ export function GeorgianPolyphonyStudio() {
               <div>
                 <div className="text-[12.5px] font-semibold">{v[lang]}</div>
                 <div className="font-mono-num text-[10px] text-[var(--text-muted)]">
-                  {Math.round(v.hz)} Hz
+                  {Math.round(v.hz * pitchRatio)} Hz
                 </div>
               </div>
               <span className="font-mono-num text-[10.5px] font-semibold text-[var(--accent-bright)]">

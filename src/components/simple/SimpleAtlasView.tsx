@@ -40,6 +40,7 @@ import { CoreIdeasVisualExplainer } from "./CoreIdeasVisualExplainer";
 import { IdeasGenealogyStoryboard } from "./IdeasGenealogyStoryboard";
 import { MiniCourses7DayView } from "./MiniCourses7DayView";
 import { LivingVerseMomentCard } from "./LivingVerseMomentCard";
+import { DailyLectionaryCard } from "./DailyLectionaryCard";
 import { PersonalJourneyDashboard } from "./PersonalJourneyDashboard";
 import { PersonalStudyNotebookView } from "./PersonalStudyNotebookView";
 import { GreatDebatesAndQuestionsView } from "./GreatDebatesAndQuestionsView";
@@ -847,6 +848,9 @@ export function SimpleAtlasView() {
             </div>
           )}
         </section>
+
+        {/* Real-Time Daily Lectionary & Saints Calendar (v12.5) */}
+        <DailyLectionaryCard />
 
         {/* Chapter 1: Visual 3-Part Core Ideas Explainer + Ideas Genealogy Storyboard + Great Debates + 12 Core Theses */}
         {chapter === "theses" && (
