@@ -9,10 +9,10 @@ import { LOGOS_MASTERY_QUIZ_20 } from "@/data/knowledge/logos-mastery-quiz-30";
 import { useAtlas } from "@/state/AtlasContext";
 
 const DISC_TABS: Array<{ id: "all" | MasterpieceDiscipline; ka: string; en: string }> = [
-  { id: "all", ka: "ყველა (50)", en: "All (50)" },
-  { id: "art", ka: "ხატწერა და ფრესკა (17)", en: "Icons & Frescoes (17)" },
-  { id: "architecture", ka: "არქიტექტურა (16)", en: "Architecture (16)" },
-  { id: "music", ka: "მუსიკა, ლიტერატურა და კინო (17)", en: "Music, Lit & Cinema (17)" },
+  { id: "all", ka: "ყველა (100)", en: "All (100)" },
+  { id: "art", ka: "ხატწერა და ფრესკა (34)", en: "Icons & Frescoes (34)" },
+  { id: "architecture", ka: "არქიტექტურა (33)", en: "Architecture (33)" },
+  { id: "music", ka: "მუსიკა, ლიტერატურა და კინო (33)", en: "Music, Lit & Cinema (33)" },
 ];
 
 const MASTERPIECE_IMAGES: Record<string, string> = {
@@ -28,16 +28,76 @@ const MASTERPIECE_IMAGES: Record<string, string> = {
   "hildegard-chants": "/plates/hildegard-miniature.jpg",
   "bach-matthew": "/plates/bach-portrait.jpg",
   "tarkovsky-rublev": "/plates/tarkovsky-portrait.jpg",
+  "bolnisi-sioni-arch": "/plates/bolnisi-sioni.jpg",
+  "alaverdi-arch": "/plates/alaverdi-monastery.jpg",
+  "dostoevsky-karamazov": "/plates/dostoevsky-portrait.jpg",
 };
+
+function MagnifiableArtworkPlate({ src, alt }: { src: string; alt: string }) {
+  const [lens, setLens] = useState<{ x: number; y: number; active: boolean }>({
+    x: 50,
+    y: 50,
+    active: false,
+  });
+
+  function handleMove(e: React.MouseEvent<HTMLDivElement>) {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
+    const y = Math.max(0, Math.min(100, ((e.clientY - rect.top) / rect.height) * 100));
+    setLens({ x, y, active: true });
+  }
+
+  return (
+    <div
+      onMouseMove={handleMove}
+      onMouseLeave={() => setLens((prev) => ({ ...prev, active: false }))}
+      className="relative h-44 w-full cursor-zoom-in overflow-hidden border-b border-[var(--border-hairline)] bg-[var(--bg-surface)]"
+    >
+      <img
+        src={src}
+        alt={alt}
+        className="h-full w-full object-cover object-center transition-transform duration-500 ease-out"
+      />
+      {lens.active && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute h-28 w-28 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-[var(--accent)] shadow-lg"
+          style={{
+            left: `${lens.x}%`,
+            top: `${lens.y}%`,
+            backgroundImage: `url(${src})`,
+            backgroundRepeat: "no-repeat",
+            backgroundSize: "260% 260%",
+            backgroundPosition: `${lens.x}% ${lens.y}%`,
+          }}
+        />
+      )}
+      <span className="pointer-events-none absolute right-2 bottom-2 rounded bg-[var(--bg-canvas)]/85 px-1.5 py-0.5 font-mono-num text-[9.5px] text-[var(--accent)]">
+        2.5×
+      </span>
+    </div>
+  );
+}
 
 export function SacredArt30GalleryView() {
   const { lang, setLens, selectNode } = useAtlas();
   const [disc, setDisc] = useState<"all" | MasterpieceDiscipline>("all");
+  const [query, setQuery] = useState<string>("");
 
   const visible = useMemo(() => {
-    if (disc === "all") return SACRED_ART_30_MASTERPIECES;
-    return SACRED_ART_30_MASTERPIECES.filter((m) => m.discipline === disc);
-  }, [disc]);
+    const q = query.trim().toLowerCase();
+    return SACRED_ART_30_MASTERPIECES.filter((m) => {
+      if (disc !== "all" && m.discipline !== disc) return false;
+      if (!q) return true;
+      return (
+        m.titleKa.toLowerCase().includes(q) ||
+        m.titleEn.toLowerCase().includes(q) ||
+        m.creatorKa.toLowerCase().includes(q) ||
+        m.placeKa.toLowerCase().includes(q) ||
+        m.meaningKa.toLowerCase().includes(q)
+      );
+    });
+  }, [disc, query]);
 
   const featuredPlates = useMemo(
     () => visible.filter((item) => Boolean(MASTERPIECE_IMAGES[item.id])),
@@ -51,60 +111,63 @@ export function SacredArt30GalleryView() {
   return (
     <section
       id="sacred-art-30"
-      className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5 md:p-7"
+      className="border-t border-[var(--border-hairline)] pt-8"
     >
-      <div className="border-b border-[var(--border-hairline)] pb-4">
-        <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--accent)]">
-          {lang === "ka"
-            ? "წმინდა ხელოვნების კანონი · 30 შედევრი · VI–XXI სს."
-            : "CANON OF SACRED ART · 30 MASTERPIECES · 6TH–21ST C."}
-        </p>
-        <h2 className="mt-1.5 font-serif text-2xl font-medium tracking-tight text-[var(--text-primary)] md:text-3xl">
-          {lang === "ka"
-            ? "ხატწერის, არქიტექტურისა და სასულიერო მუსიკის 30 შედევრი"
-            : "30 Masterpieces of Sacred Art, Architecture & Music"}
-        </h2>
-        <p className="mt-1.5 max-w-2xl text-sm text-[var(--text-muted)]">
-          {lang === "ka"
-            ? "სინას პანტოკრატორიდან, ყინწვისის ანგელოზიდან და სვეტიცხოვლიდან — ბახის „მათეს ვნებანამდე“, ტარკოვსკიმდე და არვო პერტამდე."
-            : "From the Sinai Pantocrator, Kintsvisi Angel, and Svetitskhoveli to Bach's St. Matthew Passion, Tarkovsky, and Arvo Pärt."}
-        </p>
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[var(--border-hairline)] pb-5">
+        <div>
+          <p className="text-[11px] font-medium uppercase tracking-[0.06em] text-[var(--accent)]">
+            {lang === "ka"
+              ? "წმინდა ხელოვნების კანონი · 100 შედევრი · 2.5× გამადიდებელი ლუპა"
+              : "Canon of Sacred Art · 100 Masterpieces · 2.5× Magnifier"}
+          </p>
+          <h2 className="mt-1.5 font-serif text-2xl font-medium tracking-[-0.02em] text-[var(--text-primary)] md:text-3xl">
+            {lang === "ka"
+              ? "ხატწერის, არქიტექტურისა და მუსიკის 100 შედევრი"
+              : "100 Masterpieces of Sacred Art, Architecture & Music"}
+          </h2>
+          <p className="mt-1.5 max-w-2xl text-sm text-[var(--text-secondary)]">
+            {lang === "ka"
+              ? "მიიტანე მაუსი ნებისმიერ ფრესკაზე ან ტაძარზე 2.5× გასადიდებლად — სინას პანტოკრატორიდან და ყინწვისიდან ბახამდე, ტარკოვსკიმდე და ფიროსმანამდე."
+              : "Hover any artwork plate for a 2.5× optical magnifier—from Sinai, Kintsvisi, and Svetitskhoveli to Bach, Tarkovsky, and Pirosmani."}
+          </p>
+        </div>
+
+        <input
+          type="search"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder={lang === "ka" ? "ძიება 100 შედევრში..." : "Search 100 masterpieces..."}
+          className="w-full rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-4 py-2 text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] outline-none focus:border-[var(--accent)] sm:w-56"
+        />
       </div>
 
-      <div className="mt-4 flex flex-wrap gap-1.5">
+      <div className="mt-4 flex flex-wrap gap-2">
         {DISC_TABS.map((t) => (
           <button
             key={t.id}
             type="button"
+            data-active={disc === t.id ? "true" : "false"}
             onClick={() => setDisc(t.id)}
-            className={`rounded-full border px-3 py-1 font-mono text-[11px] transition-colors ${
-              disc === t.id
-                ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
-                : "border-[var(--border-hairline)] bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:border-[var(--border-hover)] hover:text-[var(--text-primary)]"
-            }`}
+            className="btn-ed-chip"
           >
             {lang === "ka" ? t.ka : t.en}
           </button>
         ))}
       </div>
 
-      {/* Uniform-Height Featured Visual Plates */}
+      {/* Uniform-Height Featured Visual Plates with 2.5x Magnifier */}
       {featuredPlates.length > 0 && (
         <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
           {featuredPlates.map((item) => (
             <article
               key={item.id}
-              className="group flex flex-col justify-between overflow-hidden rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] transition-colors hover:border-[var(--accent-border)]"
+              className="group flex flex-col justify-between overflow-hidden rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] transition-colors hover:border-[var(--accent-border)]"
             >
               <div>
-                <div className="relative h-40 w-full overflow-hidden border-b border-[var(--border-hairline)] bg-[var(--bg-surface)]">
-                  <img
-                    src={MASTERPIECE_IMAGES[item.id]}
-                    alt={lang === "ka" ? item.titleKa : item.titleEn}
-                    className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.04]"
-                  />
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#09090B]/70 via-transparent to-transparent" />
-                </div>
+                <MagnifiableArtworkPlate
+                  src={MASTERPIECE_IMAGES[item.id]}
+                  alt={lang === "ka" ? item.titleKa : item.titleEn}
+                />
                 <div className="p-4">
                   <div className="flex items-start justify-between gap-2">
                     <h3 className="font-serif text-base font-medium text-[var(--text-primary)]">

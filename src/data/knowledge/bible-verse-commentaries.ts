@@ -6,6 +6,7 @@ import { CHAPTER_COMMENTARIES_150_EXPANSION } from "./bible-chapters-150-expansi
 import { CHAPTER_COMMENTARIES_250_EXPANSION } from "./bible-chapters-250-expansion";
 import { PSALMS_COMPLETE_150_EXPANSION } from "./bible-psalms-complete-150";
 import { NT_COMPLETE_EXPANSION } from "./bible-nt-complete-expansion";
+import { OT_WISDOM_PENTATEUCH_650 } from "./bible-ot-wisdom-pentateuch-650";
 
 export interface ChapterCommentary {
   key: string; // e.g. "GEN.1"
@@ -343,6 +344,7 @@ export const VERSE_COMMENTARIES: Record<string, VerseCommentary> = {
 };
 
 export const ALL_CHAPTER_COMMENTARIES: Record<string, ChapterCommentary> = {
+  ...OT_WISDOM_PENTATEUCH_650,
   ...PSALMS_COMPLETE_150_EXPANSION,
   ...NT_COMPLETE_EXPANSION,
   ...CHAPTER_COMMENTARIES_250_EXPANSION,

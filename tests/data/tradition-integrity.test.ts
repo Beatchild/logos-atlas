@@ -692,8 +692,8 @@ describe("Living Christian Tradition & Culture Content Integrity", () => {
       GEORGIAN_ARCHITECTURE_EVOLUTION.map((a) => a.nodeId).filter((id) => !NODE_BY_ID[id])
     ).toEqual([]);
 
-    expect(SACRED_ART_30_MASTERPIECES.length).toBe(50);
-    expect(new Set(SACRED_ART_30_MASTERPIECES.map((m) => m.id)).size).toBe(50);
+    expect(SACRED_ART_30_MASTERPIECES.length).toBe(100);
+    expect(new Set(SACRED_ART_30_MASTERPIECES.map((m) => m.id)).size).toBe(100);
     expect(
       SACRED_ART_30_MASTERPIECES.map((m) => m.nodeId).filter((id) => !NODE_BY_ID[id])
     ).toEqual([]);
@@ -755,12 +755,24 @@ describe("Living Christian Tradition & Culture Content Integrity", () => {
       (code) => !BIBLE_66_COMMENTARIES[code]
     );
     expect(missingBookCommentaries).toEqual([]);
-    expect(Object.keys(ALL_CHAPTER_COMMENTARIES).length).toBeGreaterThanOrEqual(500);
-    // Verify 100% of 150 Psalms + 100% of 4 Gospels (89 chapters) are covered
+    expect(Object.keys(ALL_CHAPTER_COMMENTARIES).length).toBeGreaterThanOrEqual(650);
+    // Verify 100% of 150 Psalms + 100% of 4 Gospels + 100% of Genesis, Exodus, Proverbs, Ecclesiastes, Song, Ruth, Jonah
     for (let i = 1; i <= 150; i++) {
       expect(ALL_CHAPTER_COMMENTARIES[`PSA.${i}`]).toBeDefined();
     }
-    for (const [book, max] of [["MAT", 28], ["MRK", 16], ["LUK", 24], ["JHN", 21]] as const) {
+    for (const [book, max] of [
+      ["GEN", 50],
+      ["EXO", 40],
+      ["PRO", 31],
+      ["ECC", 12],
+      ["SNG", 8],
+      ["RUT", 4],
+      ["JON", 4],
+      ["MAT", 28],
+      ["MRK", 16],
+      ["LUK", 24],
+      ["JHN", 21],
+    ] as const) {
       for (let i = 1; i <= max; i++) {
         expect(ALL_CHAPTER_COMMENTARIES[`${book}.${i}`]).toBeDefined();
       }
