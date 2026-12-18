@@ -245,10 +245,10 @@ export function ReadingPrismView() {
   return (
     <div
       ref={scrollRef}
-      className="h-full w-full flex-1 overflow-y-auto px-5 pb-24 md:px-10"
+      className="h-full w-full flex-1 overflow-x-hidden overflow-y-auto px-4 pb-24 md:px-10"
     >
       <ScrollProgressHairline containerRef={scrollRef} />
-      <div className="mx-auto max-w-[1060px] space-y-6 pt-6 md:pt-7">
+      <div className="mx-auto w-full max-w-[1060px] min-w-0 space-y-6 pt-6 md:pt-7">
         {/* Cinematic Scripture & Georgian Library Hero */}
         <section className="relative overflow-hidden rounded-xl border border-white/[0.1] bg-[#09090B]">
           <img

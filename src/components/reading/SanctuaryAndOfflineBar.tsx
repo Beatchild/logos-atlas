@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useCallback, useEffect, useMemo, useState } from "react";
+import { createPortal } from "react-dom";
 import { BIBLE_BOOKS } from "@/domain/bibleBooks";
 import { ALL_CHAPTER_COMMENTARIES } from "@/data/knowledge/bible-verse-commentaries";
 import { useAtlas } from "@/state/AtlasContext";
@@ -322,12 +323,14 @@ export function SanctuaryAndOfflineBar() {
         </div>
       </div>
 
-      {/* Full-Screen Distraction-Free Sanctuary Reader Overlay */}
-      {open && (
-        <div
-          className="fixed inset-0 z-[120] flex flex-col overflow-hidden"
-          style={{ backgroundColor: palette.bg, color: palette.text }}
-        >
+      {/* Full-Screen Distraction-Free Sanctuary Reader Overlay (Portaled to body for 100% viewport coverage) */}
+      {open &&
+        typeof document !== "undefined" &&
+        createPortal(
+          <div
+            className="fixed inset-0 z-[200] flex h-[100dvh] w-screen flex-col overflow-hidden"
+            style={{ backgroundColor: palette.bg, color: palette.text }}
+          >
           {/* Top Minimal Toolbar */}
           <header
             className="flex flex-wrap items-center justify-between gap-2 border-b px-4 py-3 md:px-8"
@@ -546,7 +549,8 @@ export function SanctuaryAndOfflineBar() {
               </div>
             </article>
           </main>
-        </div>
+        </div>,
+        document.body
       )}
     </>
   );
