@@ -26,6 +26,7 @@ import { BIBLE_LIFE_TOPICS_24 } from "@/data/knowledge/bible-life-topics-24";
 import { MINI_COURSES_7DAY } from "@/data/knowledge/mini-courses-7day";
 import { PATRISTIC_ANTHOLOGY_60 } from "@/data/knowledge/patristic-anthology-60";
 import { WOMEN_OF_FAITH_30 } from "@/data/knowledge/women-of-faith-30";
+import { HISTORICAL_JOURNEYS_5 } from "@/data/knowledge/historical-journeys-5";
 import {
   BIBLE_BOOK_PATRISTIC_LINKS,
   DEFAULT_NT_PATRISTIC_NOTES,
@@ -708,6 +709,11 @@ describe("Living Christian Tradition & Culture Content Integrity", () => {
     expect(WOMEN_OF_FAITH_30.filter((w) => w.sphere === "georgia").length).toBe(10);
     expect(WOMEN_OF_FAITH_30.map((w) => w.nodeId).filter((id) => !NODE_BY_ID[id])).toEqual([]);
 
+    expect(HISTORICAL_JOURNEYS_5.length).toBe(5);
+    const allJourneyStops = HISTORICAL_JOURNEYS_5.flatMap((r) => r.stops);
+    expect(allJourneyStops.length).toBe(32);
+    expect(allJourneyStops.map((s) => s.nodeId).filter((id) => !NODE_BY_ID[id])).toEqual([]);
+
     expect(LOGOS_MASTERY_QUIZ_20.length).toBe(50);
     expect(new Set(LOGOS_MASTERY_QUIZ_20.map((q) => q.id)).size).toBe(50);
     expect(LOGOS_MASTERY_QUIZ_20.map((q) => q.nodeId).filter((id) => !NODE_BY_ID[id])).toEqual([]);
@@ -725,7 +731,7 @@ describe("Living Christian Tradition & Culture Content Integrity", () => {
       (code) => !BIBLE_66_COMMENTARIES[code]
     );
     expect(missingBookCommentaries).toEqual([]);
-    expect(Object.keys(ALL_CHAPTER_COMMENTARIES).length).toBeGreaterThanOrEqual(40);
+    expect(Object.keys(ALL_CHAPTER_COMMENTARIES).length).toBeGreaterThanOrEqual(250);
     expect(Object.keys(ALL_VERSE_COMMENTARIES).length).toBeGreaterThanOrEqual(45);
     expect(OLD_GEORGIAN_GLOSSARY.length).toBeGreaterThanOrEqual(55);
     const detected = detectOldGeorgianWordsInChapter([

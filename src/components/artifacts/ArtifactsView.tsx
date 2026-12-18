@@ -8,6 +8,7 @@ import {
   AnimatedManuscriptCorridorSvg,
 } from "./AnimatedSacredVisuals";
 import { AnimatedWorldGeoAtlas } from "./AnimatedWorldGeoAtlas";
+import { HistoricalJourneysMapView } from "./HistoricalJourneysMapView";
 import { MuseumPlateHotspotInspector } from "./MuseumPlateHotspotInspector";
 import { GeoTimeMap } from "./GeoTimeMap";
 import { PalimpsestLab } from "./PalimpsestLab";
@@ -101,6 +102,7 @@ export function ArtifactsView() {
 
         {group === "map" && (
           <div className="space-y-6">
+            <HistoricalJourneysMapView />
             <AnimatedWorldGeoAtlas />
             <GeoTimeMap />
             <SacredGeoMapSection />

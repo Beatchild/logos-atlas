@@ -24,6 +24,7 @@ import { MINI_COURSES_7DAY } from "@/data/knowledge/mini-courses-7day";
 import { HISTORIC_COUNCILS_19, PROPHETS_AND_APOSTLES_32 } from "@/data/knowledge/councils-and-prophets-corpus";
 import { PATRISTIC_ANTHOLOGY_60 } from "@/data/knowledge/patristic-anthology-60";
 import { WOMEN_OF_FAITH_30 } from "@/data/knowledge/women-of-faith-30";
+import { HISTORICAL_JOURNEYS_5 } from "@/data/knowledge/historical-journeys-5";
 
 export function CommandPalette() {
   const {
@@ -205,6 +206,16 @@ export function CommandPalette() {
     for (const wm of WOMEN_OF_FAITH_30) {
       if (`${wm.nameKa} ${wm.nameEn} ${wm.roleKa} ${wm.legacyKa} ${wm.quoteKa}`.toLowerCase().includes(q)) {
         hits.push({ id: `wm-${wm.id}`, title: isKa ? wm.nameKa : wm.nameEn, sub: `${wm.era} · ${isKa ? wm.roleKa : wm.roleEn}`, tag: isKa ? "ქალი მოღვაწე" : "WOMEN", nodeId: wm.nodeId });
+      }
+    }
+    for (const jr of HISTORICAL_JOURNEYS_5) {
+      if (`${jr.titleKa} ${jr.titleEn} ${jr.regionKa}`.toLowerCase().includes(q)) {
+        hits.push({ id: `jr-${jr.id}`, title: isKa ? jr.titleKa : jr.titleEn, sub: `${jr.era} · ${isKa ? jr.regionKa : jr.regionEn}`, tag: isKa ? "მარშრუტი" : "ROUTE", nodeId: jr.stops[0].nodeId, lens: "artifacts" });
+      }
+      for (const st of jr.stops) {
+        if (`${st.placeKa} ${st.placeEn} ${st.titleKa} ${st.titleEn}`.toLowerCase().includes(q)) {
+          hits.push({ id: `jst-${st.id}`, title: `${isKa ? st.placeKa : st.placeEn} — ${isKa ? st.titleKa : st.titleEn}`, sub: isKa ? jr.titleKa : jr.titleEn, tag: isKa ? "გაჩერება" : "STOP", nodeId: st.nodeId, lens: "artifacts" });
+        }
       }
     }
     for (const th of ALL_DIRECTORY_THINKERS) {
