@@ -197,6 +197,10 @@ import { THINKER_DUELS } from "@/components/debates/ThinkerDuelAndComparator";
 import { MUSEUM_HOTSPOT_PLATES } from "@/components/artifacts/MuseumPlateHotspotInspector";
 import { ALL_DIRECTORY_THINKERS } from "@/data/thinkers-archive";
 import { BIBLE_INTERLINEAR_25 } from "@/data/knowledge/bible-interlinear-25";
+import {
+  GEORGIA_PILGRIMAGE_ROUTES_6,
+  GEORGIA_SACRED_REGIONS_16,
+} from "@/data/knowledge/georgia-pilgrimage-planner";
 
 describe("Living Christian Tradition & Culture Content Integrity", () => {
   it("contains complete canonical counts for Liturgy, Creed, Feasts, Beatitudes, Mysteries, and Desert Sayings", () => {
@@ -817,6 +821,17 @@ describe("Living Christian Tradition & Culture Content Integrity", () => {
     for (const p of BIBLE_INTERLINEAR_25) {
       expect(validBookCodes.has(p.bookCode)).toBe(true);
       expect(p.words.length).toBeGreaterThanOrEqual(2);
+    }
+
+    // Verify Georgia 16 Sacred Regions & 6 Pilgrimage Routes (v14.5)
+    expect(GEORGIA_SACRED_REGIONS_16.length).toBe(16);
+    const badRegionNodes = GEORGIA_SACRED_REGIONS_16.map((r) => r.nodeId).filter((id) => !NODE_BY_ID[id]);
+    expect(badRegionNodes).toEqual([]);
+    expect(GEORGIA_PILGRIMAGE_ROUTES_6.length).toBe(6);
+    for (const r of GEORGIA_PILGRIMAGE_ROUTES_6) {
+      expect(r.stops.length).toBeGreaterThanOrEqual(3);
+      expect(r.psalmChapter).toBeGreaterThanOrEqual(1);
+      expect(r.psalmChapter).toBeLessThanOrEqual(150);
     }
   });
 });

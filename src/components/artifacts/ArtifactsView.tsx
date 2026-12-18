@@ -9,6 +9,7 @@ import {
 } from "./AnimatedSacredVisuals";
 import { AnimatedWorldGeoAtlas } from "./AnimatedWorldGeoAtlas";
 import { HistoricalJourneysMapView } from "./HistoricalJourneysMapView";
+import { GeorgiaPilgrimagePlannerView } from "./GeorgiaPilgrimagePlannerView";
 import { GeorgianScriptConverterLab } from "./GeorgianScriptConverterLab";
 import { OpenKnowledgeDataPortal } from "./OpenKnowledgeDataPortal";
 import { MuseumPlateHotspotInspector } from "./MuseumPlateHotspotInspector";
@@ -104,6 +105,7 @@ export function ArtifactsView() {
 
         {group === "map" && (
           <div className="space-y-6">
+            <GeorgiaPilgrimagePlannerView />
             <HistoricalJourneysMapView />
             <AnimatedWorldGeoAtlas />
             <GeoTimeMap />

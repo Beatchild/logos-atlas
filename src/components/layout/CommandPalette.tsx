@@ -142,6 +142,19 @@ export function CommandPalette() {
         },
       },
       {
+        id: "open-georgia-pilgrimage",
+        title: isKa ? "საქართველოს 12 მხარის სულიერი ატლასი და 6 მარშრუტი" : "Georgia 12-Region Sacred Atlas & 6 Pilgrimage Routes",
+        sub: isKa ? "12 მხარე + 4 უცხოეთის კერა + 1–3-დღიანი მარშრუტების დამგეგმავი" : "12 regions + 4 diaspora centers + 1–3 day route planner",
+        code: "GEO",
+        run: () => {
+          setSimpleMode(false);
+          setLens("artifacts");
+          window.setTimeout(() => {
+            document.getElementById("artifacts-georgia-pilgrimage")?.scrollIntoView({ behavior: "smooth" });
+          }, 180);
+        },
+      },
+      {
         id: "open-polyphony-2",
         title: isKa ? "ქართული 3-ხმიანი გალობის სტუდია 2.0 (24 საგალობელი)" : "Georgian 3-Voice Polyphony Studio 2.0 (24 Chants)",
         sub: isKa ? "ცოცხალი პარტიტურა, სოლო ვარჯიში, BPM და ტონალობის ტრანსპოზიცია" : "Live 3-voice score, solo practice, BPM & pitch transpose",
