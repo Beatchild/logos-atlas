@@ -31,6 +31,7 @@ import {
 } from "./ThinkerDuelAndComparator";
 import { ThinkersDirectory1000 } from "./ThinkersDirectory1000";
 import { ConceptDnaGraphStudio } from "./ConceptDnaGraphStudio";
+import { EraComparatorAndPlaylistsView } from "./EraComparatorAndPlaylistsView";
 
 type SubTab = "debates" | "stories" | "concepts" | "essays";
 
@@ -103,6 +104,7 @@ export function DebatesAndEssaysView() {
         {subTab === "debates" && (
           <div className="space-y-8">
           <ConceptDnaGraphStudio />
+          <EraComparatorAndPlaylistsView />
           <div className="space-y-5">
             {KNOWLEDGE_GRAPH.debates.map((d) => {
               const loc = d[lang];

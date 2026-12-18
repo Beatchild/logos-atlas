@@ -118,6 +118,19 @@ export function CommandPalette() {
         },
       },
       {
+        id: "open-era-playlists",
+        title: isKa ? "ეპოქების 6-ღერძიანი მატრიცა და სასწავლო ფლეილისტები" : "6-Axis Era Comparator & Shareable Study Playlists",
+        sub: isKa ? "ათენი vs გელათი · კაპადოკია vs AI · უპაროლო გაზიარებადი კრებულები" : "Athens vs Gelati · Cappadocia vs AI · Shareable URL playlists",
+        code: "ERA",
+        run: () => {
+          setSimpleMode(false);
+          setLens("debates");
+          window.setTimeout(() => {
+            document.getElementById("debates-era-playlists")?.scrollIntoView({ behavior: "smooth" });
+          }, 180);
+        },
+      },
+      {
         id: "open-ask-atlas",
         title: isKa ? "კითხე ატლასს — 6 კორპუსის კვლევის ასისტენტი" : "Ask the Atlas — 6-Corpus Grounded Research Assistant",
         sub: isKa ? "გადამოწმებული პასუხი ბიბლიიდან, მამებიდან, რუსთაველიდან + Markdown" : "Verified multi-corpus dossier with Markdown export",
