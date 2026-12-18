@@ -44,6 +44,7 @@ import { PersonalJourneyDashboard } from "./PersonalJourneyDashboard";
 import { PersonalStudyNotebookView } from "./PersonalStudyNotebookView";
 import { GreatDebatesAndQuestionsView } from "./GreatDebatesAndQuestionsView";
 import { AcademyFlashcardsView } from "./AcademyFlashcardsView";
+import { EducatorAndShareStudioView } from "./EducatorAndShareStudioView";
 import { CouncilsAndProphetsView } from "./CouncilsAndProphetsView";
 import { WomenOfFaithAndCultureView } from "./WomenOfFaithAndCultureView";
 import { RustaveliAndBiblicalCitiesView } from "./RustaveliAndBiblicalCitiesView";
@@ -1204,6 +1205,7 @@ export function SimpleAtlasView() {
             <PersonalStudyNotebookView />
             <MiniCourses7DayView />
             <AcademyFlashcardsView />
+            <EducatorAndShareStudioView />
             <StudyTracksAndGlossarySection />
             <TeacherHubAndFamilyStoriesSection />
             <GoldenQuotesTreasurySection />

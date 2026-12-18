@@ -31,6 +31,7 @@ import { toMkhedruli } from "@/components/artifacts/GeorgianScriptConverterLab";
 import { RUSTAVELI_40_STANZAS } from "@/data/knowledge/rustaveli-40-atlas";
 import { BIBLICAL_CITIES_50 } from "@/data/knowledge/biblical-cities-50";
 import { GEORGIAN_THOUGHT_50 } from "@/data/knowledge/georgian-thought-50";
+import { LESSON_PLANS_20 } from "@/data/knowledge/lesson-plans-20";
 import {
   BIBLE_BOOK_PATRISTIC_LINKS,
   DEFAULT_NT_PATRISTIC_NOTES,
@@ -732,6 +733,10 @@ describe("Living Christian Tradition & Culture Content Integrity", () => {
     expect(GEORGIAN_THOUGHT_50.length).toBe(50);
     expect(new Set(GEORGIAN_THOUGHT_50.map((g) => g.id)).size).toBe(50);
     expect(GEORGIAN_THOUGHT_50.map((g) => g.nodeId).filter((id) => !NODE_BY_ID[id])).toEqual([]);
+
+    expect(LESSON_PLANS_20.length).toBe(20);
+    expect(new Set(LESSON_PLANS_20.map((l) => l.id)).size).toBe(20);
+    expect(LESSON_PLANS_20.map((l) => l.nodeId).filter((id) => !NODE_BY_ID[id])).toEqual([]);
 
     expect(LOGOS_MASTERY_QUIZ_20.length).toBe(50);
     expect(new Set(LOGOS_MASTERY_QUIZ_20.map((q) => q.id)).size).toBe(50);

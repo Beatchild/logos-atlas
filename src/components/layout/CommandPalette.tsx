@@ -29,6 +29,7 @@ import { GEORGIAN_GOSPEL_MANUSCRIPTS } from "@/data/knowledge/georgian-gospel-ma
 import { RUSTAVELI_40_STANZAS } from "@/data/knowledge/rustaveli-40-atlas";
 import { BIBLICAL_CITIES_50 } from "@/data/knowledge/biblical-cities-50";
 import { GEORGIAN_THOUGHT_50 } from "@/data/knowledge/georgian-thought-50";
+import { LESSON_PLANS_20 } from "@/data/knowledge/lesson-plans-20";
 
 export function CommandPalette() {
   const {
@@ -240,6 +241,11 @@ export function CommandPalette() {
     for (const gt of GEORGIAN_THOUGHT_50) {
       if (`${gt.authorKa} ${gt.authorEn} ${gt.workKa} ${gt.quoteKa} ${gt.commentaryKa}`.toLowerCase().includes(q)) {
         hits.push({ id: `gt-${gt.id}`, title: `${isKa ? gt.authorKa : gt.authorEn} · ${isKa ? gt.workKa : gt.workEn}`, sub: isKa ? gt.quoteKa : gt.quoteEn, tag: isKa ? "ქართული აზრი" : "GEORGIAN", nodeId: gt.nodeId, lens: "reading" });
+      }
+    }
+    for (const lp of LESSON_PLANS_20) {
+      if (`${lp.titleKa} ${lp.titleEn} ${lp.discussionQuestionKa}`.toLowerCase().includes(q)) {
+        hits.push({ id: `lp-${lp.id}`, title: isKa ? lp.titleKa : lp.titleEn, sub: `${lp.duration} · ${isKa ? lp.levelKa : lp.levelEn}`, tag: isKa ? "გაკვეთილი" : "LESSON", nodeId: lp.nodeId });
       }
     }
     for (const th of ALL_DIRECTORY_THINKERS) {
