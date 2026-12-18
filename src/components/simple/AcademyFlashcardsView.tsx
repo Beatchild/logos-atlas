@@ -1,10 +1,17 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { ENCYCLOPEDIA_100 } from "@/data/knowledge/encyclopedia-100";
 import { OLD_GEORGIAN_GLOSSARY } from "@/data/knowledge/old-georgian-glossary";
 import { BIBLE_ORIGINAL_LEXICON } from "@/data/knowledge/bible-original-lexicon";
+import {
+  computeNextSrsState,
+  isCardDue,
+  type SrsCardState,
+} from "@/domain/studyNotebook";
 import { useAtlas } from "@/state/AtlasContext";
+
+const SRS_STORAGE_KEY = "logos_atlas_srs_v1";
 
 type DeckId = "encyclopedia" | "old-georgian" | "original-lexicon";
 
@@ -117,7 +124,38 @@ export function AcademyFlashcardsView() {
   const [index, setIndex] = useState<number>(0);
   const [flipped, setFlipped] = useState<boolean>(false);
   const [knownIds, setKnownIds] = useState<Record<string, boolean>>({});
+  const [srsMap, setSrsMap] = useState<Record<string, SrsCardState>>({});
   const [certName, setCertName] = useState<string>("");
+
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem(SRS_STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw) as Record<string, SrsCardState>;
+        if (parsed && typeof parsed === "object") setSrsMap(parsed);
+      }
+    } catch {
+      // Ignore
+    }
+  }, []);
+
+  function rateCurrentCard(cardId: string, quality: 1 | 3 | 5, totalCards: number) {
+    const nextState = computeNextSrsState(srsMap[cardId], quality);
+    const nextMap = { ...srsMap, [cardId]: nextState };
+    setSrsMap(nextMap);
+    if (quality >= 3) {
+      setKnownIds((prev) => ({ ...prev, [cardId]: true }));
+    } else {
+      setKnownIds((prev) => ({ ...prev, [cardId]: false }));
+    }
+    try {
+      localStorage.setItem(SRS_STORAGE_KEY, JSON.stringify(nextMap));
+    } catch {
+      // Ignore
+    }
+    setIndex((i) => (i + 1) % Math.max(1, totalCards));
+    setFlipped(false);
+  }
 
   const cards = useMemo<FlashcardItem[]>(() => {
     if (deck === "encyclopedia") {
@@ -297,23 +335,43 @@ export function AcademyFlashcardsView() {
                   </button>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={() => {
-                    setKnownIds((prev) => ({ ...prev, [current.id]: !prev[current.id] }));
-                    setIndex((i) => (i + 1) % cards.length);
-                    setFlipped(false);
-                  }}
-                  className="btn-ed-secondary h-8 px-3.5 text-xs"
-                >
-                  {knownIds[current.id]
-                    ? lang === "ka"
-                      ? "უკვე ვიცი ✓"
-                      : "Mastered ✓"
-                    : lang === "ka"
-                    ? "მოვნიშნო როგორც ნასწავლი"
-                    : "Mark as learned"}
-                </button>
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => rateCurrentCard(current.id, 1, cards.length)}
+                    className="btn-ed-ghost !text-xs"
+                  >
+                    {lang === "ka" ? "გასამეორებელია (1დ)" : "Again (1d)"}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => rateCurrentCard(current.id, 3, cards.length)}
+                    className="btn-ed-secondary h-8 px-3 text-xs"
+                  >
+                    {lang === "ka" ? "კარგია ✓" : "Good ✓"}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => rateCurrentCard(current.id, 5, cards.length)}
+                    className="btn-ed-chip !text-xs"
+                  >
+                    {lang === "ka" ? "მარტივია (SM-2)" : "Easy (SM-2)"}
+                  </button>
+                </div>
+              </div>
+              <div className="mt-2 flex items-center justify-between text-[11px] text-[var(--text-muted)]">
+                <span>
+                  {lang === "ka"
+                    ? `გასამეორებელია დღეს: ${cards.filter((c) => isCardDue(srsMap[c.id])).length} / ${cards.length}`
+                    : `Due today: ${cards.filter((c) => isCardDue(srsMap[c.id])).length} / ${cards.length}`}
+                </span>
+                {srsMap[current.id] && (
+                  <span className="font-mono-num text-[var(--accent)]">
+                    {lang === "ka"
+                      ? `შემდეგი გამეორება: ${srsMap[current.id].intervalDays} დღეში`
+                      : `Next review: ${srsMap[current.id].intervalDays}d`}
+                  </span>
+                )}
               </div>
             </div>
           )}

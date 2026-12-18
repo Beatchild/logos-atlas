@@ -41,6 +41,7 @@ import { IdeasGenealogyStoryboard } from "./IdeasGenealogyStoryboard";
 import { MiniCourses7DayView } from "./MiniCourses7DayView";
 import { LivingVerseMomentCard } from "./LivingVerseMomentCard";
 import { PersonalJourneyDashboard } from "./PersonalJourneyDashboard";
+import { PersonalStudyNotebookView } from "./PersonalStudyNotebookView";
 import { GreatDebatesAndQuestionsView } from "./GreatDebatesAndQuestionsView";
 import { AcademyFlashcardsView } from "./AcademyFlashcardsView";
 import { CouncilsAndProphetsView } from "./CouncilsAndProphetsView";
@@ -1199,6 +1200,7 @@ export function SimpleAtlasView() {
         {chapter === "roadmap" && (
           <div className="space-y-10">
             <PersonalJourneyDashboard />
+            <PersonalStudyNotebookView />
             <MiniCourses7DayView />
             <AcademyFlashcardsView />
             <StudyTracksAndGlossarySection />
