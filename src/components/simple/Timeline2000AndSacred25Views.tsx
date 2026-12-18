@@ -7,9 +7,10 @@ import {
   type TimelineTrack,
 } from "@/data/knowledge/timeline-2000-years";
 import {
-  GEORGIA_25_SACRED_SITES,
+  GEORGIA_50_SACRED_SITES,
   type SacredZoneId,
 } from "@/data/knowledge/georgia-25-sacred-sites";
+import { GEORGIAN_ARCHITECTURE_EVOLUTION } from "@/data/knowledge/georgian-architecture-evolution";
 import { useAtlas } from "@/state/AtlasContext";
 
 const ERA_BUCKETS: Array<{ id: "all" | TimelineEraBucket; ka: string; en: string }> = [
@@ -176,12 +177,12 @@ export function MasterTimeline2000View() {
 }
 
 const ZONE_TABS: Array<{ id: "all" | SacredZoneId; ka: string; en: string }> = [
-  { id: "all", ka: "ყველა (25)", en: "All (25)" },
-  { id: "kartli", ka: "ქართლი და მცხეთა", en: "Kartli & Mtskheta" },
-  { id: "kakheti", ka: "კახეთი და მთა", en: "Kakheti & Mountain" },
-  { id: "west", ka: "დასავლეთი", en: "West Georgia" },
-  { id: "tao", ka: "ტაო-კლარჯეთი და სამცხე", en: "Tao-Klarjeti & Samtskhe" },
-  { id: "diaspora", ka: "დიასპორა (ათონი · სინა)", en: "Diaspora (Athos · Sinai)" },
+  { id: "all", ka: "ყველა (50)", en: "All (50)" },
+  { id: "kartli", ka: "ქართლი და მცხეთა (10)", en: "Kartli & Mtskheta (10)" },
+  { id: "kakheti", ka: "კახეთი და მთა (10)", en: "Kakheti & Mountain (10)" },
+  { id: "west", ka: "დასავლეთი და სვანეთი (10)", en: "West & Svaneti (10)" },
+  { id: "tao", ka: "ტაო-კლარჯეთი და სამცხე (10)", en: "Tao-Klarjeti & Samtskhe (10)" },
+  { id: "diaspora", ka: "დიასპორა (10)", en: "Diaspora (10)" },
 ];
 
 const SITE_IMAGES: Record<string, string> = {
@@ -189,6 +190,7 @@ const SITE_IMAGES: Record<string, string> = {
   "bolnisi-sioni": "/plates/bolnisi-sioni.jpg",
   alaverdi: "/plates/alaverdi-monastery.jpg",
   gelati: "/plates/gelati-monastery.jpg",
+  kintsvisi: "/plates/kintsvisi-archangel.jpg",
   "cross-monastery-site": "/plates/jerusalem-cross.jpg",
   "sinai-catherine": "/plates/sinai-monastery.jpg",
 };
@@ -196,11 +198,21 @@ const SITE_IMAGES: Record<string, string> = {
 export function Georgia25SacredSitesView() {
   const { lang, setLens, selectNode } = useAtlas();
   const [zone, setZone] = useState<"all" | SacredZoneId>("all");
+  const [siteQuery, setSiteQuery] = useState<string>("");
 
   const visible = useMemo(() => {
-    if (zone === "all") return GEORGIA_25_SACRED_SITES;
-    return GEORGIA_25_SACRED_SITES.filter((s) => s.zone === zone);
-  }, [zone]);
+    const q = siteQuery.trim().toLowerCase();
+    return GEORGIA_50_SACRED_SITES.filter((s) => {
+      if (zone !== "all" && s.zone !== zone) return false;
+      if (!q) return true;
+      return (
+        s.nameKa.toLowerCase().includes(q) ||
+        s.nameEn.toLowerCase().includes(q) ||
+        s.regionKa.toLowerCase().includes(q) ||
+        s.summaryKa.toLowerCase().includes(q)
+      );
+    });
+  }, [zone, siteQuery]);
 
   const featuredSites = useMemo(
     () => visible.filter((s) => Boolean(SITE_IMAGES[s.id])),
@@ -214,38 +226,45 @@ export function Georgia25SacredSitesView() {
   return (
     <section
       id="georgia-25-sacred-sites"
-      className="rounded-xl border border-white/[0.08] bg-[#111113] p-5 md:p-7"
+      className="border-t border-[var(--border-hairline)] pt-8"
     >
-      <div className="border-b border-white/[0.08] pb-4">
-        <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#E5A95C]">
-          {lang === "ka"
-            ? "წმინდა ადგილების ატლასი · 25 მონასტერი, ტაძარი და დიასპორის ცენტრი"
-            : "ATLAS OF SACRED SITES · 25 GEORGIAN MONASTERIES & DIASPORA CENTERS"}
-        </p>
-        <h2 className="mt-1.5 font-serif text-2xl font-medium tracking-tight text-white md:text-3xl">
-          {lang === "ka"
-            ? "საქართველოსა და დიასპორის 25 დიდი სულიერი ცენტრი"
-            : "25 Great Spiritual Centers of Georgia & the Diaspora"}
-        </h2>
-        <p className="mt-1.5 max-w-2xl text-sm text-zinc-400">
-          {lang === "ka"
-            ? "სვეტიცხოვლიდან და გელათიდან — ოშკამდე, ათონის ივერონამდე, იერუსალიმის ჯვრის მონასტრამდე, სინას მთამდე და პეტრიწონამდე."
-            : "From Svetitskhoveli and Gelati to Oshki, Mount Athos (Iviron), Jerusalem's Cross Monastery, Mount Sinai, and Bachkovo."}
-        </p>
+      <div className="flex flex-wrap items-end justify-between gap-4 pb-5">
+        <div>
+          <p className="text-[11px] font-medium uppercase tracking-[0.06em] text-[var(--accent)]">
+            {lang === "ka"
+              ? "საქართველოს წმინდა მემკვიდრეობა · 50 ძეგლი და მონასტერი"
+              : "Georgian Sacred Heritage · 50 Monasteries & Diaspora Centers"}
+          </p>
+          <h2 className="mt-1.5 font-serif text-2xl font-medium tracking-[-0.02em] text-[var(--text-primary)] md:text-3xl">
+            {lang === "ka"
+              ? "საქართველოსა და დიასპორის 50 წმინდა ძეგლი"
+              : "50 Great Spiritual Centers of Georgia & the Diaspora"}
+          </h2>
+          <p className="mt-1.5 max-w-2xl text-[14px] leading-relaxed text-[var(--text-secondary)]">
+            {lang === "ka"
+              ? "სვეტიცხოვლიდან, ყინწვისიდან და გელათიდან — ოშკამდე, უშგულის ლამარიამდე, ათონის ივერონამდე, იერუსალიმამდე და ბირ ელ-ყუტამდე."
+              : "From Svetitskhoveli, Kintsvisi, and Gelati to Oshki, Ushguli, Mount Athos, Jerusalem, and Bir el-Qutt."}
+          </p>
+        </div>
+
+        <input
+          type="search"
+          value={siteQuery}
+          onChange={(e) => setSiteQuery(e.target.value)}
+          placeholder={lang === "ka" ? "მოძებნე ძეგლი ან რეგიონი..." : "Search site or region..."}
+          className="w-full rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-4 py-2 text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] outline-none focus:border-[var(--accent)] sm:w-64"
+        />
       </div>
 
       {/* Zone Pills */}
-      <div className="mt-4 flex flex-wrap gap-1.5">
+      <div className="flex flex-wrap gap-2">
         {ZONE_TABS.map((z) => (
           <button
             key={z.id}
             type="button"
+            data-active={zone === z.id ? "true" : "false"}
             onClick={() => setZone(z.id)}
-            className={`rounded-full border px-3 py-1 font-mono text-[11px] transition-colors ${
-              zone === z.id
-                ? "border-[#E5A95C] bg-[#E5A95C]/15 text-[#E5A95C]"
-                : "border-white/[0.08] bg-[#18181B] text-zinc-300 hover:border-white/20 hover:text-white"
-            }`}
+            className="btn-ed-chip"
           >
             {lang === "ka" ? z.ka : z.en}
           </button>
@@ -254,55 +273,52 @@ export function Georgia25SacredSitesView() {
 
       {/* Uniform-Height Featured Landmarks with Photography */}
       {featuredSites.length > 0 && (
-        <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
           {featuredSites.map((site) => (
             <article
               key={site.id}
-              className="group flex flex-col justify-between overflow-hidden rounded-lg border border-white/[0.08] bg-[#09090B] transition-colors hover:border-[#E5A95C]/40"
+              className="group flex flex-col justify-between overflow-hidden rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] transition-colors hover:border-[var(--border-hover)]"
             >
               <div>
-                <div className="relative h-36 w-full overflow-hidden border-b border-white/[0.06] bg-[#111113]">
+                <div className="relative h-40 w-full overflow-hidden border-b border-[var(--border-hairline)]">
                   <img
                     src={SITE_IMAGES[site.id]}
                     alt={lang === "ka" ? site.nameKa : site.nameEn}
-                    className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                    className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                   />
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#09090B]/70 via-transparent to-transparent" />
+                  {site.unesco && (
+                    <span className="absolute top-2.5 right-2.5 rounded-full bg-black/75 px-2.5 py-0.5 font-mono-num text-[9.5px] text-white backdrop-blur-sm">
+                      UNESCO
+                    </span>
+                  )}
                 </div>
                 <div className="p-4">
                   <div className="flex items-start justify-between gap-2">
-                    <h3 className="font-serif text-base font-medium text-white">
+                    <h3 className="font-serif text-[16.5px] font-medium text-[var(--text-primary)]">
                       {lang === "ka" ? site.nameKa : site.nameEn}
                     </h3>
-                    <div className="flex shrink-0 items-center gap-1">
-                      {site.unesco && (
-                        <span className="rounded bg-[#E5A95C]/20 px-1.5 py-0.5 font-mono text-[9px] text-[#E5A95C]">
-                          UNESCO
-                        </span>
-                      )}
-                      <span className="rounded bg-white/[0.05] px-1.5 py-0.5 font-mono text-[10px] text-zinc-400">
-                        {site.century}
-                      </span>
-                    </div>
+                    <span className="shrink-0 font-mono-num text-[11px] text-[var(--text-muted)]">
+                      {site.century}
+                    </span>
                   </div>
-                  <p className="mt-1 font-mono text-[10px] text-[#E5A95C]/80">
+                  <p className="mt-1 text-[11.5px] font-medium text-[var(--accent)]">
                     {lang === "ka" ? site.regionKa : site.regionEn}
                   </p>
-                  <p className="mt-2 text-xs leading-relaxed text-zinc-300">
+                  <p className="mt-2 text-[13px] leading-relaxed text-[var(--text-secondary)]">
                     {lang === "ka" ? site.summaryKa : site.summaryEn}
                   </p>
                 </div>
               </div>
-              <div className="flex justify-end border-t border-white/[0.06] px-4 py-2.5">
+              <div className="flex justify-end border-t border-[var(--border-hairline)] px-4 py-2.5">
                 <button
                   type="button"
                   onClick={() => {
                     setLens("atlas");
                     selectNode(site.nodeId);
                   }}
-                  className="font-mono text-[10px] text-[#E5A95C] hover:underline"
+                  className="btn-ed-ghost h-7 px-2 text-xs"
                 >
-                  {lang === "ka" ? "ატლასზე გახსნა →" : "Open in Atlas →"}
+                  {lang === "ka" ? "იხილე ატლასში" : "Inspect in Atlas"}
                 </button>
               </div>
             </article>
@@ -310,51 +326,47 @@ export function Georgia25SacredSitesView() {
         </div>
       )}
 
-      {/* Uniform-Height Regional Directory */}
+      {/* Clean Hairline Regional Directory */}
       {directorySites.length > 0 && (
-        <div className="mt-6 border-t border-white/[0.08] pt-5">
-          <p className="mb-3 font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-500">
-            {lang === "ka" ? "სულიერი ცენტრების სრული რეესტრი" : "REGIONAL DIRECTORY"}
+        <div className="mt-8 border-t border-[var(--border-hairline)] pt-6">
+          <p className="mb-4 text-[11px] font-medium uppercase tracking-[0.06em] text-[var(--text-muted)]">
+            {lang === "ka"
+              ? `სულიერი ცენტრების სრული რეესტრი (${directorySites.length})`
+              : `Regional Directory (${directorySites.length})`}
           </p>
-          <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-x-8 gap-y-5 md:grid-cols-2 lg:grid-cols-3">
             {directorySites.map((site) => (
               <article
                 key={site.id}
-                className="flex flex-col justify-between rounded-lg border border-white/[0.08] bg-[#09090B] p-4 transition-colors hover:border-white/[0.18]"
+                className="flex flex-col justify-between border-t border-[var(--border-hairline)] pt-4"
               >
                 <div>
                   <div className="flex items-start justify-between gap-2">
-                    <h3 className="font-serif text-base font-medium text-white">
+                    <h3 className="font-serif text-[15.5px] font-medium text-[var(--text-primary)]">
                       {lang === "ka" ? site.nameKa : site.nameEn}
                     </h3>
-                    <div className="flex shrink-0 items-center gap-1">
-                      {site.unesco && (
-                        <span className="rounded bg-[#E5A95C]/20 px-1.5 py-0.5 font-mono text-[9px] text-[#E5A95C]">
-                          UNESCO
-                        </span>
-                      )}
-                      <span className="rounded bg-white/[0.05] px-1.5 py-0.5 font-mono text-[10px] text-zinc-400">
-                        {site.century}
-                      </span>
-                    </div>
+                    <span className="shrink-0 font-mono-num text-[11px] text-[var(--text-muted)]">
+                      {site.century}
+                    </span>
                   </div>
-                  <p className="mt-1 font-mono text-[10px] text-[#E5A95C]/80">
+                  <p className="mt-0.5 text-[11.5px] font-medium text-[var(--accent)]">
                     {lang === "ka" ? site.regionKa : site.regionEn}
+                    {site.unesco ? " · UNESCO" : ""}
                   </p>
-                  <p className="mt-2 text-xs leading-relaxed text-zinc-300">
+                  <p className="mt-1.5 text-[13px] leading-relaxed text-[var(--text-secondary)]">
                     {lang === "ka" ? site.summaryKa : site.summaryEn}
                   </p>
                 </div>
-                <div className="mt-3 flex justify-end border-t border-white/[0.06] pt-2.5">
+                <div className="mt-2.5 flex justify-start">
                   <button
                     type="button"
                     onClick={() => {
                       setLens("atlas");
                       selectNode(site.nodeId);
                     }}
-                    className="font-mono text-[10px] text-[#E5A95C] hover:underline"
+                    className="btn-ed-ghost -ml-2 h-7 px-2 text-xs text-[var(--accent)]"
                   >
-                    {lang === "ka" ? "ატლასზე გახსნა →" : "Open in Atlas →"}
+                    {lang === "ka" ? "იხილე ატლასში" : "Inspect in Atlas"}
                   </button>
                 </div>
               </article>
@@ -362,6 +374,71 @@ export function Georgia25SacredSitesView() {
           </div>
         </div>
       )}
+
+      {/* 8-Stage Georgian Sacred Architecture Evolution Guide */}
+      <div className="mt-12 border-t border-[var(--border-hairline)] pt-8">
+        <div className="pb-5">
+          <p className="text-[11px] font-medium uppercase tracking-[0.06em] text-[var(--accent)]">
+            {lang === "ka"
+              ? "ქართული ხუროთმოძღვრების ევოლუცია · V–XII საუკუნეები"
+              : "Evolution of Georgian Sacred Architecture · 5th–12th Centuries"}
+          </p>
+          <h3 className="mt-1.5 font-serif text-2xl font-medium tracking-[-0.02em] text-[var(--text-primary)]">
+            {lang === "ka"
+              ? "ბოლნისის ბაზილიკიდან გელათის აკადემიამდე"
+              : "From Bolnisi Basilica to Gelati Academy"}
+          </h3>
+          <p className="mt-1.5 max-w-2xl text-[13.5px] leading-relaxed text-[var(--text-secondary)]">
+            {lang === "ka"
+              ? "რვა საკვანძო არქიტექტურული ნაბიჯი, რომელმაც ქართული გუმბათოვანი ტაძრის მსოფლიო კანონი შექმნა."
+              : "Eight pivotal architectural milestones that shaped the classical Georgian domed cathedral canon."}
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 gap-x-8 gap-y-6 md:grid-cols-2">
+          {GEORGIAN_ARCHITECTURE_EVOLUTION.map((st) => (
+            <article
+              key={st.id}
+              className="flex flex-col justify-between border-t border-[var(--border-hairline)] pt-4"
+            >
+              <div>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-mono-num text-xs font-medium text-[var(--accent)]">
+                    {st.stageNum} · {st.year}
+                  </span>
+                  <span className="text-[11.5px] text-[var(--text-muted)]">
+                    {lang === "ka" ? st.typeKa : st.typeEn}
+                  </span>
+                </div>
+                <h4 className="mt-1.5 font-serif text-lg font-medium text-[var(--text-primary)]">
+                  {lang === "ka" ? st.monumentKa : st.monumentEn}
+                  <span className="ml-2 text-xs font-normal text-[var(--text-muted)]">
+                    {lang === "ka" ? st.locationKa : st.locationEn}
+                  </span>
+                </h4>
+                <p className="mt-2 text-[13px] leading-relaxed text-[var(--text-secondary)]">
+                  {lang === "ka" ? st.innovationKa : st.innovationEn}
+                </p>
+                <p className="mt-2 border-l-2 border-[var(--accent-border)] pl-3 text-xs italic text-[var(--text-muted)]">
+                  {lang === "ka" ? st.symbolismKa : st.symbolismEn}
+                </p>
+              </div>
+              <div className="mt-3">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setLens("atlas");
+                    selectNode(st.nodeId);
+                  }}
+                  className="btn-ed-ghost -ml-2 h-7 px-2 text-xs"
+                >
+                  {lang === "ka" ? "გახსენი ატლასში" : "Open in Atlas"}
+                </button>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
     </section>
   );
 }

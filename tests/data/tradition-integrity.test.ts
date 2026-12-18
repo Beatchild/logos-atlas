@@ -68,6 +68,7 @@ import {
   GOSPEL_PARABLES_40,
   GOSPEL_MIRACLES_37,
 } from "@/data/knowledge/gospel-parables-miracles";
+import { GEORGIAN_ARCHITECTURE_EVOLUTION } from "@/data/knowledge/georgian-architecture-evolution";
 import {
   AI_ERA_ANTHROPOLOGY,
   BIBLICAL_NATURE_PLACES,
@@ -615,7 +616,7 @@ describe("Living Christian Tradition & Culture Content Integrity", () => {
     expect(GOSPEL_MIRACLES_37.length).toBe(37);
     expect(Object.keys(ALL_CHAPTER_COMMENTARIES).length).toBeGreaterThanOrEqual(150);
 
-    expect(GEORGIAN_SACRED_CLASSICS.length).toBe(12);
+    expect(GEORGIAN_SACRED_CLASSICS.length).toBe(24);
     expect(
       GEORGIAN_SACRED_CLASSICS.map((w) => w.relatedNodeId).filter((id) => !NODE_BY_ID[id])
     ).toEqual([]);
@@ -639,9 +640,14 @@ describe("Living Christian Tradition & Culture Content Integrity", () => {
     expect(new Set(MASTER_TIMELINE_2000.map((e) => e.id)).size).toBe(60);
     expect(MASTER_TIMELINE_2000.map((e) => e.nodeId).filter((id) => !NODE_BY_ID[id])).toEqual([]);
 
-    expect(GEORGIA_25_SACRED_SITES.length).toBe(25);
-    expect(new Set(GEORGIA_25_SACRED_SITES.map((s) => s.id)).size).toBe(25);
+    expect(GEORGIA_25_SACRED_SITES.length).toBe(50);
+    expect(new Set(GEORGIA_25_SACRED_SITES.map((s) => s.id)).size).toBe(50);
     expect(GEORGIA_25_SACRED_SITES.map((s) => s.nodeId).filter((id) => !NODE_BY_ID[id])).toEqual([]);
+
+    expect(GEORGIAN_ARCHITECTURE_EVOLUTION.length).toBe(8);
+    expect(
+      GEORGIAN_ARCHITECTURE_EVOLUTION.map((a) => a.nodeId).filter((id) => !NODE_BY_ID[id])
+    ).toEqual([]);
 
     expect(SACRED_ART_30_MASTERPIECES.length).toBe(30);
     expect(new Set(SACRED_ART_30_MASTERPIECES.map((m) => m.id)).size).toBe(30);
