@@ -246,6 +246,138 @@ export const GEORGIAN_CHANT_PRESETS: GeorgianChantPreset[] = [
       { bassHz: 123.47, midHz: 185.0, topHz: 246.94, label: "B–F#–B (სიმშვიდე)" },
     ],
   },
+  {
+    id: "mzeo-tibo-guria",
+    ka: { title: "„მზეო თიბათვისა“ — გურული საგალობელი მოტივი", school: "შემოქმედის სკოლა", note: "ნათელი, მოძრავი ზედა ხმა და კლასიკური გურული კადენცია." },
+    en: { title: "Gurian Solar Cadence", school: "Shemokmedi School", note: "Bright, agile top voice resolving into a classic Gurian fifth." },
+    chords: [
+      { bassHz: 146.83, midHz: 220.0, topHz: 293.66, label: "D–A–D" },
+      { bassHz: 164.81, midHz: 246.94, topHz: 329.63, label: "E–B–E" },
+      { bassHz: 146.83, midHz: 220.0, topHz: 329.63, label: "D–A–E" },
+      { bassHz: 146.83, midHz: 220.0, topHz: 293.66, label: "D–A–D" },
+    ],
+  },
+  {
+    id: "natelo-mkhiarulo",
+    ka: { title: "„ნათელო მხიარულო“ — მწუხრის საგალობელი", school: "გელათის საღამოს კილო", note: "უძველესი ქრისტიანული საღამოს ჰიმნი (Phos Hilaron) ქართული 3-ხმიანი წყობით." },
+    en: { title: "'Gladsome Light' (Phos Hilaron)", school: "Gelati Vespers Mode", note: "Ancient evening hymn rendered in luminous Georgian three-part harmony." },
+    chords: [
+      { bassHz: 130.81, midHz: 196.0, topHz: 261.63, label: "C–G–C" },
+      { bassHz: 146.83, midHz: 220.0, topHz: 293.66, label: "D–A–D" },
+      { bassHz: 130.81, midHz: 196.0, topHz: 293.66, label: "C–G–D" },
+      { bassHz: 130.81, midHz: 196.0, topHz: 261.63, label: "C–G–C (მწუხრი)" },
+    ],
+  },
+  {
+    id: "upalo-shegvitskalen",
+    ka: { title: "„უფალო შეგვიწყალენ“ — დიდი კვერექსი", school: "სვეტიცხოვლის სკოლა", note: "ლიტურგიის მთავარი მუხლი — სამი ხმის მტკიცე, მშვიდი თანხმოვანება." },
+    en: { title: "'Lord Have Mercy' — Great Litany", school: "Svetitskhoveli School", note: "Foundational liturgical response in steady three-voice resonance." },
+    chords: [
+      { bassHz: 146.83, midHz: 196.0, topHz: 293.66, label: "D–G–D" },
+      { bassHz: 130.81, midHz: 196.0, topHz: 261.63, label: "C–G–C" },
+      { bassHz: 146.83, midHz: 220.0, topHz: 293.66, label: "D–A–D" },
+      { bassHz: 146.83, midHz: 220.0, topHz: 293.66, label: "D–A–D (ამინ)" },
+    ],
+  },
+  {
+    id: "dideba-maghalta",
+    ka: { title: "„დიდება მაღალთა შინა ღმერთსა“ — ცისკარი", school: "ქართლ-კახური სკოლა", note: "დიდი დიდებისმეტყველების საზეიმო აღმავალი აკორდები." },
+    en: { title: "'Glory to God in the Highest' — Matins", school: "East Georgian School", note: "Festal ascending Matins chords celebrating dawn." },
+    chords: [
+      { bassHz: 130.81, midHz: 196.0, topHz: 261.63, label: "C–G–C" },
+      { bassHz: 146.83, midHz: 220.0, topHz: 293.66, label: "D–A–D" },
+      { bassHz: 164.81, midHz: 246.94, topHz: 329.63, label: "E–B–E" },
+      { bassHz: 196.0, midHz: 293.66, topHz: 392.0, label: "G–D–G" },
+    ],
+  },
+  {
+    id: "tsmida-ars-gelati",
+    ka: { title: "„წმიდა არს, წმიდა არს“ — ევქარისტიული კანონი", school: "გელათის აკადემიის წყობა", note: "ესაია 6:3-ის ანგელოზთა საგალობელი ღრმა ბანითა და მაღალი პირველი ხმით." },
+    en: { title: "'Holy, Holy, Holy' (Sanctus)", school: "Gelati Academy Mode", note: "Isaiah 6:3 angelic hymn over a resonant cathedral bass." },
+    chords: [
+      { bassHz: 146.83, midHz: 220.0, topHz: 293.66, label: "D–A–D" },
+      { bassHz: 164.81, midHz: 220.0, topHz: 329.63, label: "E–A–E" },
+      { bassHz: 174.61, midHz: 261.63, topHz: 349.23, label: "F–C–F" },
+      { bassHz: 146.83, midHz: 220.0, topHz: 293.66, label: "D–A–D" },
+    ],
+  },
+  {
+    id: "romelta-qristes-mier",
+    ka: { title: "„რაოდენთა ქრისტეს მიერ ნათელ-გვიღებიეს“", school: "სადღესასწაულო კილო", note: "შობისა და ნათლისღების სიხარულის საგალობელი." },
+    en: { title: "'As Many as Have Been Baptized'", school: "Festal Chant Mode", note: "Festal hymn of Nativity and Theophany." },
+    chords: [
+      { bassHz: 164.81, midHz: 246.94, topHz: 329.63, label: "E–B–E" },
+      { bassHz: 146.83, midHz: 220.0, topHz: 293.66, label: "D–A–D" },
+      { bassHz: 164.81, midHz: 246.94, topHz: 329.63, label: "E–B–E" },
+      { bassHz: 196.0, midHz: 293.66, topHz: 392.0, label: "G–D–G" },
+    ],
+  },
+  {
+    id: "jvarsa-shensa",
+    ka: { title: "„ჯვარსა შენსა თაყვანის-ვცემთ“ — ჯვართამაღლება", school: "მარტვილისა და გელათის წყობა", note: "ჯვრისა და აღდგომის ერთიანობის დიდებული საგალობელი." },
+    en: { title: "'Before Thy Cross' — Exaltation", school: "Martvili & Gelati Mode", note: "Solemn yet luminous harmony uniting the Cross and Resurrection." },
+    chords: [
+      { bassHz: 123.47, midHz: 185.0, topHz: 246.94, label: "B–F#–B" },
+      { bassHz: 146.83, midHz: 220.0, topHz: 293.66, label: "D–A–D" },
+      { bassHz: 130.81, midHz: 196.0, topHz: 261.63, label: "C–G–C" },
+      { bassHz: 146.83, midHz: 220.0, topHz: 293.66, label: "D–A–D" },
+    ],
+  },
+  {
+    id: "dges-tskhovrebisa",
+    ka: { title: "„დღეს ცხოვრებისა ჩვენისა თავი არს“ — ხარება", school: "სვეტიცხოვლის წყობა", note: "ხარების დღესასწაულის მსუბუქი, გამჭვირვალე სამხმიანობა." },
+    en: { title: "Annunciation Troparion", school: "Svetitskhoveli Mode", note: "Transparent, luminous three-voice setting for the Annunciation." },
+    chords: [
+      { bassHz: 146.83, midHz: 220.0, topHz: 293.66, label: "D–A–D" },
+      { bassHz: 174.61, midHz: 261.63, topHz: 349.23, label: "F–C–F" },
+      { bassHz: 164.81, midHz: 246.94, topHz: 329.63, label: "E–B–E" },
+      { bassHz: 146.83, midHz: 220.0, topHz: 293.66, label: "D–A–D" },
+    ],
+  },
+  {
+    id: "sinanulis-bcheni",
+    ka: { title: "„სინანულისა ბჭენი განმიხვენ“ — დიდი მარხვა", school: "შემოქმედის მჭვრეტელობითი კილო", note: "დიდი მარხვის ღრმა, მშვიდი სინანულის ჰარმონია." },
+    en: { title: "'Open to Me the Doors of Repentance'", school: "Shemokmedi Lenten Mode", note: "Deep, reflective Lenten harmony for inner renewal." },
+    chords: [
+      { bassHz: 110.0, midHz: 164.81, topHz: 220.0, label: "A–E–A" },
+      { bassHz: 123.47, midHz: 185.0, topHz: 246.94, label: "B–F#–B" },
+      { bassHz: 130.81, midHz: 196.0, topHz: 261.63, label: "C–G–C" },
+      { bassHz: 110.0, midHz: 164.81, topHz: 220.0, label: "A–E–A" },
+    ],
+  },
+  {
+    id: "kurtxeul-ars-mombavali",
+    ka: { title: "„კურთხეულ არს მომავალი“ — ბზობა", school: "ქართლ-კახური სკოლა", note: "ბზობის საზეიმო მსვლელობის საგალობელი." },
+    en: { title: "'Blessed Is He Who Comes' — Palm Sunday", school: "Kartli-Kakheti School", note: "Processional Palm Sunday polyphony." },
+    chords: [
+      { bassHz: 130.81, midHz: 196.0, topHz: 261.63, label: "C–G–C" },
+      { bassHz: 164.81, midHz: 246.94, topHz: 329.63, label: "E–B–E" },
+      { bassHz: 146.83, midHz: 220.0, topHz: 293.66, label: "D–A–D" },
+      { bassHz: 130.81, midHz: 196.0, topHz: 261.63, label: "C–G–C" },
+    ],
+  },
+  {
+    id: "meupeo-zetsatao",
+    ka: { title: "„მეუფეო ზეცათაო“ — სულთმოფენობა", school: "გელათისა და სვეტიცხოვლის წყობა", note: "სულიწმიდისადმი მიძღვნილი საერთო ქართული ლოცვა-საგალობელი." },
+    en: { title: "'O Heavenly King' — Pentecost", school: "Gelati & Svetitskhoveli Mode", note: "Prayer to the Holy Spirit in warm open-fifth harmony." },
+    chords: [
+      { bassHz: 146.83, midHz: 196.0, topHz: 293.66, label: "D–G–D" },
+      { bassHz: 146.83, midHz: 220.0, topHz: 293.66, label: "D–A–D" },
+      { bassHz: 164.81, midHz: 246.94, topHz: 329.63, label: "E–B–E" },
+      { bassHz: 146.83, midHz: 220.0, topHz: 293.66, label: "D–A–D" },
+    ],
+  },
+  {
+    id: "svan-lile",
+    ka: { title: "„ლილე“ — სვანური მზისა და სინათლის ჰიმნი", school: "ზემო სვანეთის არქაული პოლიფონია", note: "ქართული მუსიკის ერთ-ერთი უძველესი ძეგლი — სინათლისადმი მიძღვნილი მთის მრავალხმიანობა." },
+    en: { title: "'Lile' — Archaic Svan Hymn to Light", school: "Upper Svaneti Archaic School", note: "One of Georgia’s oldest surviving polyphonic hymns dedicated to radiant light." },
+    chords: [
+      { bassHz: 130.81, midHz: 196.0, topHz: 261.63, label: "C–G–C" },
+      { bassHz: 146.83, midHz: 220.0, topHz: 293.66, label: "D–A–D" },
+      { bassHz: 130.81, midHz: 196.0, topHz: 261.63, label: "C–G–C" },
+      { bassHz: 146.83, midHz: 220.0, topHz: 293.66, label: "D–A–D (სინათლე)" },
+    ],
+  },
 ];
 
 /**
@@ -525,6 +657,37 @@ export function GeorgianPolyphonyStudio() {
           height={86}
           className="h-[86px] w-full rounded-[4px]"
         />
+      </div>
+
+      {/* Voice Solo Practice Strip */}
+      <div className="mt-3 flex flex-wrap items-center gap-1.5">
+        <span className="mr-1 text-[11px] font-medium text-[var(--text-muted)]">
+          {lang === "ka" ? "სოლო ვარჯიში:" : "Solo Practice:"}
+        </span>
+        {(
+          [
+            { id: "all", ka: "ყველა 3 ხმა", en: "All 3 Voices", v: { top: true, mid: true, bass: true } },
+            { id: "top", ka: "სოლო I (თქმა)", en: "Solo I (Top)", v: { top: true, mid: false, bass: false } },
+            { id: "mid", ka: "სოლო II (მოძახილი)", en: "Solo II (Mid)", v: { top: false, mid: true, bass: false } },
+            { id: "bass", ka: "სოლო ბანი", en: "Solo Bass", v: { top: false, mid: false, bass: true } },
+          ] as const
+        ).map((mode) => (
+          <button
+            key={mode.id}
+            type="button"
+            data-active={
+              voices.top === mode.v.top &&
+              voices.mid === mode.v.mid &&
+              voices.bass === mode.v.bass
+                ? "true"
+                : "false"
+            }
+            onClick={() => setVoices(mode.v)}
+            className="btn-ed-chip !px-2.5 !py-1 !text-[11px]"
+          >
+            {lang === "ka" ? mode.ka : mode.en}
+          </button>
+        ))}
       </div>
 
       {/* Tempo & Pitch Transpose Controls */}

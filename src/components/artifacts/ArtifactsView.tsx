@@ -10,6 +10,7 @@ import {
 import { AnimatedWorldGeoAtlas } from "./AnimatedWorldGeoAtlas";
 import { HistoricalJourneysMapView } from "./HistoricalJourneysMapView";
 import { GeorgianScriptConverterLab } from "./GeorgianScriptConverterLab";
+import { OpenKnowledgeDataPortal } from "./OpenKnowledgeDataPortal";
 import { MuseumPlateHotspotInspector } from "./MuseumPlateHotspotInspector";
 import { GeoTimeMap } from "./GeoTimeMap";
 import { PalimpsestLab } from "./PalimpsestLab";
@@ -156,6 +157,7 @@ export function ArtifactsView() {
             <ForgottenWorldsAndMonastery />
             <DiscoveryMapAndQrPosterSection />
             <GlobalMultilingualBridgeSection />
+            <OpenKnowledgeDataPortal />
             <OpenDataAndEmbedPanel />
           </div>
         )}
