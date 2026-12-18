@@ -28,6 +28,7 @@ import { HISTORICAL_JOURNEYS_5 } from "@/data/knowledge/historical-journeys-5";
 import { GEORGIAN_GOSPEL_MANUSCRIPTS } from "@/data/knowledge/georgian-gospel-manuscripts";
 import { RUSTAVELI_40_STANZAS } from "@/data/knowledge/rustaveli-40-atlas";
 import { BIBLICAL_CITIES_50 } from "@/data/knowledge/biblical-cities-50";
+import { GEORGIAN_THOUGHT_50 } from "@/data/knowledge/georgian-thought-50";
 
 export function CommandPalette() {
   const {
@@ -234,6 +235,11 @@ export function CommandPalette() {
     for (const ct of BIBLICAL_CITIES_50) {
       if (`${ct.nameKa} ${ct.nameEn} ${ct.summaryKa} ${ct.archaeologyKa}`.toLowerCase().includes(q)) {
         hits.push({ id: `city-${ct.id}`, title: isKa ? ct.nameKa : ct.nameEn, sub: `${ct.keyRef} · ${isKa ? ct.summaryKa : ct.summaryEn}`, tag: isKa ? "ბიბლიური ქალაქი" : "CITY", nodeId: ct.nodeId });
+      }
+    }
+    for (const gt of GEORGIAN_THOUGHT_50) {
+      if (`${gt.authorKa} ${gt.authorEn} ${gt.workKa} ${gt.quoteKa} ${gt.commentaryKa}`.toLowerCase().includes(q)) {
+        hits.push({ id: `gt-${gt.id}`, title: `${isKa ? gt.authorKa : gt.authorEn} · ${isKa ? gt.workKa : gt.workEn}`, sub: isKa ? gt.quoteKa : gt.quoteEn, tag: isKa ? "ქართული აზრი" : "GEORGIAN", nodeId: gt.nodeId, lens: "reading" });
       }
     }
     for (const th of ALL_DIRECTORY_THINKERS) {

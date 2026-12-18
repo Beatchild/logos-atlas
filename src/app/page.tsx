@@ -72,9 +72,18 @@ function LogosAtlasShell() {
   const mobileChapters = [
     {
       id: "beginner",
-      label: lang === "ka" ? "გზამკვლევი" : "Guide",
+      label: lang === "ka" ? "მთავარი" : "Home",
       active: simpleMode,
       onClick: () => setSimpleMode(true),
+    },
+    {
+      id: "reading",
+      label: lang === "ka" ? "ბიბლია" : "Bible",
+      active: !simpleMode && lens === "reading",
+      onClick: () => {
+        setSimpleMode(false);
+        setLens("reading");
+      },
     },
     {
       id: "atlas",
@@ -86,12 +95,21 @@ function LogosAtlasShell() {
       },
     },
     {
-      id: "library",
-      label: lang === "ka" ? "ბიბლიოთეკა" : "Library",
-      active: !simpleMode && lens !== "atlas",
+      id: "artifacts",
+      label: lang === "ka" ? "რუკა" : "Maps",
+      active: !simpleMode && lens === "artifacts",
       onClick: () => {
         setSimpleMode(false);
-        if (lens === "atlas") setLens("debates");
+        setLens("artifacts");
+      },
+    },
+    {
+      id: "studio",
+      label: lang === "ka" ? "გალობა" : "Studio",
+      active: !simpleMode && lens === "studio",
+      onClick: () => {
+        setSimpleMode(false);
+        setLens("studio");
       },
     },
   ];

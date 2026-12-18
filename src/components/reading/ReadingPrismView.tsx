@@ -27,6 +27,7 @@ import { GeorgianClassicsReader } from "./GeorgianClassicsReader";
 import { GeorgianManuscriptsGallery } from "./GeorgianManuscriptsGallery";
 import { PrayerHymnTreasuryView } from "./PrayerHymnTreasuryView";
 import { PatristicAnthologyView } from "./PatristicAnthologyView";
+import { GeorgianThoughtAnthologyView } from "./GeorgianThoughtAnthologyView";
 
 interface CrossRefApiEntry {
   to: string;
@@ -310,6 +311,7 @@ export function ReadingPrismView() {
             { id: "reading-georgian-manuscripts", label: lang === "ka" ? "16 ხელნაწერი" : "16 Manuscripts" },
             { id: "reading-prayer-treasury", label: lang === "ka" ? "ლოცვანი და ჰიმნები" : "Prayer Treasury" },
             { id: "reading-patristic-anthology", label: lang === "ka" ? "პატრისტიკა (60)" : "Patristics (60)" },
+            { id: "reading-georgian-thought-50", label: lang === "ka" ? "ქართული აზრი (50)" : "Georgian Thought (50)" },
             { id: "reading-prism-top", label: lang === "ka" ? "პრიზმა და 338K პარალელი" : "Prism & 338K Refs" },
             { id: "reading-arc", label: lang === "ka" ? "338K ცისარტყელის რკალი" : "338K Arc Map" },
             { id: "reading-parables", label: lang === "ka" ? "12 იგავი" : "12 Parables" },
@@ -334,6 +336,9 @@ export function ReadingPrismView() {
 
         {/* 60 Primary-Source Patristic & Georgian Anthology */}
         <PatristicAnthologyView />
+
+        {/* 50 Primary-Source Georgian Literature & Philosophy Anthology + Silence Timer */}
+        <GeorgianThoughtAnthologyView />
 
         {/* Top Passage Switcher */}
         <div id="reading-prism-top" className="scroll-mt-8 flex flex-col justify-between gap-4 border-b border-[var(--border-hairline)] pb-4 md:flex-row md:items-end">
