@@ -42,8 +42,8 @@ export function MiniCourses7DayView() {
       <div className="pb-5">
         <p className="text-[11px] font-medium uppercase tracking-[0.06em] text-[var(--accent)]">
           {lang === "ka"
-            ? "LOGOS აკადემია · 7-დღიანი მარშრუტები"
-            : "LOGOS Academy · 7-Day Tracks"}
+            ? "LOGOS აკადემია · 10 სრული 7-დღიანი კურსი (70 გაკვეთილი)"
+            : "LOGOS Academy · 10 Guided 7-Day Tracks (70 Lessons)"}
         </p>
         <h2 className="mt-1.5 font-serif text-2xl font-medium tracking-[-0.02em] text-[var(--text-primary)] md:text-3xl">
           {lang === "ka"

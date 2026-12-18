@@ -683,9 +683,18 @@ describe("Living Christian Tradition & Culture Content Integrity", () => {
       SACRED_ART_30_MASTERPIECES.map((m) => m.nodeId).filter((id) => !NODE_BY_ID[id])
     ).toEqual([]);
 
-    expect(LOGOS_MASTERY_QUIZ_20.length).toBe(15);
-    expect(new Set(LOGOS_MASTERY_QUIZ_20.map((q) => q.id)).size).toBe(15);
+    expect(LOGOS_MASTERY_QUIZ_20.length).toBe(50);
+    expect(new Set(LOGOS_MASTERY_QUIZ_20.map((q) => q.id)).size).toBe(50);
     expect(LOGOS_MASTERY_QUIZ_20.map((q) => q.nodeId).filter((id) => !NODE_BY_ID[id])).toEqual([]);
+
+    expect(MINI_COURSES_7DAY.length).toBe(10);
+    expect(MINI_COURSES_7DAY.reduce((s, c) => s + c.days.length, 0)).toBe(70);
+    expect(
+      MINI_COURSES_7DAY.flatMap((c) => c.days)
+        .filter((d) => d.actionType === "atlas")
+        .map((d) => d.targetId)
+        .filter((id) => !NODE_BY_ID[id])
+    ).toEqual([]);
 
     const missingBookCommentaries = BIBLE_BOOKS.map((b) => b.code).filter(
       (code) => !BIBLE_66_COMMENTARIES[code]
@@ -706,7 +715,7 @@ describe("Living Christian Tradition & Culture Content Integrity", () => {
     );
     expect(badTopicCodes).toEqual([]);
 
-    expect(MINI_COURSES_7DAY.length).toBe(3);
+    expect(MINI_COURSES_7DAY.length).toBe(10);
     const badCourseNodes = MINI_COURSES_7DAY.flatMap((c) => c.days)
       .filter((d) => d.actionType === "atlas")
       .map((d) => d.targetId)

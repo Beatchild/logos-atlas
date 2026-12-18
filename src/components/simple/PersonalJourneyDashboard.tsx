@@ -168,8 +168,8 @@ export function PersonalJourneyDashboard() {
   }
 
   const planPct = Math.min(100, Math.round((stats.planDays / 365) * 100));
-  const coursePct = Math.min(100, Math.round((stats.courseLessons / 21) * 100));
-  const quizPct = Math.min(100, Math.round((stats.quizBest / 15) * 100));
+  const coursePct = Math.min(100, Math.round((stats.courseLessons / 70) * 100));
+  const quizPct = Math.min(100, Math.round((stats.quizBest / 50) * 100));
 
   return (
     <section className="border-y border-[var(--border-hairline)] py-7">
@@ -257,7 +257,7 @@ export function PersonalJourneyDashboard() {
         <div className="sm:px-6">
           <div className="font-mono-num text-3xl font-medium text-[var(--text-primary)]">
             {stats.courseLessons}
-            <span className="text-sm font-normal text-[var(--text-muted)]"> / 21</span>
+            <span className="text-sm font-normal text-[var(--text-muted)]"> / 70</span>
           </div>
           <div className="mt-1 text-xs text-[var(--text-secondary)]">
             {lang === "ka" ? "კურსების გაკვეთილი" : "Course Lessons"}
@@ -270,7 +270,7 @@ export function PersonalJourneyDashboard() {
         <div className="sm:pl-6">
           <div className="font-mono-num text-3xl font-medium text-[var(--text-primary)]">
             {stats.quizBest}
-            <span className="text-sm font-normal text-[var(--text-muted)]"> / 15</span>
+            <span className="text-sm font-normal text-[var(--text-muted)]"> / 50</span>
           </div>
           <div className="mt-1 text-xs text-[var(--text-secondary)]">
             {lang === "ka" ? "ვიქტორინის საუკეთესო შედეგი" : "Best Quiz Score"}

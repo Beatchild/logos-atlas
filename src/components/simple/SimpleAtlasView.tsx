@@ -42,6 +42,7 @@ import { MiniCourses7DayView } from "./MiniCourses7DayView";
 import { LivingVerseMomentCard } from "./LivingVerseMomentCard";
 import { PersonalJourneyDashboard } from "./PersonalJourneyDashboard";
 import { GreatDebatesAndQuestionsView } from "./GreatDebatesAndQuestionsView";
+import { AcademyFlashcardsView } from "./AcademyFlashcardsView";
 
 interface SimpleStory {
   id: string;
@@ -1197,6 +1198,7 @@ export function SimpleAtlasView() {
           <div className="space-y-10">
             <PersonalJourneyDashboard />
             <MiniCourses7DayView />
+            <AcademyFlashcardsView />
             <StudyTracksAndGlossarySection />
             <TeacherHubAndFamilyStoriesSection />
             <GoldenQuotesTreasurySection />
