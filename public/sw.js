@@ -1,11 +1,13 @@
-const CACHE_NAME = "logos-atlas-offline-v1";
+const CACHE_NAME = "logos-atlas-offline-v2";
 const CORE_SHELL = [
   "/",
   "/simple",
   "/reading",
   "/debates",
   "/artifacts",
+  "/studio",
   "/manifest.webmanifest",
+  "/bible/ka/_index.json",
 ];
 
 self.addEventListener("install", (event) => {
@@ -30,8 +32,12 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  // Cache-first for static plates and archival audio
-  if (url.pathname.startsWith("/plates/") || url.pathname.startsWith("/audio/")) {
+  // Cache-first for static plates, archival audio, and immutable Bible shards
+  if (
+    url.pathname.startsWith("/plates/") ||
+    url.pathname.startsWith("/audio/") ||
+    url.pathname.startsWith("/bible/")
+  ) {
     event.respondWith(
       caches.match(req).then((cached) => {
         if (cached) return cached;

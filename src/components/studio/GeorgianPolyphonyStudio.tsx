@@ -132,6 +132,120 @@ export const GEORGIAN_CHANT_PRESETS: GeorgianChantPreset[] = [
       { bassHz: 130.81, midHz: 196.0, topHz: 261.63, label: "C–G–C" },
     ],
   },
+  {
+    id: "svan-kviria",
+    ka: {
+      title: "„კვირია (კვირილე)“ — სვანური წყობა",
+      school: "ზემო სვანეთის არქაული სკოლა",
+      note: "სვანური პარალელური კვინტებისა და მძლავრი აკორდული სვლის არქაული მთის ჰარმონია.",
+    },
+    en: {
+      title: "'Kviria' — Archaic Svanetian Mode",
+      school: "Upper Svaneti Mountain School",
+      note: "Ancient alpine parallel fifths and resonant block-chord progressions from Upper Svaneti.",
+    },
+    chords: [
+      { bassHz: 110.0, midHz: 164.81, topHz: 246.94, label: "A–E–B (სვანური)" },
+      { bassHz: 123.47, midHz: 185.0, topHz: 277.18, label: "B–F#–C#" },
+      { bassHz: 130.81, midHz: 196.0, topHz: 293.66, label: "C–G–D" },
+      { bassHz: 110.0, midHz: 164.81, topHz: 220.0, label: "A–E–A" },
+    ],
+  },
+  {
+    id: "movedit-kakhetian",
+    ka: {
+      title: "„მოვედით თაყუანის-ვცეთ“ — ალავერდის კილო",
+      school: "კახური (ალავერდის) სკოლა",
+      note: "გაშლილი კახური ბანი და მშვიდი აღმავალი მოძახილი — საღვთისმსახურო მოწვევის საგალობელი.",
+    },
+    en: {
+      title: "'Come Let Us Worship' — Alaverdi Mode",
+      school: "Kakhetian (Alaverdi) School",
+      note: "Broad Kakhetian drone bass beneath a serene ascending middle voice.",
+    },
+    chords: [
+      { bassHz: 130.81, midHz: 196.0, topHz: 261.63, label: "C–G–C" },
+      { bassHz: 130.81, midHz: 220.0, topHz: 293.66, label: "C–A–D" },
+      { bassHz: 146.83, midHz: 220.0, topHz: 329.63, label: "D–A–E" },
+      { bassHz: 146.83, midHz: 220.0, topHz: 293.66, label: "D–A–D" },
+    ],
+  },
+  {
+    id: "nateli-mkhiaruli-gelati",
+    ka: {
+      title: "„ნათელი მხიარული“ — მწუხრის ჰიმნი",
+      school: "გელათის აკადემიის საღამოს კილო",
+      note: "III საუკუნის მწუხრის ჰიმნის ქართული სამხმიანი გადაწყვეტა მზის ჩასვლისას.",
+    },
+    en: {
+      title: "'O Gladsome Light' — Gelati Vespers",
+      school: "Gelati Academy Evening Mode",
+      note: "Georgian three-voice rendering of the 3rd-century sunset hymn Phos Hilaron.",
+    },
+    chords: [
+      { bassHz: 146.83, midHz: 220.0, topHz: 293.66, label: "D–A–D" },
+      { bassHz: 130.81, midHz: 220.0, topHz: 293.66, label: "C–A–D" },
+      { bassHz: 123.47, midHz: 196.0, topHz: 293.66, label: "B–G–D" },
+      { bassHz: 146.83, midHz: 220.0, topHz: 293.66, label: "D–A–D (მწუხრი)" },
+    ],
+  },
+  {
+    id: "guria-paschal-aliluia",
+    ka: {
+      title: "„სააღდგომო ალილუია“ — შემოქმედის კილო",
+      school: "შემოქმედის მონასტერი · გურია",
+      note: "ექვთიმე კერესელიძის მიერ გადარჩენილი ვირტუოზული დასავლურქართული სამხმიანი ფრაზა.",
+    },
+    en: {
+      title: "'Paschal Alleluia' — Shemokmedi Mode",
+      school: "Shemokmedi Monastery · Guria",
+      note: "Virtuosic West Georgian harmonic cadence preserved by St. Ekvtime Kereselidze.",
+    },
+    chords: [
+      { bassHz: 164.81, midHz: 246.94, topHz: 329.63, label: "E–B–E" },
+      { bassHz: 196.0, midHz: 293.66, topHz: 392.0, label: "G–D–G" },
+      { bassHz: 174.61, midHz: 261.63, topHz: 349.23, label: "F–C–F" },
+      { bassHz: 164.81, midHz: 246.94, topHz: 329.63, label: "E–B–E" },
+    ],
+  },
+  {
+    id: "dideba-maghalta",
+    ka: {
+      title: "„დიდება მაღალთა შინა“ — შობის საგალობელი",
+      school: "სვეტიცხოვლის სადღესასწაულო კილო",
+      note: "ლუკა 2:14-ის ანგელოზთა საგალობელი — ნათელი ზეაღმავალი ჰარმონიული თაღით.",
+    },
+    en: {
+      title: "'Glory in the Highest' — Nativity Chant",
+      school: "Svetitskhoveli Festive Mode",
+      note: "Luke 2:14 angelic hymn voiced with a bright ascending Georgian harmonic arch.",
+    },
+    chords: [
+      { bassHz: 130.81, midHz: 196.0, topHz: 261.63, label: "C–G–C" },
+      { bassHz: 146.83, midHz: 220.0, topHz: 293.66, label: "D–A–D" },
+      { bassHz: 164.81, midHz: 246.94, topHz: 329.63, label: "E–B–E" },
+      { bassHz: 196.0, midHz: 293.66, topHz: 392.0, label: "G–D–G (დიდება)" },
+    ],
+  },
+  {
+    id: "kerubimta-galoba",
+    ka: {
+      title: "„ქერუბიმთა საგალობელი“ — ლიტურგიკული მდუმარება",
+      school: "ქართული კლასიკური ლიტურგია",
+      note: "ნელი, მჭვრეტელობითი პოლიფონია, რომელიც „ყოველი მსოფლიო ზრუნვის დადებას“ გალობს.",
+    },
+    en: {
+      title: "'Cherubic Hymn' — Liturgical Stillness",
+      school: "Classical Georgian Liturgy",
+      note: "Slow contemplative polyphony inviting the listener to lay aside all earthly care.",
+    },
+    chords: [
+      { bassHz: 123.47, midHz: 185.0, topHz: 246.94, label: "B–F#–B" },
+      { bassHz: 130.81, midHz: 196.0, topHz: 261.63, label: "C–G–C" },
+      { bassHz: 146.83, midHz: 220.0, topHz: 293.66, label: "D–A–D" },
+      { bassHz: 123.47, midHz: 185.0, topHz: 246.94, label: "B–F#–B (სიმშვიდე)" },
+    ],
+  },
 ];
 
 /**
@@ -145,6 +259,10 @@ export function GeorgianPolyphonyStudio() {
   const [isPlaying, setIsPlaying] = useState(false);
   const [stepIdx, setStepIdx] = useState(0);
   const [voices, setVoices] = useState({ top: true, mid: true, bass: true });
+  const [tempoBpm, setTempoBpm] = useState<number>(72);
+  const [transpose, setTranspose] = useState<number>(0);
+
+  const pitchRatio = Math.pow(2, transpose / 12);
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const audioCtxRef = useRef<AudioContext | null>(null);
@@ -218,9 +336,9 @@ export function GeorgianPolyphonyStudio() {
       return { osc, g };
     };
 
-    const top = makeVoice(currentChord.topHz, "triangle", voices.top, 0.34);
-    const mid = makeVoice(currentChord.midHz, "triangle", voices.mid, 0.32);
-    const bass = makeVoice(currentChord.bassHz, "sine", voices.bass, 0.45);
+    const top = makeVoice(currentChord.topHz * pitchRatio, "triangle", voices.top, 0.34);
+    const mid = makeVoice(currentChord.midHz * pitchRatio, "triangle", voices.mid, 0.32);
+    const bass = makeVoice(currentChord.bassHz * pitchRatio, "sine", voices.bass, 0.45);
 
     filter.connect(master);
     master.connect(analyser);
@@ -233,14 +351,14 @@ export function GeorgianPolyphonyStudio() {
     setIsPlaying(true);
   };
 
-  // Update chord frequencies smoothly when step or preset changes
+  // Update chord frequencies smoothly when step, preset, or transpose changes
   useEffect(() => {
     if (!isPlaying || !oscRef.current || !audioCtxRef.current) return;
     const now = audioCtxRef.current.currentTime;
-    oscRef.current.top.frequency.setTargetAtTime(currentChord.topHz, now, 0.08);
-    oscRef.current.mid.frequency.setTargetAtTime(currentChord.midHz, now, 0.08);
-    oscRef.current.bass.frequency.setTargetAtTime(currentChord.bassHz, now, 0.08);
-  }, [currentChord, isPlaying]);
+    oscRef.current.top.frequency.setTargetAtTime(currentChord.topHz * pitchRatio, now, 0.08);
+    oscRef.current.mid.frequency.setTargetAtTime(currentChord.midHz * pitchRatio, now, 0.08);
+    oscRef.current.bass.frequency.setTargetAtTime(currentChord.bassHz * pitchRatio, now, 0.08);
+  }, [currentChord, isPlaying, pitchRatio]);
 
   // Update voice mute/unmute gains smoothly in real time
   useEffect(() => {
@@ -254,11 +372,12 @@ export function GeorgianPolyphonyStudio() {
   // Advance chord progression gently while playing
   useEffect(() => {
     if (!isPlaying) return;
+    const stepMs = Math.round((60 / Math.max(40, tempoBpm)) * 2800);
     const timer = window.setInterval(() => {
       setStepIdx((prev) => (prev + 1) % preset.chords.length);
-    }, 2400);
+    }, stepMs);
     return () => window.clearInterval(timer);
-  }, [isPlaying, preset.chords.length]);
+  }, [isPlaying, preset.chords.length, tempoBpm]);
 
   // Live oscilloscope canvas rendering
   useEffect(() => {
@@ -406,6 +525,40 @@ export function GeorgianPolyphonyStudio() {
           height={86}
           className="h-[86px] w-full rounded-[4px]"
         />
+      </div>
+
+      {/* Tempo & Pitch Transpose Controls */}
+      <div className="mt-3.5 grid grid-cols-1 gap-3 rounded-[6px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3.5 py-2.5 sm:grid-cols-2">
+        <label className="flex items-center justify-between gap-3 text-xs text-[var(--text-secondary)]">
+          <span>{lang === "ka" ? "ტემპი" : "Tempo"}</span>
+          <input
+            type="range"
+            min={50}
+            max={120}
+            step={2}
+            value={tempoBpm}
+            onChange={(e) => setTempoBpm(Number(e.target.value))}
+            className="w-32 accent-[var(--accent)]"
+          />
+          <span className="font-mono-num w-14 text-right text-[11px] text-[var(--text-primary)]">
+            {tempoBpm} BPM
+          </span>
+        </label>
+        <label className="flex items-center justify-between gap-3 text-xs text-[var(--text-secondary)]">
+          <span>{lang === "ka" ? "ტონალობა" : "Pitch"}</span>
+          <input
+            type="range"
+            min={-3}
+            max={3}
+            step={1}
+            value={transpose}
+            onChange={(e) => setTranspose(Number(e.target.value))}
+            className="w-32 accent-[var(--accent)]"
+          />
+          <span className="font-mono-num w-14 text-right text-[11px] text-[var(--text-primary)]">
+            {transpose > 0 ? `+${transpose}` : transpose} st
+          </span>
+        </label>
       </div>
 
       {/* 3 Independent Voice Toggles */}

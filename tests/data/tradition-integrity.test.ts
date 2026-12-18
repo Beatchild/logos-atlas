@@ -539,9 +539,9 @@ describe("Living Christian Tradition & Culture Content Integrity", () => {
     expect(ids.filter((id) => !NODE_BY_ID[id])).toEqual([]);
   });
 
-  it("validates 12 World Geo-Atlas Centers and 6 Georgian Polyphony Chant Presets", () => {
+  it("validates 12 World Geo-Atlas Centers and 12 Georgian Polyphony Chant Presets", () => {
     expect(WORLD_GEO_CENTERS.length).toBe(12);
-    expect(GEORGIAN_CHANT_PRESETS.length).toBe(6);
+    expect(GEORGIAN_CHANT_PRESETS.length).toBe(12);
     const ids = WORLD_GEO_CENTERS.map((c) => c.nodeId);
     expect(ids.filter((id) => !NODE_BY_ID[id])).toEqual([]);
   });

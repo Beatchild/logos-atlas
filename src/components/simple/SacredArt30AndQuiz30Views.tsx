@@ -194,14 +194,28 @@ const QUIZ_BEST_KEY = "logos-atlas-quiz-best-v1";
 
 export function LogosMasteryQuiz30View() {
   const { lang, setLens, selectNode } = useAtlas();
+  const [domainFilter, setDomainFilter] = useState<string>("all");
   const [index, setIndex] = useState<number>(0);
   const [picked, setPicked] = useState<number | null>(null);
   const [score, setScore] = useState<number>(0);
   const [finished, setFinished] = useState<boolean>(false);
   const [bestScore, setBestScore] = useState<number>(0);
 
-  const total = LOGOS_MASTERY_QUIZ_20.length;
-  const current = LOGOS_MASTERY_QUIZ_20[index];
+  const domains = useMemo(() => {
+    const seen = new Map<string, string>();
+    for (const q of LOGOS_MASTERY_QUIZ_20) {
+      if (!seen.has(q.domainKa)) seen.set(q.domainKa, q.domainEn);
+    }
+    return Array.from(seen.entries());
+  }, []);
+
+  const activeQuestions = useMemo(() => {
+    if (domainFilter === "all") return LOGOS_MASTERY_QUIZ_20;
+    return LOGOS_MASTERY_QUIZ_20.filter((q) => q.domainKa === domainFilter);
+  }, [domainFilter]);
+
+  const total = activeQuestions.length;
+  const current = activeQuestions[index] ?? activeQuestions[0];
 
   useEffect(() => {
     try {
@@ -212,8 +226,16 @@ export function LogosMasteryQuiz30View() {
     }
   }, []);
 
+  function switchDomain(nextDomain: string) {
+    setDomainFilter(nextDomain);
+    setIndex(0);
+    setPicked(null);
+    setScore(0);
+    setFinished(false);
+  }
+
   function handleAnswer(optIdx: number) {
-    if (picked !== null) return;
+    if (picked !== null || !current) return;
     setPicked(optIdx);
     const isCorrect = optIdx === current.correctIndex;
     const nextScore = isCorrect ? score + 1 : score;
@@ -244,7 +266,7 @@ export function LogosMasteryQuiz30View() {
     setFinished(false);
   }
 
-  const pct = Math.round((score / total) * 100);
+  const pct = total > 0 ? Math.round((score / total) * 100) : 0;
   const rankKa =
     pct >= 85
       ? "გელათის აკადემიკოსი"
@@ -261,87 +283,110 @@ export function LogosMasteryQuiz30View() {
   return (
     <section
       id="logos-mastery-quiz"
-      className="rounded-xl border border-white/[0.08] bg-[#111113] p-5 md:p-7"
+      className="border-t border-[var(--border-hairline)] pt-8"
     >
-      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-white/[0.08] pb-4">
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[var(--border-hairline)] pb-5">
         <div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#E5A95C]">
+          <p className="text-[11px] font-medium uppercase tracking-[0.06em] text-[var(--accent)]">
             {lang === "ka"
-              ? `ცოდნის შემოწმება · ${total} კითხვა · საუკეთესო შედეგი: ${bestScore}/${total}`
-              : `KNOWLEDGE CHECK · ${total} QUESTIONS · BEST: ${bestScore}/${total}`}
+              ? `ცოდნის შემოწმება · ${LOGOS_MASTERY_QUIZ_20.length} კითხვა · საუკეთესო: ${bestScore}`
+              : `Knowledge Check · ${LOGOS_MASTERY_QUIZ_20.length} Questions · Best: ${bestScore}`}
           </p>
-          <h2 className="mt-1.5 font-serif text-2xl font-medium tracking-tight text-white md:text-3xl">
+          <h2 className="mt-1.5 font-serif text-2xl font-medium tracking-[-0.02em] text-[var(--text-primary)] md:text-3xl">
             {lang === "ka"
-              ? "LOGOS აკადემიის ინტერაქტიული ვიქტორინა"
-              : "LOGOS Academy Mastery Quiz"}
+              ? "LOGOS აკადემიის 50-კითხვიანი ვიქტორინა"
+              : "LOGOS Academy 50-Question Mastery Quiz"}
           </h2>
-          <p className="mt-1.5 text-sm text-zinc-400">
+          <p className="mt-1.5 text-[14px] text-[var(--text-secondary)]">
             {lang === "ka"
-              ? "შეამოწმე შენი ცოდნა ბიბლიაში, ქართულ მემკვიდრეობაში, წმინდა მამებსა და ფილოსოფიაში."
-              : "Test your mastery across Scripture, Georgian heritage, Church Fathers, philosophy, and sacred art."}
+              ? "აირჩიე კატეგორია ან გაიარე მთლიანი 50-კითხვიანი ატესტაცია ბიბლიაში, საქართველოსა და ფილოსოფიაში."
+              : "Choose a subject category or take the full 50-question assessment."}
           </p>
         </div>
 
-        <span className="rounded border border-white/[0.1] bg-[#09090B] px-3 py-1.5 font-mono text-xs tabular-nums text-[#E5A95C]">
+        <span className="font-mono-num text-sm font-medium text-[var(--accent)]">
           {lang === "ka" ? "ქულა:" : "Score:"} {score} / {total}
         </span>
       </div>
 
+      {/* Category Filter Pills */}
+      <div className="mt-4 flex flex-wrap gap-2">
+        <button
+          type="button"
+          data-active={domainFilter === "all" ? "true" : "false"}
+          onClick={() => switchDomain("all")}
+          className="btn-ed-chip"
+        >
+          {lang === "ka" ? `ყველა (${LOGOS_MASTERY_QUIZ_20.length})` : `All (${LOGOS_MASTERY_QUIZ_20.length})`}
+        </button>
+        {domains.map(([dKa, dEn]) => (
+          <button
+            key={dKa}
+            type="button"
+            data-active={domainFilter === dKa ? "true" : "false"}
+            onClick={() => switchDomain(dKa)}
+            className="btn-ed-chip"
+          >
+            {lang === "ka" ? dKa : dEn}
+          </button>
+        ))}
+      </div>
+
       {/* Progress Bar */}
-      <div className="mt-4 h-1.5 w-full overflow-hidden rounded-full bg-white/[0.06]">
+      <div className="mt-5 h-[2px] w-full overflow-hidden bg-[var(--border-hairline)]">
         <div
-          className="h-full bg-[#E5A95C] transition-all duration-300"
-          style={{ width: `${Math.round(((finished ? total : index + 1) / total) * 100)}%` }}
+          className="h-full bg-[var(--accent)] transition-all duration-300"
+          style={{ width: `${Math.round(((finished ? total : index + 1) / Math.max(1, total)) * 100)}%` }}
         />
       </div>
 
-      {finished ? (
-        <div className="mt-6 rounded-lg border border-[#E5A95C]/40 bg-[#09090B] p-6 text-center">
-          <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#E5A95C]">
-            {lang === "ka" ? "ვიქტორინა დასრულებულია" : "QUIZ COMPLETED"}
+      {finished || !current ? (
+        <div className="mt-6 border-y border-[var(--border-hairline)] py-8 text-center">
+          <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-[var(--accent)]">
+            {lang === "ka" ? "ვიქტორინა დასრულებულია" : "Quiz Completed"}
           </p>
-          <h3 className="mt-2 font-serif text-3xl text-white">
+          <h3 className="mt-2 font-serif text-3xl text-[var(--text-primary)]">
             {lang === "ka" ? rankKa : rankEn}
           </h3>
-          <p className="mt-2 font-mono text-lg tabular-nums text-[#E5A95C]">
+          <p className="mt-2 font-mono-num text-lg text-[var(--accent)]">
             {score} / {total} ({pct}%)
           </p>
           <button
             type="button"
             onClick={handleReset}
-            className="mt-5 rounded-md border border-[#E5A95C] bg-[#E5A95C]/15 px-4 py-2 font-mono text-xs text-[#E5A95C] hover:bg-[#E5A95C]/25"
+            className="btn-ed-primary mt-5"
           >
             {lang === "ka" ? "თავიდან დაწყება" : "Play Again"}
           </button>
         </div>
       ) : (
-        <div className="mt-5 rounded-lg border border-white/[0.08] bg-[#09090B] p-5">
+        <div className="mt-6">
           <div className="flex items-center justify-between gap-2">
-            <span className="rounded bg-[#E5A95C]/15 px-2 py-0.5 font-mono text-[10px] text-[#E5A95C]">
+            <span className="text-[11.5px] font-medium uppercase tracking-[0.06em] text-[var(--accent)]">
               {lang === "ka" ? current.domainKa : current.domainEn}
             </span>
-            <span className="font-mono text-xs tabular-nums text-zinc-500">
+            <span className="font-mono-num text-xs text-[var(--text-muted)]">
               {index + 1} / {total}
             </span>
           </div>
 
-          <h3 className="mt-3 font-serif text-lg text-white md:text-xl">
+          <h3 className="mt-2.5 font-serif text-xl font-medium leading-snug text-[var(--text-primary)] md:text-2xl">
             {lang === "ka" ? current.questionKa : current.questionEn}
           </h3>
 
-          <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
+          <div className="mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
             {(lang === "ka" ? current.optionsKa : current.optionsEn).map((opt, optIdx) => {
               const isSelected = picked === optIdx;
               const isCorrect = optIdx === current.correctIndex;
               let btnStyle =
-                "border-white/[0.1] bg-[#111113] text-zinc-200 hover:border-[#E5A95C]/50 hover:bg-[#18181B]";
+                "border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--accent-border)]";
               if (picked !== null) {
                 if (isCorrect) {
-                  btnStyle = "border-emerald-500/70 bg-emerald-500/15 text-emerald-200";
+                  btnStyle = "border-emerald-500/70 bg-emerald-500/12 text-emerald-400";
                 } else if (isSelected) {
-                  btnStyle = "border-rose-500/70 bg-rose-500/15 text-rose-200";
+                  btnStyle = "border-rose-500/70 bg-rose-500/12 text-rose-400";
                 } else {
-                  btnStyle = "border-white/[0.06] bg-[#111113] text-zinc-500";
+                  btnStyle = "border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-muted)] opacity-60";
                 }
               }
 
@@ -351,9 +396,9 @@ export function LogosMasteryQuiz30View() {
                   type="button"
                   disabled={picked !== null}
                   onClick={() => handleAnswer(optIdx)}
-                  className={`rounded-md border px-3.5 py-3 text-left text-sm transition-colors ${btnStyle}`}
+                  className={`cursor-pointer rounded-lg border px-4 py-3.5 text-left text-[14px] transition-colors ${btnStyle}`}
                 >
-                  <span className="mr-2 font-mono text-xs opacity-60">
+                  <span className="mr-2 font-mono-num text-xs opacity-60">
                     {String.fromCharCode(65 + optIdx)}.
                   </span>
                   {opt}
@@ -363,9 +408,9 @@ export function LogosMasteryQuiz30View() {
           </div>
 
           {picked !== null && (
-            <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-md border border-white/[0.08] bg-[#111113] p-3.5">
+            <div className="mt-5 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border-hairline)] pt-4">
               <div className="max-w-2xl">
-                <p className="text-xs leading-relaxed text-zinc-200">
+                <p className="text-[13.5px] leading-relaxed text-[var(--text-secondary)]">
                   {lang === "ka" ? current.explainKa : current.explainEn}
                 </p>
                 <button
@@ -374,23 +419,23 @@ export function LogosMasteryQuiz30View() {
                     setLens("atlas");
                     selectNode(current.nodeId);
                   }}
-                  className="mt-1.5 font-mono text-[10px] text-[#E5A95C] hover:underline"
+                  className="btn-ed-ghost -ml-2 mt-1.5 h-7 px-2 text-xs text-[var(--accent)]"
                 >
-                  {lang === "ka" ? "წაიკითხე მეტი ატლასზე →" : "Explore in Atlas →"}
+                  {lang === "ka" ? "იხილე ატლასში" : "Explore in Atlas"}
                 </button>
               </div>
               <button
                 type="button"
                 onClick={handleNext}
-                className="rounded-md border border-[#E5A95C] bg-[#E5A95C]/15 px-4 py-2 font-mono text-xs font-medium text-[#E5A95C] hover:bg-[#E5A95C]/25"
+                className="btn-ed-primary"
               >
                 {index < total - 1
                   ? lang === "ka"
-                    ? "შემდეგი კითხვა →"
-                    : "Next Question →"
+                    ? "შემდეგი კითხვა"
+                    : "Next Question"
                   : lang === "ka"
-                  ? "შედეგის ნახვა →"
-                  : "See Results →"}
+                  ? "შედეგის ნახვა"
+                  : "See Results"}
               </button>
             </div>
           )}

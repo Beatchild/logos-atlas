@@ -784,6 +784,15 @@ export function FullBibleReader() {
           >
             {lang === "ka" ? "ინგლისური პარალელი" : "EN Parallel"}
           </button>
+          <button
+            type="button"
+            onClick={() => {
+              if (typeof window !== "undefined") window.print();
+            }}
+            className="btn-ed-chip"
+          >
+            {lang === "ka" ? "დაბეჭდე / PDF" : "Print / PDF"}
+          </button>
           <div className="flex h-8 items-center overflow-hidden rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)]">
             <button
               type="button"
