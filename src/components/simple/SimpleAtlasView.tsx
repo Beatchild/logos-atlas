@@ -41,6 +41,7 @@ import { IdeasGenealogyStoryboard } from "./IdeasGenealogyStoryboard";
 import { MiniCourses7DayView } from "./MiniCourses7DayView";
 import { LivingVerseMomentCard } from "./LivingVerseMomentCard";
 import { PersonalJourneyDashboard } from "./PersonalJourneyDashboard";
+import { GreatDebatesAndQuestionsView } from "./GreatDebatesAndQuestionsView";
 
 interface SimpleStory {
   id: string;
@@ -840,10 +841,11 @@ export function SimpleAtlasView() {
           )}
         </section>
 
-        {/* Chapter 1: Visual 3-Part Core Ideas Explainer + Ideas Genealogy Storyboard + 12 Core Theses */}
+        {/* Chapter 1: Visual 3-Part Core Ideas Explainer + Ideas Genealogy Storyboard + Great Debates + 12 Core Theses */}
         {chapter === "theses" && (
-          <div className="space-y-8">
+          <div className="space-y-10">
             <CoreIdeasVisualExplainer />
+            <GreatDebatesAndQuestionsView />
             <IdeasGenealogyStoryboard />
             <BeginnerThesesSection compact />
             <DailyReflectionStrip />

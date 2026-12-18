@@ -74,6 +74,10 @@ import {
   LITURGICAL_12_FEASTS_AND_PASCHA,
 } from "@/data/knowledge/liturgical-12-feasts-lent";
 import {
+  EXISTENTIAL_QUESTIONS_20,
+  GREAT_DEBATES_12,
+} from "@/data/knowledge/great-debates-and-questions";
+import {
   AI_ERA_ANTHROPOLOGY,
   BIBLICAL_NATURE_PLACES,
   CHAPTER_READER_PACKS,
@@ -646,6 +650,19 @@ describe("Living Christian Tradition & Culture Content Integrity", () => {
     ).toEqual([]);
     expect(GREAT_LENT_STAGES.length).toBe(10);
     expect(GREAT_LENT_STAGES.map((s) => s.nodeId).filter((id) => !NODE_BY_ID[id])).toEqual([]);
+
+    expect(GREAT_DEBATES_12.length).toBe(12);
+    expect(
+      GREAT_DEBATES_12.flatMap((d) => [d.nodeAId, d.nodeBId]).filter((id) => !NODE_BY_ID[id])
+    ).toEqual([]);
+    expect(EXISTENTIAL_QUESTIONS_20.length).toBe(20);
+    expect(
+      EXISTENTIAL_QUESTIONS_20.flatMap((q) => [
+        q.fatherNodeId,
+        q.philosopherNodeId,
+        q.georgianNodeId,
+      ]).filter((id) => !NODE_BY_ID[id])
+    ).toEqual([]);
 
     expect(MASTER_TIMELINE_2000.length).toBe(60);
     expect(new Set(MASTER_TIMELINE_2000.map((e) => e.id)).size).toBe(60);
