@@ -41,6 +41,7 @@ import { IdeasGenealogyStoryboard } from "./IdeasGenealogyStoryboard";
 import { MiniCourses7DayView } from "./MiniCourses7DayView";
 import { LivingVerseMomentCard } from "./LivingVerseMomentCard";
 import { DailyLectionaryCard } from "./DailyLectionaryCard";
+import { AskAtlasResearchStudio } from "./AskAtlasResearchStudio";
 import { PersonalJourneyDashboard } from "./PersonalJourneyDashboard";
 import { PersonalStudyNotebookView } from "./PersonalStudyNotebookView";
 import { GreatDebatesAndQuestionsView } from "./GreatDebatesAndQuestionsView";
@@ -851,6 +852,9 @@ export function SimpleAtlasView() {
 
         {/* Real-Time Daily Lectionary & Saints Calendar (v12.5) */}
         <DailyLectionaryCard />
+
+        {/* Grounded Cross-Corpus Research Assistant — "Ask the Atlas" (v13.0) */}
+        <AskAtlasResearchStudio />
 
         {/* Chapter 1: Visual 3-Part Core Ideas Explainer + Ideas Genealogy Storyboard + Great Debates + 12 Core Theses */}
         {chapter === "theses" && (
