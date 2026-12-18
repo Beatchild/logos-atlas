@@ -5,11 +5,15 @@ import {
   PRAYER_HYMN_TREASURY,
   type PrayerCategory,
 } from "@/data/knowledge/prayer-hymn-treasury-24";
+import {
+  GREAT_LENT_STAGES,
+  LITURGICAL_12_FEASTS_AND_PASCHA,
+} from "@/data/knowledge/liturgical-12-feasts-lent";
 import { downloadVersePosterPng } from "@/domain/versePosterExport";
 import { useAtlas } from "@/state/AtlasContext";
 
 const PRAYER_TABS: Array<{ id: "all" | PrayerCategory; ka: string; en: string }> = [
-  { id: "all", ka: "ყველა (16)", en: "All (16)" },
+  { id: "all", ka: "ყველა (40)", en: "All (40)" },
   { id: "scripture", ka: "წმინდა წერილი", en: "Scripture" },
   { id: "daily", ka: "ყოველდღიური", en: "Daily" },
   { id: "patristic", ka: "წმინდა მამები", en: "Patristic" },
@@ -18,14 +22,25 @@ const PRAYER_TABS: Array<{ id: "all" | PrayerCategory; ka: string; en: string }>
 
 export function PrayerHymnTreasuryView() {
   const { lang, setLens, selectNode } = useAtlas();
+  const [sectionTab, setSectionTab] = useState<"prayers" | "feasts" | "lent">("prayers");
   const [cat, setCat] = useState<"all" | PrayerCategory>("all");
+  const [query, setQuery] = useState<string>("");
   const [activeId, setActiveId] = useState<string>(PRAYER_HYMN_TREASURY[0].id);
   const [copied, setCopied] = useState<boolean>(false);
 
   const visible = useMemo(() => {
-    if (cat === "all") return PRAYER_HYMN_TREASURY;
-    return PRAYER_HYMN_TREASURY.filter((p) => p.category === cat);
-  }, [cat]);
+    const q = query.trim().toLowerCase();
+    return PRAYER_HYMN_TREASURY.filter((p) => {
+      if (cat !== "all" && p.category !== cat) return false;
+      if (!q) return true;
+      return (
+        p.titleKa.toLowerCase().includes(q) ||
+        p.titleEn.toLowerCase().includes(q) ||
+        p.textKa.toLowerCase().includes(q) ||
+        p.originKa.toLowerCase().includes(q)
+      );
+    });
+  }, [cat, query]);
 
   const active = visible.find((p) => p.id === activeId) ?? visible[0] ?? PRAYER_HYMN_TREASURY[0];
 
@@ -42,97 +57,140 @@ export function PrayerHymnTreasuryView() {
   return (
     <section
       id="reading-prayer-treasury"
-      className="rounded-xl border border-white/[0.08] bg-[#111113] p-5 md:p-7"
+      className="border-t border-[var(--border-hairline)] pt-8"
     >
-      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-white/[0.08] pb-4">
+      {/* Editorial Header + 3-Way Liturgical Mode Switch */}
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[var(--border-hairline)] pb-5">
         <div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#E5A95C]">
+          <p className="text-[11px] font-medium uppercase tracking-[0.06em] text-[var(--accent)]">
             {lang === "ka"
-              ? "ლოცვანი და ჰიმნოგრაფიის საგანძური · 16 ძეგლი"
-              : "PRAYER & HYMN TREASURY · 16 FOUNDATIONAL TEXTS"}
+              ? "ლიტურგიკული წელი და ლოცვანი · 40 ტექსტი · 12 დღესასწაული"
+              : "Liturgical Year & Prayer Treasury · 40 Texts · 12 Great Feasts"}
           </p>
-          <h2 className="mt-1.5 font-serif text-2xl font-medium tracking-tight text-white md:text-3xl">
+          <h2 className="mt-1.5 font-serif text-2xl font-medium tracking-[-0.02em] text-[var(--text-primary)] md:text-3xl">
             {lang === "ka"
-              ? "ქრისტიანული ლოცვანისა და საგალობლების კრებული"
-              : "Treasury of Christian Prayers & Georgian Hymns"}
+              ? "ლოცვანი, ქართული ჰიმნოგრაფია და დღესასწაულები"
+              : "Prayers, Georgian Hymns & Liturgical Calendar"}
           </h2>
-          <p className="mt-1.5 max-w-2xl text-sm text-zinc-400">
+          <p className="mt-1.5 max-w-2xl text-[14px] leading-relaxed text-[var(--text-secondary)]">
             {lang === "ka"
-              ? "მამაო ჩვენოდან და 50-ე ფსალმუნიდან „შენ ხარ ვენახამდე“, წმ. ეფრემ ასურის ლოცვამდე და ოქროპირის აღდგომის სიტყვამდე."
-              : "From the Lord's Prayer and Psalm 50 to 'Shen Khar Venakhi', St. Ephrem's Lenten Prayer, and Chrysostom's Paschal Homily."}
+              ? "მამაო ჩვენოდან და ქართული იამბიკოებიდან 12 დიდ დღესასწაულამდე, ტროპარებამდე და დიდი მარხვის კვირიაკეებამდე."
+              : "From the Lord's Prayer and Georgian hymns to the Twelve Great Feasts, Pascha, and the journey of Great Lent."}
           </p>
         </div>
 
-        <div className="flex flex-wrap gap-1 rounded-md border border-white/[0.08] bg-[#09090B] p-1">
-          {PRAYER_TABS.map((t) => (
-            <button
-              key={t.id}
-              type="button"
-              onClick={() => setCat(t.id)}
-              className={`rounded px-2.5 py-1 font-mono text-[11px] transition-colors ${
-                cat === t.id
-                  ? "bg-[#E5A95C]/15 text-[#E5A95C]"
-                  : "text-zinc-400 hover:text-white"
-              }`}
-            >
-              {lang === "ka" ? t.ka : t.en}
-            </button>
-          ))}
+        <div className="flex flex-wrap gap-2">
+          <button
+            type="button"
+            data-active={sectionTab === "prayers" ? "true" : "false"}
+            onClick={() => setSectionTab("prayers")}
+            className="btn-ed-chip"
+          >
+            {lang === "ka" ? "ლოცვანი და ჰიმნები (40)" : "Prayers & Hymns (40)"}
+          </button>
+          <button
+            type="button"
+            data-active={sectionTab === "feasts" ? "true" : "false"}
+            onClick={() => setSectionTab("feasts")}
+            className="btn-ed-chip"
+          >
+            {lang === "ka" ? "12 დღესასწაული და აღდგომა" : "12 Great Feasts & Pascha"}
+          </button>
+          <button
+            type="button"
+            data-active={sectionTab === "lent" ? "true" : "false"}
+            onClick={() => setSectionTab("lent")}
+            className="btn-ed-chip"
+          >
+            {lang === "ka" ? "დიდი მარხვის გზა" : "Great Lent Navigator"}
+          </button>
         </div>
       </div>
 
-      <div className="mt-5 grid grid-cols-1 gap-4 lg:grid-cols-12">
-        {/* Left List */}
-        <div className="max-h-[440px] space-y-1.5 overflow-y-auto pr-1 lg:col-span-5">
-          {visible.map((p) => {
-            const isActive = p.id === active.id;
-            return (
-              <button
-                key={p.id}
-                type="button"
-                onClick={() => setActiveId(p.id)}
-                className={`block w-full rounded-lg border px-3.5 py-2.5 text-left transition-colors ${
-                  isActive
-                    ? "border-[#E5A95C]/60 bg-[#E5A95C]/[0.08]"
-                    : "border-white/[0.08] bg-[#09090B] hover:border-white/20 hover:bg-[#18181B]"
-                }`}
-              >
-                <div className="text-sm font-medium text-white">
-                  {lang === "ka" ? p.titleKa : p.titleEn}
-                </div>
-                <div className="mt-0.5 font-mono text-[10px] text-zinc-400">
-                  {lang === "ka" ? p.originKa : p.originEn}
-                </div>
-              </button>
-            );
-          })}
-        </div>
+      {/* MODE 1: 40 Prayers & Hymns */}
+      {sectionTab === "prayers" && (
+        <div className="mt-6">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap gap-1.5">
+              {PRAYER_TABS.map((t) => (
+                <button
+                  key={t.id}
+                  type="button"
+                  data-active={cat === t.id ? "true" : "false"}
+                  onClick={() => setCat(t.id)}
+                  className="btn-ed-chip"
+                >
+                  {lang === "ka" ? t.ka : t.en}
+                </button>
+              ))}
+            </div>
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder={lang === "ka" ? "ძიება 40 ლოცვაში..." : "Search 40 prayers..."}
+              className="w-full rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-4 py-1.5 text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] outline-none focus:border-[var(--accent)] sm:w-56"
+            />
+          </div>
 
-        {/* Right Reading Plate */}
-        <div className="flex flex-col justify-between rounded-lg border border-white/[0.08] bg-[#09090B] p-5 md:p-6 lg:col-span-7">
-          <div>
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.06] pb-3">
+          <div className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-12">
+            {/* Left Index */}
+            <div className="max-h-[480px] divide-y divide-[var(--border-hairline)] overflow-y-auto pr-2 lg:col-span-5">
+              {visible.map((p) => {
+                const isActive = p.id === active.id;
+                return (
+                  <button
+                    key={p.id}
+                    type="button"
+                    onClick={() => setActiveId(p.id)}
+                    className={`block w-full py-3 text-left transition-colors ${
+                      isActive
+                        ? "text-[var(--accent)]"
+                        : "text-[var(--text-primary)] hover:text-[var(--accent)]"
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className={`text-[14px] ${isActive ? "font-semibold" : "font-medium"}`}>
+                        {lang === "ka" ? p.titleKa : p.titleEn}
+                      </span>
+                      {isActive && <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]" />}
+                    </div>
+                    <div className="mt-0.5 text-[11.5px] text-[var(--text-muted)]">
+                      {lang === "ka" ? p.originKa : p.originEn}
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Right Reading Spread */}
+            <div className="flex flex-col justify-between border-t border-[var(--border-hairline)] pt-6 lg:col-span-7 lg:border-t-0 lg:border-l lg:pl-8 lg:pt-0">
               <div>
-                <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#E5A95C]">
+                <p className="text-[11.5px] font-medium uppercase tracking-[0.06em] text-[var(--accent)]">
                   {lang === "ka" ? active.originKa : active.originEn}
                 </p>
-                <h3 className="mt-1 font-serif text-2xl text-white">
+                <h3 className="mt-1.5 font-serif text-2xl font-medium text-[var(--text-primary)] md:text-[28px]">
                   {lang === "ka" ? active.titleKa : active.titleEn}
                 </h3>
+
+                <blockquote className="mt-5 font-serif text-[17.5px] leading-[1.85] text-[var(--text-primary)] md:text-[19px]">
+                  {lang === "ka" ? active.textKa : active.textEn}
+                </blockquote>
+
+                <p className="mt-5 border-l-2 border-[var(--accent-border)] pl-4 text-[13.5px] leading-relaxed text-[var(--text-secondary)]">
+                  {lang === "ka" ? active.noteKa : active.noteEn}
+                </p>
               </div>
-              <div className="flex items-center gap-1.5">
-                <button
-                  type="button"
-                  onClick={handleCopy}
-                  className="rounded border border-white/[0.1] bg-[#18181B] px-2.5 py-1 font-mono text-[11px] text-zinc-300 hover:text-white"
-                >
+
+              <div className="mt-6 flex flex-wrap items-center gap-2 border-t border-[var(--border-hairline)] pt-4">
+                <button type="button" onClick={handleCopy} className="btn-ed-chip">
                   {copied
                     ? lang === "ka"
                       ? "დაკოპირდა"
                       : "Copied"
                     : lang === "ka"
-                    ? "კოპირება"
-                    : "Copy"}
+                    ? "ტექსტის კოპირება"
+                    : "Copy text"}
                 </button>
                 <button
                   type="button"
@@ -145,41 +203,111 @@ export function PrayerHymnTreasuryView() {
                       lang,
                     })
                   }
-                  className="rounded border border-[#E5A95C]/40 bg-[#E5A95C]/10 px-2.5 py-1 font-mono text-[11px] text-[#E5A95C] hover:bg-[#E5A95C]/20"
+                  className="btn-ed-ghost"
                 >
-                  PNG ↓
+                  {lang === "ka" ? "შენახვა (PNG)" : "Save image"}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setLens("atlas");
+                    selectNode(active.nodeId);
+                  }}
+                  className="btn-ed-ghost"
+                >
+                  {lang === "ka" ? "იხილე ატლასში" : "Inspect in Atlas"}
                 </button>
               </div>
             </div>
-
-            <blockquote className="mt-4 border-l-2 border-[#E5A95C]/60 pl-4 font-serif text-base leading-loose text-zinc-100 md:text-lg">
-              {lang === "ka" ? active.textKa : active.textEn}
-            </blockquote>
-
-            <div className="mt-4 rounded-md border border-white/[0.06] bg-[#111113] p-3.5">
-              <p className="font-mono text-[10px] uppercase tracking-wider text-zinc-500">
-                {lang === "ka" ? "ისტორიული და სულიერი კონტექსტი" : "HISTORICAL & SPIRITUAL CONTEXT"}
-              </p>
-              <p className="mt-1 text-xs leading-relaxed text-zinc-300">
-                {lang === "ka" ? active.noteKa : active.noteEn}
-              </p>
-            </div>
-          </div>
-
-          <div className="mt-5 flex items-center justify-end border-t border-white/[0.06] pt-4">
-            <button
-              type="button"
-              onClick={() => {
-                setLens("atlas");
-                selectNode(active.nodeId);
-              }}
-              className="rounded-md border border-[#E5A95C]/50 bg-[#E5A95C]/10 px-3.5 py-1.5 font-mono text-xs text-[#E5A95C] hover:bg-[#E5A95C]/20"
-            >
-              {lang === "ka" ? "ატლასზე გახსნა →" : "Open in Atlas →"}
-            </button>
           </div>
         </div>
-      </div>
+      )}
+
+      {/* MODE 2: 12 Great Feasts + Pascha */}
+      {sectionTab === "feasts" && (
+        <div className="mt-6 grid grid-cols-1 gap-x-8 gap-y-6 md:grid-cols-2">
+          {LITURGICAL_12_FEASTS_AND_PASCHA.map((f) => (
+            <article
+              key={f.id}
+              className="flex flex-col justify-between border-t border-[var(--border-hairline)] pt-4"
+            >
+              <div>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-mono-num text-[11.5px] font-medium text-[var(--accent)]">
+                    {f.order} · {lang === "ka" ? f.dateKa : f.dateEn}
+                  </span>
+                  <span className="font-mono-num text-[11px] text-[var(--text-muted)]">
+                    {lang === "ka" ? f.gospelLabelKa : f.gospelLabelEn}
+                  </span>
+                </div>
+                <h3 className="mt-1.5 font-serif text-lg font-medium text-[var(--text-primary)]">
+                  {lang === "ka" ? f.titleKa : f.titleEn}
+                </h3>
+                <p className="mt-2 text-[13.5px] leading-relaxed text-[var(--text-secondary)]">
+                  {lang === "ka" ? f.meaningKa : f.meaningEn}
+                </p>
+                <p className="mt-2.5 border-l-2 border-[var(--accent-border)] pl-3 font-serif text-[13px] italic leading-relaxed text-[var(--text-muted)]">
+                  „{lang === "ka" ? f.troparionKa : f.troparionEn}“
+                </p>
+              </div>
+
+              <div className="mt-3 flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setLens("atlas");
+                    selectNode(f.nodeId);
+                  }}
+                  className="btn-ed-ghost -ml-2 h-7 px-2 text-xs text-[var(--accent)]"
+                >
+                  {lang === "ka" ? "იხილე ატლასში" : "Inspect in Atlas"}
+                </button>
+              </div>
+            </article>
+          ))}
+        </div>
+      )}
+
+      {/* MODE 3: Great Lent 10-Stage Navigator */}
+      {sectionTab === "lent" && (
+        <div className="mt-6 divide-y divide-[var(--border-hairline)]">
+          {GREAT_LENT_STAGES.map((st, idx) => (
+            <article
+              key={st.id}
+              className="grid grid-cols-1 gap-3 py-4 md:grid-cols-12 md:items-center"
+            >
+              <div className="md:col-span-3">
+                <div className="font-mono-num text-[11.5px] font-medium text-[var(--accent)]">
+                  {String(idx + 1).padStart(2, "0")} · {lang === "ka" ? st.weekKa : st.weekEn}
+                </div>
+                <div className="mt-0.5 font-mono-num text-[11px] text-[var(--text-muted)]">
+                  {lang === "ka" ? st.gospelRefKa : st.gospelRefEn}
+                </div>
+              </div>
+              <div className="md:col-span-7">
+                <h3 className="font-serif text-[16.5px] font-medium text-[var(--text-primary)]">
+                  {lang === "ka" ? st.titleKa : st.titleEn}
+                </h3>
+                <p className="mt-1 text-[13px] leading-relaxed text-[var(--text-secondary)]">
+                  {lang === "ka" ? st.themeKa : st.themeEn}
+                </p>
+              </div>
+              <div className="md:col-span-2 md:text-right">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setLens("atlas");
+                    selectNode(st.nodeId);
+                  }}
+                  className="btn-ed-ghost h-7 px-2 text-xs"
+                >
+                  {lang === "ka" ? "ატლასში" : "Atlas"}
+                </button>
+              </div>
+            </article>
+          ))}
+        </div>
+      )}
     </section>
   );
 }

@@ -70,6 +70,10 @@ import {
 } from "@/data/knowledge/gospel-parables-miracles";
 import { GEORGIAN_ARCHITECTURE_EVOLUTION } from "@/data/knowledge/georgian-architecture-evolution";
 import {
+  GREAT_LENT_STAGES,
+  LITURGICAL_12_FEASTS_AND_PASCHA,
+} from "@/data/knowledge/liturgical-12-feasts-lent";
+import {
   AI_ERA_ANTHROPOLOGY,
   BIBLICAL_NATURE_PLACES,
   CHAPTER_READER_PACKS,
@@ -632,9 +636,16 @@ describe("Living Christian Tradition & Culture Content Integrity", () => {
     expect(new Set(ENCYCLOPEDIA_100.map((e) => e.id)).size).toBe(100);
     expect(ENCYCLOPEDIA_100.map((e) => e.nodeId).filter((id) => !NODE_BY_ID[id])).toEqual([]);
 
-    expect(PRAYER_HYMN_TREASURY.length).toBe(16);
-    expect(new Set(PRAYER_HYMN_TREASURY.map((p) => p.id)).size).toBe(16);
+    expect(PRAYER_HYMN_TREASURY.length).toBe(40);
+    expect(new Set(PRAYER_HYMN_TREASURY.map((p) => p.id)).size).toBe(40);
     expect(PRAYER_HYMN_TREASURY.map((p) => p.nodeId).filter((id) => !NODE_BY_ID[id])).toEqual([]);
+
+    expect(LITURGICAL_12_FEASTS_AND_PASCHA.length).toBe(13);
+    expect(
+      LITURGICAL_12_FEASTS_AND_PASCHA.map((f) => f.nodeId).filter((id) => !NODE_BY_ID[id])
+    ).toEqual([]);
+    expect(GREAT_LENT_STAGES.length).toBe(10);
+    expect(GREAT_LENT_STAGES.map((s) => s.nodeId).filter((id) => !NODE_BY_ID[id])).toEqual([]);
 
     expect(MASTER_TIMELINE_2000.length).toBe(60);
     expect(new Set(MASTER_TIMELINE_2000.map((e) => e.id)).size).toBe(60);
