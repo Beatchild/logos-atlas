@@ -4,6 +4,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import Link from "next/link";
 import * as THREE from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
+import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { EffectComposer } from "three/examples/jsm/postprocessing/EffectComposer.js";
 import { RenderPass } from "three/examples/jsm/postprocessing/RenderPass.js";
 import { UnrealBloomPass } from "three/examples/jsm/postprocessing/UnrealBloomPass.js";
@@ -325,6 +326,8 @@ export function SacredLibrary3D() {
   const [activeWing, setActiveWing] = useState<"center" | "OT" | "DC" | "NT">("center");
   const [hudState, setHudState] = useState({ headingDeg: 0, camX: 0, camZ: 0 });
   const [audioOn, setAudioOn] = useState<boolean>(false);
+  const [modelProgress, setModelProgress] = useState<number>(0);
+  const [modelReady, setModelReady] = useState<boolean>(false);
 
   const audioCtxRef = useRef<AudioContext | null>(null);
   const audioGainRef = useRef<GainNode | null>(null);
@@ -531,11 +534,10 @@ export function SacredLibrary3D() {
     const height = container.clientHeight || window.innerHeight;
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color("#1E1B17");
-    scene.fog = new THREE.FogExp2("#1E1B17", 0.011);
+    scene.background = new THREE.Color("#DCE8F4");
 
-    const camera = new THREE.PerspectiveCamera(64, width / height, 0.1, 120);
-    camera.position.set(0, 3.8, 5.8);
+    const camera = new THREE.PerspectiveCamera(62, width / height, 0.1, 140);
+    camera.position.set(0, 3.2, 6.2);
 
     const renderer = new THREE.WebGLRenderer({
       antialias: true,
@@ -543,415 +545,126 @@ export function SacredLibrary3D() {
     });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setSize(width, height);
-    renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.08;
+    renderer.toneMapping = THREE.NeutralToneMapping;
+    renderer.toneMappingExposure = 1.04;
     container.appendChild(renderer.domElement);
 
-    // Post-Processing: RenderPass -> UnrealBloomPass -> OutputPass
+    // Post-Processing: RenderPass -> restrained UnrealBloomPass -> OutputPass
     const composer = new EffectComposer(renderer);
     composer.addPass(new RenderPass(scene, camera));
     const bloomPass = new UnrealBloomPass(
       new THREE.Vector2(width, height),
-      0.38, // restrained cinema bloom strength
-      0.62, // warm spread radius
-      0.84  // high threshold so only sunlit oculus, candles & sconces bloom
+      0.24, // subtle cinema glow on lanterns & sunlit oculus only
+      0.55,
+      0.92
     );
     composer.addPass(bloomPass);
     composer.addPass(new OutputPass());
 
-    // PBR Environment Map for gleaming Carrara marble & burnished brass
+    // PBR Environment Map for real-time gold/bronze reflections & 77 interactive volumes
     const pmrem = new THREE.PMREMGenerator(renderer);
     const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
     scene.environment = envTex;
-    scene.environmentIntensity = 0.72;
+    scene.environmentIntensity = 0.85;
 
-    // === SUNLIT ARCHITECTURAL LIGHTING ===
-    const hemiLight = new THREE.HemisphereLight("#FFF5E4", "#362C22", 0.95);
+    // Warm interior lighting for the 77 interactive books & metallic brass elements
+    const hemiLight = new THREE.HemisphereLight("#FFF6E5", "#3A2C1E", 1.15);
     scene.add(hemiLight);
 
-    // Diagonal Afternoon Sunbeam from Oculus
-    const sunDirLight = new THREE.DirectionalLight("#FFE8C2", 2.1);
-    sunDirLight.position.set(5, 22, 4);
-    sunDirLight.castShadow = true;
-    sunDirLight.shadow.mapSize.set(1024, 1024);
-    sunDirLight.shadow.camera.near = 2;
-    sunDirLight.shadow.camera.far = 36;
-    sunDirLight.shadow.camera.left = -14;
-    sunDirLight.shadow.camera.right = 14;
-    sunDirLight.shadow.camera.top = 14;
-    sunDirLight.shadow.camera.bottom = -14;
+    const sunDirLight = new THREE.DirectionalLight("#FFEAD0", 1.65);
+    sunDirLight.position.set(6, 20, 5);
     scene.add(sunDirLight);
 
-    const chandelierLight = new THREE.PointLight("#FFD89A", 42, 30, 1.35);
-    chandelierLight.position.set(0, 8.6, 0);
-    scene.add(chandelierLight);
-
-    // === PROCEDURAL PBR TEXTURES & MATERIALS ===
-    const floorTex = createInlaidMarbleFloorTexture();
-    const { map: marbleMap, bumpMap: marbleBump } = createCarraraMarbleTextures();
-    const domeTex = createSunlitDomeTexture();
-
-    const marbleMat = new THREE.MeshStandardMaterial({
-      map: marbleMap,
-      bumpMap: marbleBump,
-      bumpScale: 0.045,
-      color: "#F3EDE0",
-      roughness: 0.34,
-      metalness: 0.08,
-    });
-    const travertineArchMat = new THREE.MeshStandardMaterial({
-      color: "#D8CEBC",
-      roughness: 0.46,
-      metalness: 0.06,
-    });
-    const darkMarbleMat = new THREE.MeshStandardMaterial({
-      color: "#2B2723",
-      roughness: 0.32,
-      metalness: 0.22,
-    });
     const brassMat = new THREE.MeshStandardMaterial({
       color: "#DDB86B",
-      roughness: 0.2,
-      metalness: 0.92,
+      roughness: 0.18,
+      metalness: 0.94,
     });
-    const wroughtIronMat = new THREE.MeshStandardMaterial({
-      color: "#1F1E1D",
-      roughness: 0.35,
-      metalness: 0.85,
-    });
-    const walnutMat = new THREE.MeshStandardMaterial({
-      color: "#3B2619",
-      roughness: 0.42,
-      metalness: 0.1,
-    });
-    // High-emissive warm lantern material (triggers crisp UnrealBloom!)
     const bloomLanternMat = new THREE.MeshStandardMaterial({
-      color: "#FFF4DC",
-      emissive: "#FFD68A",
-      emissiveIntensity: 2.2,
+      color: "#FFF6E2",
+      emissive: "#FFD88E",
+      emissiveIntensity: 2.1,
       roughness: 0.15,
     });
 
-    // === 1. POLISHED INLAID MARBLE FLOOR ===
-    const floor = new THREE.Mesh(
-      new THREE.CircleGeometry(14.8, 72),
-      new THREE.MeshStandardMaterial({
-        map: floorTex,
-        roughness: 0.18,
-        metalness: 0.24,
-      })
+    // === 1. SUNLIT SKY DOME (Visible through 12 open clerestory windows & Pantheon oculus) ===
+    const skyCanvas = document.createElement("canvas");
+    skyCanvas.width = 512;
+    skyCanvas.height = 512;
+    const sctx = skyCanvas.getContext("2d");
+    if (sctx) {
+      const grad = sctx.createLinearGradient(0, 0, 0, 512);
+      grad.addColorStop(0.0, "#7FAEE0");
+      grad.addColorStop(0.32, "#C4DCF2");
+      grad.addColorStop(0.54, "#FBF1DC");
+      grad.addColorStop(0.75, "#E9D9BE");
+      grad.addColorStop(1.0, "#C7B69B");
+      sctx.fillStyle = grad;
+      sctx.fillRect(0, 0, 512, 512);
+    }
+    const skyTex = new THREE.CanvasTexture(skyCanvas);
+    skyTex.colorSpace = THREE.SRGBColorSpace;
+    const skyDome = new THREE.Mesh(
+      new THREE.SphereGeometry(52, 32, 24),
+      new THREE.MeshBasicMaterial({ map: skyTex, side: THREE.BackSide })
     );
-    floor.rotation.x = -Math.PI / 2;
-    floor.receiveShadow = true;
-    scene.add(floor);
+    scene.add(skyDome);
 
-    // === 2. OUTER NEOCLASSICAL WALL, WALNUT ALCOVES & SUNLIT PANTHEON DOME ===
-    const wall = new THREE.Mesh(
-      new THREE.CylinderGeometry(13.8, 13.8, 11.4, 64, 1, true),
-      new THREE.MeshStandardMaterial({
-        color: "#CFC5B3",
-        roughness: 0.58,
-        metalness: 0.06,
-        side: THREE.BackSide,
-      })
+    // === 2. BLENDER 5.3 CYCLES-BAKED PANTHEON ROTUNDA (.glb) ===
+    const gltfLoader = new GLTFLoader();
+    let loadedModelRoot: THREE.Group | null = null;
+    gltfLoader.load(
+      "/models/logos-rotunda.glb",
+      (gltf) => {
+        loadedModelRoot = gltf.scene;
+        loadedModelRoot.traverse((child) => {
+          if (child instanceof THREE.Mesh) {
+            const mat = child.material;
+            if (mat && "map" in mat && mat.map) {
+              mat.map.anisotropy = renderer.capabilities.getMaxAnisotropy();
+            }
+          }
+        });
+        scene.add(loadedModelRoot);
+        setModelProgress(100);
+        setModelReady(true);
+      },
+      (evt) => {
+        if (evt.total > 0) {
+          setModelProgress(Math.min(99, Math.round((evt.loaded / evt.total) * 100)));
+        }
+      },
+      () => {
+        setModelReady(true);
+      }
     );
-    wall.position.y = 5.7;
-    scene.add(wall);
 
-    const lowerBack = new THREE.Mesh(
-      new THREE.CylinderGeometry(ROTUNDA_SHELF_RADIUS + 0.46, ROTUNDA_SHELF_RADIUS + 0.46, 4.4, 64, 1, true),
-      new THREE.MeshStandardMaterial({
-        color: "#22160F",
-        roughness: 0.65,
-        side: THREE.BackSide,
-      })
-    );
-    lowerBack.position.y = 2.4;
-    scene.add(lowerBack);
-
-    const upperBack = new THREE.Mesh(
-      new THREE.CylinderGeometry(ROTUNDA_SHELF_RADIUS + 0.56, ROTUNDA_SHELF_RADIUS + 0.56, 3.8, 64, 1, true),
-      new THREE.MeshStandardMaterial({
-        color: "#1F140E",
-        roughness: 0.68,
-        side: THREE.BackSide,
-      })
-    );
-    upperBack.position.y = 7.4;
-    scene.add(upperBack);
-
-    const dome = new THREE.Mesh(
-      new THREE.SphereGeometry(13.8, 64, 32, 0, Math.PI * 2, 0, Math.PI * 0.48),
-      new THREE.MeshStandardMaterial({
-        map: domeTex,
-        roughness: 0.52,
-        metalness: 0.14,
-        side: THREE.BackSide,
-      })
-    );
-    dome.position.y = 10.2;
-    scene.add(dome);
-
-    // Sunlit Sky Oculus (Triggers gentle golden cinema bloom!)
-    const oculusDisc = new THREE.Mesh(
-      new THREE.CircleGeometry(2.5, 48),
-      new THREE.MeshStandardMaterial({
-        color: "#FFF6E3",
-        emissive: "#FFE5B4",
-        emissiveIntensity: 1.85,
-        side: THREE.DoubleSide,
-      })
-    );
-    oculusDisc.rotation.x = Math.PI / 2;
-    oculusDisc.position.y = 19.2;
-    scene.add(oculusDisc);
-
-    const oculusRing = new THREE.Mesh(new THREE.TorusGeometry(2.5, 0.2, 16, 64), brassMat);
-    oculusRing.rotation.x = Math.PI / 2;
-    oculusRing.position.y = 19.0;
-    scene.add(oculusRing);
-
+    // Volumetric Sunbeam Cone pouring from the open Pantheon Oculus
     const godRay = new THREE.Mesh(
-      new THREE.ConeGeometry(6.5, 19.2, 48, 1, true),
+      new THREE.ConeGeometry(5.6, 18.8, 48, 1, true),
       new THREE.MeshBasicMaterial({
-        color: "#FFE5B5",
+        color: "#FFE8BE",
         transparent: true,
-        opacity: 0.042,
+        opacity: 0.036,
         side: THREE.DoubleSide,
         depthWrite: false,
         blending: THREE.AdditiveBlending,
       })
     );
-    godRay.position.set(0, 9.6, 0);
+    godRay.position.set(0, 9.4, 0);
     scene.add(godRay);
 
-    // === 3. SCULPTED 3D ROTATING GOLDEN ARMILLARY ASTROLABE + BRONZE CHANDELIER ===
-    const chandelierGroup = new THREE.Group();
-    chandelierGroup.position.set(0, 9.1, 0);
-
-    const outerCorona = new THREE.Mesh(new THREE.TorusGeometry(3.0, 0.085, 14, 64), brassMat);
-    outerCorona.rotation.x = Math.PI / 2;
-    chandelierGroup.add(outerCorona);
-
-    const innerCorona = new THREE.Mesh(new THREE.TorusGeometry(1.65, 0.055, 12, 48), brassMat);
-    innerCorona.rotation.x = Math.PI / 2;
-    innerCorona.position.y = 0.38;
-    chandelierGroup.add(innerCorona);
-
-    const mainChain = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 9.8, 8), brassMat);
-    mainChain.position.y = 5.1;
-    chandelierGroup.add(mainChain);
-
-    const spokeGeo = new THREE.CylinderGeometry(0.022, 0.022, 3.0, 6);
-    const globeGeo = new THREE.SphereGeometry(0.115, 14, 14);
-    for (let i = 0; i < 12; i++) {
-      const a = (i * Math.PI * 2) / 12;
-      const sx = Math.sin(a) * 3.0;
-      const sz = -Math.cos(a) * 3.0;
-
-      const spoke = new THREE.Mesh(spokeGeo, brassMat);
-      spoke.position.set(sx * 0.5, 0.2, sz * 0.5);
-      spoke.rotation.z = Math.PI / 2;
-      spoke.rotation.y = Math.PI / 2 - a;
-      chandelierGroup.add(spoke);
-
-      const holder = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.095, 0.24, 10), brassMat);
-      holder.position.set(sx, 0.12, sz);
-      chandelierGroup.add(holder);
-
-      const globe = new THREE.Mesh(globeGeo, bloomLanternMat);
-      globe.position.set(sx, 0.32, sz);
-      chandelierGroup.add(globe);
-    }
-    scene.add(chandelierGroup);
-
-    // Nested Rotating Golden Armillary Astrolabe floating gracefully at center (y = 5.9m)
+    // Nested Rotating Golden Armillary Astrolabe floating above the central octagonal marble pedestal
     const astrolabeGroup = new THREE.Group();
-    astrolabeGroup.position.set(0, 5.9, 0);
-    const astroRing1 = new THREE.Mesh(new THREE.TorusGeometry(1.05, 0.032, 12, 64), brassMat);
-    const astroRing2 = new THREE.Mesh(new THREE.TorusGeometry(0.82, 0.026, 12, 64), brassMat);
+    astrolabeGroup.position.set(0, 3.15, 0);
+    const astroRing1 = new THREE.Mesh(new THREE.TorusGeometry(0.92, 0.026, 14, 64), brassMat);
+    const astroRing2 = new THREE.Mesh(new THREE.TorusGeometry(0.72, 0.022, 14, 64), brassMat);
     astroRing2.rotation.x = Math.PI / 3;
-    const astroRing3 = new THREE.Mesh(new THREE.TorusGeometry(0.6, 0.022, 12, 64), brassMat);
+    const astroRing3 = new THREE.Mesh(new THREE.TorusGeometry(0.52, 0.018, 14, 64), brassMat);
     astroRing3.rotation.y = Math.PI / 3;
-    const astroCore = new THREE.Mesh(new THREE.OctahedronGeometry(0.16, 1), bloomLanternMat);
+    const astroCore = new THREE.Mesh(new THREE.OctahedronGeometry(0.13, 1), bloomLanternMat);
     astrolabeGroup.add(astroRing1, astroRing2, astroRing3, astroCore);
     scene.add(astrolabeGroup);
-
-    // === 4. 12 SCULPTED CARRARA MARBLE COLUMNS (LatheGeometry) + ARCHES + CLERESTORY WINDOWS ===
-    const sculptedColGeo = createClassicalColumnGeometry();
-    const archGeo = new THREE.TorusGeometry(1.64, 0.17, 14, 32, Math.PI);
-    const windowGlowMat = new THREE.MeshStandardMaterial({
-      color: "#FFF1D4",
-      emissive: "#FFD99B",
-      emissiveIntensity: 1.15,
-      roughness: 0.2,
-    });
-
-    for (let i = 0; i < 12; i++) {
-      const a = (i * Math.PI * 2) / 12;
-      const cx = Math.sin(a) * 12.25;
-      const cz = -Math.cos(a) * 12.25;
-
-      const col = new THREE.Mesh(sculptedColGeo, marbleMat);
-      col.position.set(cx, 0, cz);
-      col.castShadow = true;
-      col.receiveShadow = true;
-      scene.add(col);
-
-      // Classical semicircular travertine arch
-      const midA = a + Math.PI / 12;
-      const arch = new THREE.Mesh(archGeo, travertineArchMat);
-      arch.position.set(Math.sin(midA) * 12.18, 8.65, -Math.cos(midA) * 12.18);
-      arch.rotation.y = -midA;
-      scene.add(arch);
-
-      // Illuminated Clerestory Arched Window above each bay
-      const winMesh = new THREE.Mesh(new THREE.CircleGeometry(0.95, 24, 0, Math.PI), windowGlowMat);
-      winMesh.position.set(Math.sin(midA) * 13.45, 9.15, -Math.cos(midA) * 13.45);
-      winMesh.rotation.y = Math.atan2(-Math.sin(midA), Math.cos(midA));
-      scene.add(winMesh);
-
-      // Warm Glowing Brass Wall Sconce on every column
-      const sconceX = Math.sin(a) * 11.72;
-      const sconceZ = -Math.cos(a) * 11.72;
-      const sconceArm = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.055, 0.36, 10), brassMat);
-      sconceArm.position.set(sconceX, 3.7, sconceZ);
-      scene.add(sconceArm);
-
-      const sconceBulb = new THREE.Mesh(new THREE.SphereGeometry(0.095, 12, 12), bloomLanternMat);
-      sconceBulb.position.set(sconceX, 3.94, sconceZ);
-      scene.add(sconceBulb);
-    }
-
-    // 2nd-Story Marble Mezzanine Balcony + Wrought-Iron & Diamond-Brass Balustrade
-    const balconySlab = new THREE.Mesh(
-      new THREE.RingGeometry(10.15, 13.7, 72),
-      new THREE.MeshStandardMaterial({
-        color: "#DDD4C3",
-        roughness: 0.42,
-        metalness: 0.1,
-        side: THREE.DoubleSide,
-      })
-    );
-    balconySlab.rotation.x = -Math.PI / 2;
-    balconySlab.position.y = 5.15;
-    scene.add(balconySlab);
-
-    [
-      { y: 5.12, r: 10.18, tube: 0.15, mat: darkMarbleMat },
-      { y: 5.28, r: 10.22, tube: 0.045, mat: brassMat },
-      { y: 6.18, r: 10.22, tube: 0.06, mat: walnutMat },
-      { y: 6.24, r: 10.22, tube: 0.025, mat: brassMat },
-      { y: 10.65, r: 12.15, tube: 0.18, mat: brassMat },
-    ].forEach((ring) => {
-      const m = new THREE.Mesh(new THREE.TorusGeometry(ring.r, ring.tube, 12, 96), ring.mat);
-      m.rotation.x = Math.PI / 2;
-      m.position.y = ring.y;
-      scene.add(m);
-    });
-
-    const balusterCount = 72;
-    const balusterGeo = new THREE.CylinderGeometry(0.022, 0.022, 0.92, 6);
-    const balusterInst = new THREE.InstancedMesh(balusterGeo, wroughtIronMat, balusterCount);
-    const diamondGeo = new THREE.OctahedronGeometry(0.068, 0);
-    const diamondInst = new THREE.InstancedMesh(diamondGeo, brassMat, balusterCount);
-    const dummy = new THREE.Object3D();
-
-    for (let i = 0; i < balusterCount; i++) {
-      const a = (i * Math.PI * 2) / balusterCount;
-      const bx = Math.sin(a) * 10.22;
-      const bz = -Math.cos(a) * 10.22;
-      dummy.position.set(bx, 5.72, bz);
-      dummy.rotation.set(0, a, 0);
-      dummy.scale.set(1, 1, 1);
-      dummy.updateMatrix();
-      balusterInst.setMatrixAt(i, dummy.matrix);
-      diamondInst.setMatrixAt(i, dummy.matrix);
-    }
-    scene.add(balusterInst);
-    scene.add(diamondInst);
-
-    // Continuous Walnut Bookshelf Ledges
-    [0.52, 1.12, 2.38, 3.65, 4.35, 5.55, 6.55, 7.55, 8.55].forEach((shelfY) => {
-      const r = shelfY > 5 ? ROTUNDA_SHELF_RADIUS + 0.18 : ROTUNDA_SHELF_RADIUS + 0.05;
-      const shelf = new THREE.Mesh(new THREE.TorusGeometry(r, 0.09, 10, 96), walnutMat);
-      shelf.rotation.x = Math.PI / 2;
-      shelf.position.y = shelfY;
-      scene.add(shelf);
-    });
-
-    // === 5. 900+ INSTANCED ARCHIVAL VOLUMES ===
-    const bgShelfRows = [
-      { y: 0.84, r: ROTUNDA_SHELF_RADIUS + 0.04, count: 165 },
-      { y: 3.98, r: ROTUNDA_SHELF_RADIUS + 0.04, count: 165 },
-      { y: 5.92, r: ROTUNDA_SHELF_RADIUS + 0.16, count: 190 },
-      { y: 6.92, r: ROTUNDA_SHELF_RADIUS + 0.16, count: 190 },
-      { y: 7.92, r: ROTUNDA_SHELF_RADIUS + 0.16, count: 190 },
-    ];
-    const totalBgBooks = bgShelfRows.reduce((s, r) => s + r.count, 0);
-    const bgBookGeo = new THREE.BoxGeometry(0.14, 0.62, 0.42);
-    const bgBookMat = new THREE.MeshStandardMaterial({
-      color: "#FFFFFF",
-      roughness: 0.58,
-      metalness: 0.12,
-    });
-    const bgBooksInst = new THREE.InstancedMesh(bgBookGeo, bgBookMat, totalBgBooks);
-    const bgPalette = [
-      new THREE.Color("#6B3B2B"),
-      new THREE.Color("#31575E"),
-      new THREE.Color("#7B5A36"),
-      new THREE.Color("#5E2D39"),
-      new THREE.Color("#334661"),
-      new THREE.Color("#4C4136"),
-      new THREE.Color("#7A4535"),
-    ];
-
-    let instIdx = 0;
-    for (const row of bgShelfRows) {
-      for (let i = 0; i < row.count; i++) {
-        const a = (i / row.count) * Math.PI * 2;
-        const jitterR = ((i * 37) % 10) * 0.008;
-        const bx = Math.sin(a) * (row.r + jitterR);
-        const bz = -Math.cos(a) * (row.r + jitterR);
-        const hScale = 0.78 + ((i * 19 + instIdx) % 9) * 0.042;
-        const wScale = 0.72 + ((i * 13 + instIdx) % 7) * 0.085;
-
-        dummy.position.set(bx, row.y + (hScale - 1) * 0.25, bz);
-        dummy.rotation.set(0, Math.atan2(-bx, -bz), 0);
-        dummy.scale.set(wScale, hScale, 1);
-        dummy.updateMatrix();
-        bgBooksInst.setMatrixAt(instIdx, dummy.matrix);
-        bgBooksInst.setColorAt(instIdx, bgPalette[(i * 7 + instIdx) % bgPalette.length]);
-        instIdx++;
-      }
-    }
-    bgBooksInst.instanceMatrix.needsUpdate = true;
-    if (bgBooksInst.instanceColor) bgBooksInst.instanceColor.needsUpdate = true;
-    scene.add(bgBooksInst);
-
-    // === 6. CENTRAL MARBLE & BRASS LECTERN ===
-    const lecternBase = new THREE.Mesh(new THREE.CylinderGeometry(0.64, 0.84, 0.22, 24), brassMat);
-    lecternBase.position.set(0, 0.11, -4.4);
-    scene.add(lecternBase);
-
-    const lecternStem = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.18, 1.18, 16), walnutMat);
-    lecternStem.position.set(0, 0.74, -4.4);
-    scene.add(lecternStem);
-
-    const lecternTop = new THREE.Mesh(new THREE.BoxGeometry(1.18, 0.08, 0.76), walnutMat);
-    lecternTop.position.set(0, 1.35, -4.4);
-    lecternTop.rotation.x = 0.28;
-    scene.add(lecternTop);
-
-    const openScroll = new THREE.Mesh(
-      new THREE.BoxGeometry(0.9, 0.045, 0.58),
-      new THREE.MeshStandardMaterial({ color: "#F7EEDB", roughness: 0.7 })
-    );
-    openScroll.position.set(0, 1.4, -4.38);
-    openScroll.rotation.x = 0.28;
-    scene.add(openScroll);
 
     // === 7. ALL 77 INTERACTIVE HERO BIBLE VOLUMES ===
     const spineTextures: THREE.CanvasTexture[] = [];
@@ -993,14 +706,17 @@ export function SacredLibrary3D() {
         spineMat,
         coverMat,
       ]);
-      mesh.position.set(p.x, p.y, p.z);
+      const shelfScale = 11.92 / ROTUNDA_SHELF_RADIUS;
+      const bx = p.x * shelfScale;
+      const bz = p.z * shelfScale;
+      mesh.position.set(bx, p.y, bz);
       mesh.rotation.y = p.rotY;
       mesh.userData = { placement: p };
 
       scene.add(mesh);
 
-      const basePos = new THREE.Vector3(p.x, p.y, p.z);
-      const inwardDir = new THREE.Vector3(-p.x, 0, -p.z).normalize();
+      const basePos = new THREE.Vector3(bx, p.y, bz);
+      const inwardDir = new THREE.Vector3(-bx, 0, -bz).normalize();
       bookMeshes.push({ mesh, placement: p, basePos, inwardDir, currentPull: 0 });
     }
 
@@ -1173,8 +889,7 @@ export function SacredLibrary3D() {
       );
       camera.lookAt(lookTarget);
 
-      // Slow celestial motion on astrolabe, chandelier & golden dust
-      chandelierGroup.rotation.y += 0.00045;
+      // Slow celestial motion on astrolabe & golden dust
       astroRing1.rotation.y += 0.004;
       astroRing2.rotation.x += 0.003;
       astroRing3.rotation.z -= 0.0035;
@@ -1235,10 +950,8 @@ export function SacredLibrary3D() {
       window.removeEventListener("resize", onResize);
       pmrem.dispose();
       envTex.dispose();
-      floorTex.dispose();
-      marbleMap.dispose();
-      marbleBump.dispose();
-      domeTex.dispose();
+      skyTex.dispose();
+      if (loadedModelRoot) scene.remove(loadedModelRoot);
       spineTextures.forEach((t) => t.dispose());
       composer.dispose();
       renderer.dispose();
@@ -1293,13 +1006,35 @@ export function SacredLibrary3D() {
 
   return (
     <div className="relative h-[100dvh] w-screen overflow-hidden bg-[#1E1B17] text-[#ECEAE4] select-none">
-      {/* FULL-VIEWPORT 3D THREE.JS + UNREAL BLOOM CANVAS */}
+      {/* FULL-VIEWPORT BLENDER 5.3 CYCLES-BAKED 3D ROTUNDA CANVAS */}
       <div
         ref={mountRef}
         className={`h-full w-full transition-[filter] duration-300 ${
           openBook ? "blur-[4px] brightness-75" : ""
         }`}
       />
+
+      {/* SLEEK LOADING OVERLAY WHILE CYCLES-BAKED .GLB STREAMS IN */}
+      {!modelReady && (
+        <div className="pointer-events-none fixed inset-0 z-30 flex flex-col items-center justify-center bg-[#0D0C0B]/88 backdrop-blur-md transition-opacity duration-500">
+          <div className="w-64 space-y-3 text-center">
+            <p className="font-mono text-[10px] tracking-[0.26em] text-[#D8B978] uppercase">
+              BLENDER CYCLES · 3D ROTUNDA
+            </p>
+            <div className="h-[2px] w-full overflow-hidden bg-white/10">
+              <div
+                className="h-full bg-[#D8B978] transition-all duration-200"
+                style={{ width: `${Math.max(8, modelProgress)}%` }}
+              />
+            </div>
+            <p className="font-mono text-[11px] tabular-nums text-[#A1A1AA]">
+              {lang === "ka"
+                ? `არქიტექტურის ჩატვირთვა… ${modelProgress}%`
+                : `Loading Cycles Rotunda… ${modelProgress}%`}
+            </p>
+          </div>
+        </div>
+      )}
 
       {/* TOP-LEFT PERIMETER ARCHITECTURAL MINIMAP + COORDINATE PLATE */}
       <div className="pointer-events-none fixed top-4 left-4 z-20 flex items-center gap-2.5 sm:top-5 sm:left-6">
