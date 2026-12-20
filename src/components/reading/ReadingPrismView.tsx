@@ -286,72 +286,36 @@ export function ReadingPrismView() {
                 "linear-gradient(95deg, #09090B 40%, rgba(9,9,11,0.82) 72%, rgba(9,9,11,0.5) 100%)",
             }}
           />
-          <div className="relative z-10 p-6 md:p-7">
+          <div className="relative z-10 px-6 py-7 md:px-9 md:py-9">
             <div className="font-mono text-[10.5px] uppercase tracking-[0.18em] text-[#E5A95C]">
               {lang === "ka"
+                ? "77 წიგნი · 35,821 მუხლი · 1,344 თავის განმარტება · 12 წმ. მამა"
+                : "77 BOOKS · 35,821 VERSES · 1,344 CHAPTER COMMENTARIES · 12 CHURCH FATHERS"}
+            </div>
+            <h1 className="font-display mt-2 max-w-2xl text-[26px] leading-[1.12] font-semibold tracking-[-0.025em] text-white md:text-[38px]">
+              {lang === "ka"
                 ? "წმინდა წერილისა და ქართული მწერლობის ბიბლიოთეკა"
-                : "LIBRARY OF HOLY SCRIPTURE & GEORGIAN CLASSICS"}
-            </div>
-            <h1 className="font-display mt-1.5 max-w-2xl text-[26px] leading-[1.12] font-semibold tracking-[-0.02em] text-white md:text-[36px]">
-              {lang === "ka"
-                ? "სრული ბიბლია, 338,733 კავშირი და ქართული ხელნაწერები"
-                : "Complete Bible, 338,733 Cross-Refs & Georgian Manuscripts"}
+                : "Library of Holy Scripture & Georgian Classics"}
             </h1>
-            <p className="mt-2 max-w-xl text-sm text-zinc-300">
+            <p className="mt-2.5 max-w-[60ch] text-[14.5px] leading-[1.7] text-zinc-300">
               {lang === "ka"
-                ? "დააკლიკე ნებისმიერ მუხლს — ეგრევე ნახავ სხვა წიგნებთან კავშირებს, წმინდა მამების ახსნას, ორიგინალ ბერძნულ/ებრაულ სიტყვებს და შეინახავ PNG ბარათად."
-                : "Click any verse to inspect live OpenBible parallels, Patristic commentary, Greek/Hebrew roots, or export a museum PNG card."}
+                ? "სრული 77-წიგნიანი ქართული მართლმადიდებლური ბიბლია პატრისტიკული კატენით, სრულტექსტოვანი კონკორდანსით, სამენოვანი ინტერლინეარითა და ბიბლიური გეოგრაფიის რუკით."
+                : "Complete 77-book Georgian Orthodox Bible with Patristic Catena, full-text concordance, trilingual interlinear lab, and historical geography map."}
             </p>
-
-            {/* 4-Step Visual "How to Use" Strip */}
-            <div className="mt-5 grid grid-cols-2 gap-2.5 border-t border-white/[0.1] pt-4 sm:grid-cols-4">
-              {(
-                [
-                  { n: "01", ka: "აირჩიე წიგნი და თავი", en: "Pick any of 66 books" },
-                  { n: "02", ka: "დააკლიკე მუხლს — ნახე 338K პარალელი", en: "Click verse for parallels" },
-                  { n: "03", ka: "მოძებნე 30,478 მუხლში ან ჩართე აუდიო", en: "Search 30K verses or listen" },
-                  { n: "04", ka: "შეინახე სანიშნე ან PNG პოსტერი", en: "Bookmark or export PNG" },
-                ] as const
-              ).map((step) => (
-                <div
-                  key={step.n}
-                  className="rounded-md border border-white/[0.08] bg-[#111113]/80 px-3 py-2"
-                >
-                  <span className="font-mono text-[10px] font-semibold text-[#E5A95C]">
-                    {step.n}
-                  </span>
-                  <p className="mt-0.5 text-[11.5px] leading-snug text-zinc-200">
-                    {lang === "ka" ? step.ka : step.en}
-                  </p>
-                </div>
-              ))}
-            </div>
           </div>
         </section>
 
         <QuickJumpBar
-          label={lang === "ka" ? "სარჩევი" : "Jump to"}
+          label={lang === "ka" ? "სექციები" : "Sections"}
           items={[
-            { id: "reading-full-bible", label: lang === "ka" ? "ბიბლიის სრული ტექსტი" : "Full Bible Reader" },
-            { id: "reading-side-by-side", label: lang === "ka" ? "გვერდიგვერდ შედარება" : "Side-by-Side" },
-            { id: "reading-concordance", label: lang === "ka" ? "35.8K კონკორდანსი" : "35.8K Concordance" },
-            { id: "reading-interlinear", label: lang === "ka" ? "3-ენოვანი ინტერლინეარი" : "Interlinear (25)" },
-            { id: "reading-intertextuality", label: lang === "ka" ? "ძველი → ახალი" : "OT → NT Links" },
-            { id: "reading-patristic-catena", label: lang === "ka" ? "პატრისტიკული კატენა" : "Patristic Catena" },
+            { id: "reading-full-bible", label: lang === "ka" ? "ბიბლია (77)" : "Bible (77)" },
+            { id: "reading-concordance", label: lang === "ka" ? "კონკორდანსი" : "Concordance" },
+            { id: "reading-patristic-catena", label: lang === "ka" ? "კატენა" : "Catena" },
             { id: "reading-biblical-geography", label: lang === "ka" ? "ბიბლიური რუკა" : "Biblical Map" },
-            { id: "reading-georgian-classics", label: lang === "ka" ? "ქართული ჰაგიოგრაფია" : "Georgian Classics" },
-            { id: "reading-georgian-manuscripts", label: lang === "ka" ? "16 ხელნაწერი" : "16 Manuscripts" },
-            { id: "reading-prayer-treasury", label: lang === "ka" ? "ლოცვანი და ჰიმნები" : "Prayer Treasury" },
-            { id: "reading-patristic-anthology", label: lang === "ka" ? "პატრისტიკა (60)" : "Patristics (60)" },
-            { id: "reading-georgian-thought-50", label: lang === "ka" ? "ქართული აზრი (50)" : "Georgian Thought (50)" },
-            { id: "reading-prism-top", label: lang === "ka" ? "პრიზმა და 338K პარალელი" : "Prism & 338K Refs" },
-            { id: "reading-arc", label: lang === "ka" ? "338K ცისარტყელის რკალი" : "338K Arc Map" },
-            { id: "reading-parables", label: lang === "ka" ? "12 იგავი" : "12 Parables" },
-            { id: "reading-dialogues", label: lang === "ka" ? "10 დიალოგი" : "10 Dialogues" },
-            { id: "reading-psalter", label: lang === "ka" ? "ფსალმუნთა სარკე" : "Living Psalter" },
-            { id: "reading-genres", label: lang === "ka" ? "8 ჟანრი" : "8 Genres" },
-            { id: "reading-numbers", label: lang === "ka" ? "რიცხვები და მთები" : "Numbers & Mountains" },
-            { id: "reading-books-77", label: lang === "ka" ? "77 წიგნი" : "77 Books" },
+            { id: "reading-interlinear", label: lang === "ka" ? "ინტერლინეარი" : "Interlinear" },
+            { id: "reading-intertextuality", label: lang === "ka" ? "ძველი → ახალი" : "OT → NT" },
+            { id: "reading-georgian-manuscripts", label: lang === "ka" ? "ხელნაწერები" : "Manuscripts" },
+            { id: "reading-patristic-anthology", label: lang === "ka" ? "პატრისტიკა" : "Patristics" },
           ]}
         />
         {/* Sanctuary Distraction-Free Reader + Offline-First 66-Book PWA Cache Manager (v12.0) */}

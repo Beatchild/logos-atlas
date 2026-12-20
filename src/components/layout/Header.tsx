@@ -82,44 +82,61 @@ export function Header() {
       },
     },
     {
-      id: "library",
-      label: lang === "ka" ? "ბიბლიოთეკა" : "Library",
-      active: !simpleMode && lens !== "atlas",
+      id: "reading",
+      label: lang === "ka" ? "ბიბლია (77)" : "Bible (77)",
+      active: !simpleMode && lens === "reading",
       onClick: () => {
         setSimpleMode(false);
-        if (lens === "atlas") setLens("debates");
+        setLens("reading");
+      },
+    },
+    {
+      id: "library",
+      label: lang === "ka" ? "ბიბლიოთეკა" : "Library",
+      active: !simpleMode && (lens === "debates" || lens === "artifacts"),
+      onClick: () => {
+        setSimpleMode(false);
+        setLens("debates");
+      },
+    },
+    {
+      id: "studio",
+      label: lang === "ka" ? "სტუდია" : "Studio",
+      active: !simpleMode && lens === "studio",
+      onClick: () => {
+        setSimpleMode(false);
+        setLens("studio");
       },
     },
   ];
 
   return (
     <header
-      className="z-40 flex h-[62px] shrink-0 items-center justify-between gap-3 bg-[var(--bg-canvas)] px-4 md:px-6"
+      className="z-40 flex h-[56px] shrink-0 items-center justify-between gap-3 border-b border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-4 md:px-6"
       role="banner"
     >
-      {/* Left Floating Glass-Dock Island: Status Dot + Wordmark | 4 Chapters */}
-      <div className="glass-dock flex h-10 min-w-0 items-center gap-2 rounded-xl px-3">
+      {/* Left Precision Editorial Bar: Clean Wordmark + Hairline Underline Navigation */}
+      <div className="flex h-full min-w-0 items-center gap-4">
         <button
           type="button"
           onClick={() => setGuideOpen(true)}
-          className="inline-flex shrink-0 cursor-pointer items-center gap-2 text-[13.5px] font-semibold tracking-[-0.02em] text-[var(--text-primary)] transition hover:opacity-80"
+          className="inline-flex shrink-0 cursor-pointer items-center text-[13.5px] font-semibold tracking-[-0.02em] text-[var(--text-primary)] transition hover:opacity-80"
         >
-          <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" aria-hidden="true" />
           <span>{ui.brand}</span>
         </button>
 
-        <span className="mx-1 hidden h-3.5 w-px bg-[var(--border-hairline)] md:block" aria-hidden="true" />
+        <span className="hidden h-4 w-px bg-[var(--border-hairline)] md:block" aria-hidden="true" />
 
-        <nav className="hidden items-center gap-0.5 md:flex" aria-label="Primary Navigation">
+        <nav className="hidden h-full items-center gap-5 md:flex" aria-label="Primary Navigation">
           {chapters.map((ch) => (
             <button
               key={ch.id}
               type="button"
               onClick={ch.onClick}
-              className={`cursor-pointer whitespace-nowrap rounded-lg px-2.5 py-1 text-[12.5px] transition active:scale-[0.975] ${
+              className={`relative flex h-full cursor-pointer items-center whitespace-nowrap border-b-2 text-[13px] transition-colors ${
                 ch.active
-                  ? "bg-[var(--bg-elevated)] font-medium text-[var(--text-primary)]"
-                  : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                  ? "border-[var(--accent)] font-medium text-[var(--text-primary)]"
+                  : "border-transparent text-[var(--text-muted)] hover:text-[var(--text-primary)]"
               }`}
             >
               {ch.label}
@@ -128,8 +145,8 @@ export function Header() {
         </nav>
       </div>
 
-      {/* Right Single Unified Floating Glass-Dock Utility Capsule */}
-      <div className="glass-dock flex h-10 shrink-0 items-center gap-0.5 rounded-xl px-1.5">
+      {/* Right Quiet Utility Controls (Zero Floating Glass Capsule) */}
+      <div className="flex h-9 shrink-0 items-center gap-1">
         <button
           type="button"
           onClick={() => setCmdOpen(true)}
