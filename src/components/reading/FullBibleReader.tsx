@@ -29,6 +29,8 @@ import {
   DEFAULT_NT_PATRISTIC_NOTES,
   DEFAULT_OT_PATRISTIC_NOTES,
 } from "@/data/knowledge/bible-book-patristic-links";
+import { getCatenaFather, getCatenaForChapter } from "@/domain/patristicCatena";
+import { BIBLICAL_PLACES } from "@/data/knowledge/biblical-geography-atlas";
 import { useAtlas } from "@/state/AtlasContext";
 
 type BookChaptersMap = Record<string, Record<string, string>>;
@@ -155,6 +157,17 @@ export function FullBibleReader() {
   const [fontScale, setFontScale] = useState<number>(1);
   const [showEnglishParallel, setShowEnglishParallel] = useState<boolean>(false);
   const [copiedVerse, setCopiedVerse] = useState<number | null>(null);
+  const [showInlineCatena, setShowInlineCatena] = useState<boolean>(false);
+
+  const chapterCatena = useMemo(
+    () => getCatenaForChapter(bookCode, chapterNum),
+    [bookCode, chapterNum]
+  );
+
+  const bookGeoPlaces = useMemo(
+    () => BIBLICAL_PLACES.filter((p) => p.refs.some((r) => r.bookCode === bookCode)),
+    [bookCode]
+  );
   const [isSpeaking, setIsSpeaking] = useState<boolean>(false);
   const [sidebarTab, setSidebarTab] = useState<"commentary" | "xrefs" | "fathers" | "notes">("commentary");
 
@@ -1571,10 +1584,10 @@ export function FullBibleReader() {
         </div>
       </div>
 
-      {/* Main Split: Verses Reader (left 8 cols) + Live Cross-References & Patristic Sidebar (right 4 cols) */}
-      <div className="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-12">
+      {/* Main Split: Spacious Editorial Verses (left 7 cols) + Study & Commentary Panel (right 5 cols) */}
+      <div className="mt-5 grid grid-cols-1 gap-6 lg:grid-cols-12">
         {/* Verses Column */}
-        <div className="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-4 md:p-6 lg:col-span-8">
+        <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-5 md:p-7 lg:col-span-7">
           <div className="mb-4 flex items-center justify-between border-b border-[var(--border-hairline)] pb-3">
             <div>
               <h3 className="font-serif text-xl font-medium text-[var(--text-primary)]">
@@ -1622,27 +1635,96 @@ export function FullBibleReader() {
             </div>
           </div>
 
-          {/* Concise Plain-Georgian Book & Chapter Context Strip */}
-          {(activeChapterCommentary || activeBookCommentary) && (
-            <div className="mb-4 rounded-md border border-[var(--accent-border)] bg-[var(--bg-surface)] px-3.5 py-2.5">
-              <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--accent)]">
-                {activeChapterCommentary
-                  ? lang === "ka"
-                    ? `თავის მოკლე განმარტება · ${activeChapterCommentary.titleKa}`
-                    : `CHAPTER GUIDE · ${activeChapterCommentary.titleEn}`
-                  : lang === "ka"
-                  ? `წიგნის გასაღები · ${activeBookCommentary?.authorEraKa ?? ""}`
-                  : `BOOK GUIDE · ${activeBookCommentary?.authorEraEn ?? ""}`}
-              </div>
-              <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">
-                {activeChapterCommentary
-                  ? lang === "ka"
-                    ? activeChapterCommentary.summaryKa
-                    : activeChapterCommentary.summaryEn
-                  : lang === "ka"
-                  ? activeBookCommentary?.themeKa
-                  : activeBookCommentary?.themeEn}
-              </p>
+          {/* Concise Plain-Georgian Book & Chapter Context Strip + Live Catena & Geography Links (v20.5) */}
+          {(activeChapterCommentary || activeBookCommentary || chapterCatena.length > 0 || bookGeoPlaces.length > 0) && (
+            <div className="mb-5 rounded-xl border border-[var(--accent-border)] bg-[var(--bg-surface)] px-4 py-3.5">
+              {(activeChapterCommentary || activeBookCommentary) && (
+                <>
+                  <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--accent)]">
+                    {activeChapterCommentary
+                      ? lang === "ka"
+                        ? `თავის მოკლე განმარტება · ${activeChapterCommentary.titleKa}`
+                        : `CHAPTER GUIDE · ${activeChapterCommentary.titleEn}`
+                      : lang === "ka"
+                      ? `წიგნის გასაღები · ${activeBookCommentary?.authorEraKa ?? ""}`
+                      : `BOOK GUIDE · ${activeBookCommentary?.authorEraEn ?? ""}`}
+                  </div>
+                  <p className="mt-1.5 text-[13.5px] leading-[1.7] text-[var(--text-secondary)]">
+                    {activeChapterCommentary
+                      ? lang === "ka"
+                        ? activeChapterCommentary.summaryKa
+                        : activeChapterCommentary.summaryEn
+                      : lang === "ka"
+                      ? activeBookCommentary?.themeKa
+                      : activeBookCommentary?.themeEn}
+                  </p>
+                </>
+              )}
+
+              {(chapterCatena.length > 0 || bookGeoPlaces.length > 0) && (
+                <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-[var(--border-hairline)] pt-2.5">
+                  {chapterCatena.length > 0 && (
+                    <button
+                      type="button"
+                      onClick={() => setShowInlineCatena((v) => !v)}
+                      className="rounded-md border border-[var(--accent-border)] bg-[var(--accent-soft)] px-2.5 py-1 font-mono text-[10.5px] font-medium text-[var(--accent)] transition hover:opacity-90"
+                    >
+                      {lang === "ka"
+                        ? `წმ. მამათა კატენა (${chapterCatena[0].entries.length} მამა) ${showInlineCatena ? "▴" : "▾"}`
+                        : `Patristic Catena (${chapterCatena[0].entries.length} Fathers) ${showInlineCatena ? "▴" : "▾"}`}
+                    </button>
+                  )}
+                  {bookGeoPlaces.slice(0, 3).map((place) => (
+                    <button
+                      key={place.id}
+                      type="button"
+                      onClick={() => {
+                        const el = document.getElementById("reading-biblical-geography");
+                        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+                      }}
+                      className="rounded-md border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2.5 py-1 font-mono text-[10.5px] text-[var(--text-secondary)] transition hover:border-[var(--accent-border)] hover:text-[var(--accent)]"
+                    >
+                      {lang === "ka" ? `რუკაზე: ${place.nameKa} →` : `Map: ${place.nameEn} →`}
+                    </button>
+                  ))}
+                </div>
+              )}
+
+              {showInlineCatena && chapterCatena.length > 0 && (
+                <div className="mt-3 space-y-2.5 border-t border-[var(--border-hairline)] pt-3">
+                  {chapterCatena[0].entries.map((entry) => {
+                    const father = getCatenaFather(entry.fatherId);
+                    return (
+                      <div
+                        key={entry.id}
+                        className="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-3"
+                      >
+                        <div className="flex flex-wrap items-center justify-between gap-1.5">
+                          <span className="text-[12.5px] font-semibold text-[var(--text-primary)]">
+                            {father ? (lang === "ka" ? father.nameKa : father.nameEn) : entry.fatherId}
+                          </span>
+                          <span className="font-mono text-[10px] text-[var(--text-muted)]">
+                            {lang === "ka" ? entry.workKa : entry.workEn}
+                          </span>
+                        </div>
+                        <p className="mt-1.5 text-[12.5px] leading-[1.68] text-[var(--text-secondary)]">
+                          {lang === "ka" ? entry.commentaryKa : entry.commentaryEn}
+                        </p>
+                      </div>
+                    );
+                  })}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const el = document.getElementById("reading-patristic-catena");
+                      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+                    }}
+                    className="font-mono text-[10.5px] text-[var(--accent)] hover:underline"
+                  >
+                    {lang === "ka" ? "სრული კატენის სტუდიის გახსნა →" : "Open full Catena Studio →"}
+                  </button>
+                </div>
+              )}
             </div>
           )}
 
@@ -1693,7 +1775,7 @@ export function FullBibleReader() {
                       </span>
                       <div className="flex-1">
                         <p
-                          style={{ fontSize: `${fontScale}rem`, lineHeight: 1.75 }}
+                          style={{ fontSize: `${fontScale}rem`, lineHeight: 1.85 }}
                           className="text-[var(--text-primary)]"
                         >
                           {chapterQuery ? highlightMatch(v.text, chapterQuery) : v.text}
@@ -1814,16 +1896,16 @@ export function FullBibleReader() {
           </div>
         </div>
 
-        {/* Right Sidebar: Tabbed Commentary + Live Cross-References + Patristic & Notes */}
-        <aside className="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-4 md:p-5 lg:col-span-4">
-          <div className="mb-3 grid grid-cols-2 gap-1 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-1 sm:grid-cols-4 lg:grid-cols-2">
+        {/* Right Study Panel: Editorial Underline Tabs + Commentary, Cross-Refs & Notes */}
+        <aside className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-5 md:p-6 lg:col-span-5">
+          <div className="mb-4 flex flex-wrap items-center gap-4 border-b border-[var(--border-hairline)]">
             <button
               type="button"
               onClick={() => setSidebarTab("commentary")}
-              className={`rounded px-2 py-1.5 font-mono text-[11px] transition-colors ${
+              className={`-mb-px border-b-2 pb-2.5 text-[12.5px] font-medium transition-colors ${
                 sidebarTab === "commentary"
-                  ? "bg-[var(--accent-soft)] text-[var(--accent)]"
-                  : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                  ? "border-[var(--accent)] text-[var(--text-primary)]"
+                  : "border-transparent text-[var(--text-muted)] hover:text-[var(--text-secondary)]"
               }`}
             >
               {lang === "ka" ? "განმარტება" : "Commentary"}
@@ -1831,10 +1913,10 @@ export function FullBibleReader() {
             <button
               type="button"
               onClick={() => setSidebarTab("xrefs")}
-              className={`rounded px-2 py-1.5 font-mono text-[11px] transition-colors ${
+              className={`-mb-px border-b-2 pb-2.5 text-[12.5px] font-medium transition-colors ${
                 sidebarTab === "xrefs"
-                  ? "bg-[var(--accent-soft)] text-[var(--accent)]"
-                  : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                  ? "border-[var(--accent)] text-[var(--text-primary)]"
+                  : "border-transparent text-[var(--text-muted)] hover:text-[var(--text-secondary)]"
               }`}
             >
               {lang === "ka" ? "პარალელები" : "Cross-Refs"}
@@ -1842,10 +1924,10 @@ export function FullBibleReader() {
             <button
               type="button"
               onClick={() => setSidebarTab("fathers")}
-              className={`rounded px-2 py-1.5 font-mono text-[11px] transition-colors ${
+              className={`-mb-px border-b-2 pb-2.5 text-[12.5px] font-medium transition-colors ${
                 sidebarTab === "fathers"
-                  ? "bg-[var(--accent-soft)] text-[var(--accent)]"
-                  : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                  ? "border-[var(--accent)] text-[var(--text-primary)]"
+                  : "border-transparent text-[var(--text-muted)] hover:text-[var(--text-secondary)]"
               }`}
             >
               {lang === "ka" ? "მამები" : "Fathers"}
@@ -1853,10 +1935,10 @@ export function FullBibleReader() {
             <button
               type="button"
               onClick={() => setSidebarTab("notes")}
-              className={`rounded px-2 py-1.5 font-mono text-[11px] transition-colors ${
+              className={`-mb-px border-b-2 pb-2.5 text-[12.5px] font-medium transition-colors ${
                 sidebarTab === "notes"
-                  ? "bg-[var(--accent-soft)] text-[var(--accent)]"
-                  : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                  ? "border-[var(--accent)] text-[var(--text-primary)]"
+                  : "border-transparent text-[var(--text-muted)] hover:text-[var(--text-secondary)]"
               }`}
             >
               {lang === "ka"
