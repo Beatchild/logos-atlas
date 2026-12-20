@@ -2,25 +2,28 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { ALL_CHAPTER_COMMENTARIES } from "@/data/knowledge/bible-verse-commentaries";
-import { BIBLE_BOOKS, DEUTEROCANON_BOOKS } from "@/domain/bibleBooks";
+import { ALL_BIBLE_BOOKS_77, DEUTEROCANON_BOOKS } from "@/domain/bibleBooks";
 import { DEUTEROCANON_BOOK_COMMENTARIES } from "@/data/knowledge/bible-deuterocanon-commentaries";
 
 const DIR = join(process.cwd(), "public", "bible", "ka");
 const read = (name: string) => JSON.parse(readFileSync(join(DIR, name), "utf8"));
 
 describe("Georgian Bible data integrity", () => {
-  it("every chapter present in the Bible files has a non-empty verse set and a commentary", () => {
+  it("every chapter present in all 77 Bible files (66 canonical + 11 Deuterocanon) has a non-empty verse set and a commentary", () => {
     const missingCommentary: string[] = [];
     const emptyChapters: string[] = [];
-    for (const b of BIBLE_BOOKS) {
+    let verifiedChapters = 0;
+    for (const b of ALL_BIBLE_BOOKS_77) {
       const data = read(`${b.code}.json`) as Record<string, Record<string, string>>;
       for (const [ch, verses] of Object.entries(data)) {
         if (Object.keys(verses).length === 0) emptyChapters.push(`${b.code}.${ch}`);
         if (!ALL_CHAPTER_COMMENTARIES[`${b.code}.${ch}`]) missingCommentary.push(`${b.code}.${ch}`);
+        verifiedChapters++;
       }
     }
     expect(emptyChapters).toEqual([]);
     expect(missingCommentary).toEqual([]);
+    expect(verifiedChapters).toBe(1344);
   });
 
   it("_index.json totals match the actual shard contents", () => {
