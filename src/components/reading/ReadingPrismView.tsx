@@ -347,7 +347,7 @@ export function ReadingPrismView() {
         {/* Sanctuary Distraction-Free Reader + Offline-First 66-Book PWA Cache Manager (v12.0) */}
         <SanctuaryAndOfflineBar />
 
-        {/* Full Georgian Bible Reader (66 Books · 1,185 Chapters · 30,478 Verses + 338K Cross-Refs) */}
+        {/* Full Georgian Bible Reader (66 Books · 1,186 Chapters · 30,478 Verses + 338K Cross-Refs) */}
         <FullBibleReader />
 
         {/* Side-by-Side Parallel Bible Studio + Listen Mode TTS (v8.5) */}

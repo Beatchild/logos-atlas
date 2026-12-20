@@ -236,7 +236,7 @@ export function formatDossierAsMarkdown(dossier: AskAtlasDossier, lang: Locale):
   lines.push("");
 
   if (dossier.scripture.length > 0) {
-    lines.push(lang === "ka" ? "## წმინდა წერილი (1,185 თავი)" : "## Holy Scripture (1,185 Chapters)");
+    lines.push(lang === "ka" ? "## წმინდა წერილი (1,186 თავი)" : "## Holy Scripture (1,186 Chapters)");
     for (const s of dossier.scripture) {
       lines.push(
         `- **${lang === "ka" ? s.bookKa : s.bookEn} ${s.chapter}** — ${

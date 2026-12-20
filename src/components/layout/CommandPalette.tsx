@@ -57,7 +57,7 @@ export function CommandPalette() {
     () => [
       {
         id: "open-full-bible",
-        title: isKa ? "ბიბლიის სრული მკითხველი (66 წიგნი · 1,185/1,185 განმარტება)" : "Full Georgian Bible Reader (66 Books · 1,185 Commentaries)",
+        title: isKa ? "ბიბლიის სრული მკითხველი (66 წიგნი · 1,186 თავის განმარტება)" : "Full Georgian Bible Reader (66 Books · 1,186 Commentaries)",
         sub: isKa ? "100% თავების განმარტება, 338,733 პარალელი, 365-დღიანი გეგმა" : "100% chapter commentaries, 338,733 cross-refs, 365-day plan",
         code: "BIBLE",
         run: () => {

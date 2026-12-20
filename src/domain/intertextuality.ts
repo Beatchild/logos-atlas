@@ -31,7 +31,7 @@ export function readerChapterFor(ref: IntertextRef): number {
  * (public/bible/ka). Verified against the files; the reader cannot open them.
  */
 export const MISSING_SOURCE_CHAPTERS: ReadonlySet<string> = new Set([
-  "1SA.24",
+  // Empty on the original source site as well (orthodox.ge), so they cannot be recovered from it.
   "PSA.94",
   "PRO.26",
   "PRO.27",

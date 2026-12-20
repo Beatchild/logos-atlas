@@ -2,8 +2,8 @@
   "translationKa": "ქართული ბიბლია (ძველი და ახალი აღთქმა · Public Domain)",
   "translationEn": "Georgian Bible (Old & New Testament · Public Domain)",
   "totalBooks": 66,
-  "totalChapters": 1185,
-  "totalVerses": 30478,
+  "totalChapters": 1186,
+  "totalVerses": 30501,
   "books": [
     {
       "code": "GEN",
@@ -65,8 +65,8 @@
       "code": "1SA",
       "number": 9,
       "testament": "OT",
-      "chapters": 30,
-      "verses": 784
+      "chapters": 31,
+      "verses": 807
     },
     {
       "code": "2SA",

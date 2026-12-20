@@ -62,7 +62,7 @@ const STRUCTURED_DATA = {
       "@type": "Dataset",
       name: "Logos Atlas Curated Knowledge Graph & 338,733 Biblical Cross-References",
       description:
-        "66-book Georgian Bible (100% 1,185/1,185 chapter commentaries), 30,478-verse concordance, 338,733 OpenBible cross-references, 1,000+ thinkers, 100 sacred masterpieces, 100-question quiz, 100-quote arena, Concept DNA graph, 60 patristic sources, 50 Georgian classics, 50 sacred sites, 24 Georgian polyphonic chants, and Offline-First PWA.",
+        "66-book Georgian Bible (1,186 chapters with commentary), 30,478-verse concordance, 338,733 OpenBible cross-references, 1,000+ thinkers, 100 sacred masterpieces, 100-question quiz, 100-quote arena, Concept DNA graph, 60 patristic sources, 50 Georgian classics, 50 sacred sites, 24 Georgian polyphonic chants, and Offline-First PWA.",
       license: "https://creativecommons.org/licenses/by-sa/4.0/",
       distribution: [
         {

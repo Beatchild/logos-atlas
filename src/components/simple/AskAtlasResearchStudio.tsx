@@ -67,8 +67,8 @@ export function AskAtlasResearchStudio() {
           </h2>
           <p className="mt-1 max-w-2xl text-[13px] leading-relaxed text-[var(--text-secondary)]">
             {lang === "ka"
-              ? "დასვი ნებისმიერი კითხვა ან თემა — სისტემა მყისიერად აგენერირებს გადამოწმებულ დოსიეს 1,185 ბიბლიის თავიდან, 60 წმინდა მამიდან, 50 ქართული კლასიკიდან, 40 რუსთაველის სტროფიდან და 1,000+ მოაზროვნიდან."
-              : "Ask any question or concept—instantly synthesize a verified dossier across 1,185 Bible chapters, 60 Church Fathers, 50 Georgian classics, 40 Rustaveli stanzas, and 1,000+ thinkers."}
+              ? "დასვი ნებისმიერი კითხვა ან თემა — სისტემა მყისიერად აგენერირებს გადამოწმებულ დოსიეს 1,186 ბიბლიის თავიდან, 60 წმინდა მამიდან, 50 ქართული კლასიკიდან, 40 რუსთაველის სტროფიდან და 1,000+ მოაზროვნიდან."
+              : "Ask any question or concept—instantly synthesize a verified dossier across 1,186 Bible chapters, 60 Church Fathers, 50 Georgian classics, 40 Rustaveli stanzas, and 1,000+ thinkers."}
           </p>
         </div>
 
@@ -166,11 +166,11 @@ export function AskAtlasResearchStudio() {
                 </span>
               </div>
 
-              {/* 1. Scripture (1,185 Chapters) */}
+              {/* 1. Scripture (1,186 Chapters) */}
               {dossier.scripture.length > 0 && (
                 <div>
                   <div className="mb-2 font-mono text-[10.5px] uppercase tracking-[0.14em] text-[var(--accent)]">
-                    {lang === "ka" ? "1. წმინდა წერილი (1,185/1,185 თავი)" : "1. HOLY SCRIPTURE (1,185 CHAPTERS)"}
+                    {lang === "ka" ? "1. წმინდა წერილი (1,186 თავი)" : "1. HOLY SCRIPTURE (1,186 CHAPTERS)"}
                   </div>
                   <div className="grid grid-cols-1 gap-2.5 md:grid-cols-2">
                     {dossier.scripture.map((s) => (

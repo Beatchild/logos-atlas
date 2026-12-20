@@ -113,7 +113,7 @@ export function BibleConcordanceStudio() {
         <div>
           <div className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-[var(--accent)]">
             {lang === "ka"
-              ? "სრულტექსტოვანი კონკორდანსი · 30,478 მუხლი · 66 წიგნი · 1,185/1,185 განმარტება"
+              ? "სრულტექსტოვანი კონკორდანსი · 30,478 მუხლი · 66 წიგნი · 1,186 თავის განმარტება"
               : "FULL-TEXT CONCORDANCE · 30,478 VERSES · 66 BOOKS · 100% CHAPTER COVERAGE"}
           </div>
           <h2 className="font-display mt-1 text-[22px] font-semibold tracking-[-0.02em] text-[var(--text-primary)] md:text-[26px]">
