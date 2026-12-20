@@ -79,6 +79,19 @@ export function CommandPalette() {
         },
       },
       {
+        id: "open-intertextuality",
+        title: isKa ? "ძველი → ახალი აღთქმის ინტერტექსტუალობის რუკა" : "Old → New Testament Intertextuality Map",
+        sub: isKa ? "ციტატები, ექოები და ტიპოლოგია — 1-კლიკით ორივე მუხლზე გადასვლა" : "Quotations, echoes & typology — jump to both passages",
+        code: "OT→NT",
+        run: () => {
+          setSimpleMode(false);
+          setLens("reading");
+          window.setTimeout(() => {
+            document.getElementById("reading-intertextuality")?.scrollIntoView({ behavior: "smooth" });
+          }, 250);
+        },
+      },
+      {
         id: "open-interlinear-25",
         title: isKa ? "3-ენოვანი ბიბლიური ინტერლინეარი (25 პასაჟი)" : "Trilingual Biblical Interlinear Lab (25 Passages)",
         sub: isKa ? "ებრაული/ბერძნული · Strong-ის კოდები · ძველქართული · თანამედროვე" : "Hebrew/Greek · Strong's codes · Classical Georgian · Modern",

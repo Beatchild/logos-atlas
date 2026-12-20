@@ -37,6 +37,10 @@ const TrilingualInterlinearLab = dynamic(
   () => import("./TrilingualInterlinearLab").then((m) => m.TrilingualInterlinearLab),
   { ssr: false }
 );
+const IntertextualityMapView = dynamic(
+  () => import("./IntertextualityMapView").then((m) => m.IntertextualityMapView),
+  { ssr: false }
+);
 import { GeorgianClassicsReader } from "./GeorgianClassicsReader";
 import { GeorgianManuscriptsGallery } from "./GeorgianManuscriptsGallery";
 import { PrayerHymnTreasuryView } from "./PrayerHymnTreasuryView";
@@ -324,6 +328,7 @@ export function ReadingPrismView() {
             { id: "reading-side-by-side", label: lang === "ka" ? "გვერდიგვერდ შედარება" : "Side-by-Side" },
             { id: "reading-concordance", label: lang === "ka" ? "30K კონკორდანსი" : "30K Concordance" },
             { id: "reading-interlinear", label: lang === "ka" ? "3-ენოვანი ინტერლინეარი" : "Interlinear (25)" },
+            { id: "reading-intertextuality", label: lang === "ka" ? "ძველი → ახალი" : "OT → NT Links" },
             { id: "reading-georgian-classics", label: lang === "ka" ? "ქართული ჰაგიოგრაფია" : "Georgian Classics" },
             { id: "reading-georgian-manuscripts", label: lang === "ka" ? "16 ხელნაწერი" : "16 Manuscripts" },
             { id: "reading-prayer-treasury", label: lang === "ka" ? "ლოცვანი და ჰიმნები" : "Prayer Treasury" },
@@ -353,6 +358,9 @@ export function ReadingPrismView() {
 
         {/* 3-Language Biblical Interlinear Laboratory (Hebrew/Greek · Old Georgian · Modern, v14.0) */}
         <TrilingualInterlinearLab />
+
+        {/* Old → New Testament Intertextuality Map (v16.0) */}
+        <IntertextualityMapView />
 
         {/* Georgian Hagiography & Sacred Classics Reader (V-XIII c.) */}
         <GeorgianClassicsReader />
