@@ -4,6 +4,7 @@ import {
   TIER_CAMERA_TARGETS,
   computeLibrary3DBookPlacements,
 } from "@/domain/library3dLayout";
+import { ROTUNDA_INTERACTIVE_ARTIFACTS } from "@/domain/library3dArtifacts";
 
 describe("library3dLayout domain", () => {
   it("places all 77 Georgian Orthodox Bible books around the 3D rotunda", () => {
@@ -31,5 +32,21 @@ describe("library3dLayout domain", () => {
 
   it("exposes camera flight targets for center, OT, DC, and NT wings", () => {
     expect(Object.keys(TIER_CAMERA_TARGETS).sort()).toEqual(["DC", "NT", "OT", "center"]);
+  });
+
+  it("maps all 9 interactive 3D busts, globes, and codex to valid 77-book codes", () => {
+    const placements = computeLibrary3DBookPlacements();
+    const validCodes = new Set(placements.map((p) => p.book.code));
+    expect(ROTUNDA_INTERACTIVE_ARTIFACTS.length).toBe(9);
+    expect(ROTUNDA_INTERACTIVE_ARTIFACTS.filter((a) => a.kind === "bust").length).toBe(6);
+    expect(ROTUNDA_INTERACTIVE_ARTIFACTS.filter((a) => a.kind === "globe").length).toBe(2);
+    expect(ROTUNDA_INTERACTIVE_ARTIFACTS.filter((a) => a.kind === "codex").length).toBe(1);
+
+    for (const art of ROTUNDA_INTERACTIVE_ARTIFACTS) {
+      expect(art.linkedBookCodes.length).toBeGreaterThanOrEqual(3);
+      for (const code of art.linkedBookCodes) {
+        expect(validCodes.has(code)).toBe(true);
+      }
+    }
   });
 });

@@ -15,6 +15,11 @@ import {
   computeLibrary3DBookPlacements,
   type Library3DBookPlacement,
 } from "@/domain/library3dLayout";
+import {
+  ROTUNDA_INTERACTIVE_ARTIFACTS,
+  type RotundaInteractiveArtifact,
+} from "@/domain/library3dArtifacts";
+import { getDailyLectionary } from "@/domain/dailyLectionary";
 import { ALL_CHAPTER_COMMENTARIES } from "@/data/knowledge/bible-verse-commentaries";
 
 type BookJsonMap = Record<string, Record<string, string>>;
@@ -319,6 +324,8 @@ export function SacredLibrary3D() {
 
   const [lang, setLang] = useState<"ka" | "en">("ka");
   const [hoveredBook, setHoveredBook] = useState<Library3DBookPlacement | null>(null);
+  const [hoveredArtifact, setHoveredArtifact] = useState<RotundaInteractiveArtifact | null>(null);
+  const [selectedArtifact, setSelectedArtifact] = useState<RotundaInteractiveArtifact | null>(null);
   const [openBook, setOpenBook] = useState<Library3DBookPlacement | null>(null);
   const [catalogueOpen, setCatalogueOpen] = useState<boolean>(false);
   const [catalogueTier, setCatalogueTier] = useState<"ALL" | "OT" | "DC" | "NT">("ALL");
@@ -356,6 +363,12 @@ export function SacredLibrary3D() {
   const keysPressedRef = useRef<Set<string>>(new Set());
   const openBookRef = useRef<Library3DBookPlacement | null>(null);
   openBookRef.current = openBook;
+  const selectedArtifactRef = useRef<RotundaInteractiveArtifact | null>(null);
+  selectedArtifactRef.current = selectedArtifact;
+  const rebuildArcsRef = useRef<((artifact: RotundaInteractiveArtifact | null) => void) | null>(
+    null
+  );
+  const dailyLectionary = useMemo(() => getDailyLectionary(), []);
 
   const toggleCathedralAudio = useCallback(() => {
     if (typeof window === "undefined") return;
@@ -429,18 +442,64 @@ export function SacredLibrary3D() {
     }
   }, []);
 
-  const selectBookToOpen = useCallback((placement: Library3DBookPlacement) => {
-    setCatalogueOpen(false);
-    const dist = 7.4;
-    cameraTargetRef.current.x = Math.sin(placement.angleRad) * dist;
-    cameraTargetRef.current.z = -Math.cos(placement.angleRad) * dist;
-    cameraTargetRef.current.y = Math.max(2.0, placement.y);
-    cameraTargetRef.current.yaw = placement.angleRad;
-    cameraTargetRef.current.pitch = 0;
-    cameraTargetRef.current.fov = 44;
-    setActiveWing(placement.tier);
-    setOpenBook(placement);
-    setChapterNum(1);
+  const selectBookToOpen = useCallback(
+    (placement: Library3DBookPlacement, initialChapter = 1) => {
+      setCatalogueOpen(false);
+      setSelectedArtifact(null);
+      rebuildArcsRef.current?.(null);
+      const dist = 7.4;
+      cameraTargetRef.current.x = Math.sin(placement.angleRad) * dist;
+      cameraTargetRef.current.z = -Math.cos(placement.angleRad) * dist;
+      cameraTargetRef.current.y = Math.max(2.0, placement.y);
+      cameraTargetRef.current.yaw = placement.angleRad;
+      cameraTargetRef.current.pitch = 0;
+      cameraTargetRef.current.fov = 44;
+      setActiveWing(placement.tier);
+      setOpenBook(placement);
+      setChapterNum(initialChapter);
+    },
+    []
+  );
+
+  const selectArtifact = useCallback(
+    (artifact: RotundaInteractiveArtifact) => {
+      setCatalogueOpen(false);
+      if (artifact.kind === "codex") {
+        // Open today's real Georgian Orthodox Daily Lectionary Gospel directly!
+        const match =
+          placements.find((p) => p.book.code === dailyLectionary.gospel.bookCode) ??
+          placements.find((p) => p.book.code === "JHN") ??
+          placements[0];
+        if (match) {
+          selectBookToOpen(match, dailyLectionary.gospel.chapter);
+          return;
+        }
+      }
+
+      setSelectedArtifact(artifact);
+      rebuildArcsRef.current?.(artifact);
+
+      // Glide camera toward the bust/globe so both the sculpture and its glowing golden light arcs are framed!
+      const r = Math.hypot(artifact.x, artifact.z);
+      if (r > 0.5) {
+        const inwardScale = Math.max(0.15, (r - 4.0) / r);
+        cameraTargetRef.current.x = artifact.x * inwardScale;
+        cameraTargetRef.current.z = artifact.z * inwardScale;
+        cameraTargetRef.current.y = 2.35;
+        cameraTargetRef.current.yaw = Math.atan2(
+          artifact.x - cameraTargetRef.current.x,
+          -(artifact.z - cameraTargetRef.current.z)
+        );
+        cameraTargetRef.current.pitch = 0.04;
+        cameraTargetRef.current.fov = 56;
+      }
+    },
+    [dailyLectionary.gospel.bookCode, dailyLectionary.gospel.chapter, placements, selectBookToOpen]
+  );
+
+  const clearSelectedArtifact = useCallback(() => {
+    setSelectedArtifact(null);
+    rebuildArcsRef.current?.(null);
   }, []);
 
   const closeBook = useCallback(() => {
@@ -493,6 +552,7 @@ export function SacredLibrary3D() {
       }
       if (e.key === "Escape") {
         if (openBookRef.current) closeBook();
+        else if (selectedArtifactRef.current) clearSelectedArtifact();
         else if (catalogueOpen) setCatalogueOpen(false);
         return;
       }
@@ -523,7 +583,7 @@ export function SacredLibrary3D() {
       window.removeEventListener("keydown", onKeyDown);
       window.removeEventListener("keyup", onKeyUp);
     };
-  }, [catalogueOpen, closeBook, flyToWing]);
+  }, [catalogueOpen, clearSelectedArtifact, closeBook, flyToWing]);
 
   // === CINEMATIC THREE.JS + UNREAL BLOOM POST-PROCESSING PIPELINE ===
   useEffect(() => {
@@ -743,6 +803,109 @@ export function SacredLibrary3D() {
     const dustPoints = new THREE.Points(dustGeo, dustMat);
     scene.add(dustPoints);
 
+    // === 9. INTERACTIVE 3D MUSEUM ARTIFACTS (6 MARBLE BUSTS + 2 CELESTIAL GLOBES + CENTRAL CODEX) ===
+    const artifactColliders: THREE.Mesh[] = [];
+    const artifactHalos: Array<{
+      artifact: RotundaInteractiveArtifact;
+      ring: THREE.Mesh;
+      mat: THREE.MeshBasicMaterial;
+    }> = [];
+
+    const invisibleHitMat = new THREE.MeshBasicMaterial({
+      transparent: true,
+      opacity: 0,
+      depthWrite: false,
+    });
+
+    for (const art of ROTUNDA_INTERACTIVE_ARTIFACTS) {
+      const hitGeo = new THREE.CylinderGeometry(art.hitRadius, art.hitRadius, art.hitHeight, 14);
+      const hitMesh = new THREE.Mesh(hitGeo, invisibleHitMat);
+      hitMesh.position.set(art.x, art.hitHeight * 0.5, art.z);
+      hitMesh.userData = { artifact: art };
+      scene.add(hitMesh);
+      artifactColliders.push(hitMesh);
+
+      const haloRadius = art.kind === "codex" ? 1.46 : art.kind === "globe" ? 0.56 : 0.52;
+      const haloMat = new THREE.MeshBasicMaterial({
+        color: art.accentHex,
+        transparent: true,
+        opacity: art.kind === "codex" ? 0.34 : 0.22,
+        side: THREE.DoubleSide,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+      });
+      const haloRing = new THREE.Mesh(
+        new THREE.RingGeometry(haloRadius - 0.045, haloRadius, 40),
+        haloMat
+      );
+      haloRing.rotation.x = -Math.PI / 2;
+      haloRing.position.set(art.x, 0.025, art.z);
+      scene.add(haloRing);
+      artifactHalos.push({ artifact: art, ring: haloRing, mat: haloMat });
+    }
+
+    // === 10. 3D GLOWING GOLDEN BEZIER LIGHT ARCS (SCULPTURE -> LINKED BIBLE VOLUMES) ===
+    const lightArcsGroup = new THREE.Group();
+    scene.add(lightArcsGroup);
+    const activeArcPulses: Array<{
+      curve: THREE.QuadraticBezierCurve3;
+      orb: THREE.Mesh;
+      phase: number;
+    }> = [];
+
+    const clearLightArcs = () => {
+      while (lightArcsGroup.children.length > 0) {
+        const ch = lightArcsGroup.children[0];
+        lightArcsGroup.remove(ch);
+        if (ch instanceof THREE.Mesh) {
+          ch.geometry.dispose();
+          if (Array.isArray(ch.material)) ch.material.forEach((m) => m.dispose());
+          else ch.material.dispose();
+        }
+      }
+      activeArcPulses.length = 0;
+    };
+
+    const rebuildLightArcs = (artifact: RotundaInteractiveArtifact | null) => {
+      clearLightArcs();
+      if (!artifact) return;
+
+      const start = new THREE.Vector3(artifact.x, artifact.arcOriginY, artifact.z);
+      const color = new THREE.Color(artifact.accentHex);
+
+      artifact.linkedBookCodes.forEach((code, idx) => {
+        const targetBook = bookMeshes.find((b) => b.placement.book.code === code);
+        if (!targetBook) return;
+        const end = targetBook.basePos.clone().addScaledVector(targetBook.inwardDir, 0.48);
+        const mid = start.clone().lerp(end, 0.5);
+        mid.y = Math.max(start.y, end.y) + 2.2 + (idx % 3) * 0.55;
+
+        const curve = new THREE.QuadraticBezierCurve3(start, mid, end);
+        const tubeGeo = new THREE.TubeGeometry(curve, 44, 0.024, 8, false);
+        const tubeMat = new THREE.MeshBasicMaterial({
+          color,
+          transparent: true,
+          opacity: 0.72,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false,
+        });
+        lightArcsGroup.add(new THREE.Mesh(tubeGeo, tubeMat));
+
+        // Animated luminous light pulse traveling along the arc toward the Bible volume!
+        const orbGeo = new THREE.SphereGeometry(0.085, 12, 12);
+        const orbMat = new THREE.MeshStandardMaterial({
+          color: "#FFF9E8",
+          emissive: color,
+          emissiveIntensity: 3.2,
+          roughness: 0.1,
+        });
+        const orb = new THREE.Mesh(orbGeo, orbMat);
+        lightArcsGroup.add(orb);
+        activeArcPulses.push({ curve, orb, phase: (idx * 0.27) % 1 });
+      });
+    };
+    rebuildArcsRef.current = rebuildLightArcs;
+
     // === POINTER DRAG + RAYCASTING ===
     const raycaster = new THREE.Raycaster();
     const pointer = new THREE.Vector2(-99, -99);
@@ -750,6 +913,7 @@ export function SacredLibrary3D() {
     let pointerDownPos = { x: 0, y: 0 };
     let lastPointer = { x: 0, y: 0 };
     let hoveredIndex = -1;
+    let hoveredArtifactId: string | null = null;
 
     const updatePointerNdc = (clientX: number, clientY: number) => {
       const rect = renderer.domElement.getBoundingClientRect();
@@ -785,15 +949,25 @@ export function SacredLibrary3D() {
       if (dist < 6 && !openBookRef.current) {
         updatePointerNdc(e.clientX, e.clientY);
         raycaster.setFromCamera(pointer, camera);
-        const hits = raycaster.intersectObjects(
+        const bookHits = raycaster.intersectObjects(
           bookMeshes.map((b) => b.mesh),
           false
         );
-        if (hits.length > 0) {
-          const hitPlacement = hits[0].object.userData?.placement as
+        if (bookHits.length > 0) {
+          const hitPlacement = bookHits[0].object.userData?.placement as
             | Library3DBookPlacement
             | undefined;
-          if (hitPlacement) selectBookToOpen(hitPlacement);
+          if (hitPlacement) {
+            selectBookToOpen(hitPlacement);
+            return;
+          }
+        }
+        const artHits = raycaster.intersectObjects(artifactColliders, false);
+        if (artHits.length > 0) {
+          const hitArt = artHits[0].object.userData?.artifact as
+            | RotundaInteractiveArtifact
+            | undefined;
+          if (hitArt) selectArtifact(hitArt);
         }
       }
     };
@@ -905,6 +1079,29 @@ export function SacredLibrary3D() {
         });
       }
 
+      // Animate traveling light pulses along active 3D golden arcs
+      const tSec = frameTick * 0.016;
+      for (const pulse of activeArcPulses) {
+        const u = (tSec * 0.42 + pulse.phase) % 1;
+        pulse.curve.getPointAt(u, pulse.orb.position);
+      }
+
+      // Gentle breathing glow on artifact floor halo rings
+      const activeArtId = selectedArtifactRef.current?.id ?? null;
+      for (const h of artifactHalos) {
+        const isSel = h.artifact.id === activeArtId;
+        const isHov = h.artifact.id === hoveredArtifactId;
+        const targetOpacity = isSel
+          ? 0.85
+          : isHov
+            ? 0.62
+            : (h.artifact.kind === "codex" ? 0.32 : 0.18) + Math.sin(tSec * 1.8) * 0.05;
+        h.mat.opacity += (targetOpacity - h.mat.opacity) * 0.12;
+        const targetScale = isSel ? 1.14 : isHov ? 1.07 : 1.0;
+        h.ring.scale.x += (targetScale - h.ring.scale.x) * 0.12;
+        h.ring.scale.y = h.ring.scale.x;
+      }
+
       if (!isDragging && !openBookRef.current) {
         raycaster.setFromCamera(pointer, camera);
         const hits = raycaster.intersectObjects(
@@ -918,16 +1115,36 @@ export function SacredLibrary3D() {
         if (nextIdx !== hoveredIndex) {
           hoveredIndex = nextIdx;
           setHoveredBook(nextIdx >= 0 ? bookMeshes[nextIdx].placement : null);
-          renderer.domElement.style.cursor = nextIdx >= 0 ? "pointer" : "grab";
         }
+
+        let nextArt: RotundaInteractiveArtifact | null = null;
+        if (nextIdx < 0) {
+          const artHits = raycaster.intersectObjects(artifactColliders, false);
+          if (artHits.length > 0) {
+            nextArt =
+              (artHits[0].object.userData?.artifact as RotundaInteractiveArtifact | undefined) ??
+              null;
+          }
+        }
+        const nextArtId = nextArt?.id ?? null;
+        if (nextArtId !== hoveredArtifactId) {
+          hoveredArtifactId = nextArtId;
+          setHoveredArtifact(nextArt);
+        }
+
+        renderer.domElement.style.cursor =
+          nextIdx >= 0 || nextArtId !== null ? "pointer" : "grab";
       }
 
+      const linkedCodes = selectedArtifactRef.current?.linkedBookCodes;
       for (let i = 0; i < bookMeshes.length; i++) {
         const item = bookMeshes[i];
+        const isLinked = linkedCodes ? linkedCodes.includes(item.placement.book.code) : false;
         const isActive =
           i === hoveredIndex ||
+          isLinked ||
           openBookRef.current?.book.code === item.placement.book.code;
-        const targetPull = isActive ? 0.38 : 0;
+        const targetPull = isActive ? (isLinked ? 0.44 : 0.38) : 0;
         item.currentPull += (targetPull - item.currentPull) * 0.14;
         if (item.currentPull > 0.001 || isActive) {
           item.mesh.position
@@ -948,6 +1165,8 @@ export function SacredLibrary3D() {
       window.removeEventListener("pointerup", onPointerUp);
       renderer.domElement.removeEventListener("wheel", onWheel);
       window.removeEventListener("resize", onResize);
+      clearLightArcs();
+      rebuildArcsRef.current = null;
       pmrem.dispose();
       envTex.dispose();
       skyTex.dispose();
@@ -959,7 +1178,7 @@ export function SacredLibrary3D() {
         container.removeChild(renderer.domElement);
       }
     };
-  }, [placements, selectBookToOpen]);
+  }, [placements, selectArtifact, selectBookToOpen]);
 
   const filteredCatalogue = useMemo(() => {
     const q = catalogueQuery.trim().toLowerCase();
@@ -1128,6 +1347,119 @@ export function SacredLibrary3D() {
         </div>
       )}
 
+      {/* FLOATING HOVER ARTIFACT NAMEPLATE (BUSTS / GLOBES / CODEX) */}
+      {hoveredArtifact && !hoveredBook && !openBook && !catalogueOpen && (
+        <div className="pointer-events-none fixed top-24 left-1/2 z-20 -translate-x-1/2 border border-[#C9A962]/70 bg-[#1C1C1B]/94 px-5 py-2.5 text-center backdrop-blur-sm">
+          <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#C9A962]">
+            {hoveredArtifact.kind === "bust"
+              ? lang === "ka"
+                ? "მარმარილოს ბიუსტი"
+                : "MARBLE BUST"
+              : hoveredArtifact.kind === "globe"
+                ? lang === "ka"
+                  ? "ბიბლიური გეოგრაფია"
+                  : "SACRED GLOBE"
+                : lang === "ka"
+                  ? "დღის სახარება"
+                  : "DAILY CODEX"}{" "}
+            · {lang === "ka" ? hoveredArtifact.eraKa : hoveredArtifact.eraEn}
+          </div>
+          <div className="font-serif mt-0.5 text-[18px] text-[#F4EAD5]">
+            {lang === "ka" ? hoveredArtifact.titleKa : hoveredArtifact.titleEn}
+          </div>
+          <div className="mt-0.5 font-mono text-[10px] text-[#9C9A94]">
+            {hoveredArtifact.kind === "codex"
+              ? lang === "ka"
+                ? `დააკლიკე დღის საკითხავის გასახსნელად (${dailyLectionary.gospel.labelKa})`
+                : `Click to open today's reading (${dailyLectionary.gospel.labelEn})`
+              : lang === "ka"
+                ? "დააკლიკე 3D სინათლის სხივებისა და წიგნების სანახავად"
+                : "Click to illuminate linked Scripture arcs"}
+          </div>
+        </div>
+      )}
+
+      {/* ACTIVE ARTIFACT DOSSIER CARD (WHEN A BUST OR GLOBE IS CLICKED) */}
+      {selectedArtifact && !openBook && (
+        <div className="fixed bottom-24 left-4 z-20 w-[min(92vw,390px)] border border-[#C9A962]/45 bg-[#161513]/94 p-4 backdrop-blur-md sm:left-6">
+          <div className="flex items-start justify-between gap-3">
+            <div>
+              <div className="font-mono text-[9.5px] uppercase tracking-[0.18em] text-[#C9A962]">
+                {selectedArtifact.kind === "bust"
+                  ? lang === "ka"
+                    ? "ინტერტექსტუალური სხივები · ბიუსტი"
+                    : "INTERTEXTUAL ARCS · BUST"
+                  : lang === "ka"
+                    ? "ბიბლიური გეოგრაფიის გლობუსი"
+                    : "SACRED GEOGRAPHY GLOBE"}{" "}
+                · {lang === "ka" ? selectedArtifact.eraKa : selectedArtifact.eraEn}
+              </div>
+              <h3 className="font-serif mt-0.5 text-[20px] text-[#F4EAD5]">
+                {lang === "ka" ? selectedArtifact.titleKa : selectedArtifact.titleEn}
+              </h3>
+              <p className="text-[11.5px] text-[#A8A49B]">
+                {lang === "ka" ? selectedArtifact.subtitleKa : selectedArtifact.subtitleEn}
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={clearSelectedArtifact}
+              aria-label="Close"
+              className="cursor-pointer border border-white/15 px-2 py-0.5 font-mono text-[11px] text-[#9C9A94] transition hover:border-[#C9A962] hover:text-[#F4EAD5]"
+            >
+              ✕
+            </button>
+          </div>
+
+          <p className="mt-2.5 border-l border-[#C9A962]/50 pl-2.5 font-serif text-[13px] italic leading-relaxed text-[#E3DDD0]">
+            {lang === "ka" ? selectedArtifact.quoteKa : selectedArtifact.quoteEn}
+          </p>
+
+          <div className="mt-3">
+            <div className="font-mono text-[9.5px] uppercase tracking-[0.14em] text-[#9C9A94]">
+              {lang === "ka"
+                ? "განათებული ბიბლიური ტომები თაროებზე:"
+                : "Illuminated Scripture Volumes:"}
+            </div>
+            <div className="mt-1.5 flex flex-wrap gap-1.5">
+              {selectedArtifact.linkedBookCodes.map((code) => {
+                const match = placements.find((p) => p.book.code === code);
+                if (!match) return null;
+                return (
+                  <button
+                    key={code}
+                    type="button"
+                    onClick={() => selectBookToOpen(match)}
+                    className="cursor-pointer border border-[#C9A962]/45 bg-[#C9A962]/12 px-2.5 py-1 font-mono text-[10.5px] text-[#F4EAD5] transition hover:bg-[#C9A962] hover:text-[#161513]"
+                  >
+                    {lang === "ka" ? match.book.ka : match.book.en}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="mt-3 flex items-center justify-between border-t border-white/10 pt-2.5">
+            {selectedArtifact.nodeId ? (
+              <Link
+                href={`/node/${selectedArtifact.nodeId}`}
+                className="font-mono text-[10.5px] uppercase tracking-[0.12em] text-[#C9A962] transition hover:text-[#F4EAD5]"
+              >
+                {lang === "ka" ? "სრული დოსიე ატლასში →" : "Full Atlas Dossier →"}
+              </Link>
+            ) : (
+              <Link
+                href="/reading"
+                className="font-mono text-[10.5px] uppercase tracking-[0.12em] text-[#7FD1D8] transition hover:text-[#F4EAD5]"
+              >
+                {lang === "ka" ? "ბიბლიური რუკის გახსნა →" : "Open Biblical Atlas →"}
+              </Link>
+            )}
+            <span className="font-mono text-[9.5px] text-[#78756E]">[ESC]</span>
+          </div>
+        </div>
+      )}
+
       {/* BOTTOM-CENTER MINIMALIST PERIMETER DOCK */}
       {!openBook && (
         <div className="fixed right-4 bottom-5 left-4 z-20 flex flex-col items-center gap-2">
@@ -1143,6 +1475,19 @@ export function SacredLibrary3D() {
             >
               {lang === "ka" ? "კატალოგი" : "Catalogue"}{" "}
               <span className="ml-1 opacity-60">[B]</span>
+            </button>
+
+            <span className="h-4 w-px bg-white/15" />
+
+            <button
+              type="button"
+              onClick={() => {
+                const codex = ROTUNDA_INTERACTIVE_ARTIFACTS.find((a) => a.kind === "codex");
+                if (codex) selectArtifact(codex);
+              }}
+              className="cursor-pointer px-3 py-2 font-mono text-[11px] text-[#E8C77B] transition hover:text-[#FFF4DC]"
+            >
+              {lang === "ka" ? "დღის კოდექსი" : "Daily Codex"}
             </button>
 
             <span className="h-4 w-px bg-white/15" />
