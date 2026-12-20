@@ -493,8 +493,13 @@ export function FullBibleReader() {
     };
   }, [bookCode, lang]);
 
-  // Load OpenBible cross-references shard from /openbible/<CODE>.json
+  // Load OpenBible cross-references shard from /openbible/<CODE>.json (66 canonical books only)
   useEffect(() => {
+    if (currentBook.testament === "DC") {
+      setCrossRefMap({});
+      setLoadingCrossRefs(false);
+      return;
+    }
     let cancelled = false;
     async function loadXrefs() {
       const cached = xrefCacheRef.current.get(bookCode);
@@ -530,7 +535,7 @@ export function FullBibleReader() {
     return () => {
       cancelled = true;
     };
-  }, [bookCode]);
+  }, [bookCode, currentBook.testament]);
 
   // Optional English WEB parallel via bible-api.com
   useEffect(() => {
@@ -635,7 +640,7 @@ export function FullBibleReader() {
   const bookPatristicNotes = useMemo(() => {
     return (
       BIBLE_BOOK_PATRISTIC_LINKS[bookCode] ??
-      (currentBook.testament === "OT"
+      (currentBook.testament === "OT" || currentBook.testament === "DC"
         ? DEFAULT_OT_PATRISTIC_NOTES
         : DEFAULT_NT_PATRISTIC_NOTES)
     );
@@ -1581,9 +1586,13 @@ export function FullBibleReader() {
                   ? lang === "ka"
                     ? "ძველი აღთქმა"
                     : "Old Testament"
-                  : lang === "ka"
-                  ? "ახალი აღთქმა"
-                  : "New Testament"}{" "}
+                  : currentBook.testament === "DC"
+                    ? lang === "ka"
+                      ? "დეუტეროკანონი"
+                      : "Deuterocanon"
+                    : lang === "ka"
+                      ? "ახალი აღთქმა"
+                      : "New Testament"}{" "}
                 · {versesList.length} {lang === "ka" ? "მუხლი" : "verses"}
               </p>
             </div>
