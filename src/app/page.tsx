@@ -53,6 +53,10 @@ const ArtifactsView = dynamic(
   () => import("@/components/artifacts/ArtifactsView").then((m) => m.ArtifactsView),
   { ssr: false, loading: () => <SpaceLoadingFallback /> }
 );
+const MyAtlasPortfolioStudio = dynamic(
+  () => import("@/components/studio/MyAtlasPortfolioStudio").then((m) => m.MyAtlasPortfolioStudio),
+  { ssr: false }
+);
 const AcousticsStudio = dynamic(
   () => import("@/components/studio/AcousticsStudio").then((m) => m.AcousticsStudio),
   { ssr: false, loading: () => <SpaceLoadingFallback /> }
@@ -155,6 +159,7 @@ function LogosAtlasShell() {
                 {lens === "studio" && (
                   <div className="h-full w-full flex-1 overflow-y-auto px-5 py-7 pb-24 md:px-10 md:py-9">
                     <div className="mx-auto max-w-[1040px] space-y-6">
+                      <MyAtlasPortfolioStudio />
                       <AcousticsStudio />
                       <ReversePerspective />
                       <SymbolsFieldGuide />
