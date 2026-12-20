@@ -45,6 +45,10 @@ const PatristicCatenaStudio = dynamic(
   () => import("./PatristicCatenaStudio").then((m) => m.PatristicCatenaStudio),
   { ssr: false }
 );
+const BiblicalGeographyAtlas = dynamic(
+  () => import("./BiblicalGeographyAtlas").then((m) => m.BiblicalGeographyAtlas),
+  { ssr: false }
+);
 import { GeorgianClassicsReader } from "./GeorgianClassicsReader";
 import { GeorgianManuscriptsGallery } from "./GeorgianManuscriptsGallery";
 import { PrayerHymnTreasuryView } from "./PrayerHymnTreasuryView";
@@ -334,6 +338,7 @@ export function ReadingPrismView() {
             { id: "reading-interlinear", label: lang === "ka" ? "3-ენოვანი ინტერლინეარი" : "Interlinear (25)" },
             { id: "reading-intertextuality", label: lang === "ka" ? "ძველი → ახალი" : "OT → NT Links" },
             { id: "reading-patristic-catena", label: lang === "ka" ? "პატრისტიკული კატენა" : "Patristic Catena" },
+            { id: "reading-biblical-geography", label: lang === "ka" ? "ბიბლიური რუკა" : "Biblical Map" },
             { id: "reading-georgian-classics", label: lang === "ka" ? "ქართული ჰაგიოგრაფია" : "Georgian Classics" },
             { id: "reading-georgian-manuscripts", label: lang === "ka" ? "16 ხელნაწერი" : "16 Manuscripts" },
             { id: "reading-prayer-treasury", label: lang === "ka" ? "ლოცვანი და ჰიმნები" : "Prayer Treasury" },
@@ -369,6 +374,9 @@ export function ReadingPrismView() {
 
         {/* Patristic Catena — Golden Chain of the Church Fathers (v18.0) */}
         <PatristicCatenaStudio />
+
+        {/* Biblical Historical Geography & Journeys Atlas (v18.5) */}
+        <BiblicalGeographyAtlas />
 
         {/* Georgian Hagiography & Sacred Classics Reader (V-XIII c.) */}
         <GeorgianClassicsReader />
