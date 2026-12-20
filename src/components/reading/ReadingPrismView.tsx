@@ -41,6 +41,10 @@ const IntertextualityMapView = dynamic(
   () => import("./IntertextualityMapView").then((m) => m.IntertextualityMapView),
   { ssr: false }
 );
+const PatristicCatenaStudio = dynamic(
+  () => import("./PatristicCatenaStudio").then((m) => m.PatristicCatenaStudio),
+  { ssr: false }
+);
 import { GeorgianClassicsReader } from "./GeorgianClassicsReader";
 import { GeorgianManuscriptsGallery } from "./GeorgianManuscriptsGallery";
 import { PrayerHymnTreasuryView } from "./PrayerHymnTreasuryView";
@@ -326,9 +330,10 @@ export function ReadingPrismView() {
           items={[
             { id: "reading-full-bible", label: lang === "ka" ? "ბიბლიის სრული ტექსტი" : "Full Bible Reader" },
             { id: "reading-side-by-side", label: lang === "ka" ? "გვერდიგვერდ შედარება" : "Side-by-Side" },
-            { id: "reading-concordance", label: lang === "ka" ? "30K კონკორდანსი" : "30K Concordance" },
+            { id: "reading-concordance", label: lang === "ka" ? "35.8K კონკორდანსი" : "35.8K Concordance" },
             { id: "reading-interlinear", label: lang === "ka" ? "3-ენოვანი ინტერლინეარი" : "Interlinear (25)" },
             { id: "reading-intertextuality", label: lang === "ka" ? "ძველი → ახალი" : "OT → NT Links" },
+            { id: "reading-patristic-catena", label: lang === "ka" ? "პატრისტიკული კატენა" : "Patristic Catena" },
             { id: "reading-georgian-classics", label: lang === "ka" ? "ქართული ჰაგიოგრაფია" : "Georgian Classics" },
             { id: "reading-georgian-manuscripts", label: lang === "ka" ? "16 ხელნაწერი" : "16 Manuscripts" },
             { id: "reading-prayer-treasury", label: lang === "ka" ? "ლოცვანი და ჰიმნები" : "Prayer Treasury" },
@@ -361,6 +366,9 @@ export function ReadingPrismView() {
 
         {/* Old → New Testament Intertextuality Map (v16.0) */}
         <IntertextualityMapView />
+
+        {/* Patristic Catena — Golden Chain of the Church Fathers (v18.0) */}
+        <PatristicCatenaStudio />
 
         {/* Georgian Hagiography & Sacred Classics Reader (V-XIII c.) */}
         <GeorgianClassicsReader />
