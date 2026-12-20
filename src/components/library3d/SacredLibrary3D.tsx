@@ -16,6 +16,8 @@ import {
   type Library3DBookPlacement,
 } from "@/domain/library3dLayout";
 import {
+  CINEMA_TOUR_ACTS,
+  CINEMA_TOUR_DURATION_SEC,
   ROTUNDA_INTERACTIVE_ARTIFACTS,
   type RotundaInteractiveArtifact,
 } from "@/domain/library3dArtifacts";
@@ -333,8 +335,18 @@ export function SacredLibrary3D() {
   const [activeWing, setActiveWing] = useState<"center" | "OT" | "DC" | "NT">("center");
   const [hudState, setHudState] = useState({ headingDeg: 0, camX: 0, camZ: 0 });
   const [audioOn, setAudioOn] = useState<boolean>(false);
+  const [atmosphere, setAtmosphere] = useState<"day" | "vespers">("day");
+  const [tourActive, setTourActive] = useState<boolean>(false);
+  const [tourSec, setTourSec] = useState<number>(0);
   const [modelProgress, setModelProgress] = useState<number>(0);
   const [modelReady, setModelReady] = useState<boolean>(false);
+
+  const atmosphereRef = useRef<"day" | "vespers">("day");
+  atmosphereRef.current = atmosphere;
+  const tourActiveRef = useRef<boolean>(false);
+  tourActiveRef.current = tourActive;
+  const tourStartMsRef = useRef<number>(0);
+  const tourLastActIdRef = useRef<string | null>(null);
 
   const audioCtxRef = useRef<AudioContext | null>(null);
   const audioGainRef = useRef<GainNode | null>(null);
@@ -421,7 +433,28 @@ export function SacredLibrary3D() {
     };
   }, []);
 
+  const stopTour = useCallback(() => {
+    setTourActive(false);
+    tourLastActIdRef.current = null;
+  }, []);
+
+  const toggleCinemaTour = useCallback(() => {
+    if (tourActiveRef.current) {
+      stopTour();
+      return;
+    }
+    setOpenBook(null);
+    setCatalogueOpen(false);
+    setSelectedArtifact(null);
+    rebuildArcsRef.current?.(null);
+    tourStartMsRef.current = performance.now();
+    tourLastActIdRef.current = null;
+    setTourSec(0);
+    setTourActive(true);
+  }, [stopTour]);
+
   const flyToWing = useCallback((wing: "center" | "OT" | "DC" | "NT") => {
+    stopTour();
     setActiveWing(wing);
     const t = TIER_CAMERA_TARGETS[wing];
     if (wing === "center") {
@@ -551,9 +584,18 @@ export function SacredLibrary3D() {
         return;
       }
       if (e.key === "Escape") {
-        if (openBookRef.current) closeBook();
+        if (tourActiveRef.current) stopTour();
+        else if (openBookRef.current) closeBook();
         else if (selectedArtifactRef.current) clearSelectedArtifact();
         else if (catalogueOpen) setCatalogueOpen(false);
+        return;
+      }
+      if (e.key.toLowerCase() === "v" && !openBookRef.current) {
+        setAtmosphere((m) => (m === "day" ? "vespers" : "day"));
+        return;
+      }
+      if (e.key.toLowerCase() === "t" && !openBookRef.current) {
+        toggleCinemaTour();
         return;
       }
       if (e.key.toLowerCase() === "b" && !openBookRef.current) {
@@ -583,7 +625,7 @@ export function SacredLibrary3D() {
       window.removeEventListener("keydown", onKeyDown);
       window.removeEventListener("keyup", onKeyUp);
     };
-  }, [catalogueOpen, clearSelectedArtifact, closeBook, flyToWing]);
+  }, [catalogueOpen, clearSelectedArtifact, closeBook, flyToWing, stopTour, toggleCinemaTour]);
 
   // === CINEMATIC THREE.JS + UNREAL BLOOM POST-PROCESSING PIPELINE ===
   useEffect(() => {
@@ -670,9 +712,51 @@ export function SacredLibrary3D() {
     );
     scene.add(skyDome);
 
+    // Starlit Byzantine Vespers Night Sky Dome (Crossfades in smoothly during Vespers mode)
+    const nightCanvas = document.createElement("canvas");
+    nightCanvas.width = 1024;
+    nightCanvas.height = 512;
+    const nctx = nightCanvas.getContext("2d");
+    if (nctx) {
+      const ng = nctx.createLinearGradient(0, 0, 0, 512);
+      ng.addColorStop(0.0, "#03050E");
+      ng.addColorStop(0.45, "#090F22");
+      ng.addColorStop(0.78, "#161B2E");
+      ng.addColorStop(1.0, "#1B1612");
+      nctx.fillStyle = ng;
+      nctx.fillRect(0, 0, 1024, 512);
+      for (let i = 0; i < 650; i++) {
+        const sx = ((i * 197.3) % 1024);
+        const sy = ((i * 89.7) % 360);
+        const sr = i % 11 === 0 ? 1.8 : i % 3 === 0 ? 1.1 : 0.7;
+        nctx.fillStyle =
+          i % 7 === 0 ? "rgba(255, 224, 158, 0.92)" : "rgba(220, 234, 255, 0.8)";
+        nctx.beginPath();
+        nctx.arc(sx, sy, sr, 0, Math.PI * 2);
+        nctx.fill();
+      }
+    }
+    const nightSkyTex = new THREE.CanvasTexture(nightCanvas);
+    nightSkyTex.colorSpace = THREE.SRGBColorSpace;
+    const nightSkyMat = new THREE.MeshBasicMaterial({
+      map: nightSkyTex,
+      side: THREE.BackSide,
+      transparent: true,
+      opacity: 0,
+      depthWrite: false,
+    });
+    const nightSkyDome = new THREE.Mesh(new THREE.SphereGeometry(50, 32, 24), nightSkyMat);
+    scene.add(nightSkyDome);
+
+    // Warm flickering Vespers candlelight point light
+    const vespersCandleLight = new THREE.PointLight("#FFAE52", 0, 26, 1.4);
+    vespersCandleLight.position.set(0, 5.2, 0);
+    scene.add(vespersCandleLight);
+
     // === 2. BLENDER 5.3 CYCLES-BAKED PANTHEON ROTUNDA (.glb) ===
     const gltfLoader = new GLTFLoader();
     let loadedModelRoot: THREE.Group | null = null;
+    const bakedTintMaterials: THREE.MeshBasicMaterial[] = [];
     gltfLoader.load(
       "/models/logos-rotunda.glb",
       (gltf) => {
@@ -682,6 +766,9 @@ export function SacredLibrary3D() {
             const mat = child.material;
             if (mat && "map" in mat && mat.map) {
               mat.map.anisotropy = renderer.capabilities.getMaxAnisotropy();
+            }
+            if (mat instanceof THREE.MeshBasicMaterial) {
+              bakedTintMaterials.push(mat);
             }
           }
         });
@@ -700,17 +787,15 @@ export function SacredLibrary3D() {
     );
 
     // Volumetric Sunbeam Cone pouring from the open Pantheon Oculus
-    const godRay = new THREE.Mesh(
-      new THREE.ConeGeometry(5.6, 18.8, 48, 1, true),
-      new THREE.MeshBasicMaterial({
-        color: "#FFE8BE",
-        transparent: true,
-        opacity: 0.036,
-        side: THREE.DoubleSide,
-        depthWrite: false,
-        blending: THREE.AdditiveBlending,
-      })
-    );
+    const godRayMat = new THREE.MeshBasicMaterial({
+      color: "#FFE8BE",
+      transparent: true,
+      opacity: 0.036,
+      side: THREE.DoubleSide,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+    });
+    const godRay = new THREE.Mesh(new THREE.ConeGeometry(5.6, 18.8, 48, 1, true), godRayMat);
     godRay.position.set(0, 9.4, 0);
     scene.add(godRay);
 
@@ -934,6 +1019,9 @@ export function SacredLibrary3D() {
         const dx = e.clientX - lastPointer.x;
         const dy = e.clientY - lastPointer.y;
         lastPointer = { x: e.clientX, y: e.clientY };
+        if (tourActiveRef.current && Math.hypot(dx, dy) > 2) {
+          stopTour();
+        }
         cameraTargetRef.current.yaw -= dx * 0.0042;
         cameraTargetRef.current.pitch = Math.max(
           -0.36,
@@ -999,6 +1087,11 @@ export function SacredLibrary3D() {
     // === ANIMATION LOOP ===
     let rafId = 0;
     let frameTick = 0;
+    let atmosphereMix = 0;
+    const dayTint = new THREE.Color("#FFFFFF");
+    const vespersTint = new THREE.Color("#7E5D40");
+    const dayRayColor = new THREE.Color("#FFE8BE");
+    const vespersRayColor = new THREE.Color("#A8C5F0");
     const lookTarget = new THREE.Vector3();
 
     const animate = () => {
@@ -1008,7 +1101,58 @@ export function SacredLibrary3D() {
       const cur = cameraCurrentRef.current;
       const tgt = cameraTargetRef.current;
 
+      // Smooth Day <-> Vespers Candlelit Atmosphere Transition
+      const targetAtmos = atmosphereRef.current === "vespers" ? 1 : 0;
+      atmosphereMix += (targetAtmos - atmosphereMix) * 0.045;
+      nightSkyMat.opacity = atmosphereMix;
+      nightSkyDome.rotation.y += 0.00018;
+      for (const bm of bakedTintMaterials) {
+        bm.color.lerpColors(dayTint, vespersTint, atmosphereMix);
+      }
+      renderer.toneMappingExposure = 1.04 - atmosphereMix * 0.16;
+      bloomPass.strength = 0.24 + atmosphereMix * 0.42;
+      bloomPass.threshold = 0.92 - atmosphereMix * 0.2;
+      hemiLight.intensity = 1.15 - atmosphereMix * 0.58;
+      sunDirLight.intensity = 1.65 - atmosphereMix * 1.15;
+      vespersCandleLight.intensity =
+        atmosphereMix * (26 + Math.sin(frameTick * 0.09) * 3.5 + Math.cos(frameTick * 0.17) * 2.0);
+      godRayMat.color.lerpColors(dayRayColor, vespersRayColor, atmosphereMix);
+      godRayMat.opacity = 0.036 + atmosphereMix * 0.022;
+
+      // 60-Second Choreographed Cinema Tour Autopilot
+      if (tourActiveRef.current && !openBookRef.current) {
+        const elapsed = (performance.now() - tourStartMsRef.current) / 1000;
+        if (elapsed >= CINEMA_TOUR_DURATION_SEC) {
+          stopTour();
+          rebuildArcsRef.current?.(null);
+          setSelectedArtifact(null);
+        } else {
+          const act =
+            CINEMA_TOUR_ACTS.find((a) => elapsed >= a.startSec && elapsed < a.endSec) ??
+            CINEMA_TOUR_ACTS[CINEMA_TOUR_ACTS.length - 1];
+          tgt.x = act.x;
+          tgt.y = act.y;
+          tgt.z = act.z;
+          tgt.yaw = act.yaw;
+          tgt.pitch = act.pitch;
+          tgt.fov = act.fov;
+
+          if (tourLastActIdRef.current !== act.id) {
+            tourLastActIdRef.current = act.id;
+            const hlArt = act.highlightArtifactId
+              ? ROTUNDA_INTERACTIVE_ARTIFACTS.find((a) => a.id === act.highlightArtifactId) ?? null
+              : null;
+            setSelectedArtifact(hlArt && hlArt.kind !== "codex" ? hlArt : null);
+            rebuildArcsRef.current?.(hlArt);
+          }
+          if (frameTick % 10 === 0) {
+            setTourSec(Math.min(CINEMA_TOUR_DURATION_SEC, elapsed));
+          }
+        }
+      }
+
       if (!openBookRef.current && keysPressedRef.current.size > 0) {
+        if (tourActiveRef.current) stopTour();
         const moveSpeed = 0.11;
         const turnSpeed = 0.028;
         const fwdX = Math.sin(tgt.yaw);
@@ -1170,6 +1314,7 @@ export function SacredLibrary3D() {
       pmrem.dispose();
       envTex.dispose();
       skyTex.dispose();
+      nightSkyTex.dispose();
       if (loadedModelRoot) scene.remove(loadedModelRoot);
       spineTextures.forEach((t) => t.dispose());
       composer.dispose();
@@ -1178,7 +1323,7 @@ export function SacredLibrary3D() {
         container.removeChild(renderer.domElement);
       }
     };
-  }, [placements, selectArtifact, selectBookToOpen]);
+  }, [placements, selectArtifact, selectBookToOpen, stopTour]);
 
   const filteredCatalogue = useMemo(() => {
     const q = catalogueQuery.trim().toLowerCase();
@@ -1292,8 +1437,26 @@ export function SacredLibrary3D() {
         </div>
       </div>
 
-      {/* TOP-RIGHT CATHEDRAL ACOUSTICS & LANGUAGE */}
+      {/* TOP-RIGHT ATMOSPHERE (DAY/VESPERS), CATHEDRAL ACOUSTICS & LANGUAGE */}
       <div className="fixed top-4 right-4 z-20 flex items-center gap-1.5 sm:top-5 sm:right-6">
+        <button
+          type="button"
+          onClick={() => setAtmosphere((m) => (m === "day" ? "vespers" : "day"))}
+          title={lang === "ka" ? "მზიანი დილა ↔ მწუხრის ღამისთევა [V]" : "Sunlit Morning ↔ Candlelit Vespers [V]"}
+          className={`cursor-pointer border px-3 py-2 font-mono text-[11px] uppercase tracking-[0.1em] backdrop-blur-sm transition ${
+            atmosphere === "vespers"
+              ? "border-[#D8B978] bg-[#D8B978]/25 text-[#FFF2D4]"
+              : "border-white/[0.14] bg-[#1C1C1B]/88 text-[#ECEAE4] hover:border-[#C9A962] hover:text-[#C9A962]"
+          }`}
+        >
+          {atmosphere === "vespers"
+            ? lang === "ka"
+              ? "☽ მწუხრი"
+              : "☽ Vespers"
+            : lang === "ka"
+              ? "☀ დილა"
+              : "☀ Morning"}
+        </button>
         <button
           type="button"
           onClick={toggleCathedralAudio}
@@ -1380,7 +1543,7 @@ export function SacredLibrary3D() {
       )}
 
       {/* ACTIVE ARTIFACT DOSSIER CARD (WHEN A BUST OR GLOBE IS CLICKED) */}
-      {selectedArtifact && !openBook && (
+      {selectedArtifact && !openBook && !tourActive && (
         <div className="fixed bottom-24 left-4 z-20 w-[min(92vw,390px)] border border-[#C9A962]/45 bg-[#161513]/94 p-4 backdrop-blur-md sm:left-6">
           <div className="flex items-start justify-between gap-3">
             <div>
@@ -1460,6 +1623,31 @@ export function SacredLibrary3D() {
         </div>
       )}
 
+      {/* CINEMA TOUR SUBTITLE BANNER */}
+      {tourActive && !openBook && (() => {
+        const activeAct =
+          CINEMA_TOUR_ACTS.find((a) => tourSec >= a.startSec && tourSec < a.endSec) ??
+          CINEMA_TOUR_ACTS[CINEMA_TOUR_ACTS.length - 1];
+        const pct = Math.min(100, (tourSec / CINEMA_TOUR_DURATION_SEC) * 100);
+        return (
+          <div className="pointer-events-none fixed bottom-24 left-1/2 z-20 w-[min(92vw,660px)] -translate-x-1/2 border border-[#C9A962]/50 bg-[#12110F]/92 px-5 py-3.5 text-center backdrop-blur-md">
+            <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#C9A962]">
+              {lang === "ka" ? activeAct.eyebrowKa : activeAct.eyebrowEn} ·{" "}
+              {Math.ceil(CINEMA_TOUR_DURATION_SEC - tourSec)}s
+            </div>
+            <p className="font-serif mt-1 text-[15px] leading-snug text-[#F4EAD5] sm:text-[17px]">
+              {lang === "ka" ? activeAct.captionKa : activeAct.captionEn}
+            </p>
+            <div className="mt-2.5 h-[2px] w-full overflow-hidden bg-white/10">
+              <div
+                className="h-full bg-[#C9A962] transition-all duration-300"
+                style={{ width: `${pct}%` }}
+              />
+            </div>
+          </div>
+        );
+      })()}
+
       {/* BOTTOM-CENTER MINIMALIST PERIMETER DOCK */}
       {!openBook && (
         <div className="fixed right-4 bottom-5 left-4 z-20 flex flex-col items-center gap-2">
@@ -1475,6 +1663,26 @@ export function SacredLibrary3D() {
             >
               {lang === "ka" ? "კატალოგი" : "Catalogue"}{" "}
               <span className="ml-1 opacity-60">[B]</span>
+            </button>
+
+            <span className="h-4 w-px bg-white/15" />
+
+            <button
+              type="button"
+              onClick={toggleCinemaTour}
+              className={`cursor-pointer px-3 py-2 font-mono text-[11px] uppercase tracking-[0.08em] transition ${
+                tourActive
+                  ? "bg-[#C9A962] text-[#161513]"
+                  : "text-[#F4EAD5] hover:text-[#C9A962]"
+              }`}
+            >
+              {tourActive
+                ? lang === "ka"
+                  ? "■ ტურის გაჩერება"
+                  : "■ Stop Tour"
+                : lang === "ka"
+                  ? "▶ კინო-ტური"
+                  : "▶ Cinema Tour"}
             </button>
 
             <span className="h-4 w-px bg-white/15" />

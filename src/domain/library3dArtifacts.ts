@@ -211,3 +211,124 @@ export const ROTUNDA_INTERACTIVE_ARTIFACTS: RotundaInteractiveArtifact[] = [
     accentHex: "#F4D484",
   },
 ];
+
+export interface CinemaTourAct {
+  id: string;
+  startSec: number;
+  endSec: number;
+  x: number;
+  y: number;
+  z: number;
+  yaw: number;
+  pitch: number;
+  fov: number;
+  highlightArtifactId?: string;
+  eyebrowKa: string;
+  eyebrowEn: string;
+  captionKa: string;
+  captionEn: string;
+}
+
+/**
+ * 60-second 6-act choreographed cinema crane flythrough through the 3D Pantheon Rotunda.
+ */
+export const CINEMA_TOUR_DURATION_SEC = 60;
+
+export const CINEMA_TOUR_ACTS: CinemaTourAct[] = [
+  {
+    id: "act-oculus",
+    startSec: 0,
+    endSec: 10,
+    x: 0,
+    y: 4.9,
+    z: 6.4,
+    yaw: 0,
+    pitch: 0.34,
+    fov: 62,
+    eyebrowKa: "აქტი I · პანთეონის გუმბათი და ასტროლაბი",
+    eyebrowEn: "ACT I · PANTHEON OCULUS & ASTROLABE",
+    captionKa: "„დასაბამიდან იყო სიტყვა“ — 3,500-წლიანი გზა წმინდა წერილიდან ფილოსოფიამდე.",
+    captionEn: "“In the beginning was the Logos” — a 3,500-year sanctuary of Scripture & philosophy.",
+  },
+  {
+    id: "act-ot-plato",
+    startSec: 10,
+    endSec: 20,
+    x: 2.2,
+    y: 2.45,
+    z: -2.2,
+    yaw: 0.78,
+    pitch: 0.04,
+    fov: 54,
+    highlightArtifactId: "bust-plato",
+    eyebrowKa: "აქტი II · ათენი და ძველი აღთქმა",
+    eyebrowEn: "ACT II · ATHENS & THE OLD TESTAMENT",
+    captionKa: "პლატონის აკადემიიდან შესაქმესა და სიბრძნის წიგნებამდე — ოქროს სინათლის რკალები.",
+    captionEn: "From Plato’s Academy to Genesis and Wisdom — illuminated by living intertextual arcs.",
+  },
+  {
+    id: "act-basil-dc",
+    startSec: 20,
+    endSec: 30,
+    x: -3.9,
+    y: 2.35,
+    z: -1.1,
+    yaw: -1.35,
+    pitch: 0.02,
+    fov: 54,
+    highlightArtifactId: "bust-basil",
+    eyebrowKa: "აქტი III · კაპადოკიელი მამები და 77-წიგნიანი კანონი",
+    eyebrowEn: "ACT III · CAPPADOCIAN FATHERS & 77-BOOK CANON",
+    captionKa: "წმ. ბასილი დიდი — ექვსთა დღეთა განმარტება და ქართული მართლმადიდებლური ბიბლიის სრული კორპუსი.",
+    captionEn: "St. Basil the Great — the Hexaemeron and the complete 77-book Georgian Orthodox canon.",
+  },
+  {
+    id: "act-chrysostom-nt",
+    startSec: 30,
+    endSec: 40,
+    x: -2.6,
+    y: 2.4,
+    z: 2.8,
+    yaw: -2.35,
+    pitch: 0.03,
+    fov: 52,
+    highlightArtifactId: "bust-chrysostom",
+    eyebrowKa: "აქტი IV · ოთხთავი და პავლეს ეპისტოლეები",
+    eyebrowEn: "ACT IV · THE GOSPELS & PAULINE EPISTLES",
+    captionKa: "წმ. იოანე ოქროპირი — სახარების სიტყვა, რომელმაც გარდაქმნა ხმელთაშუა ზღვისა და კავკასიის კულტურა.",
+    captionEn: "St. John Chrysostom — the Gospel word that reshaped Mediterranean and Caucasian civilization.",
+  },
+  {
+    id: "act-petritsi-gelati",
+    startSec: 40,
+    endSec: 50,
+    x: 1.4,
+    y: 2.4,
+    z: 4.1,
+    yaw: 2.85,
+    pitch: 0.05,
+    fov: 54,
+    highlightArtifactId: "bust-petritsi",
+    eyebrowKa: "აქტი V · გელათის აკადემია და ქართული რენესანსი",
+    eyebrowEn: "ACT V · GELATI ACADEMY & GEORGIAN RENAISSANCE",
+    captionKa: "იოანე პეტრიწი და დავით აღმაშენებელი — „მეორე იერუსალიმი და სხვა ათინა“.",
+    captionEn: "Ioane Petritsi & David the Builder — “a Second Jerusalem and another Athens.”",
+  },
+  {
+    id: "act-codex-center",
+    startSec: 50,
+    endSec: 60,
+    x: 0,
+    y: 2.55,
+    z: 3.1,
+    yaw: 0,
+    pitch: -0.22,
+    fov: 50,
+    highlightArtifactId: "central-codex",
+    eyebrowKa: "აქტი VI · ცენტრალური სახარების კოდექსი",
+    eyebrowEn: "ACT VI · THE CENTRAL GOSPEL CODEX",
+    captionKa: "დარბაზი შენია — დააკლიკე ნებისმიერ ტომს, ბიუსტს, გლობუსს ან დღის სახარების კოდექსს.",
+    captionEn: "The sanctuary is yours — click any volume, bust, globe, or the Daily Gospel Codex.",
+  },
+];
+

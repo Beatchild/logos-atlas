@@ -4,7 +4,11 @@ import {
   TIER_CAMERA_TARGETS,
   computeLibrary3DBookPlacements,
 } from "@/domain/library3dLayout";
-import { ROTUNDA_INTERACTIVE_ARTIFACTS } from "@/domain/library3dArtifacts";
+import {
+  CINEMA_TOUR_ACTS,
+  CINEMA_TOUR_DURATION_SEC,
+  ROTUNDA_INTERACTIVE_ARTIFACTS,
+} from "@/domain/library3dArtifacts";
 
 describe("library3dLayout domain", () => {
   it("places all 77 Georgian Orthodox Bible books around the 3D rotunda", () => {
@@ -46,6 +50,18 @@ describe("library3dLayout domain", () => {
       expect(art.linkedBookCodes.length).toBeGreaterThanOrEqual(3);
       for (const code of art.linkedBookCodes) {
         expect(validCodes.has(code)).toBe(true);
+      }
+    }
+  });
+
+  it("defines a seamless 60-second 6-act Cinema Tour referencing valid artifacts", () => {
+    const validArtIds = new Set(ROTUNDA_INTERACTIVE_ARTIFACTS.map((a) => a.id));
+    expect(CINEMA_TOUR_ACTS.length).toBe(6);
+    expect(CINEMA_TOUR_ACTS[0].startSec).toBe(0);
+    expect(CINEMA_TOUR_ACTS[CINEMA_TOUR_ACTS.length - 1].endSec).toBe(CINEMA_TOUR_DURATION_SEC);
+    for (const act of CINEMA_TOUR_ACTS) {
+      if (act.highlightArtifactId) {
+        expect(validArtIds.has(act.highlightArtifactId)).toBe(true);
       }
     }
   });
