@@ -11,6 +11,7 @@ import {
 } from "@/domain/bibleConcordance";
 
 let cachedOtRows: ConcordanceCorpusRow[] | null = null;
+let cachedDcRows: ConcordanceCorpusRow[] | null = null;
 let cachedNtRows: ConcordanceCorpusRow[] | null = null;
 
 export function BibleConcordanceStudio() {
@@ -21,21 +22,24 @@ export function BibleConcordanceStudio() {
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
   const [otRows, setOtRows] = useState<ConcordanceCorpusRow[] | null>(cachedOtRows);
+  const [dcRows, setDcRows] = useState<ConcordanceCorpusRow[] | null>(cachedDcRows);
   const [ntRows, setNtRows] = useState<ConcordanceCorpusRow[] | null>(cachedNtRows);
   const [visibleLimit, setVisibleLimit] = useState<number>(30);
 
   const ensureCorpusLoaded = useCallback(async () => {
-    if (cachedOtRows && cachedNtRows) {
+    if (cachedOtRows && cachedDcRows && cachedNtRows) {
       setOtRows(cachedOtRows);
+      setDcRows(cachedDcRows);
       setNtRows(cachedNtRows);
       return;
     }
     setLoading(true);
     setError(null);
     try {
-      const [ntRes, otRes] = await Promise.all([
+      const [ntRes, otRes, dcRes] = await Promise.all([
         cachedNtRows ? Promise.resolve(null) : fetch("/bible/ka/_search-nt.json"),
         cachedOtRows ? Promise.resolve(null) : fetch("/bible/ka/_search-ot.json"),
+        cachedDcRows ? Promise.resolve(null) : fetch("/bible/ka/_search-dc.json"),
       ]);
       if (ntRes) {
         if (!ntRes.ok) throw new Error(`NT corpus HTTP ${ntRes.status}`);
@@ -45,8 +49,13 @@ export function BibleConcordanceStudio() {
         if (!otRes.ok) throw new Error(`OT corpus HTTP ${otRes.status}`);
         cachedOtRows = (await otRes.json()) as ConcordanceCorpusRow[];
       }
+      if (dcRes) {
+        if (!dcRes.ok) throw new Error(`DC corpus HTTP ${dcRes.status}`);
+        cachedDcRows = (await dcRes.json()) as ConcordanceCorpusRow[];
+      }
       setNtRows(cachedNtRows);
       setOtRows(cachedOtRows);
+      setDcRows(cachedDcRows);
     } catch (e) {
       setError(
         lang === "ka"
@@ -59,19 +68,20 @@ export function BibleConcordanceStudio() {
   }, [lang]);
 
   useEffect(() => {
-    if (query.trim().length >= 2 && (!otRows || !ntRows) && !loading) {
+    if (query.trim().length >= 2 && (!otRows || !dcRows || !ntRows) && !loading) {
       void ensureCorpusLoaded();
     }
-  }, [query, otRows, ntRows, loading, ensureCorpusLoaded]);
+  }, [query, otRows, dcRows, ntRows, loading, ensureCorpusLoaded]);
 
   const result = useMemo(() => {
-    if (!otRows || !ntRows || query.trim().length < 2) return null;
+    if (!otRows || !dcRows || !ntRows || query.trim().length < 2) return null;
     return runConcordanceSearch(otRows, ntRows, query, {
       scope,
       bookCodeFilter: bookFilter,
       maxHits: 150,
+      dcRows,
     });
-  }, [otRows, ntRows, query, scope, bookFilter]);
+  }, [otRows, dcRows, ntRows, query, scope, bookFilter]);
 
   const top12Books = useMemo(() => result?.topBooks.slice(0, 12) ?? [], [result]);
   const maxBookCount = top12Books[0]?.count ?? 1;
@@ -80,7 +90,7 @@ export function BibleConcordanceStudio() {
     setBookFilter(null);
     setVisibleLimit(30);
     setQuery(term);
-    if (!otRows || !ntRows) void ensureCorpusLoaded();
+    if (!otRows || !dcRows || !ntRows) void ensureCorpusLoaded();
   };
 
   const handleJumpToVerse = (bookCode: string, chapter: number, verse: number) => {
@@ -101,7 +111,12 @@ export function BibleConcordanceStudio() {
     result && result.totalMatches > 0
       ? Math.round((result.otMatches / result.totalMatches) * 100)
       : 0;
-  const ntPct = result && result.totalMatches > 0 ? 100 - otPct : 0;
+  const dcPct =
+    result && result.totalMatches > 0
+      ? Math.round((result.dcMatches / result.totalMatches) * 100)
+      : 0;
+  const ntPct =
+    result && result.totalMatches > 0 ? Math.max(0, 100 - otPct - dcPct) : 0;
 
   return (
     <section
@@ -113,8 +128,8 @@ export function BibleConcordanceStudio() {
         <div>
           <div className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-[var(--accent)]">
             {lang === "ka"
-              ? "სრულტექსტოვანი კონკორდანსი · 30,478 მუხლი · 66 წიგნი · 1,186 თავის განმარტება"
-              : "FULL-TEXT CONCORDANCE · 30,478 VERSES · 66 BOOKS · 100% CHAPTER COVERAGE"}
+              ? "სრულტექსტოვანი კონკორდანსი · 35,821 მუხლი · 77 წიგნი · 1,344 თავი"
+              : "FULL-TEXT CONCORDANCE · 35,821 VERSES · 77 BOOKS · 1,344 CHAPTERS"}
           </div>
           <h2 className="font-display mt-1 text-[22px] font-semibold tracking-[-0.02em] text-[var(--text-primary)] md:text-[26px]">
             {lang === "ka"
@@ -123,8 +138,8 @@ export function BibleConcordanceStudio() {
           </h2>
           <p className="mt-1 max-w-2xl text-[13px] leading-relaxed text-[var(--text-secondary)]">
             {lang === "ka"
-              ? "მოძებნე ნებისმიერი ქართული სიტყვა ან ფუძე მთელ ბიბლიაში, ნახე წიგნების მიხედვით განაწილების დიაგრამა და 1 კლიკით გადადი ზუსტ მუხლზე."
-              : "Search any Georgian word or root across all 30,478 verses, inspect per-book frequency bars, and jump straight to the verse in the full Bible reader."}
+              ? "მოძებნე ნებისმიერი ქართული სიტყვა ან ფუძე 77-ვე წიგნში (ძველი, დეუტეროკანონი და ახალი აღთქმა), ნახე წიგნების მიხედვით განაწილების დიაგრამა და 1 კლიკით გადადი ზუსტ მუხლზე."
+              : "Search any Georgian word or root across all 35,821 verses (77 Orthodox canon books), inspect per-book frequency bars, and jump straight to the verse in the full Bible reader."}
           </p>
         </div>
 
@@ -132,8 +147,9 @@ export function BibleConcordanceStudio() {
         <div className="flex flex-wrap items-center gap-1.5">
           {(
             [
-              { id: "ALL", ka: "მთელი ბიბლია", en: "All 66 Books" },
+              { id: "ALL", ka: "მთელი 77 წიგნი", en: "All 77 Books" },
               { id: "OT", ka: "ძველი აღთქმა", en: "Old Testament" },
+              { id: "DC", ka: "დეუტერო.", en: "Deuterocanon" },
               { id: "NT", ka: "ახალი აღთქმა", en: "New Testament" },
             ] as const
           ).map((item) => (
@@ -218,8 +234,8 @@ export function BibleConcordanceStudio() {
       {loading && (
         <div className="mt-5 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-elevated)] px-4 py-5 text-center text-[13px] text-[var(--text-secondary)]">
           {lang === "ka"
-            ? "იტვირთება 30,478 ბიბლიური მუხლის კონკორდანსი..."
-            : "Loading 30,478-verse Georgian Bible concordance..."}
+            ? "იტვირთება 77 წიგნის (35,821 მუხლის) კონკორდანსი..."
+            : "Loading 77-book (35,821-verse) Georgian Bible concordance..."}
         </div>
       )}
 
@@ -233,7 +249,7 @@ export function BibleConcordanceStudio() {
       {result && !loading && (
         <div className="mt-5 space-y-5">
           {/* Metrics Row */}
-          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-5">
             <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-elevated)] px-3.5 py-3">
               <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--text-muted)]">
                 {lang === "ka" ? "სულ მუხლი" : "Total Matches"}
@@ -247,7 +263,7 @@ export function BibleConcordanceStudio() {
                 {lang === "ka" ? "წიგნები" : "Books Matched"}
               </div>
               <div className="mt-1 font-mono text-[22px] font-semibold tabular-nums text-[var(--text-primary)]">
-                {result.booksMatched} / 66
+                {result.booksMatched} / 77
               </div>
             </div>
             <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-elevated)] px-3.5 py-3">
@@ -257,6 +273,15 @@ export function BibleConcordanceStudio() {
               <div className="mt-1 font-mono text-[20px] font-semibold tabular-nums text-[var(--text-primary)]">
                 {result.otMatches.toLocaleString()}{" "}
                 <span className="text-[11px] font-normal text-[var(--text-muted)]">({otPct}%)</span>
+              </div>
+            </div>
+            <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-elevated)] px-3.5 py-3">
+              <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--text-muted)]">
+                {lang === "ka" ? "დეუტეროკანონი" : "Deuterocanon"}
+              </div>
+              <div className="mt-1 font-mono text-[20px] font-semibold tabular-nums text-[var(--text-primary)]">
+                {result.dcMatches.toLocaleString()}{" "}
+                <span className="text-[11px] font-normal text-[var(--text-muted)]">({dcPct}%)</span>
               </div>
             </div>
             <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-elevated)] px-3.5 py-3">
@@ -316,7 +341,12 @@ export function BibleConcordanceStudio() {
                           style={{
                             width: `${pct}%`,
                             backgroundColor:
-                              bin.testament === "NT" ? "var(--accent)" : "var(--text-secondary)",
+                              bin.testament === "NT"
+                                ? "var(--accent)"
+                                : bin.testament === "DC"
+                                  ? "var(--accent)"
+                                  : "var(--text-secondary)",
+                            opacity: bin.testament === "DC" ? 0.55 : 1,
                           }}
                         />
                       </div>
@@ -354,9 +384,13 @@ export function BibleConcordanceStudio() {
                           ? lang === "ka"
                             ? "ძვ. აღთქმა"
                             : "OT"
-                          : lang === "ka"
-                            ? "ახ. აღთქმა"
-                            : "NT"}
+                          : hit.testament === "DC"
+                            ? lang === "ka"
+                              ? "დეუტერო."
+                              : "DC"
+                            : lang === "ka"
+                              ? "ახ. აღთქმა"
+                              : "NT"}
                       </span>
                     </div>
                     <p className="mt-1.5 text-[13.5px] leading-relaxed text-[var(--text-primary)]">

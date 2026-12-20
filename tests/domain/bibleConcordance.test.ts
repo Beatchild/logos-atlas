@@ -18,27 +18,48 @@ const SAMPLE_NT: ConcordanceCorpusRow[] = [
   [42, 1, 5, "და ნათელი იგი ბნელსა შინა ჩანს, და ბნელი იგი მას ვერ ეწია."],
 ];
 
+const SAMPLE_DC: ConcordanceCorpusRow[] = [
+  [66, 5, 12, "ნათელსა ცისასა არა ვხედავ."],
+  [69, 1, 1, "ყოველი სიბრძნე უფლისა მიერ არს და მის თანა არს უკუნისამდე."],
+];
+
 describe("bibleConcordance domain", () => {
-  it("counts OT and NT matches and aggregates per-book frequencies", () => {
-    const res = runConcordanceSearch(SAMPLE_OT, SAMPLE_NT, "ნათელ");
-    expect(res.totalMatches).toBe(3);
+  it("counts OT, DC, and NT matches and aggregates per-book frequencies", () => {
+    const res = runConcordanceSearch(SAMPLE_OT, SAMPLE_NT, "ნათელ", {
+      dcRows: SAMPLE_DC,
+    });
+    expect(res.totalMatches).toBe(4);
     expect(res.otMatches).toBe(1);
+    expect(res.dcMatches).toBe(1);
     expect(res.ntMatches).toBe(2);
-    expect(res.booksMatched).toBe(2);
+    expect(res.booksMatched).toBe(3);
     expect(res.topBooks[0].bookCode).toBe("JHN");
     expect(res.topBooks[0].count).toBe(2);
-    expect(res.topBooks[1].bookCode).toBe("GEN");
-    expect(res.topBooks[1].count).toBe(1);
+    expect(res.topBooks.map((b) => b.bookCode)).toContain("TOB");
   });
 
-  it("supports Testament scope and bookCodeFilter", () => {
-    const ntOnly = runConcordanceSearch(SAMPLE_OT, SAMPLE_NT, "ნათელ", { scope: "NT" });
+  it("supports Testament scope (OT, DC, NT) and bookCodeFilter", () => {
+    const ntOnly = runConcordanceSearch(SAMPLE_OT, SAMPLE_NT, "ნათელ", {
+      scope: "NT",
+      dcRows: SAMPLE_DC,
+    });
     expect(ntOnly.totalMatches).toBe(2);
     expect(ntOnly.otMatches).toBe(0);
+    expect(ntOnly.dcMatches).toBe(0);
+
+    const dcOnly = runConcordanceSearch(SAMPLE_OT, SAMPLE_NT, "სიბრძნ", {
+      scope: "DC",
+      dcRows: SAMPLE_DC,
+    });
+    expect(dcOnly.totalMatches).toBe(1);
+    expect(dcOnly.dcMatches).toBe(1);
+    expect(dcOnly.hits[0].bookCode).toBe("SIR");
+    expect(dcOnly.hits[0].testament).toBe("DC");
 
     const genOnly = runConcordanceSearch(SAMPLE_OT, SAMPLE_NT, "ნათელ", {
       scope: "ALL",
       bookCodeFilter: "GEN",
+      dcRows: SAMPLE_DC,
     });
     expect(genOnly.hits.length).toBe(1);
     expect(genOnly.hits[0].bookCode).toBe("GEN");
