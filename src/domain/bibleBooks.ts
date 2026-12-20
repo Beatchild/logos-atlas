@@ -1,12 +1,16 @@
 export interface BibleBookMeta {
   code: string;
   openBible: string;
-  testament: "OT" | "NT";
+  testament: "OT" | "NT" | "DC";
   ka: string;
   en: string;
 }
 
-export const BIBLE_BOOKS: BibleBookMeta[] = [
+export interface CanonicalBibleBookMeta extends BibleBookMeta {
+  testament: "OT" | "NT";
+}
+
+export const BIBLE_BOOKS: CanonicalBibleBookMeta[] = [
   { code: "GEN", openBible: "GEN", testament: "OT", ka: "დაბადება", en: "Genesis" },
   { code: "EXO", openBible: "EXOD", testament: "OT", ka: "გამოსვლა", en: "Exodus" },
   { code: "LEV", openBible: "LEV", testament: "OT", ka: "ლევიანნი", en: "Leviticus" },
@@ -74,6 +78,22 @@ export const BIBLE_BOOKS: BibleBookMeta[] = [
   { code: "JUD", openBible: "JUDE", testament: "NT", ka: "იუდას", en: "Jude" },
   { code: "REV", openBible: "REV", testament: "NT", ka: "გამოცხადება", en: "Revelation" },
 ];
+
+export const DEUTEROCANON_BOOKS: BibleBookMeta[] = [
+  { code: "TOB", openBible: "TOB", testament: "DC", ka: "ტობითი", en: "Tobit" },
+  { code: "JDT", openBible: "JDT", testament: "DC", ka: "ივდითი", en: "Judith" },
+  { code: "WIS", openBible: "WIS", testament: "DC", ka: "სიბრძნე სოლომონისა", en: "Wisdom of Solomon" },
+  { code: "SIR", openBible: "SIR", testament: "DC", ka: "სიბრძნე ზირაქისა", en: "Sirach (Ecclesiasticus)" },
+  { code: "BAR", openBible: "BAR", testament: "DC", ka: "ბარუქი", en: "Baruch" },
+  { code: "LJE", openBible: "LJE", testament: "DC", ka: "ეპისტოლე იერემიასი", en: "Letter of Jeremiah" },
+  { code: "1MA", openBible: "1MA", testament: "DC", ka: "1 მაკაბელთა", en: "1 Maccabees" },
+  { code: "2MA", openBible: "2MA", testament: "DC", ka: "2 მაკაბელთა", en: "2 Maccabees" },
+  { code: "3MA", openBible: "3MA", testament: "DC", ka: "3 მაკაბელთა", en: "3 Maccabees" },
+  { code: "1ES", openBible: "1ES", testament: "DC", ka: "2 ეზრა (1 ეზდრა)", en: "1 Esdras (2 Ezra)" },
+  { code: "2ES", openBible: "2ES", testament: "DC", ka: "3 ეზრა", en: "2 Esdras (3 Ezra)" },
+];
+
+export const ALL_BIBLE_BOOKS_77: BibleBookMeta[] = [...BIBLE_BOOKS, ...DEUTEROCANON_BOOKS];
 
 const OPENBIBLE_TO_STD: Record<string, string> = {};
 for (const b of BIBLE_BOOKS) {

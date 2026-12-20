@@ -2,7 +2,7 @@
 
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
-import { BIBLE_BOOKS } from "@/domain/bibleBooks";
+import { ALL_BIBLE_BOOKS_77 } from "@/domain/bibleBooks";
 import { ALL_CHAPTER_COMMENTARIES } from "@/data/knowledge/bible-verse-commentaries";
 import { useAtlas } from "@/state/AtlasContext";
 
@@ -85,7 +85,7 @@ export function SanctuaryAndOfflineBar() {
       const count = keys.filter(
         (k) => k.url.includes("/bible/ka/") && !k.url.includes("/_")
       ).length;
-      setCachedCount(Math.min(66, count));
+      setCachedCount(Math.min(77, count));
     } catch {
       // ignore cache API restriction
     }
@@ -143,7 +143,7 @@ export function SanctuaryAndOfflineBar() {
       const cache = await caches.open(BIBLE_CACHE_NAME);
       let done = 0;
       const batchSize = 6;
-      const urls = BIBLE_BOOKS.map((b) => `/bible/ka/${b.code}.json`);
+      const urls = ALL_BIBLE_BOOKS_77.map((b) => `/bible/ka/${b.code}.json`);
       for (let i = 0; i < urls.length; i += batchSize) {
         const batch = urls.slice(i, i + batchSize);
         await Promise.all(
@@ -222,7 +222,7 @@ export function SanctuaryAndOfflineBar() {
   }, [bookData, chapterNum]);
 
   const currentBookMeta = useMemo(
-    () => BIBLE_BOOKS.find((b) => b.code === bookCode) ?? BIBLE_BOOKS[0],
+    () => ALL_BIBLE_BOOKS_77.find((b) => b.code === bookCode) ?? ALL_BIBLE_BOOKS_77[0],
     [bookCode]
   );
 
@@ -364,7 +364,7 @@ export function SanctuaryAndOfflineBar() {
             </span>
             <span>·</span>
             <span className="tabular-nums text-[var(--text-primary)]">
-              {cachedCount} / 66 {lang === "ka" ? "წიგნი ოფლაინ" : "books offline"}
+              {cachedCount} / 77 {lang === "ka" ? "წიგნი ოფლაინ" : "books offline"}
             </span>
           </div>
         </div>
@@ -375,25 +375,25 @@ export function SanctuaryAndOfflineBar() {
               <div className="h-1.5 w-28 overflow-hidden rounded-full bg-[var(--bg-elevated)]">
                 <div
                   className="h-full bg-[var(--accent)] transition-all duration-200"
-                  style={{ width: `${Math.round((downloadProgress / 66) * 100)}%` }}
+                  style={{ width: `${Math.round((downloadProgress / 77) * 100)}%` }}
                 />
               </div>
-              <span className="tabular-nums">{downloadProgress}/66</span>
+              <span className="tabular-nums">{downloadProgress}/77</span>
             </div>
-          ) : cachedCount < 66 ? (
+          ) : cachedCount < 77 ? (
             <button
               type="button"
               onClick={() => void handleDownloadOfflineBible()}
               className="btn-ed-secondary text-[12px]"
             >
               {lang === "ka"
-                ? "ოფლაინ ბიბლიის ჩამოტვირთვა (66 წიგნი)"
-                : "Download Full Bible Offline (66 Books)"}
+                ? "ოფლაინ ბიბლიის ჩამოტვირთვა (77 წიგნი)"
+                : "Download Full Bible Offline (77 Books)"}
             </button>
           ) : (
             <>
               <span className="rounded-full border border-[var(--accent-border)] bg-[var(--accent-soft)] px-3 py-1 font-mono text-[11px] text-[var(--accent)]">
-                {lang === "ka" ? "66/66 ოფლაინ მზადაა" : "66/66 Offline Ready"}
+                {lang === "ka" ? "77/77 ოფლაინ მზადაა" : "77/77 Offline Ready"}
               </span>
               <button
                 type="button"
@@ -435,7 +435,7 @@ export function SanctuaryAndOfflineBar() {
                   color: palette.text,
                 }}
               >
-                {BIBLE_BOOKS.map((b) => (
+                {ALL_BIBLE_BOOKS_77.map((b) => (
                   <option key={b.code} value={b.code}>
                     {lang === "ka" ? b.ka : b.en}
                   </option>

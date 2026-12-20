@@ -2,7 +2,8 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { ALL_CHAPTER_COMMENTARIES } from "@/data/knowledge/bible-verse-commentaries";
-import { BIBLE_BOOKS } from "@/domain/bibleBooks";
+import { BIBLE_BOOKS, DEUTEROCANON_BOOKS } from "@/domain/bibleBooks";
+import { DEUTEROCANON_BOOK_COMMENTARIES } from "@/data/knowledge/bible-deuterocanon-commentaries";
 
 const DIR = join(process.cwd(), "public", "bible", "ka");
 const read = (name: string) => JSON.parse(readFileSync(join(DIR, name), "utf8"));
@@ -49,5 +50,24 @@ describe("Georgian Bible data integrity", () => {
     const idx = read("_index.json") as { totalVerses: number };
     expect(ot.length + nt.length).toBe(idx.totalVerses);
     expect(ot.some((r) => r[0] === 8 && r[1] === 24)).toBe(true);
+  });
+
+  it("all 11 Deuterocanonical books have real Georgian JSON shards, book commentaries, and _search-dc.json", () => {
+    expect(DEUTEROCANON_BOOKS.length).toBe(11);
+    let totalVerses = 0;
+    for (const b of DEUTEROCANON_BOOKS) {
+      expect(DEUTEROCANON_BOOK_COMMENTARIES[b.code]).toBeDefined();
+      const data = read(`${b.code}.json`) as Record<string, Record<string, string>>;
+      const chaps = Object.keys(data);
+      expect(chaps.length, `${b.code} chapters`).toBeGreaterThanOrEqual(1);
+      for (const ch of chaps) {
+        const verses = Object.values(data[ch]);
+        expect(verses.length).toBeGreaterThanOrEqual(1);
+        totalVerses += verses.length;
+      }
+    }
+    const dcRows = read("_search-dc.json") as Array<[number, number, number, string]>;
+    expect(dcRows.length).toBe(totalVerses);
+    expect(totalVerses).toBeGreaterThanOrEqual(5000);
   });
 });

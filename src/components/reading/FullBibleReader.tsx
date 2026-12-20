@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import { BIBLE_BOOKS, type BibleBookMeta } from "@/domain/bibleBooks";
+import { ALL_BIBLE_BOOKS_77, type BibleBookMeta } from "@/domain/bibleBooks";
 import {
   formatDayRangeLabel,
   getBibleReadingPlan365,
@@ -9,6 +9,7 @@ import {
 import { downloadVersePosterPng } from "@/domain/versePosterExport";
 import { BIBLE_ORIGINAL_LEXICON } from "@/data/knowledge/bible-original-lexicon";
 import { BIBLE_66_COMMENTARIES } from "@/data/knowledge/bible-66-commentaries";
+import { DEUTEROCANON_BOOK_COMMENTARIES } from "@/data/knowledge/bible-deuterocanon-commentaries";
 import {
   ALL_CHAPTER_COMMENTARIES,
   ALL_VERSE_COMMENTARIES,
@@ -93,7 +94,7 @@ const BOOKSHELF_GROUPS: Array<{
 ];
 
 const BOOK_BY_CODE = new Map<string, BibleBookMeta>(
-  BIBLE_BOOKS.map((b) => [b.code, b])
+  ALL_BIBLE_BOOKS_77.map((b) => [b.code, b])
 );
 
 function parseRefTarget(ref: string): { code: string; chapter: number; verse: number } | null {
@@ -146,7 +147,7 @@ function highlightMatch(text: string, query: string): React.ReactNode {
 
 export function FullBibleReader() {
   const { lang, setLens, selectNode } = useAtlas();
-  const [testamentFilter, setTestamentFilter] = useState<"ALL" | "OT" | "NT">("ALL");
+  const [testamentFilter, setTestamentFilter] = useState<"ALL" | "OT" | "DC" | "NT">("ALL");
   const [bookCode, setBookCode] = useState<string>("JHN");
   const [chapterNum, setChapterNum] = useState<number>(1);
   const [selectedVerse, setSelectedVerse] = useState<number | null>(1);
@@ -197,7 +198,7 @@ export function FullBibleReader() {
   const verseElRefs = useRef<Record<number, HTMLDivElement | null>>({});
   const speechStopRef = useRef<boolean>(false);
 
-  const currentBook = BOOK_BY_CODE.get(bookCode) ?? BIBLE_BOOKS[0];
+  const currentBook = BOOK_BY_CODE.get(bookCode) ?? ALL_BIBLE_BOOKS_77[0];
   const readingPlan = useMemo(() => getBibleReadingPlan365(), []);
 
   // Deterministic Daily Scripture Reading rotating across all 42 deeply commented chapters
@@ -207,7 +208,7 @@ export function FullBibleReader() {
     const key = keys[daySeed % keys.length] ?? "JHN.1";
     const [cCode, cChapStr] = key.split(".");
     const cChap = Number(cChapStr) || 1;
-    const bMeta = BOOK_BY_CODE.get(cCode) ?? BIBLE_BOOKS[0];
+    const bMeta = BOOK_BY_CODE.get(cCode) ?? ALL_BIBLE_BOOKS_77[0];
     return {
       code: cCode,
       chapter: cChap,
@@ -388,8 +389,8 @@ export function FullBibleReader() {
   const planPercent = Math.round((completedDays.length / 365) * 100);
 
   const filteredBooks = useMemo(() => {
-    if (testamentFilter === "ALL") return BIBLE_BOOKS;
-    return BIBLE_BOOKS.filter((b) => b.testament === testamentFilter);
+    if (testamentFilter === "ALL") return ALL_BIBLE_BOOKS_77;
+    return ALL_BIBLE_BOOKS_77.filter((b) => b.testament === testamentFilter);
   }, [testamentFilter]);
 
   // Lazy-load Full-Bible search corpus shards only when global search is opened
@@ -618,7 +619,8 @@ export function FullBibleReader() {
   }, [selectedVerse, bookCode, chapterNum, loadingBook]);
 
   const activeVerseKey = selectedVerse ? `${bookCode}.${chapterNum}.${selectedVerse}` : null;
-  const activeBookCommentary = BIBLE_66_COMMENTARIES[bookCode] ?? null;
+  const activeBookCommentary =
+    BIBLE_66_COMMENTARIES[bookCode] ?? DEUTEROCANON_BOOK_COMMENTARIES[bookCode] ?? null;
   const activeChapterCommentary = ALL_CHAPTER_COMMENTARIES[`${bookCode}.${chapterNum}`] ?? null;
   const activeVerseCommentary = activeVerseKey ? ALL_VERSE_COMMENTARIES[activeVerseKey] ?? null : null;
   const chapterOldGeorgianWords = useMemo(
@@ -1393,7 +1395,7 @@ export function FullBibleReader() {
                 {globalSearchResult.items.length > 0 && (
                   <div className="max-h-[280px] space-y-1.5 overflow-y-auto pr-1">
                     {globalSearchResult.items.map(([bIdx, chap, vNum, text]) => {
-                      const bMeta = BIBLE_BOOKS[bIdx];
+                      const bMeta = ALL_BIBLE_BOOKS_77[bIdx];
                       if (!bMeta) return null;
                       return (
                         <button
@@ -1469,8 +1471,9 @@ export function FullBibleReader() {
         <div className="flex items-center gap-1 lg:col-span-3">
           {(
             [
-              { id: "ALL", ka: "66", en: "All 66" },
+              { id: "ALL", ka: "77", en: "All 77" },
               { id: "OT", ka: "ძვ. აღთქმა", en: "OT (39)" },
+              { id: "DC", ka: "დეუტერო.", en: "DC (11)" },
               { id: "NT", ka: "ახ. აღთქმა", en: "NT (27)" },
             ] as const
           ).map((t) => (
@@ -1481,6 +1484,8 @@ export function FullBibleReader() {
                 setTestamentFilter(t.id);
                 if (t.id === "OT" && currentBook.testament !== "OT") {
                   jumpTo("GEN", 1, 1);
+                } else if (t.id === "DC" && currentBook.testament !== "DC") {
+                  jumpTo("SIR", 1, 1);
                 } else if (t.id === "NT" && currentBook.testament !== "NT") {
                   jumpTo("MAT", 1, 1);
                 }
