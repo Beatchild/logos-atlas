@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import dynamic from "next/dynamic";
 import { useAtlas } from "@/state/AtlasContext";
 import { UI_STRINGS } from "@/data/ui-strings";
@@ -142,6 +143,12 @@ export function Header() {
               {ch.label}
             </button>
           ))}
+          <Link
+            href="/library-3d"
+            className="relative flex h-full items-center whitespace-nowrap border-b-2 border-transparent text-[13px] font-medium text-[var(--accent)] transition-colors hover:border-[var(--accent)]"
+          >
+            {lang === "ka" ? "3D დარბაზი" : "3D Rotunda"}
+          </Link>
         </nav>
       </div>
 
