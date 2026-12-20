@@ -4,6 +4,10 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import Link from "next/link";
 import * as THREE from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
+import { EffectComposer } from "three/examples/jsm/postprocessing/EffectComposer.js";
+import { RenderPass } from "three/examples/jsm/postprocessing/RenderPass.js";
+import { UnrealBloomPass } from "three/examples/jsm/postprocessing/UnrealBloomPass.js";
+import { OutputPass } from "three/examples/jsm/postprocessing/OutputPass.js";
 import {
   ROTUNDA_SHELF_RADIUS,
   TIER_CAMERA_TARGETS,
@@ -15,7 +19,8 @@ import { ALL_CHAPTER_COMMENTARIES } from "@/data/knowledge/bible-verse-commentar
 type BookJsonMap = Record<string, Record<string, string>>;
 const bookTextCache = new Map<string, BookJsonMap>();
 
-function createMosaicFloorTexture(): THREE.CanvasTexture {
+/** High-contrast Carrara marble & obsidian inlaid floor (Pantheon / Library of Babel feel) */
+function createInlaidMarbleFloorTexture(): THREE.CanvasTexture {
   const size = 1024;
   const canvas = document.createElement("canvas");
   canvas.width = size;
@@ -24,64 +29,82 @@ function createMosaicFloorTexture(): THREE.CanvasTexture {
   if (ctx) {
     const cx = size / 2;
     const cy = size / 2;
-    const bgGrad = ctx.createRadialGradient(cx, cy, 24, cx, cy, 512);
-    bgGrad.addColorStop(0, "#2E2922");
-    bgGrad.addColorStop(0.42, "#1E1C19");
-    bgGrad.addColorStop(0.78, "#161513");
-    bgGrad.addColorStop(1, "#0F0E0D");
-    ctx.fillStyle = bgGrad;
+
+    // Warm sunlit travertine cream base
+    const baseGrad = ctx.createRadialGradient(cx, cy, 40, cx, cy, 512);
+    baseGrad.addColorStop(0, "#E7DFCF");
+    baseGrad.addColorStop(0.45, "#CFC5B2");
+    baseGrad.addColorStop(0.82, "#ACA290");
+    baseGrad.addColorStop(1, "#7B7366");
+    ctx.fillStyle = baseGrad;
     ctx.fillRect(0, 0, size, size);
 
-    // Veined marble / travertine stone pattern
-    for (let i = 0; i < 6500; i++) {
-      const gx = Math.random() * size;
-      const gy = Math.random() * size;
-      ctx.fillStyle =
-        i % 3 === 0 ? "rgba(244,234,213,0.032)" : "rgba(0,0,0,0.065)";
-      ctx.fillRect(gx, gy, 2, 2);
+    // Alternating dark-slate & cream marble radial checkerboard tiles
+    const rings = [88, 152, 224, 302, 384, 468];
+    for (let rIdx = 0; rIdx < rings.length - 1; rIdx++) {
+      const rIn = rings[rIdx];
+      const rOut = rings[rIdx + 1];
+      const segs = 24;
+      for (let s = 0; s < segs; s++) {
+        if ((rIdx + s) % 2 === 0) continue;
+        const a0 = (s / segs) * Math.PI * 2;
+        const a1 = ((s + 1) / segs) * Math.PI * 2;
+        ctx.beginPath();
+        ctx.arc(cx, cy, rOut, a0, a1);
+        ctx.arc(cx, cy, rIn, a1, a0, true);
+        ctx.closePath();
+        ctx.fillStyle = "rgba(38, 35, 31, 0.72)";
+        ctx.fill();
+      }
     }
 
-    // Checkerboard marble ring inlays
-    const rings = [92, 168, 248, 330, 412, 482];
+    // Subtle organic marble veins
+    for (let i = 0; i < 60; i++) {
+      ctx.beginPath();
+      let x = Math.random() * size;
+      let y = Math.random() * size;
+      ctx.moveTo(x, y);
+      for (let step = 0; step < 8; step++) {
+        x += (Math.random() - 0.5) * 90;
+        y += (Math.random() - 0.5) * 90;
+        ctx.lineTo(x, y);
+      }
+      ctx.strokeStyle =
+        i % 2 === 0 ? "rgba(255,250,240,0.14)" : "rgba(60,52,42,0.12)";
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+    }
+
+    // Crisp antique brass inlay rings
     rings.forEach((r, idx) => {
       ctx.beginPath();
       ctx.arc(cx, cy, r, 0, Math.PI * 2);
-      ctx.strokeStyle =
-        idx % 2 === 0 ? "rgba(212,175,106,0.58)" : "rgba(244,234,213,0.16)";
-      ctx.lineWidth = idx % 2 === 0 ? 3.5 : 1.5;
+      ctx.strokeStyle = idx % 2 === 0 ? "#C9A55A" : "rgba(255,248,235,0.4)";
+      ctx.lineWidth = idx % 2 === 0 ? 4 : 1.5;
       ctx.stroke();
     });
 
-    // 24 radial stone inlay rays
-    for (let i = 0; i < 24; i++) {
-      const a = (i * Math.PI * 2) / 24;
-      const isMajor = i % 2 === 0;
-      ctx.beginPath();
-      ctx.moveTo(cx + Math.cos(a) * 92, cy + Math.sin(a) * 92);
-      ctx.lineTo(cx + Math.cos(a) * 482, cy + Math.sin(a) * 482);
-      ctx.strokeStyle = isMajor
-        ? "rgba(212,175,106,0.34)"
-        : "rgba(244,234,213,0.08)";
-      ctx.lineWidth = isMajor ? 2 : 1;
-      ctx.stroke();
-    }
+    // Central 12-point compass medallion in cream + brass
+    ctx.beginPath();
+    ctx.arc(cx, cy, 88, 0, Math.PI * 2);
+    ctx.fillStyle = "#26231F";
+    ctx.fill();
+    ctx.strokeStyle = "#D4AF6A";
+    ctx.lineWidth = 4;
+    ctx.stroke();
 
-    // Central 12-point Georgian-Byzantine compass rosette
     ctx.save();
     ctx.translate(cx, cy);
     for (let i = 0; i < 12; i++) {
       ctx.rotate((Math.PI * 2) / 12);
       ctx.beginPath();
-      ctx.moveTo(0, -14);
-      ctx.lineTo(12, -52);
-      ctx.lineTo(0, -86);
-      ctx.lineTo(-12, -52);
+      ctx.moveTo(0, -16);
+      ctx.lineTo(11, -48);
+      ctx.lineTo(0, -82);
+      ctx.lineTo(-11, -48);
       ctx.closePath();
-      ctx.fillStyle = i % 2 === 0 ? "rgba(212,175,106,0.28)" : "rgba(244,234,213,0.12)";
+      ctx.fillStyle = i % 2 === 0 ? "#D4AF6A" : "#EAE2D2";
       ctx.fill();
-      ctx.strokeStyle = "rgba(212,175,106,0.65)";
-      ctx.lineWidth = 1.4;
-      ctx.stroke();
     }
     ctx.restore();
   }
@@ -91,44 +114,82 @@ function createMosaicFloorTexture(): THREE.CanvasTexture {
   return tex;
 }
 
-function createTravertineTexture(): THREE.CanvasTexture {
+/** Sunlit Carrara Fluted White Marble Texture (albedo + bump) */
+function createCarraraMarbleTextures(): {
+  map: THREE.CanvasTexture;
+  bumpMap: THREE.CanvasTexture;
+} {
   const size = 512;
-  const canvas = document.createElement("canvas");
-  canvas.width = size;
-  canvas.height = size;
-  const ctx = canvas.getContext("2d");
-  if (ctx) {
-    ctx.fillStyle = "#564E43";
+  const albedoCanvas = document.createElement("canvas");
+  albedoCanvas.width = size;
+  albedoCanvas.height = size;
+  const ctx = albedoCanvas.getContext("2d");
+
+  const bumpCanvas = document.createElement("canvas");
+  bumpCanvas.width = size;
+  bumpCanvas.height = size;
+  const bCtx = bumpCanvas.getContext("2d");
+
+  if (ctx && bCtx) {
+    ctx.fillStyle = "#E9E2D4";
     ctx.fillRect(0, 0, size, size);
-    for (let y = 0; y < size; y += 3) {
-      const alpha = 0.04 + Math.sin(y * 0.07) * 0.03;
-      ctx.fillStyle =
-        y % 6 === 0
-          ? `rgba(245,235,215,${alpha})`
-          : `rgba(22,19,16,${alpha * 1.3})`;
-      ctx.fillRect(0, y, size, 2);
+    bCtx.fillStyle = "#808080";
+    bCtx.fillRect(0, 0, size, size);
+
+    // Delicate grey-gold Carrara marble veining
+    for (let i = 0; i < 42; i++) {
+      ctx.beginPath();
+      let x = Math.random() * size;
+      let y = Math.random() * size;
+      ctx.moveTo(x, y);
+      for (let s = 0; s < 6; s++) {
+        x += (Math.random() - 0.5) * 85;
+        y += 30 + Math.random() * 55;
+        ctx.lineTo(x, y);
+      }
+      ctx.strokeStyle =
+        i % 3 === 0 ? "rgba(176, 152, 112, 0.16)" : "rgba(110, 104, 96, 0.14)";
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
     }
-    // Crisp classical fluting channels
-    for (let x = 0; x < size; x += 24) {
-      const g = ctx.createLinearGradient(x, 0, x + 24, 0);
-      g.addColorStop(0, "rgba(0,0,0,0.34)");
-      g.addColorStop(0.25, "rgba(255,244,224,0.12)");
-      g.addColorStop(0.5, "rgba(255,244,224,0.18)");
-      g.addColorStop(0.75, "rgba(255,244,224,0.08)");
-      g.addColorStop(1, "rgba(0,0,0,0.34)");
+
+    // 20 sculpted classical flutes (both shading + real bump depth)
+    const fluteW = size / 20;
+    for (let x = 0; x < size; x += fluteW) {
+      const g = ctx.createLinearGradient(x, 0, x + fluteW, 0);
+      g.addColorStop(0, "rgba(75, 68, 58, 0.28)");
+      g.addColorStop(0.2, "rgba(255, 252, 245, 0.18)");
+      g.addColorStop(0.55, "rgba(255, 252, 245, 0.26)");
+      g.addColorStop(0.85, "rgba(115, 106, 94, 0.18)");
+      g.addColorStop(1, "rgba(75, 68, 58, 0.28)");
       ctx.fillStyle = g;
-      ctx.fillRect(x, 0, 24, size);
+      ctx.fillRect(x, 0, fluteW, size);
+
+      const bg = bCtx.createLinearGradient(x, 0, x + fluteW, 0);
+      bg.addColorStop(0, "#FFFFFF");
+      bg.addColorStop(0.15, "#303030");
+      bg.addColorStop(0.5, "#101010");
+      bg.addColorStop(0.85, "#303030");
+      bg.addColorStop(1, "#FFFFFF");
+      bCtx.fillStyle = bg;
+      bCtx.fillRect(x, 0, fluteW, size);
     }
   }
-  const tex = new THREE.CanvasTexture(canvas);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  tex.wrapS = THREE.RepeatWrapping;
-  tex.wrapT = THREE.RepeatWrapping;
-  tex.anisotropy = 4;
-  return tex;
+
+  const map = new THREE.CanvasTexture(albedoCanvas);
+  map.colorSpace = THREE.SRGBColorSpace;
+  map.wrapS = THREE.RepeatWrapping;
+  map.wrapT = THREE.RepeatWrapping;
+  map.anisotropy = 8;
+
+  const bumpMap = new THREE.CanvasTexture(bumpCanvas);
+  bumpMap.wrapS = THREE.RepeatWrapping;
+  bumpMap.wrapT = THREE.RepeatWrapping;
+  return { map, bumpMap };
 }
 
-function createDomeTexture(): THREE.CanvasTexture {
+/** Sunlit Coffered Pantheon Dome Texture with Warm Gold Rosettes */
+function createSunlitDomeTexture(): THREE.CanvasTexture {
   const w = 1024;
   const h = 512;
   const canvas = document.createElement("canvas");
@@ -137,14 +198,13 @@ function createDomeTexture(): THREE.CanvasTexture {
   const ctx = canvas.getContext("2d");
   if (ctx) {
     const grad = ctx.createLinearGradient(0, 0, 0, h);
-    grad.addColorStop(0, "#6E5538");
-    grad.addColorStop(0.25, "#3E3328");
-    grad.addColorStop(0.65, "#231F1B");
-    grad.addColorStop(1, "#151412");
+    grad.addColorStop(0, "#E9DEC8");
+    grad.addColorStop(0.28, "#C7B89E");
+    grad.addColorStop(0.68, "#8F826E");
+    grad.addColorStop(1, "#544C41");
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, w, h);
 
-    // Pantheon-style stepped coffered panels with gold rosettes
     const cols = 16;
     const rows = 5;
     const cw = w / cols;
@@ -153,20 +213,23 @@ function createDomeTexture(): THREE.CanvasTexture {
       for (let c = 0; c < cols; c++) {
         const x = c * cw;
         const y = r * rh;
-        ctx.strokeStyle = "rgba(212,175,106,0.42)";
-        ctx.lineWidth = 2.5;
-        ctx.strokeRect(x + 6, y + 6, cw - 12, rh - 12);
+        // Stepped recessed coffer
+        ctx.fillStyle = "rgba(42, 36, 28, 0.34)";
+        ctx.fillRect(x + 7, y + 7, cw - 14, rh - 14);
+        ctx.strokeStyle = "#D4AF6A";
+        ctx.lineWidth = 2.2;
+        ctx.strokeRect(x + 7, y + 7, cw - 14, rh - 14);
 
-        ctx.fillStyle = "rgba(0,0,0,0.28)";
-        ctx.fillRect(x + 12, y + 12, cw - 24, rh - 24);
-        ctx.strokeStyle = "rgba(212,175,106,0.22)";
+        ctx.fillStyle = "rgba(25, 21, 16, 0.36)";
+        ctx.fillRect(x + 15, y + 15, cw - 30, rh - 30);
+        ctx.strokeStyle = "rgba(212,175,106,0.45)";
         ctx.lineWidth = 1.2;
-        ctx.strokeRect(x + 16, y + 16, cw - 32, rh - 32);
+        ctx.strokeRect(x + 15, y + 15, cw - 30, rh - 30);
 
-        // Center gold rosette dot
+        // Golden rosette boss
         ctx.beginPath();
-        ctx.arc(x + cw / 2, y + rh / 2, 5, 0, Math.PI * 2);
-        ctx.fillStyle = "rgba(212,175,106,0.55)";
+        ctx.arc(x + cw / 2, y + rh / 2, 6, 0, Math.PI * 2);
+        ctx.fillStyle = "#E5C176";
         ctx.fill();
       }
     }
@@ -186,11 +249,11 @@ function createBookSpineTexture(code: string, baseColor: string): THREE.CanvasTe
   const ctx = canvas.getContext("2d");
   if (ctx) {
     const grad = ctx.createLinearGradient(0, 0, w, 0);
-    grad.addColorStop(0, "#0A0908");
+    grad.addColorStop(0, "#0C0A09");
     grad.addColorStop(0.16, baseColor);
     grad.addColorStop(0.5, baseColor);
     grad.addColorStop(0.84, baseColor);
-    grad.addColorStop(1, "#0A0908");
+    grad.addColorStop(1, "#0C0A09");
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, w, h);
 
@@ -199,26 +262,23 @@ function createBookSpineTexture(code: string, baseColor: string): THREE.CanvasTe
       ctx.fillRect(Math.random() * w, Math.random() * h, 2, 2);
     }
 
-    // Embossed gold foil ribs + double fillet border
-    ctx.fillStyle = "#D9B66F";
+    ctx.fillStyle = "#E2BE74";
     [36, 56, 452, 472].forEach((y) => {
       ctx.fillRect(10, y, w - 20, 7);
     });
 
-    // Gold diamond ornament
     ctx.save();
     ctx.translate(w / 2, 126);
     ctx.rotate(Math.PI / 4);
-    ctx.strokeStyle = "#E2C27D";
+    ctx.strokeStyle = "#E8C780";
     ctx.lineWidth = 3.2;
     ctx.strokeRect(-11, -11, 22, 22);
     ctx.restore();
 
-    // Embossed gold spine code
     ctx.save();
     ctx.translate(w / 2, h / 2 + 24);
     ctx.rotate(-Math.PI / 2);
-    ctx.fillStyle = "#F7EEDB";
+    ctx.fillStyle = "#FAF2E1";
     ctx.font = "700 36px ui-monospace, SFMono-Regular, Menlo, monospace";
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
@@ -231,24 +291,25 @@ function createBookSpineTexture(code: string, baseColor: string): THREE.CanvasTe
   return tex;
 }
 
-function createGlowSpriteTexture(): THREE.CanvasTexture {
-  const size = 128;
-  const canvas = document.createElement("canvas");
-  canvas.width = size;
-  canvas.height = size;
-  const ctx = canvas.getContext("2d");
-  if (ctx) {
-    const g = ctx.createRadialGradient(64, 64, 2, 64, 64, 62);
-    g.addColorStop(0, "rgba(255, 232, 185, 1)");
-    g.addColorStop(0.3, "rgba(235, 186, 108, 0.55)");
-    g.addColorStop(0.7, "rgba(201, 149, 72, 0.14)");
-    g.addColorStop(1, "rgba(201, 149, 72, 0)");
-    ctx.fillStyle = g;
-    ctx.fillRect(0, 0, size, size);
-  }
-  const tex = new THREE.CanvasTexture(canvas);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  return tex;
+/** Sculpted Classical Column Profile via LatheGeometry (Attic base + entasis shaft + capital) */
+function createClassicalColumnGeometry(): THREE.LatheGeometry {
+  const pts: THREE.Vector2[] = [
+    new THREE.Vector2(0.56, 0.0),
+    new THREE.Vector2(0.56, 0.36),
+    new THREE.Vector2(0.49, 0.42),
+    new THREE.Vector2(0.52, 0.52), // lower torus
+    new THREE.Vector2(0.44, 0.62), // scotia
+    new THREE.Vector2(0.48, 0.72), // upper torus
+    new THREE.Vector2(0.38, 0.84), // shaft base
+    new THREE.Vector2(0.36, 5.2),  // gentle entasis swell
+    new THREE.Vector2(0.32, 9.85), // shaft neck
+    new THREE.Vector2(0.37, 9.95), // astragal
+    new THREE.Vector2(0.54, 10.28), // echinus flare
+    new THREE.Vector2(0.6, 10.42),  // abacus
+    new THREE.Vector2(0.6, 10.65),
+    new THREE.Vector2(0.01, 10.65),
+  ];
+  return new THREE.LatheGeometry(pts, 28);
 }
 
 export function SacredLibrary3D() {
@@ -268,27 +329,25 @@ export function SacredLibrary3D() {
   const audioCtxRef = useRef<AudioContext | null>(null);
   const audioGainRef = useRef<GainNode | null>(null);
 
-  // Open Book Reader state
   const [chapterNum, setChapterNum] = useState<number>(1);
   const [bookData, setBookData] = useState<BookJsonMap | null>(null);
   const [loadingBook, setLoadingBook] = useState<boolean>(false);
 
-  // Cinematic Entry Camera: starts at z = 4.6 looking slightly up toward the chandelier & dome,
-  // smoothly glides to eye-level center!
+  // Cinematic Entry Glide: starts elevated looking up toward sunlit oculus & golden astrolabe
   const cameraTargetRef = useRef({
     x: 0,
     y: 2.55,
-    z: 0.4,
+    z: 0.6,
     yaw: 0,
-    pitch: 0.12,
+    pitch: 0.14,
     fov: 58,
   });
   const cameraCurrentRef = useRef({
     x: 0,
-    y: 3.6,
-    z: 5.2,
-    yaw: -0.18,
-    pitch: 0.34,
+    y: 3.8,
+    z: 5.8,
+    yaw: -0.22,
+    pitch: 0.36,
     fov: 64,
   });
   const keysPressedRef = useRef<Set<string>>(new Set());
@@ -342,9 +401,7 @@ export function SacredLibrary3D() {
 
   useEffect(() => {
     return () => {
-      if (audioCtxRef.current) {
-        void audioCtxRef.current.close();
-      }
+      if (audioCtxRef.current) void audioCtxRef.current.close();
     };
   }, []);
 
@@ -353,7 +410,7 @@ export function SacredLibrary3D() {
     const t = TIER_CAMERA_TARGETS[wing];
     if (wing === "center") {
       cameraTargetRef.current.x = 0;
-      cameraTargetRef.current.z = 0.4;
+      cameraTargetRef.current.z = 0.6;
       cameraTargetRef.current.y = 2.55;
       cameraTargetRef.current.yaw = t.yawRad;
       cameraTargetRef.current.pitch = 0.16;
@@ -388,7 +445,6 @@ export function SacredLibrary3D() {
     cameraTargetRef.current.fov = 54;
   }, []);
 
-  // Load real Georgian Bible JSON when a book is opened
   useEffect(() => {
     if (!openBook) {
       setBookData(null);
@@ -425,7 +481,6 @@ export function SacredLibrary3D() {
     };
   }, [openBook]);
 
-  // Keyboard shortcuts + WASD walking
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement | null;
@@ -467,7 +522,7 @@ export function SacredLibrary3D() {
     };
   }, [catalogueOpen, closeBook, flyToWing]);
 
-  // Initialize High-Detail Three.js 3D Domed Rotunda Library
+  // === CINEMATIC THREE.JS + UNREAL BLOOM POST-PROCESSING PIPELINE ===
   useEffect(() => {
     const container = mountRef.current;
     if (!container) return;
@@ -476,11 +531,11 @@ export function SacredLibrary3D() {
     const height = container.clientHeight || window.innerHeight;
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color("#0C0B0A");
-    scene.fog = new THREE.FogExp2("#0C0B0A", 0.017);
+    scene.background = new THREE.Color("#1E1B17");
+    scene.fog = new THREE.FogExp2("#1E1B17", 0.011);
 
     const camera = new THREE.PerspectiveCamera(64, width / height, 0.1, 120);
-    camera.position.set(0, 3.6, 5.2);
+    camera.position.set(0, 3.8, 5.8);
 
     const renderer = new THREE.WebGLRenderer({
       antialias: true,
@@ -491,98 +546,125 @@ export function SacredLibrary3D() {
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.22;
+    renderer.toneMappingExposure = 1.08;
     container.appendChild(renderer.domElement);
 
-    // === PBR ENVIRONMENT MAP FOR GLEAMING ANTIQUE BRASS & MARBLE ===
+    // Post-Processing: RenderPass -> UnrealBloomPass -> OutputPass
+    const composer = new EffectComposer(renderer);
+    composer.addPass(new RenderPass(scene, camera));
+    const bloomPass = new UnrealBloomPass(
+      new THREE.Vector2(width, height),
+      0.38, // restrained cinema bloom strength
+      0.62, // warm spread radius
+      0.84  // high threshold so only sunlit oculus, candles & sconces bloom
+    );
+    composer.addPass(bloomPass);
+    composer.addPass(new OutputPass());
+
+    // PBR Environment Map for gleaming Carrara marble & burnished brass
     const pmrem = new THREE.PMREMGenerator(renderer);
     const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
     scene.environment = envTex;
-    scene.environmentIntensity = 0.45;
+    scene.environmentIntensity = 0.72;
 
-    // === LIGHTING ===
-    const hemiLight = new THREE.HemisphereLight("#FCEAD2", "#1A1612", 0.52);
+    // === SUNLIT ARCHITECTURAL LIGHTING ===
+    const hemiLight = new THREE.HemisphereLight("#FFF5E4", "#362C22", 0.95);
     scene.add(hemiLight);
 
-    const oculusLight = new THREE.PointLight("#F8DAA8", 75, 42, 1.3);
-    oculusLight.position.set(0, 15.8, 0);
-    oculusLight.castShadow = true;
-    oculusLight.shadow.mapSize.set(1024, 1024);
-    scene.add(oculusLight);
+    // Diagonal Afternoon Sunbeam from Oculus
+    const sunDirLight = new THREE.DirectionalLight("#FFE8C2", 2.1);
+    sunDirLight.position.set(5, 22, 4);
+    sunDirLight.castShadow = true;
+    sunDirLight.shadow.mapSize.set(1024, 1024);
+    sunDirLight.shadow.camera.near = 2;
+    sunDirLight.shadow.camera.far = 36;
+    sunDirLight.shadow.camera.left = -14;
+    sunDirLight.shadow.camera.right = 14;
+    sunDirLight.shadow.camera.top = 14;
+    sunDirLight.shadow.camera.bottom = -14;
+    scene.add(sunDirLight);
 
-    const chandelierLight = new THREE.PointLight("#F4C47A", 38, 28, 1.4);
-    chandelierLight.position.set(0, 8.1, 0);
+    const chandelierLight = new THREE.PointLight("#FFD89A", 42, 30, 1.35);
+    chandelierLight.position.set(0, 8.6, 0);
     scene.add(chandelierLight);
 
-    // === SHARED ARCHITECTURAL MATERIALS ===
-    const floorTex = createMosaicFloorTexture();
-    const travertineTex = createTravertineTexture();
-    const domeTex = createDomeTexture();
-    const glowTex = createGlowSpriteTexture();
+    // === PROCEDURAL PBR TEXTURES & MATERIALS ===
+    const floorTex = createInlaidMarbleFloorTexture();
+    const { map: marbleMap, bumpMap: marbleBump } = createCarraraMarbleTextures();
+    const domeTex = createSunlitDomeTexture();
 
-    const colMat = new THREE.MeshStandardMaterial({
-      map: travertineTex,
-      color: "#696054",
-      roughness: 0.48,
-      metalness: 0.12,
+    const marbleMat = new THREE.MeshStandardMaterial({
+      map: marbleMap,
+      bumpMap: marbleBump,
+      bumpScale: 0.045,
+      color: "#F3EDE0",
+      roughness: 0.34,
+      metalness: 0.08,
     });
-    const darkStoneMat = new THREE.MeshStandardMaterial({
-      color: "#221F1C",
-      roughness: 0.72,
-      metalness: 0.15,
+    const travertineArchMat = new THREE.MeshStandardMaterial({
+      color: "#D8CEBC",
+      roughness: 0.46,
+      metalness: 0.06,
+    });
+    const darkMarbleMat = new THREE.MeshStandardMaterial({
+      color: "#2B2723",
+      roughness: 0.32,
+      metalness: 0.22,
     });
     const brassMat = new THREE.MeshStandardMaterial({
-      color: "#D4B06A",
-      roughness: 0.22,
-      metalness: 0.9,
+      color: "#DDB86B",
+      roughness: 0.2,
+      metalness: 0.92,
     });
     const wroughtIronMat = new THREE.MeshStandardMaterial({
-      color: "#1B1B1B",
-      roughness: 0.38,
+      color: "#1F1E1D",
+      roughness: 0.35,
       metalness: 0.85,
     });
     const walnutMat = new THREE.MeshStandardMaterial({
-      color: "#332217",
-      roughness: 0.46,
-      metalness: 0.12,
+      color: "#3B2619",
+      roughness: 0.42,
+      metalness: 0.1,
     });
-    const warmBulbMat = new THREE.MeshBasicMaterial({
-      color: "#FFE9BD",
+    // High-emissive warm lantern material (triggers crisp UnrealBloom!)
+    const bloomLanternMat = new THREE.MeshStandardMaterial({
+      color: "#FFF4DC",
+      emissive: "#FFD68A",
+      emissiveIntensity: 2.2,
+      roughness: 0.15,
     });
 
-    // === 1. REFLECTIVE MOSAIC MARBLE FLOOR ===
+    // === 1. POLISHED INLAID MARBLE FLOOR ===
     const floor = new THREE.Mesh(
       new THREE.CircleGeometry(14.8, 72),
       new THREE.MeshStandardMaterial({
         map: floorTex,
-        roughness: 0.26,
-        metalness: 0.35,
+        roughness: 0.18,
+        metalness: 0.24,
       })
     );
     floor.rotation.x = -Math.PI / 2;
     floor.receiveShadow = true;
     scene.add(floor);
 
-    // === 2. OUTER ROTUNDA WALL, WALNUT BAY BACKING & PANTHEON COFFERED DOME ===
+    // === 2. OUTER NEOCLASSICAL WALL, WALNUT ALCOVES & SUNLIT PANTHEON DOME ===
     const wall = new THREE.Mesh(
       new THREE.CylinderGeometry(13.8, 13.8, 11.4, 64, 1, true),
       new THREE.MeshStandardMaterial({
-        map: travertineTex,
-        color: "#2A2520",
-        roughness: 0.78,
-        metalness: 0.08,
+        color: "#CFC5B3",
+        roughness: 0.58,
+        metalness: 0.06,
         side: THREE.BackSide,
       })
     );
     wall.position.y = 5.7;
     scene.add(wall);
 
-    // Recessed Dark Walnut Bookshelf Backing (Lower + Upper Mezzanine)
     const lowerBack = new THREE.Mesh(
       new THREE.CylinderGeometry(ROTUNDA_SHELF_RADIUS + 0.46, ROTUNDA_SHELF_RADIUS + 0.46, 4.4, 64, 1, true),
       new THREE.MeshStandardMaterial({
-        color: "#1B120C",
-        roughness: 0.68,
+        color: "#22160F",
+        roughness: 0.65,
         side: THREE.BackSide,
       })
     );
@@ -592,8 +674,8 @@ export function SacredLibrary3D() {
     const upperBack = new THREE.Mesh(
       new THREE.CylinderGeometry(ROTUNDA_SHELF_RADIUS + 0.56, ROTUNDA_SHELF_RADIUS + 0.56, 3.8, 64, 1, true),
       new THREE.MeshStandardMaterial({
-        color: "#18100B",
-        roughness: 0.72,
+        color: "#1F140E",
+        roughness: 0.68,
         side: THREE.BackSide,
       })
     );
@@ -604,34 +686,39 @@ export function SacredLibrary3D() {
       new THREE.SphereGeometry(13.8, 64, 32, 0, Math.PI * 2, 0, Math.PI * 0.48),
       new THREE.MeshStandardMaterial({
         map: domeTex,
-        roughness: 0.65,
-        metalness: 0.22,
+        roughness: 0.52,
+        metalness: 0.14,
         side: THREE.BackSide,
       })
     );
     dome.position.y = 10.2;
     scene.add(dome);
 
-    // Glowing Golden Sky Oculus & Double Brass Frame + Volumetric God-Ray
+    // Sunlit Sky Oculus (Triggers gentle golden cinema bloom!)
     const oculusDisc = new THREE.Mesh(
-      new THREE.CircleGeometry(2.45, 48),
-      new THREE.MeshBasicMaterial({ color: "#F6DFB5", side: THREE.DoubleSide })
+      new THREE.CircleGeometry(2.5, 48),
+      new THREE.MeshStandardMaterial({
+        color: "#FFF6E3",
+        emissive: "#FFE5B4",
+        emissiveIntensity: 1.85,
+        side: THREE.DoubleSide,
+      })
     );
     oculusDisc.rotation.x = Math.PI / 2;
     oculusDisc.position.y = 19.2;
     scene.add(oculusDisc);
 
-    const oculusRing = new THREE.Mesh(new THREE.TorusGeometry(2.45, 0.18, 16, 64), brassMat);
+    const oculusRing = new THREE.Mesh(new THREE.TorusGeometry(2.5, 0.2, 16, 64), brassMat);
     oculusRing.rotation.x = Math.PI / 2;
     oculusRing.position.y = 19.0;
     scene.add(oculusRing);
 
     const godRay = new THREE.Mesh(
-      new THREE.ConeGeometry(6.4, 19.2, 48, 1, true),
+      new THREE.ConeGeometry(6.5, 19.2, 48, 1, true),
       new THREE.MeshBasicMaterial({
-        color: "#F6D9A4",
+        color: "#FFE5B5",
         transparent: true,
-        opacity: 0.052,
+        opacity: 0.042,
         side: THREE.DoubleSide,
         depthWrite: false,
         blending: THREE.AdditiveBlending,
@@ -640,129 +727,111 @@ export function SacredLibrary3D() {
     godRay.position.set(0, 9.6, 0);
     scene.add(godRay);
 
-    // === 3. GRAND BYZANTINE-GEORGIAN SUSPENDED BRONZE CHANDELIER (POLYELAIOS) ===
+    // === 3. SCULPTED 3D ROTATING GOLDEN ARMILLARY ASTROLABE + BRONZE CHANDELIER ===
     const chandelierGroup = new THREE.Group();
-    chandelierGroup.position.set(0, 8.6, 0);
+    chandelierGroup.position.set(0, 9.1, 0);
 
-    // Main outer + inner brass corona rings
-    const outerCorona = new THREE.Mesh(new THREE.TorusGeometry(2.85, 0.08, 14, 64), brassMat);
+    const outerCorona = new THREE.Mesh(new THREE.TorusGeometry(3.0, 0.085, 14, 64), brassMat);
     outerCorona.rotation.x = Math.PI / 2;
     chandelierGroup.add(outerCorona);
 
-    const innerCorona = new THREE.Mesh(new THREE.TorusGeometry(1.55, 0.055, 12, 48), brassMat);
+    const innerCorona = new THREE.Mesh(new THREE.TorusGeometry(1.65, 0.055, 12, 48), brassMat);
     innerCorona.rotation.x = Math.PI / 2;
-    innerCorona.position.y = 0.35;
+    innerCorona.position.y = 0.38;
     chandelierGroup.add(innerCorona);
 
-    // Central suspension rod to oculus
-    const mainChain = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 10.2, 8), brassMat);
-    mainChain.position.y = 5.4;
+    const mainChain = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 9.8, 8), brassMat);
+    mainChain.position.y = 5.1;
     chandelierGroup.add(mainChain);
 
-    // 12 radial spokes, candle globes, and warm glow sprites
-    const spokeGeo = new THREE.CylinderGeometry(0.022, 0.022, 2.85, 6);
-    const globeGeo = new THREE.SphereGeometry(0.11, 12, 12);
-    const spriteMat = new THREE.SpriteMaterial({
-      map: glowTex,
-      transparent: true,
-      opacity: 0.72,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false,
-    });
-
+    const spokeGeo = new THREE.CylinderGeometry(0.022, 0.022, 3.0, 6);
+    const globeGeo = new THREE.SphereGeometry(0.115, 14, 14);
     for (let i = 0; i < 12; i++) {
       const a = (i * Math.PI * 2) / 12;
-      const sx = Math.sin(a) * 2.85;
-      const sz = -Math.cos(a) * 2.85;
+      const sx = Math.sin(a) * 3.0;
+      const sz = -Math.cos(a) * 3.0;
 
       const spoke = new THREE.Mesh(spokeGeo, brassMat);
-      spoke.position.set(sx * 0.5, 0.18, sz * 0.5);
+      spoke.position.set(sx * 0.5, 0.2, sz * 0.5);
       spoke.rotation.z = Math.PI / 2;
       spoke.rotation.y = Math.PI / 2 - a;
       chandelierGroup.add(spoke);
 
-      const holder = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.09, 0.22, 10), brassMat);
+      const holder = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.095, 0.24, 10), brassMat);
       holder.position.set(sx, 0.12, sz);
       chandelierGroup.add(holder);
 
-      const globe = new THREE.Mesh(globeGeo, warmBulbMat);
-      globe.position.set(sx, 0.3, sz);
+      const globe = new THREE.Mesh(globeGeo, bloomLanternMat);
+      globe.position.set(sx, 0.32, sz);
       chandelierGroup.add(globe);
-
-      const glow = new THREE.Sprite(spriteMat);
-      glow.position.set(sx, 0.32, sz);
-      glow.scale.set(0.85, 0.85, 1);
-      chandelierGroup.add(glow);
     }
     scene.add(chandelierGroup);
 
-    // === 4. 12 CLASSICAL COLUMNS + ARCHES + WALL SCONCES + 2-STORY MEZZANINE BALCONY ===
-    const colShaftGeo = new THREE.CylinderGeometry(0.32, 0.37, 10.2, 24);
-    const plinthGeo = new THREE.BoxGeometry(1.12, 0.55, 1.12);
-    const torusBaseGeo = new THREE.TorusGeometry(0.42, 0.09, 10, 24);
-    const capGeo = new THREE.CylinderGeometry(0.58, 0.35, 0.48, 24);
-    const abacusGeo = new THREE.BoxGeometry(1.06, 0.16, 1.06);
-    const archGeo = new THREE.TorusGeometry(1.64, 0.16, 12, 28, Math.PI);
+    // Nested Rotating Golden Armillary Astrolabe floating gracefully at center (y = 5.9m)
+    const astrolabeGroup = new THREE.Group();
+    astrolabeGroup.position.set(0, 5.9, 0);
+    const astroRing1 = new THREE.Mesh(new THREE.TorusGeometry(1.05, 0.032, 12, 64), brassMat);
+    const astroRing2 = new THREE.Mesh(new THREE.TorusGeometry(0.82, 0.026, 12, 64), brassMat);
+    astroRing2.rotation.x = Math.PI / 3;
+    const astroRing3 = new THREE.Mesh(new THREE.TorusGeometry(0.6, 0.022, 12, 64), brassMat);
+    astroRing3.rotation.y = Math.PI / 3;
+    const astroCore = new THREE.Mesh(new THREE.OctahedronGeometry(0.16, 1), bloomLanternMat);
+    astrolabeGroup.add(astroRing1, astroRing2, astroRing3, astroCore);
+    scene.add(astrolabeGroup);
+
+    // === 4. 12 SCULPTED CARRARA MARBLE COLUMNS (LatheGeometry) + ARCHES + CLERESTORY WINDOWS ===
+    const sculptedColGeo = createClassicalColumnGeometry();
+    const archGeo = new THREE.TorusGeometry(1.64, 0.17, 14, 32, Math.PI);
+    const windowGlowMat = new THREE.MeshStandardMaterial({
+      color: "#FFF1D4",
+      emissive: "#FFD99B",
+      emissiveIntensity: 1.15,
+      roughness: 0.2,
+    });
 
     for (let i = 0; i < 12; i++) {
       const a = (i * Math.PI * 2) / 12;
       const cx = Math.sin(a) * 12.25;
       const cz = -Math.cos(a) * 12.25;
 
-      const shaft = new THREE.Mesh(colShaftGeo, colMat);
-      shaft.position.set(cx, 5.4, cz);
-      shaft.castShadow = true;
-      shaft.receiveShadow = true;
-      scene.add(shaft);
+      const col = new THREE.Mesh(sculptedColGeo, marbleMat);
+      col.position.set(cx, 0, cz);
+      col.castShadow = true;
+      col.receiveShadow = true;
+      scene.add(col);
 
-      const plinth = new THREE.Mesh(plinthGeo, darkStoneMat);
-      plinth.position.set(cx, 0.275, cz);
-      scene.add(plinth);
-
-      const torusBase = new THREE.Mesh(torusBaseGeo, brassMat);
-      torusBase.rotation.x = Math.PI / 2;
-      torusBase.position.set(cx, 0.62, cz);
-      scene.add(torusBase);
-
-      const cap = new THREE.Mesh(capGeo, brassMat);
-      cap.position.set(cx, 10.65, cz);
-      scene.add(cap);
-
-      const abacus = new THREE.Mesh(abacusGeo, colMat);
-      abacus.position.set(cx, 10.95, cz);
-      scene.add(abacus);
-
-      // Classical semicircular stone arch
+      // Classical semicircular travertine arch
       const midA = a + Math.PI / 12;
-      const arch = new THREE.Mesh(archGeo, colMat);
-      arch.position.set(Math.sin(midA) * 12.18, 8.35, -Math.cos(midA) * 12.18);
+      const arch = new THREE.Mesh(archGeo, travertineArchMat);
+      arch.position.set(Math.sin(midA) * 12.18, 8.65, -Math.cos(midA) * 12.18);
       arch.rotation.y = -midA;
       scene.add(arch);
 
-      // Warm Brass Wall Sconce mounted inward on each column
+      // Illuminated Clerestory Arched Window above each bay
+      const winMesh = new THREE.Mesh(new THREE.CircleGeometry(0.95, 24, 0, Math.PI), windowGlowMat);
+      winMesh.position.set(Math.sin(midA) * 13.45, 9.15, -Math.cos(midA) * 13.45);
+      winMesh.rotation.y = Math.atan2(-Math.sin(midA), Math.cos(midA));
+      scene.add(winMesh);
+
+      // Warm Glowing Brass Wall Sconce on every column
       const sconceX = Math.sin(a) * 11.72;
       const sconceZ = -Math.cos(a) * 11.72;
-      const sconceArm = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.05, 0.34, 8), brassMat);
-      sconceArm.position.set(sconceX, 3.65, sconceZ);
+      const sconceArm = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.055, 0.36, 10), brassMat);
+      sconceArm.position.set(sconceX, 3.7, sconceZ);
       scene.add(sconceArm);
 
-      const sconceBulb = new THREE.Mesh(new THREE.SphereGeometry(0.09, 10, 10), warmBulbMat);
-      sconceBulb.position.set(sconceX, 3.88, sconceZ);
+      const sconceBulb = new THREE.Mesh(new THREE.SphereGeometry(0.095, 12, 12), bloomLanternMat);
+      sconceBulb.position.set(sconceX, 3.94, sconceZ);
       scene.add(sconceBulb);
-
-      const sconceGlow = new THREE.Sprite(spriteMat);
-      sconceGlow.position.set(sconceX, 3.88, sconceZ);
-      sconceGlow.scale.set(0.9, 0.9, 1);
-      scene.add(sconceGlow);
     }
 
-    // 2nd-Story Mezzanine Balcony Walkway Slab + Wrought-Iron Balustrade (72 Instanced Balusters!)
+    // 2nd-Story Marble Mezzanine Balcony + Wrought-Iron & Diamond-Brass Balustrade
     const balconySlab = new THREE.Mesh(
       new THREE.RingGeometry(10.15, 13.7, 72),
       new THREE.MeshStandardMaterial({
-        color: "#29241E",
-        roughness: 0.62,
-        metalness: 0.14,
+        color: "#DDD4C3",
+        roughness: 0.42,
+        metalness: 0.1,
         side: THREE.DoubleSide,
       })
     );
@@ -770,25 +839,23 @@ export function SacredLibrary3D() {
     balconySlab.position.y = 5.15;
     scene.add(balconySlab);
 
-    // Balcony cornice + walnut top handrail + lower brass rail
     [
-      { y: 5.12, r: 10.18, tube: 0.14, mat: darkStoneMat },
-      { y: 5.26, r: 10.22, tube: 0.045, mat: brassMat },
-      { y: 6.18, r: 10.22, tube: 0.055, mat: walnutMat },
-      { y: 6.23, r: 10.22, tube: 0.025, mat: brassMat },
-      { y: 10.2, r: 12.15, tube: 0.16, mat: brassMat },
+      { y: 5.12, r: 10.18, tube: 0.15, mat: darkMarbleMat },
+      { y: 5.28, r: 10.22, tube: 0.045, mat: brassMat },
+      { y: 6.18, r: 10.22, tube: 0.06, mat: walnutMat },
+      { y: 6.24, r: 10.22, tube: 0.025, mat: brassMat },
+      { y: 10.65, r: 12.15, tube: 0.18, mat: brassMat },
     ].forEach((ring) => {
-      const m = new THREE.Mesh(new THREE.TorusGeometry(ring.r, ring.tube, 10, 96), ring.mat);
+      const m = new THREE.Mesh(new THREE.TorusGeometry(ring.r, ring.tube, 12, 96), ring.mat);
       m.rotation.x = Math.PI / 2;
       m.position.y = ring.y;
       scene.add(m);
     });
 
-    // 72 Instanced Wrought-Iron Balusters + Brass Diamonds
     const balusterCount = 72;
     const balusterGeo = new THREE.CylinderGeometry(0.022, 0.022, 0.92, 6);
     const balusterInst = new THREE.InstancedMesh(balusterGeo, wroughtIronMat, balusterCount);
-    const diamondGeo = new THREE.OctahedronGeometry(0.065, 0);
+    const diamondGeo = new THREE.OctahedronGeometry(0.068, 0);
     const diamondInst = new THREE.InstancedMesh(diamondGeo, brassMat, balusterCount);
     const dummy = new THREE.Object3D();
 
@@ -806,7 +873,7 @@ export function SacredLibrary3D() {
     scene.add(balusterInst);
     scene.add(diamondInst);
 
-    // Continuous Walnut Bookshelf Ledges (Lower + Upper Gallery)
+    // Continuous Walnut Bookshelf Ledges
     [0.52, 1.12, 2.38, 3.65, 4.35, 5.55, 6.55, 7.55, 8.55].forEach((shelfY) => {
       const r = shelfY > 5 ? ROTUNDA_SHELF_RADIUS + 0.18 : ROTUNDA_SHELF_RADIUS + 0.05;
       const shelf = new THREE.Mesh(new THREE.TorusGeometry(r, 0.09, 10, 96), walnutMat);
@@ -815,30 +882,30 @@ export function SacredLibrary3D() {
       scene.add(shelf);
     });
 
-    // === 5. 900+ INSTANCED ARCHIVAL VOLUMES FILLING UPPER & LOWER GALLERY BAYS ===
+    // === 5. 900+ INSTANCED ARCHIVAL VOLUMES ===
     const bgShelfRows = [
-      { y: 0.84, r: ROTUNDA_SHELF_RADIUS + 0.04, count: 165 }, // lower floor row
-      { y: 3.98, r: ROTUNDA_SHELF_RADIUS + 0.04, count: 165 }, // above main eye-level tier
-      { y: 5.92, r: ROTUNDA_SHELF_RADIUS + 0.16, count: 190 }, // mezzanine tier 1
-      { y: 6.92, r: ROTUNDA_SHELF_RADIUS + 0.16, count: 190 }, // mezzanine tier 2
-      { y: 7.92, r: ROTUNDA_SHELF_RADIUS + 0.16, count: 190 }, // mezzanine tier 3
+      { y: 0.84, r: ROTUNDA_SHELF_RADIUS + 0.04, count: 165 },
+      { y: 3.98, r: ROTUNDA_SHELF_RADIUS + 0.04, count: 165 },
+      { y: 5.92, r: ROTUNDA_SHELF_RADIUS + 0.16, count: 190 },
+      { y: 6.92, r: ROTUNDA_SHELF_RADIUS + 0.16, count: 190 },
+      { y: 7.92, r: ROTUNDA_SHELF_RADIUS + 0.16, count: 190 },
     ];
     const totalBgBooks = bgShelfRows.reduce((s, r) => s + r.count, 0);
     const bgBookGeo = new THREE.BoxGeometry(0.14, 0.62, 0.42);
     const bgBookMat = new THREE.MeshStandardMaterial({
       color: "#FFFFFF",
-      roughness: 0.62,
+      roughness: 0.58,
       metalness: 0.12,
     });
     const bgBooksInst = new THREE.InstancedMesh(bgBookGeo, bgBookMat, totalBgBooks);
     const bgPalette = [
-      new THREE.Color("#4B2E24"),
-      new THREE.Color("#334D54"),
-      new THREE.Color("#5E442A"),
-      new THREE.Color("#4A252E"),
-      new THREE.Color("#2D3B4F"),
-      new THREE.Color("#3F352C"),
-      new THREE.Color("#61382D"),
+      new THREE.Color("#6B3B2B"),
+      new THREE.Color("#31575E"),
+      new THREE.Color("#7B5A36"),
+      new THREE.Color("#5E2D39"),
+      new THREE.Color("#334661"),
+      new THREE.Color("#4C4136"),
+      new THREE.Color("#7A4535"),
     ];
 
     let instIdx = 0;
@@ -864,8 +931,8 @@ export function SacredLibrary3D() {
     if (bgBooksInst.instanceColor) bgBooksInst.instanceColor.needsUpdate = true;
     scene.add(bgBooksInst);
 
-    // === 6. CENTRAL BRONZE & WALNUT LECTERN ===
-    const lecternBase = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.82, 0.22, 24), brassMat);
+    // === 6. CENTRAL MARBLE & BRASS LECTERN ===
+    const lecternBase = new THREE.Mesh(new THREE.CylinderGeometry(0.64, 0.84, 0.22, 24), brassMat);
     lecternBase.position.set(0, 0.11, -4.4);
     scene.add(lecternBase);
 
@@ -880,13 +947,13 @@ export function SacredLibrary3D() {
 
     const openScroll = new THREE.Mesh(
       new THREE.BoxGeometry(0.9, 0.045, 0.58),
-      new THREE.MeshStandardMaterial({ color: "#F4EAD5", roughness: 0.72 })
+      new THREE.MeshStandardMaterial({ color: "#F7EEDB", roughness: 0.7 })
     );
     openScroll.position.set(0, 1.4, -4.38);
     openScroll.rotation.x = 0.28;
     scene.add(openScroll);
 
-    // === 7. ALL 77 INTERACTIVE HERO BIBLE VOLUMES WITH EMBOSSED GOLD SPINES ===
+    // === 7. ALL 77 INTERACTIVE HERO BIBLE VOLUMES ===
     const spineTextures: THREE.CanvasTexture[] = [];
     const bookMeshes: Array<{
       mesh: THREE.Mesh;
@@ -897,8 +964,8 @@ export function SacredLibrary3D() {
     }> = [];
 
     const pageEdgeMat = new THREE.MeshStandardMaterial({
-      color: "#EFE4CC",
-      roughness: 0.82,
+      color: "#F3E8D1",
+      roughness: 0.8,
       metalness: 0.02,
     });
 
@@ -908,12 +975,12 @@ export function SacredLibrary3D() {
 
       const coverMat = new THREE.MeshStandardMaterial({
         color: p.spineColor,
-        roughness: 0.52,
+        roughness: 0.48,
         metalness: 0.16,
       });
       const spineMat = new THREE.MeshStandardMaterial({
         map: spineTex,
-        roughness: 0.36,
+        roughness: 0.34,
         metalness: 0.34,
       });
 
@@ -937,23 +1004,23 @@ export function SacredLibrary3D() {
       bookMeshes.push({ mesh, placement: p, basePos, inwardDir, currentPull: 0 });
     }
 
-    // === 8. AMBIENT GOLDEN DUST MOTES ===
-    const dustCount = 320;
+    // === 8. SUNLIT GOLDEN DUST MOTES ===
+    const dustCount = 280;
     const dustPositions = new Float32Array(dustCount * 3);
     for (let i = 0; i < dustCount; i++) {
-      const r = Math.random() * 11.5;
+      const r = Math.random() * 11;
       const a = Math.random() * Math.PI * 2;
       dustPositions[i * 3] = Math.cos(a) * r;
-      dustPositions[i * 3 + 1] = 0.8 + Math.random() * 15.5;
+      dustPositions[i * 3 + 1] = 1.0 + Math.random() * 15.5;
       dustPositions[i * 3 + 2] = Math.sin(a) * r;
     }
     const dustGeo = new THREE.BufferGeometry();
     dustGeo.setAttribute("position", new THREE.BufferAttribute(dustPositions, 3));
     const dustMat = new THREE.PointsMaterial({
-      color: "#F3D399",
-      size: 0.06,
+      color: "#FFF0CE",
+      size: 0.055,
       transparent: true,
-      opacity: 0.52,
+      opacity: 0.48,
       depthWrite: false,
       blending: THREE.AdditiveBlending,
     });
@@ -990,7 +1057,7 @@ export function SacredLibrary3D() {
         cameraTargetRef.current.yaw -= dx * 0.0042;
         cameraTargetRef.current.pitch = Math.max(
           -0.36,
-          Math.min(0.65, cameraTargetRef.current.pitch + dy * 0.0032)
+          Math.min(0.68, cameraTargetRef.current.pitch + dy * 0.0032)
         );
       }
     };
@@ -1010,9 +1077,7 @@ export function SacredLibrary3D() {
           const hitPlacement = hits[0].object.userData?.placement as
             | Library3DBookPlacement
             | undefined;
-          if (hitPlacement) {
-            selectBookToOpen(hitPlacement);
-          }
+          if (hitPlacement) selectBookToOpen(hitPlacement);
         }
       }
     };
@@ -1037,6 +1102,7 @@ export function SacredLibrary3D() {
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
+      composer.setSize(w, h);
     };
     window.addEventListener("resize", onResize);
 
@@ -1107,9 +1173,13 @@ export function SacredLibrary3D() {
       );
       camera.lookAt(lookTarget);
 
-      // Gentle ambient motion on chandelier & dust
-      chandelierGroup.rotation.y += 0.0005;
-      dustPoints.rotation.y += 0.0004;
+      // Slow celestial motion on astrolabe, chandelier & golden dust
+      chandelierGroup.rotation.y += 0.00045;
+      astroRing1.rotation.y += 0.004;
+      astroRing2.rotation.x += 0.003;
+      astroRing3.rotation.z -= 0.0035;
+      astroCore.rotation.y += 0.008;
+      dustPoints.rotation.y += 0.00035;
 
       if (frameTick % 8 === 0) {
         const deg = (((cur.yaw * 180) / Math.PI) % 360 + 360) % 360;
@@ -1151,7 +1221,7 @@ export function SacredLibrary3D() {
         }
       }
 
-      renderer.render(scene, camera);
+      composer.render();
     };
 
     animate();
@@ -1166,10 +1236,11 @@ export function SacredLibrary3D() {
       pmrem.dispose();
       envTex.dispose();
       floorTex.dispose();
-      travertineTex.dispose();
+      marbleMap.dispose();
+      marbleBump.dispose();
       domeTex.dispose();
-      glowTex.dispose();
       spineTextures.forEach((t) => t.dispose());
+      composer.dispose();
       renderer.dispose();
       if (renderer.domElement.parentNode === container) {
         container.removeChild(renderer.domElement);
@@ -1221,8 +1292,8 @@ export function SacredLibrary3D() {
   const mapDotY = 28 + (hudState.camZ / 12) * 20;
 
   return (
-    <div className="relative h-[100dvh] w-screen overflow-hidden bg-[#0C0B0A] text-[#ECEAE4] select-none">
-      {/* FULL-VIEWPORT 3D THREE.JS CANVAS */}
+    <div className="relative h-[100dvh] w-screen overflow-hidden bg-[#1E1B17] text-[#ECEAE4] select-none">
+      {/* FULL-VIEWPORT 3D THREE.JS + UNREAL BLOOM CANVAS */}
       <div
         ref={mountRef}
         className={`h-full w-full transition-[filter] duration-300 ${
@@ -1236,19 +1307,19 @@ export function SacredLibrary3D() {
           type="button"
           onClick={() => flyToWing("center")}
           title={lang === "ka" ? "ცენტრში დაბრუნება [0]" : "Return to Rotunda Center [0]"}
-          className="pointer-events-auto flex h-14 w-14 shrink-0 cursor-pointer items-center justify-center border border-white/[0.14] bg-[#1C1C1B]/90 backdrop-blur-sm transition hover:border-[#C9A962]"
+          className="pointer-events-auto flex h-14 w-14 shrink-0 cursor-pointer items-center justify-center border border-white/[0.16] bg-[#1C1C1B]/90 backdrop-blur-sm transition hover:border-[#C9A962]"
         >
           <svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true">
-            <circle cx="28" cy="28" r="22" fill="none" stroke="rgba(255,255,255,0.14)" strokeWidth="1" />
-            <circle cx="28" cy="28" r="14" fill="none" stroke="rgba(201,169,98,0.22)" strokeWidth="0.8" />
+            <circle cx="28" cy="28" r="22" fill="none" stroke="rgba(255,255,255,0.16)" strokeWidth="1" />
+            <circle cx="28" cy="28" r="14" fill="none" stroke="rgba(201,169,98,0.26)" strokeWidth="0.8" />
             <g transform={`translate(${mapDotX}, ${mapDotY}) rotate(${hudState.headingDeg})`}>
-              <path d="M 0,0 L -7,-16 A 16,16 0 0,1 7,-16 Z" fill="rgba(201,169,98,0.34)" />
+              <path d="M 0,0 L -7,-16 A 16,16 0 0,1 7,-16 Z" fill="rgba(201,169,98,0.38)" />
               <circle cx="0" cy="0" r="2.6" fill="#F4EAD5" />
             </g>
           </svg>
         </button>
 
-        <div className="pointer-events-auto flex flex-col gap-1 border border-white/[0.12] bg-[#1C1C1B]/88 px-3.5 py-2 backdrop-blur-sm">
+        <div className="pointer-events-auto flex flex-col gap-1 border border-white/[0.14] bg-[#1C1C1B]/88 px-3.5 py-2 backdrop-blur-sm">
           <div className="flex items-center gap-2.5">
             <Link
               href="/"
@@ -1262,7 +1333,7 @@ export function SacredLibrary3D() {
             </span>
           </div>
           <div className="font-mono text-[9.5px] uppercase tracking-[0.12em] text-[#9C9A94]">
-            77 CANON VOLUMES · 900+ ARCHIVAL STACKS
+            77 CANON VOLUMES · 900+ STACKS · BLOOM HDR
           </div>
         </div>
       </div>
@@ -1274,8 +1345,8 @@ export function SacredLibrary3D() {
           onClick={toggleCathedralAudio}
           className={`cursor-pointer border px-3 py-2 font-mono text-[11px] uppercase tracking-[0.1em] backdrop-blur-sm transition ${
             audioOn
-              ? "border-[#C9A962] bg-[#C9A962]/20 text-[#F4EAD5]"
-              : "border-white/[0.12] bg-[#1C1C1B]/85 text-[#9C9A94] hover:border-[#C9A962] hover:text-[#ECEAE4]"
+              ? "border-[#C9A962] bg-[#C9A962]/25 text-[#F4EAD5]"
+              : "border-white/[0.14] bg-[#1C1C1B]/88 text-[#9C9A94] hover:border-[#C9A962] hover:text-[#ECEAE4]"
           }`}
         >
           {audioOn
@@ -1289,7 +1360,7 @@ export function SacredLibrary3D() {
         <button
           type="button"
           onClick={() => setLang((l) => (l === "ka" ? "en" : "ka"))}
-          className="cursor-pointer border border-white/[0.12] bg-[#1C1C1B]/85 px-3 py-2 font-mono text-[11px] uppercase tracking-[0.12em] text-[#ECEAE4] backdrop-blur-sm transition hover:border-[#C9A962] hover:text-[#C9A962]"
+          className="cursor-pointer border border-white/[0.14] bg-[#1C1C1B]/88 px-3 py-2 font-mono text-[11px] uppercase tracking-[0.12em] text-[#ECEAE4] backdrop-blur-sm transition hover:border-[#C9A962] hover:text-[#C9A962]"
         >
           {lang === "ka" ? "EN" : "KA"}
         </button>
@@ -1297,7 +1368,7 @@ export function SacredLibrary3D() {
 
       {/* FLOATING HOVER BOOK NAMEPLATE */}
       {hoveredBook && !openBook && !catalogueOpen && (
-        <div className="pointer-events-none fixed top-24 left-1/2 z-20 -translate-x-1/2 border border-[#C9A962]/55 bg-[#1C1C1B]/94 px-5 py-2.5 text-center backdrop-blur-sm">
+        <div className="pointer-events-none fixed top-24 left-1/2 z-20 -translate-x-1/2 border border-[#C9A962]/60 bg-[#1C1C1B]/94 px-5 py-2.5 text-center backdrop-blur-sm">
           <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#C9A962]">
             {hoveredBook.tier === "OT"
               ? lang === "ka"
@@ -1325,7 +1396,7 @@ export function SacredLibrary3D() {
       {/* BOTTOM-CENTER MINIMALIST PERIMETER DOCK */}
       {!openBook && (
         <div className="fixed right-4 bottom-5 left-4 z-20 flex flex-col items-center gap-2">
-          <div className="flex flex-wrap items-center justify-center gap-1 border border-white/[0.12] bg-[#1C1C1B]/92 p-1 backdrop-blur-sm">
+          <div className="flex flex-wrap items-center justify-center gap-1 border border-white/[0.14] bg-[#1C1C1B]/92 p-1 backdrop-blur-sm">
             <button
               type="button"
               onClick={() => setCatalogueOpen((v) => !v)}
@@ -1361,7 +1432,7 @@ export function SacredLibrary3D() {
             })}
           </div>
 
-          <div className="hidden font-mono text-[10px] tracking-[0.12em] text-[#9C9A94]/85 sm:block">
+          <div className="hidden font-mono text-[10px] tracking-[0.12em] text-[#ECEAE4]/75 sm:block">
             {lang === "ka"
               ? "WASD — დარბაზში სიარული · მაუსით 360° მიმოხედვა · დაკლიკება წიგნზე გასაშლელად · [B] კატალოგი"
               : "WASD to walk · Drag to look 360° · Click any of 77 volumes to unfold · [B] Catalogue"}
