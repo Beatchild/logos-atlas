@@ -39,6 +39,10 @@ const EraComparatorAndPlaylistsView = dynamic(
   () => import("./EraComparatorAndPlaylistsView").then((m) => m.EraComparatorAndPlaylistsView),
   { ssr: false }
 );
+const EcumenicalCouncilsAtlas = dynamic(
+  () => import("./EcumenicalCouncilsAtlas").then((m) => m.EcumenicalCouncilsAtlas),
+  { ssr: false }
+);
 
 type SubTab = "debates" | "stories" | "concepts" | "essays";
 
@@ -112,6 +116,7 @@ export function DebatesAndEssaysView() {
           <div className="space-y-8">
           <ConceptDnaGraphStudio />
           <EraComparatorAndPlaylistsView />
+          <EcumenicalCouncilsAtlas />
           <div className="space-y-5">
             {KNOWLEDGE_GRAPH.debates.map((d) => {
               const loc = d[lang];
